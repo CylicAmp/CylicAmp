@@ -26,6 +26,7 @@ that is listed here. The owner's messages are all in owner_work/messages/ (#1 to
   the phalanx inventory, the hands-and-feet series, the Egor Algorithm page and the owner's 142856 work: none was ever
   committed (the only hits are this session's own asks). They live in other tools' workspaces. Intake offered: the
   owner drops exports or screenshots in a Google Drive folder named "CylicAmp inbox"; a session reads it and commits.
+- READ FIRST for the framework: records/MASTER_FRAMEWORK_corrected_2026_11_28.md (both handoffs, every value checked, corrections applied, what is missing).
 - Master framework handoff (pasted 2026-11-28) audited in math/theorems/pasted_master_framework_handoff_audit_2026_11_28.py:
   tau there means the digit sum; 8 faults listed; still missing: Lemmas 1, 2, 4-8 text, the 4,812 orbit, F_C / F_E,
   phi(n) = 9792's n, the t983 matrix, the Galperin text; ORBITS consolidation (161 files) open.
