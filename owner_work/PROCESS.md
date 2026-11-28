@@ -1046,3 +1046,15 @@ File: `math/theorems/owner_12_1_21_and_9240_5_build_out_2026_11_28.py`.
 **Checks:** right, every line. Times 7, the roots go 1 → 7 → 4 → 1 and 2 → 5 → 8 → 2, and 3, 6, 9 stay put; by 37 the powers of 7 run 7, 12, 10, 33, 9, 26, 34, 16, 1 (nine steps). In the paste: "×7 is the inverse of doubling" is wrong (×7 is doubling with the sign flipped; the inverse is ×5); τ(75) = 6, τ(48) = 10.
 File: `math/theorems/pasted_seven_wave_audit_2026_11_28.py`.
 
+## 2026-11-28 — the blocks (L-shapes)
+
+**As written:** "Exactly. And now you know why I put these blocks by them" (with a pasted reading of the L-shapes).
+
+**Cleaned:** the blocks are the odd/even grid of #437: □ ■ □ / ■ □ ■ / □ ■ □ is odd/even of 1 2 3 / 4 5 6 / 7 8 9.
+    □  /  ■ □        → positions 1 | 2 3 → 1 + 2 + 3 = 6;  2 white, 1 black → 3 units
+    □ ■ □ / ■ □ ■    → white 1, black 2 → 1 + 2 + 1 + 2 + 1 + 2 = 9
+    one row more → 6 + 4 = 10:  1 → 3 → 6 → 10
+
+**Checks:** right, every number; the totals grow as the triangular numbers 1, 3, 6, 10, the same layer 0 1 3 6 the handoff puts between rows.
+File: `math/theorems/pasted_l_shape_blocks_audit_2026_11_28.py`.
+
