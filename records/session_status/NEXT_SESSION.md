@@ -26,6 +26,9 @@ that is listed here. The owner's messages are all in owner_work/messages/ (#1 to
   the phalanx inventory, the hands-and-feet series, the Egor Algorithm page and the owner's 142856 work: none was ever
   committed (the only hits are this session's own asks). They live in other tools' workspaces. Intake offered: the
   owner drops exports or screenshots in a Google Drive folder named "CylicAmp inbox"; a session reads it and commits.
+- Master framework handoff (pasted 2026-11-28) audited in math/theorems/pasted_master_framework_handoff_audit_2026_11_28.py:
+  tau there means the digit sum; 8 faults listed; still missing: Lemmas 1, 2, 4-8 text, the 4,812 orbit, F_C / F_E,
+  phi(n) = 9792's n, the t983 matrix, the Galperin text; ORBITS consolidation (161 files) open.
 - 191 and the drip: math/theorems/owner_191_drip_and_sequence_167_358_429_2026_11_19.py.
 - The lunar paste (2026-03-03 eclipse, Apr 2 Full Moon, Apr 3/5, 33/43/432): math/theorems/pasted_lunar_march_april_2026_audit_2026_11_19.py, sources USNO/NASA/JPL Horizons, engine
   math/theorems/meeus_lunar.py (Meeus ch. 47-49, matches Horizons to 0.03 deg).
