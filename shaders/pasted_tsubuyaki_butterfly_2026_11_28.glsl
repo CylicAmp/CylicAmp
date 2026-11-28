@@ -1,0 +1,1 @@
+for(float i,g,e,s;++i<99.;o.rgb+=hsv(.06+sin(e+g*3.7)*.09,.85,s/3330.)){vec3 p=vec3((FC.xy-.5*r)/r.y*3.5,g-3.7)*rotate3D(t+length(p.xy)*.4,vec3(0,33,11));s=2.;for(int i;i++<7;p=vec3(.42,.24,.33)-abs(abs(p)*e-vec3(1.4,1.03,.99)/e))s*=e=max(1.03,6./dot(p,p));g+=abs(length(p)-1.4+sin(p.y*18.2)*.14)/s;s=log(s)/g;}
