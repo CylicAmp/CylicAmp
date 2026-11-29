@@ -116,6 +116,14 @@ Used in (`git grep -il -w 'flow'`): 48 files, listed below
 
 </details>
 
+## Inbetween Flow
+
+> Inbetween Flow — arithmetic
+
+-- heading of a pasted computation, 2026-11-29: the comma blocks of 14,134,725,141 (the first digits of the first zeta zero) added, 14 + 134 + 725 + 141 = 1014. The owner's own definition is not yet in the record.
+
+Used in: `math/theorems/pasted_inbetween_flow_14134725141_audit_2026_11_29.py`
+
 ## hose
 
 > I talked about faucet, flow, all this different fucking shit. The hose. You don't fucking, I know, none of this shit gets marked. That's why nothing gets done!
