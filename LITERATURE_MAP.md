@@ -126,6 +126,20 @@ universality ⟹ non-periodicity — is correct and elementary.
 
 ---
 
+## 8. Ancient sources for methods used here (added 2026-11-29)
+
+Answers this repository reaches that were first written down long ago — the dated source beside the modern use.
+Checked in `math/theorems/ancient_sources_check_2026_11_29.py`.
+
+| Method here | Ancient source | What it says, checked |
+|---|---|---|
+| CRT, Z/333 = Z/9 × Z/37, Ψ(5, 29) = 140, the Michael-prime classes | *Sunzi Suanjing*, China, 3rd–5th century CE | "leaves 2 by 3, 3 by 5, 2 by 7" → 23 |
+| polygons doubling 6, 12, 24, 48, 96 (the ellipse selector's n = 6 · 2^k) | Archimedes, *Measurement of a Circle*, c. 250 BCE | the 96-gon gives 3 10/71 < π < 3 1/7 |
+| the Lo Shu square, magic sum 15 (T104, T422, ledger Lemma 5) | Lo Shu, ancient China (the legend older than its first written records) | every row, column and diagonal of 4 9 2 / 3 5 7 / 8 1 6 adds to 15 |
+| infinitely many primes | Euclid, *Elements* IX.20, c. 300 BCE | multiply primes, add 1: 2·3·5·7·11·13 + 1 = 30031 = 59 × 509, new primes |
+| Pythagorean triples | Plimpton 322, Babylon, c. 1800 BCE | its first row 119, 120, 169: 119² + 120² = 169² |
+| digital roots (casting out nines) | see section 5 | 10 leaves 1 by 9 |
+
 ## What is not in the literature
 
 The cross-orbit transversals defined here — SA = {4,9,25,30}, ST = {3,12,21,30},
