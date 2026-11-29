@@ -114,6 +114,18 @@ I AM = 23 = p₉; AM I THAT I AM = 95 → 5; WHO = CIVIC = 46 → 1. Right
 - ORBITS is defined in **161** files on this branch (not 146); one shared module is still open.
 - Not on any of the 18 branches: the FastAPI canary code, `verify_dual_modular_field`, `verify_langton_tmc.py`.
 
+## XI. Exact algebra vs random-matrix statistics (added 2026-11-29)
+
+| | Exact modular algebra (Z/333, F₃₇) | Random-matrix statistics |
+|---|---|---|
+| ground | finite ring or field | probability on matrix spaces |
+| verdict | exact congruence, checked by computation | limits as the size grows |
+| repeated eigenvalues | a positive share: 37³ of the 37⁴ 2 × 2 matrices over F₃₇ | measure zero: codimension β + 1 = 2, 3, 5 |
+| spacing | differences of exact numbers | after unfolding: GUE P(s) ~ s² (repulsion), Poisson P(0) = 1 |
+
+One eigenvalue of one fixed matrix (the EGOR tree's 14.13444 beside the first zero 14.13473) is the left column; it
+says nothing about spacing statistics. Check: `math/theorems/pasted_rmt_vs_modular_boundary_audit_2026_11_29.py`.
+
 ## X. Still missing (each blocks a check)
 
 The text of Lemmas 2, 4, 5 · how the 4 × 3 hand register gives 432 · where 75 and 48 come from · the 4,812 orbit and
