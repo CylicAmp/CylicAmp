@@ -35,7 +35,10 @@ second fibre (three points over (0, -3, 1), from the cubic w^3 - 2w^2 + Xw - 2Y)
       Nov 20 2026, not yet verified.
    6. Hopf problem, complex structure on S^6: claimed (manuscript, partial Lean formalization), not settled.
    7. unforced 3D Navier-Stokes blow-up with Buckmaster: posted Nov 20 2026; certificate not released; unverified.
-   8. Riemann hypothesis: claimed Nov 20 2026 as Lean code; no independent verification yet.
+   8. Riemann hypothesis: claimed Nov 20 2026 as Lean code. UPDATE 2026-11-29: on 21 Nov 2026 the Lean FRO and the
+      Mathlib Initiative announced that they certify both the statement and the proof (statement compared with two
+      tools, the export checked by Lean's kernel and independent checkers; leanprover-community.github.io/blog/posts/
+      riemann-hypothesis/). Open as of the sources: one end-to-end comparator run (A. Sutherland) still listed in progress.
 
 FALSIFICATION: any assertion failing.
 """
