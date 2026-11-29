@@ -122,7 +122,7 @@ Used in (`git grep -il -w 'flow'`): 48 files, listed below
 
 -- heading of a pasted computation, 2026-11-29: the comma blocks of 14,134,725,141 (the first digits of the first zeta zero) added, 14 + 134 + 725 + 141 = 1014. The owner's own definition is not yet in the record.
 
-Used in: `math/theorems/pasted_inbetween_flow_14134725141_audit_2026_11_29.py`
+Used in: `math/theorems/pasted_inbetween_flow_14134725141_audit_2026_11_29.py`, `inbetween_flow.py` (seed -> calculation -> result -> new seed, every result kept with its source, repeats recorded as hits; built 2026-11-29)
 
 ## hose
 

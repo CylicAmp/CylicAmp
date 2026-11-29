@@ -1,0 +1,1180 @@
+{
+ "seeds": [
+  14134725141
+ ],
+ "steps": 2,
+ "ledger": [
+  {
+   "step": 1,
+   "from": 14134725141,
+   "op": "blocks",
+   "value": 1014,
+   "new": true
+  },
+  {
+   "step": 1,
+   "from": 14134725141,
+   "op": "digits",
+   "value": 33,
+   "new": true
+  },
+  {
+   "step": 1,
+   "from": 14134725141,
+   "op": "root",
+   "value": 6,
+   "new": true
+  },
+  {
+   "step": 1,
+   "from": 14134725141,
+   "op": "mod37",
+   "value": 15,
+   "new": true
+  },
+  {
+   "step": 1,
+   "from": 14134725141,
+   "op": "mod73",
+   "value": 58,
+   "new": true
+  },
+  {
+   "step": 1,
+   "from": 14134725141,
+   "op": "factor",
+   "value": 3,
+   "new": true
+  },
+  {
+   "step": 1,
+   "from": 14134725141,
+   "op": "factor",
+   "value": 23,
+   "new": true
+  },
+  {
+   "step": 1,
+   "from": 14134725141,
+   "op": "factor",
+   "value": 204851089,
+   "new": true
+  },
+  {
+   "step": 1,
+   "from": 14134725141,
+   "op": "flip",
+   "value": 14152743141,
+   "new": true
+  },
+  {
+   "step": 1,
+   "from": 14134725141,
+   "op": "flip-gap",
+   "value": 18018000,
+   "new": true
+  },
+  {
+   "step": 1,
+   "from": 14134725141,
+   "op": "flip-sum",
+   "value": 28287468282,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 1014,
+   "op": "blocks",
+   "value": 15,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 1014,
+   "op": "digits",
+   "value": 6,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 1014,
+   "op": "root",
+   "value": 6,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 1014,
+   "op": "mod37",
+   "value": 15,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 1014,
+   "op": "mod73",
+   "value": 65,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 1014,
+   "op": "factor",
+   "value": 2,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 1014,
+   "op": "factor",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 1014,
+   "op": "factor",
+   "value": 13,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 1014,
+   "op": "flip",
+   "value": 4101,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 1014,
+   "op": "flip-gap",
+   "value": 3087,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 1014,
+   "op": "flip-sum",
+   "value": 5115,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 33,
+   "op": "blocks",
+   "value": 33,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 33,
+   "op": "digits",
+   "value": 6,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 33,
+   "op": "root",
+   "value": 6,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 33,
+   "op": "mod37",
+   "value": 33,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 33,
+   "op": "mod73",
+   "value": 33,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 33,
+   "op": "factor",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 33,
+   "op": "factor",
+   "value": 11,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 33,
+   "op": "flip",
+   "value": 33,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 33,
+   "op": "flip-gap",
+   "value": 0,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 33,
+   "op": "flip-sum",
+   "value": 66,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 6,
+   "op": "blocks",
+   "value": 6,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 6,
+   "op": "digits",
+   "value": 6,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 6,
+   "op": "root",
+   "value": 6,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 6,
+   "op": "mod37",
+   "value": 6,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 6,
+   "op": "mod73",
+   "value": 6,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 6,
+   "op": "factor",
+   "value": 2,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 6,
+   "op": "factor",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 6,
+   "op": "flip",
+   "value": 6,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 6,
+   "op": "flip-gap",
+   "value": 0,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 6,
+   "op": "flip-sum",
+   "value": 12,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 15,
+   "op": "blocks",
+   "value": 15,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 15,
+   "op": "digits",
+   "value": 6,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 15,
+   "op": "root",
+   "value": 6,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 15,
+   "op": "mod37",
+   "value": 15,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 15,
+   "op": "mod73",
+   "value": 15,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 15,
+   "op": "factor",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 15,
+   "op": "factor",
+   "value": 5,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 15,
+   "op": "flip",
+   "value": 51,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 15,
+   "op": "flip-gap",
+   "value": 36,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 15,
+   "op": "flip-sum",
+   "value": 66,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 58,
+   "op": "blocks",
+   "value": 58,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 58,
+   "op": "digits",
+   "value": 13,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 58,
+   "op": "root",
+   "value": 4,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 58,
+   "op": "mod37",
+   "value": 21,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 58,
+   "op": "mod73",
+   "value": 58,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 58,
+   "op": "factor",
+   "value": 2,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 58,
+   "op": "factor",
+   "value": 29,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 58,
+   "op": "flip",
+   "value": 85,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 58,
+   "op": "flip-gap",
+   "value": 27,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 58,
+   "op": "flip-sum",
+   "value": 143,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 3,
+   "op": "blocks",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 3,
+   "op": "digits",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 3,
+   "op": "root",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 3,
+   "op": "mod37",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 3,
+   "op": "mod73",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 3,
+   "op": "factor",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 3,
+   "op": "flip",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 3,
+   "op": "flip-gap",
+   "value": 0,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 3,
+   "op": "flip-sum",
+   "value": 6,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 23,
+   "op": "blocks",
+   "value": 23,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 23,
+   "op": "digits",
+   "value": 5,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 23,
+   "op": "root",
+   "value": 5,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 23,
+   "op": "mod37",
+   "value": 23,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 23,
+   "op": "mod73",
+   "value": 23,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 23,
+   "op": "factor",
+   "value": 23,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 23,
+   "op": "flip",
+   "value": 32,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 23,
+   "op": "flip-gap",
+   "value": 9,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 23,
+   "op": "flip-sum",
+   "value": 55,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 204851089,
+   "op": "blocks",
+   "value": 1144,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 204851089,
+   "op": "digits",
+   "value": 37,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 204851089,
+   "op": "root",
+   "value": 1,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 204851089,
+   "op": "mod37",
+   "value": 34,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 204851089,
+   "op": "mod73",
+   "value": 22,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 204851089,
+   "op": "factor",
+   "value": 204851089,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 204851089,
+   "op": "flip",
+   "value": 980158402,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 204851089,
+   "op": "flip-gap",
+   "value": 775307313,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 204851089,
+   "op": "flip-sum",
+   "value": 1185009491,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 14152743141,
+   "op": "blocks",
+   "value": 1050,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 14152743141,
+   "op": "digits",
+   "value": 33,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 14152743141,
+   "op": "root",
+   "value": 6,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 14152743141,
+   "op": "mod37",
+   "value": 14,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 14152743141,
+   "op": "mod73",
+   "value": 52,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 14152743141,
+   "op": "factor",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 14152743141,
+   "op": "factor",
+   "value": 643,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 14152743141,
+   "op": "factor",
+   "value": 7336829,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 14152743141,
+   "op": "flip",
+   "value": 14134725141,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 14152743141,
+   "op": "flip-gap",
+   "value": 18018000,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 14152743141,
+   "op": "flip-sum",
+   "value": 28287468282,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 18018000,
+   "op": "blocks",
+   "value": 36,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 18018000,
+   "op": "digits",
+   "value": 18,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 18018000,
+   "op": "root",
+   "value": 9,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 18018000,
+   "op": "mod37",
+   "value": 36,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 18018000,
+   "op": "mod73",
+   "value": 67,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 18018000,
+   "op": "factor",
+   "value": 2,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 18018000,
+   "op": "factor",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 18018000,
+   "op": "factor",
+   "value": 5,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 18018000,
+   "op": "factor",
+   "value": 7,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 18018000,
+   "op": "factor",
+   "value": 11,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 18018000,
+   "op": "factor",
+   "value": 13,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 18018000,
+   "op": "flip",
+   "value": 81081,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 18018000,
+   "op": "flip-gap",
+   "value": 17936919,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 18018000,
+   "op": "flip-sum",
+   "value": 18099081,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 28287468282,
+   "op": "blocks",
+   "value": 1065,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 28287468282,
+   "op": "digits",
+   "value": 57,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 28287468282,
+   "op": "root",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 28287468282,
+   "op": "mod37",
+   "value": 29,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 28287468282,
+   "op": "mod73",
+   "value": 37,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 28287468282,
+   "op": "factor",
+   "value": 2,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 28287468282,
+   "op": "factor",
+   "value": 3,
+   "new": false
+  },
+  {
+   "step": 2,
+   "from": 28287468282,
+   "op": "factor",
+   "value": 4714578047,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 28287468282,
+   "op": "flip",
+   "value": 28286478282,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 28287468282,
+   "op": "flip-gap",
+   "value": 990000,
+   "new": true
+  },
+  {
+   "step": 2,
+   "from": 28287468282,
+   "op": "flip-sum",
+   "value": 56573946564,
+   "new": true
+  }
+ ],
+ "seen": {
+  "14134725141": {
+   "step": 0,
+   "from": null,
+   "op": "seed"
+  },
+  "1014": {
+   "step": 1,
+   "from": 14134725141,
+   "op": "blocks"
+  },
+  "33": {
+   "step": 1,
+   "from": 14134725141,
+   "op": "digits"
+  },
+  "6": {
+   "step": 1,
+   "from": 14134725141,
+   "op": "root"
+  },
+  "15": {
+   "step": 1,
+   "from": 14134725141,
+   "op": "mod37"
+  },
+  "58": {
+   "step": 1,
+   "from": 14134725141,
+   "op": "mod73"
+  },
+  "3": {
+   "step": 1,
+   "from": 14134725141,
+   "op": "factor"
+  },
+  "23": {
+   "step": 1,
+   "from": 14134725141,
+   "op": "factor"
+  },
+  "204851089": {
+   "step": 1,
+   "from": 14134725141,
+   "op": "factor"
+  },
+  "14152743141": {
+   "step": 1,
+   "from": 14134725141,
+   "op": "flip"
+  },
+  "18018000": {
+   "step": 1,
+   "from": 14134725141,
+   "op": "flip-gap"
+  },
+  "28287468282": {
+   "step": 1,
+   "from": 14134725141,
+   "op": "flip-sum"
+  },
+  "65": {
+   "step": 2,
+   "from": 1014,
+   "op": "mod73"
+  },
+  "2": {
+   "step": 2,
+   "from": 1014,
+   "op": "factor"
+  },
+  "13": {
+   "step": 2,
+   "from": 1014,
+   "op": "factor"
+  },
+  "4101": {
+   "step": 2,
+   "from": 1014,
+   "op": "flip"
+  },
+  "3087": {
+   "step": 2,
+   "from": 1014,
+   "op": "flip-gap"
+  },
+  "5115": {
+   "step": 2,
+   "from": 1014,
+   "op": "flip-sum"
+  },
+  "11": {
+   "step": 2,
+   "from": 33,
+   "op": "factor"
+  },
+  "0": {
+   "step": 2,
+   "from": 33,
+   "op": "flip-gap"
+  },
+  "66": {
+   "step": 2,
+   "from": 33,
+   "op": "flip-sum"
+  },
+  "12": {
+   "step": 2,
+   "from": 6,
+   "op": "flip-sum"
+  },
+  "5": {
+   "step": 2,
+   "from": 15,
+   "op": "factor"
+  },
+  "51": {
+   "step": 2,
+   "from": 15,
+   "op": "flip"
+  },
+  "36": {
+   "step": 2,
+   "from": 15,
+   "op": "flip-gap"
+  },
+  "4": {
+   "step": 2,
+   "from": 58,
+   "op": "root"
+  },
+  "21": {
+   "step": 2,
+   "from": 58,
+   "op": "mod37"
+  },
+  "29": {
+   "step": 2,
+   "from": 58,
+   "op": "factor"
+  },
+  "85": {
+   "step": 2,
+   "from": 58,
+   "op": "flip"
+  },
+  "27": {
+   "step": 2,
+   "from": 58,
+   "op": "flip-gap"
+  },
+  "143": {
+   "step": 2,
+   "from": 58,
+   "op": "flip-sum"
+  },
+  "32": {
+   "step": 2,
+   "from": 23,
+   "op": "flip"
+  },
+  "9": {
+   "step": 2,
+   "from": 23,
+   "op": "flip-gap"
+  },
+  "55": {
+   "step": 2,
+   "from": 23,
+   "op": "flip-sum"
+  },
+  "1144": {
+   "step": 2,
+   "from": 204851089,
+   "op": "blocks"
+  },
+  "37": {
+   "step": 2,
+   "from": 204851089,
+   "op": "digits"
+  },
+  "1": {
+   "step": 2,
+   "from": 204851089,
+   "op": "root"
+  },
+  "34": {
+   "step": 2,
+   "from": 204851089,
+   "op": "mod37"
+  },
+  "22": {
+   "step": 2,
+   "from": 204851089,
+   "op": "mod73"
+  },
+  "980158402": {
+   "step": 2,
+   "from": 204851089,
+   "op": "flip"
+  },
+  "775307313": {
+   "step": 2,
+   "from": 204851089,
+   "op": "flip-gap"
+  },
+  "1185009491": {
+   "step": 2,
+   "from": 204851089,
+   "op": "flip-sum"
+  },
+  "1050": {
+   "step": 2,
+   "from": 14152743141,
+   "op": "blocks"
+  },
+  "14": {
+   "step": 2,
+   "from": 14152743141,
+   "op": "mod37"
+  },
+  "52": {
+   "step": 2,
+   "from": 14152743141,
+   "op": "mod73"
+  },
+  "643": {
+   "step": 2,
+   "from": 14152743141,
+   "op": "factor"
+  },
+  "7336829": {
+   "step": 2,
+   "from": 14152743141,
+   "op": "factor"
+  },
+  "18": {
+   "step": 2,
+   "from": 18018000,
+   "op": "digits"
+  },
+  "67": {
+   "step": 2,
+   "from": 18018000,
+   "op": "mod73"
+  },
+  "7": {
+   "step": 2,
+   "from": 18018000,
+   "op": "factor"
+  },
+  "81081": {
+   "step": 2,
+   "from": 18018000,
+   "op": "flip"
+  },
+  "17936919": {
+   "step": 2,
+   "from": 18018000,
+   "op": "flip-gap"
+  },
+  "18099081": {
+   "step": 2,
+   "from": 18018000,
+   "op": "flip-sum"
+  },
+  "1065": {
+   "step": 2,
+   "from": 28287468282,
+   "op": "blocks"
+  },
+  "57": {
+   "step": 2,
+   "from": 28287468282,
+   "op": "digits"
+  },
+  "4714578047": {
+   "step": 2,
+   "from": 28287468282,
+   "op": "factor"
+  },
+  "28286478282": {
+   "step": 2,
+   "from": 28287468282,
+   "op": "flip"
+  },
+  "990000": {
+   "step": 2,
+   "from": 28287468282,
+   "op": "flip-gap"
+  },
+  "56573946564": {
+   "step": 2,
+   "from": 28287468282,
+   "op": "flip-sum"
+  }
+ }
+}
