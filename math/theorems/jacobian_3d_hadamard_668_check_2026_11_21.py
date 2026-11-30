@@ -39,6 +39,11 @@ second fibre (three points over (0, -3, 1), from the cubic w^3 - 2w^2 + Xw - 2Y)
       Mathlib Initiative announced that they certify both the statement and the proof (statement compared with two
       tools, the export checked by Lean's kernel and independent checkers; leanprover-community.github.io/blog/posts/
       riemann-hypothesis/). Open as of the sources: one end-to-end comparator run (A. Sutherland) still listed in progress.
+      UPDATE 2026-11-30: both end-to-end runs have finished and passed -- Comparator exit 0 on 23 Nov 09:10 UTC, lake
+      comparator exit 0 on 25 Nov 21:49 UTC (math.mit.edu/~drew/grh/). Scope of what was checked: GRH for Dirichlet
+      L-functions (all moduli, all characters); Dedekind, Hecke and general automorphic L-functions were not checked.
+      No human-readable proof has been released. Details and the rival 940-page human manuscript (A. M. Masullo, whose
+      central step is equivalent to GRH and unproved) in pasted_nature_rh_two_proofs_audit_2026_11_30.py.
 
 FALSIFICATION: any assertion failing.
 """
