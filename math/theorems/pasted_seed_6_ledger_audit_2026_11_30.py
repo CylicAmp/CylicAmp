@@ -19,17 +19,31 @@ Every line re-run here. EVERY NUMBER RIGHT; no fault changes a value.
     2^-1 by 333 = (5, 19): 5 x 37 + 19 x 297 = 185 + 5643 = 5828 -> 167, and 2 x 167 = 334 -> 1.
   Doubling by 37 from 7: 36 steps back to 7 (the 36 values listed are right, in order); 2^12 -> 26, 2^18 -> 36 = -1,
     so 2 has order 36. A 12-term list stops at 17 and the next value is 34.
-  The 12-term list the correction refers to is not in the paste; the correction itself is right.
+  The 12-term list the correction refers to is the Orb_2(7) prefix of pasted_egor_lemma_traceability_status_2026_11_28.py,
+  which already says any 12 listed terms are a prefix of the 36-cycle.
 
-PRIOR WORK IN THIS REPO (the same facts, earlier):
-  Psi(S, R) = 37S + 297R, Psi(5, 29) = 140, 167 = 2^-1 by 333, and the comma oscillator total 30 -> 3:
-    records/MASTER_FRAMEWORK_corrected_2026_11_28.md (sections I, II, VII), with checks in
-    pasted_master_framework_handoff_audit_2026_11_28.py and ..._v2_audit_2026_11_28.py.
-  3333 cut to 33 | 33 -> 66: owner_3333_cuts_and_repeats_2026_11_17.py (the owner's lines, Cor. 9.1: 3333 -> 12, 66, 39).
-  11g and 44g have the same root when 3 | g: dr_pattern_suite.py part K. The rule here is the same kind (two multipliers
-    whose difference is 3 by 9, so the roots agree exactly on multiples of 3): 11 - 5 = 6 here, 44 - 11 = 33 there.
-  2 has order 36 by 37 (2 is a primitive root): CLAUDE.md constants; mult_by_2_orbit_audit.py; abcabc_mod37_orbit.py.
-  What is new: the rule dr(11s) = dr(s/2) iff 3 | s, with proof; 66 -> (3, 29) beside 140 -> (5, 29).
+PRIOR WORK IN THIS REPO (the same facts, earlier; swept over all 20 refs and history, 2026-11-30):
+  THE OWNER'S OWN LINE: 55 + 11 = 66 -> 6 + 6 = 12 -> 1 + 2 = 3 is the owner's digit ladder of 2026-10-04
+    ("44+11=55+11=6+6=1+2=3", math/lemmas/digit_ladder_rows5_on_and_repdigit_lines.py, lines L3/L4).
+  3333 cut to 33 | 33 -> 66: the owner's lines "3333=12 or 66 or 39" (owner_3333_cuts_and_repeats_2026_11_17.py, Cor. 9.1).
+  Halving is times 5 on roots, F0 kept: the owner's halving chain 1 -> 5 -> 7 -> 8 -> 4 -> 2 from 0.5, 0.25, 0.125, ...
+    (owner_framework_flips_halves_moves_2026_10_20.py, B3; owner_work/PROCESS.md); .claude/skills/digit-protocols/SKILL.md
+    ("n/2 is x5 mod 9", since 2026-09-13); dr_369_closure_mirror_audit.py (F0 closed under halving, since 2026-05-09).
+  The rule for 11s and s/2 -- same kind as: dr_pattern_suite.py part K (11g and 44g, 3 | g, since 2026-05-02; only the
+    "if" direction), digit_repetition_dr_audit.py (DR(11k) = DR(2k)), digit-protocols SKILL.md (dr(2A) = dr(T_A) iff
+    3 | A, T311). Two multipliers whose difference is 3 by 9 agree exactly on multiples of 3: 11 - 5 = 6 here, 44 - 11 = 33
+    there. The exact rule dr(11s) = dr(s/2) iff 3 | s is first written here.
+  Psi(S, R) = 37S + 297R: crt_333 in twin_prime_structure.py (since 2026-08-03); Psi(5, 29) = 140 and 167 = 2^-1 by 333 in
+    records/MASTER_FRAMEWORK_corrected_2026_11_28.md and pasted_master_framework_handoff_audit_2026_11_28.py;
+    pow(2, 35, 333) = 167 in discrete_cue_discretization.py (since 2026-07); 167 -> 19 by 37 and root 5 in
+    theorem_246_n167_cas_ext_prime_gf37.py (2026-08-30) -- the (5, 19) coordinates. 66 -> 29 by 37 alone in
+    meromorphic_trajectory_map.py; the pair 66 -> (3, 29) beside 140 -> (5, 29) is first written here.
+  The comma oscillator total 30 -> 3: pasted_master_framework_handoff_v2_audit_2026_11_28.py; the function itself, as the
+    size of the leftmost comma group, in odd_perfect_zero_system.py (since 2026-06-16).
+  2 has order 36 by 37, 2^12 -> 26, 2^18 -> -1: primitive_root_test.py, abcabc_mod37_orbit.py, T117,
+    phi3_phi12_handoff_audit_2026_10_13.py; the full 36-cycle in gf37_zodiac_wheel_2026_10_19.py.
+  New here: the iff rule with its proof, and 66 -> (3, 29) beside 140 -> (5, 29). "Seed s = 1 + 5 = 6" is not named in
+    any earlier file.
 
 FALSIFICATION: any assertion failing.
 """
