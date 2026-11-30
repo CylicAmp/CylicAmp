@@ -8,7 +8,9 @@ Checks: `math/theorems/pasted_master_framework_handoff_audit_2026_11_28.py` (ver
 `math/theorems/pasted_master_framework_handoff_v2_audit_2026_11_28.py` (version 2). Both run in CI.
 
 **Notation.** τ(n) in the handoffs is the **digit sum** (the "gate"), not the number of divisors. D₉ is the digital
-root. F₀ = {3, 6, 9}, F₁ = {1, 4, 7}, F₂ = {2, 5, 8}.
+root. F₀ = {3, 6, 9}, F₁ = {1, 4, 7}, F₂ = {2, 5, 8}. D₉ takes the values 1..9, with 9 standing for remainder 0; as a
+map to Z/9 it is n → n mod 9, and the digit sum S is a separate step (S(75) = 12, S(12) = 3, D₉(75) = 3). Added
+2026-11-30: `math/theorems/pasted_dr_repdigit_crt_corrections_audit_2026_11_30.py` (also 49 × 11…1 = 5 4…4 39 for k ≥ 2).
 
 ---
 
