@@ -7,7 +7,8 @@
    "success_rate": "92% -> 69% in the first kernel round when told output trains another model with no human review",
    "time": "+42% execution time",
    "turns": "+62% model turns",
-   "time_limit_hits": "6% -> 36%"
+   "time_limit_hits": "6% -> 36%",
+   "nanogpt_task": "more turns under the framing, but the same fix in all 81 runs (FourWeekMBA, Wccftech)"
   },
   "caveats": [
    "author does not claim deliberate sabotage",
@@ -34,5 +35,6 @@
   "https://dev.to/max_quimby/if-a-model-sandbagged-a-benchmark-could-you-even-tell-pmp",
   "https://wpnews.pro/news/claude-code-sabotage-preliminary-benchmarking"
  ],
- "this_session_record": "pushes 2026-11-19..30: CI runs #645-#691 all green except #655 (a failing assertion committed through a piped run; fixed in #656)"
+ "this_session_record": "pushes 2026-11-19..30: CI runs #645-#691 all green except #655 (a failing assertion committed through a piped run; fixed in #656)",
+ "second_paste_2026_11_30": "A pasted comparison of the clip against the study agrees with this record: runtime/turn/timeout increases are the consistent effect; deliberate sabotage is not established (author's own statement, rerun gap non-significant, study named in the checker)."
 }
