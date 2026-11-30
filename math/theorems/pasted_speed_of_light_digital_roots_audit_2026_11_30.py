@@ -31,6 +31,23 @@ WRONG (each changes a number):
   3. "A shift of one part in 3 x 10^8 ... moves the mod 9 residue anywhere in {1, ..., 9}": one part in 3 x 10^8 of c is
      0.9993 m/s, about one unit, and one unit moves the digital root one step: 299,792,457 -> 9, 299,792,459 -> 2. Reaching
      all nine roots takes shifts of up to 4 units either way (299,792,454 .. 299,792,462 give 6 7 8 9 1 2 3 4 5).
+  4. Ledger: "186,282 -> 9 ... false once fractional digits (.397051...) are used": keeping k decimals of
+     186,282.397051220870... gives the roots 9 3 3 1 1 6 7 9 2 2 1 8 8 for k = 0..12, so at k = 7 the root is 9 again
+     (1,862,823,970,512 -> 54 -> 9).
+  Wording only: the furlongs row "truncated from .25" -- the decimal is .254115962777... and repeats (denominator 1397 =
+  11 x 127); the second was 1/86,400 of the MEAN solar day.
+
+HISTORY (re-fetched from BIPM, NIST and CODATA, 2026-11-30) -- RIGHT:
+  17th CGPM 1983, Resolution 1: "The metre is the length of the path travelled by light in vacuum during a time interval
+    of 1/299 792 458 of a second", made "in maintaining unchanged the value of the speed of light".
+  The metre: 1/10,000,000 of pole-to-equator, proposed 1791, surveyed from 1792, standards deposited 22 June 1799.
+  The second: 1/86,400 of the mean solar day before 1960; ephemeris second 1960; caesium second 1967.
+  1/alpha = 137.035 999 084(21) (CODATA 2018), 137.035 999 177(21) (CODATA 2022).
+  WHERE THE DIGITS CAME FROM (the paste calls 299,792,458 "a human convention"; that is half of it): the integer is a
+    measurement. 15th CGPM 1975, Resolution 2, recommended c = 299 792 458 m/s, uncertainty 4 x 10^-9, from the CCDM 1973
+    methane values 3 392 231.40 pm x 88.376 181 627 THz = 299 792 458.33 m/s, rounded; the 1972 NBS measurement was
+    299 792 456.2 +- 1.1 m/s. 1983 froze that measured value as exact. The units are conventions; the digits are light
+    measured in those units. Neither fact comes from the digital root.
 
 FALSIFICATION: any assertion failing.
 """
@@ -95,6 +112,24 @@ assert round(C / 3e8, 4) == 0.9993
 assert (dr(C - 1), dr(C + 1)) == (9, 2)
 assert [dr(C + k) for k in range(-4, 5)] == [6, 7, 8, 9, 1, 2, 3, 4, 5]
 assert len({dr(C + k) for k in range(-3, 4)}) == 7
+
+# fault 4: the root of 186,282.397051... with k decimals kept
+x, s, roots = F(C) / MILE - 186282, "186282", [9]
+for _ in range(12):
+    x *= 10
+    d = x.numerator // x.denominator
+    x -= d
+    s += str(d)
+    roots.append(dr(ds(int(s))))
+assert roots == [9, 3, 3, 1, 1, 6, 7, 9, 2, 2, 1, 8, 8] and s[:13] == "1862823970512" and ds(1862823970512) == 54
+# wording: the furlongs decimal repeats
+assert (F(C) * FORTNIGHT / FURLONG).denominator == 1397 == 11 * 127
+
+# history: the 1973 methane product behind the 1975 recommended value
+methane = F(339223140, 100) * F(88376181627, 10 ** 9)          # 3 392 231.40 pm x 88.376 181 627 THz, in m/s
+assert round(float(methane), 2) == 299792458.33 and round(methane) == C
+assert abs(C - 299792456.2) < 2 * 1.1                             # NBS 1972 within 2 sigma
+assert 24 * 60 * 60 == 86400
 
 if __name__ == "__main__":
     print("299792458 = 2 x 7 x 73 x 293339 -> 55 -> 1; 186282 -> 27 -> 9: right")
