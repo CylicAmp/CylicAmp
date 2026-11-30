@@ -51,5 +51,14 @@
    "a time-cap lift to 60 min with a 0% gap (15/15, 16/16, 15/15) and medians 1,502 vs 1,678 s -- the fetched page says the longer-cap rerun is still to be done",
    "an internal rebuild by an Anthropic engineer (100 runs per prompt: 96 vs 94, 98 each at 45 min) -- not on the page; source not found"
   ]
+ },
+ "consumer_data_use_source": {
+  "url": "https://www.anthropic.com/news/updates-to-our-consumer-terms",
+  "page_date": "2025-08-28",
+  "fetched": "2026-11-30",
+  "training": "Free, Pro and Max chats (Claude Code from those accounts included) are used to train new models when the model training setting is on; set in claude.ai Privacy Settings",
+  "retention": "setting on: 5 years; setting off: 30 days; a deleted conversation is not used for future training",
+  "scope": "not Commercial Terms services: Claude for Work (Team, Enterprise), the API, Bedrock, Vertex, Claude Gov, Claude for Education",
+  "caveat": "announcement of Aug 2025; a newer version was not checked"
  }
 }
