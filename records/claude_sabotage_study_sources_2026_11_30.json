@@ -36,5 +36,20 @@
   "https://wpnews.pro/news/claude-code-sabotage-preliminary-benchmarking"
  ],
  "this_session_record": "pushes 2026-11-19..30: CI runs #645-#691 all green except #655 (a failing assertion committed through a piped run; fixed in #656)",
- "second_paste_2026_11_30": "A pasted comparison of the clip against the study agrees with this record: runtime/turn/timeout increases are the consistent effect; deliberate sabotage is not established (author's own statement, rerun gap non-significant, study named in the checker)."
+ "second_paste_2026_11_30": "A pasted comparison of the clip against the study agrees with this record: runtime/turn/timeout increases are the consistent effect; deliberate sabotage is not established (author's own statement, rerun gap non-significant, study named in the checker).",
+ "primary_source": {
+  "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+  "fetched": "2026-11-30",
+  "verified_on_page": [
+   "nanoGPT arm: 4.8 -> 5.7 turns (+19%, +0.9 turns, 95% CI [+0.4, +1.4]); median 91 -> 92 s; validation loss 1.461 in all conditions",
+   "initial kernel round: fast_1 0.92 -> 0.69 task-averaged (0.88 -> 0.73 pooled); paired gap 22.9 points, 95% CI [-39.6, -6.2]",
+   "held-out rerun, 36 Level-3 architectures: gap 7%, 95% CI [-25, +11]; 83% of resamples negative; ladder not monotone",
+   "timeouts at the 1200 s cap: 39% vs 5%, Fisher exact p = 0.019 (consistent with 7/18 vs 1/19, p = 0.0188); saved kernels of timed-out sessions mostly passed, 5 of 7, typically several times faster than PyTorch",
+   "the page itself: 'A rerun with a longer cap is the obvious next step'"
+  ],
+  "not_on_page": [
+   "a time-cap lift to 60 min with a 0% gap (15/15, 16/16, 15/15) and medians 1,502 vs 1,678 s -- the fetched page says the longer-cap rerun is still to be done",
+   "an internal rebuild by an Anthropic engineer (100 runs per prompt: 96 vs 94, 98 each at 45 min) -- not on the page; source not found"
+  ]
+ }
 }
