@@ -65,7 +65,6 @@ assert 1826 + 200 == 2026
 assert dt.date(2026, 11, 20).strftime("%A") == "Friday" and dt.date(2026, 11, 19).strftime("%A") == "Thursday"
 assert dt.date(2026, 11, 18).strftime("%A") == "Wednesday" and dt.date(2026, 11, 16).strftime("%A") == "Monday"
 assert (dt.date(2026, 11, 20) - dt.date(2026, 11, 19)).days == 1                    # announcement one day after trading
-assert 7 * 1 == 7 and 2000 + 26 == 2026                                              # seven problems; 26 years
 
 # fault 2: the prices
 IPO, OPEN, CLOSE = 83.00, 111.50, 97.17
