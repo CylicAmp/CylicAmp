@@ -102,6 +102,7 @@ rev = lambda n: int(str(n)[::-1])
 assert len(MERS) == 52 and all(isprime(p) for p in MERS)
 assert [p for p in MERS[:51] if isprime(rev(p)) and rev(p) != p] == [13, 17, 31, 107, 1279, 9941, 3021377, 13466917]
 assert [p for p in MERS[:51] if rev(p) in MERS and rev(p) != p] == [13, 31]
+assert [p for p in MERS if isprime(rev(p)) and rev(p) != p][-1] == 136279841 and isprime(148972631)      # 9 with the 52nd (ledger t985)
 counts51 = {r: sum(1 for p in MERS[:51] if dr0(p) == r) for r in range(1, 10)}
 assert counts51 == {1: 11, 2: 9, 3: 1, 4: 8, 5: 11, 6: 0, 7: 5, 8: 6, 9: 0} and dr0(136279841) == 5
 # ---- fault 6 ----

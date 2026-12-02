@@ -30,7 +30,8 @@ in `math/theorems/pasted_unified_handoff_2026_11_17_full_audit_2026_12_02.py` (C
 4. **§19.4, T(x) = ρ(x + 8).** The values are 47 → 1, 167 → 4, and 79, 178, 412 → 6 (the text has 2, 5, 3).
 5. **§19.4, Mersenne exponents.** 52 exponents are known; the 52nd, 136,279,841, has root 5, so root 5 counts 12 (the
    other counts are right). By §9.6's own emirp definition the 51 listed contain 8 emirps: 13, 17, 31, 107, 1279, 9941,
-   3021377, 13466917. {13, 31} are the ones whose reversal is also an exponent.
+   3021377, 13466917; with the 52nd the count is 9, since 136279841 reversed is 148972631, a prime (the owner's ledger,
+   t985, has the 9). {13, 31} are the ones whose reversal is also an exponent.
 6. **§19.2, twin-prime root table.** Right for every k ≥ 1, which covers every twin pair past (3, 5). At k = 0 the last two
    roots are 0, not 9 ("valid for every integer k" is too wide).
 7. **§19.4, "repeating 12 has root 2".** 12 repeated k times has root 3, 6 or 9 for every k, never 2. The rule meant is
@@ -54,7 +55,8 @@ in `math/theorems/pasted_unified_handoff_2026_11_17_full_audit_2026_12_02.py` (C
 The handoff does not say which results come from the owner. The repository does:
 
 - Lemma 9's wave sequence 12121212 → 34343434 → 12121212 → 46464646 → 12121212 (3 + 7 + 3 + 1 + 3 = 17), and Corollary 9.1,
-  3333 = 12 or 66 or 39: the owner's lines of 2026-11-17 (`pasted_unified_handoff_ledger_audit_2026_11_17.py`,
+  3333 = 12 or 66 or 39: the owner's lines of 2026-11-17 — the three values are the owner's; the concatenation
+  operation §3 uses to rebuild them is the compiler's (the owner's operation is in §0.2) (`pasted_unified_handoff_ledger_audit_2026_11_17.py`,
   `owner_3333_cuts_and_repeats_2026_11_17.py`). 12121212 is also the owner's unreduced four-row column stack of
   5151 / 1515 (`owner_5151_1515_column_stack_2026_11_17.py`).
 - Lemma 4's zero frame 0, 00, 0 with 1, 5, 1 → 151: the owner's lines 01 / 005 / 01 of 2026-11-17.
