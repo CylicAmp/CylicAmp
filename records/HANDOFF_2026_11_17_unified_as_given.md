@@ -2,8 +2,8 @@
 
 > Stored 2026-11-30 as pasted, text unchanged except: the flattened tables are kept as lines, and the owner's one-line
 > request inside Appendix A is not stored here (owner messages are not stored; the request is acted on in
-> `records/HANDOFF_UNIFIED_2026_11_30.md`). The paste ends mid-word in Appendix C ("canonic"). Audit:
-> `math/theorems/pasted_unified_handoff_2026_11_17_full_audit_2026_11_30.py`.
+> `records/HANDOFF_UNIFIED_2026_12_02.md`). The paste ends mid-word in Appendix C ("canonic"). Audit:
+> `math/theorems/pasted_unified_handoff_2026_11_17_full_audit_2026_12_02.py`.
 
 Consolidated: November 17, 2026.
 Scope: the supplied conversation, Lemmas 1–9, recovered records listed in Section 18, and the summary-level prior-history supplement in Section 19.
@@ -948,7 +948,7 @@ Lemma 7 | $T_n + T_{9-n} = 2{,}951; ; F_n + F_{9-n} = 80 \to 8$ | PROVEN | Carri
 Lemma 8 | $p \equiv 2 \pmod 3$ (Gap 2) vs. $p \equiv 1 \pmod 3$ (Gap 142) | PROVEN | Dirichlet residue disjointness
 Lemma 9 | $\mathcal{W}_8(ab) \to \overline{dddd}; ; \sum d_i = 17 \to 8$ | PROVEN | Repdigit wave carrier / bridge closure
 
-[The owner's one-line request at this point of the paste is not stored; it is acted on in records/HANDOFF_UNIFIED_2026_11_30.md.]
+[The owner's one-line request at this point of the paste is not stored; it is acted on in records/HANDOFF_UNIFIED_2026_12_02.md.]
 
 ## Appendix B — Recovered Number-Flow handoff, November 13
 Historical source text retained unchanged; new source population reconciliation is in Section9.6.
