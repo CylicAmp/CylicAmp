@@ -26,7 +26,7 @@ that is listed here. The owner's messages are all in owner_work/messages/ (#1 to
   the phalanx inventory, the hands-and-feet series, the Egor Algorithm page and the owner's 142856 work: none was ever
   committed (the only hits are this session's own asks). They live in other tools' workspaces. Intake offered: the
   owner drops exports or screenshots in a Google Drive folder named "CylicAmp inbox"; a session reads it and commits.
-- READ FIRST (2026-12-02): records/HANDOFF_UNIFIED_2026_12_02.md -- ONE handoff: the Nov 17 EGOR / Number-Flow / Michael primes / ZEOM handoff whole, its 7 corrections and 3 conflicts with the repo (section 0), and all repo history it lacked (section 20). 638 checks right.
+- READ FIRST (2026-12-02): records/HANDOFF_UNIFIED_2026_12_02.md -- ONE handoff: the Nov 17 EGOR / Number-Flow / Michael primes / ZEOM handoff whole, its 7 corrections and 3 conflicts with the repo (section 0), and all repo history it lacked (section 20). 638 checks right. Section 22 + Appendix D: the owner's Running Ledger t387-t985, re-run (4 small faults).
 - READ FIRST: records/HANDOFF_2026_11_28.md -- this whole conversation: methods, framework, every result by date, missing items, repo state.
 - READ FIRST for the framework: records/MASTER_FRAMEWORK_corrected_2026_11_28.md (both handoffs, every value checked, corrections applied, what is missing).
 - Master framework handoff (pasted 2026-11-28) audited in math/theorems/pasted_master_framework_handoff_audit_2026_11_28.py:
