@@ -212,3 +212,30 @@ def test_requirements_listed():
     assert list(r) == [f"R{i:02d}" for i in range(1, 36)]
     names = {n for n in globals() if n.startswith("test_R")}
     assert {n[5:8] for n in names} >= set(r)
+
+
+def test_P04_egor_controller_one_acceptance_one_step():
+    q = PE.Panner([246], holdout=0)
+    a = q.accept_run(101)
+    assert a["population"] == 101 and len(a["steps"]) == 100
+    assert all(s["next"] == s["N"] + 1 and s["rate"] == F(1, s["N"]) for s in a["steps"])     # N (1 + 1/N) = N + 1
+    assert [s["N"] for s in a["steps"]] == list(range(1, 101))
+    assert a["connections"] > 0 and a["comparisons"] <= 3 * 100                                # repeats do not grow N
+
+
+def test_P04_sqlite_restart(tmp_path):
+    db = tmp_path / "egor.db"
+    P.save_sqlite(db)
+    q = PE.Panner.load_sqlite(db)
+    assert set(q.values) == set(P.values) and q.ledger.tip == P.ledger.tip and q.ledger.verify()
+    assert {k: v["status"] for k, v in q.identities.items()} == {k: v["status"] for k, v in P.identities.items()}
+    import sqlite3
+    con = sqlite3.connect(db)
+    con.execute("UPDATE ledger SET body = '{}' WHERE i = 0")
+    con.commit()
+    con.close()
+    try:
+        PE.Panner.load_sqlite(db)
+        assert False, "a tampered ledger must be refused"
+    except ValueError:
+        pass

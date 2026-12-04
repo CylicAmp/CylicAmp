@@ -17,6 +17,7 @@ import itertools
 import json
 import math
 import pathlib
+import sqlite3
 from fractions import Fraction as F
 
 from sympy import factorint
@@ -127,6 +128,15 @@ class Ledger:
 
     def records(self):
         return [json.loads(b) for b in self._records]
+
+    @classmethod
+    def restore(cls, bodies, hashes):
+        """Rebuild a ledger from stored records and hashes; refuses a chain that does not verify (R04 across restarts)."""
+        L = cls()
+        L._records, L._hashes = list(bodies), ["0" * 64] + list(hashes)
+        if not L.verify():
+            raise ValueError("ledger chain does not verify")
+        return L
 
     @property
     def tip(self):
@@ -304,7 +314,7 @@ class Panner:
     def compare(self, seed):
         """R06: compare the three surfaces of a seed pairwise on every base calculation."""
         vals = {"-": seed - self.offset, "0": seed, "+": seed + self.offset}
-        res = {k: {op: BASE[op][0](v) for op in BASE} for k, v in vals.items() if v > 0}
+        res = {k: {op: BASE[op][0](v) for op in BASE} for k, v in vals.items() if v >= 0}
         out = {}
         for a, b in (("-", "0"), ("0", "+"), ("-", "+")):
             if a in res and b in res:
@@ -419,6 +429,80 @@ class Panner:
         for name, rec in st["identities"].items():
             if name in p.identities and rec["status"] == "FAILED":
                 p.identities[name].update(status="FAILED", counterexample=rec["counterexample"])
+        return p
+
+    # -- the owner's EGOR P04 controller: one accepted seed = one step N -> N + 1 (= N (1 + 1/N))
+    def accept_run(self, target=101):
+        """Accept new values one at a time until the population reaches `target`. Each acceptance is one growth step
+        N -> N + 1, recorded as the exact rate 1/N; a value already present adds a provenance connection and does not grow
+        the population. Every accepted value's three surfaces are compared pairwise (3 comparisons per acceptance)."""
+        pop = len(self.train)
+        steps, comparisons, connections = [], 0, 0
+        queue = [v for s in self.train for v in (s - self.offset, s, s + self.offset)]
+        accepted = set(self.train)
+        i = 0
+        while pop < target and i < len(queue) and self.spent < self.budget:
+            n = queue[i]
+            i += 1
+            for op in BASE:
+                for v in self._apply(op, n):
+                    if v in accepted or v in self.values and v not in queue[i:]:
+                        connections += 1
+                        self._record(v, n, op, self.first.get(n, {}).get("seed", n), "0", -1)
+                        continue
+                    if pop >= target:
+                        break
+                    self._record(v, n, op, self.first.get(n, {}).get("seed", n), "0", -1)
+                    steps.append({"N": pop, "rate": F(1, pop), "next": pop * (1 + F(1, pop))})
+                    pop += 1
+                    accepted.add(v)
+                    queue.append(v)
+                    comparisons += len(self.compare(v)["agree"])
+        self.acceptance = {"population": pop, "steps": steps, "comparisons": comparisons, "connections": connections}
+        return self.acceptance
+
+    # -- SQLite persistence (the owner's EGOR uses SQLite; R14, R32)
+    def save_sqlite(self, path):
+        con = sqlite3.connect(path)
+        cur = con.cursor()
+        cur.executescript("""DROP TABLE IF EXISTS derivations; DROP TABLE IF EXISTS identities; DROP TABLE IF EXISTS ledger;
+            CREATE TABLE derivations(value TEXT, parent TEXT, op TEXT, seed TEXT, surface TEXT, gen INTEGER);
+            CREATE TABLE identities(name TEXT PRIMARY KEY, status TEXT, counterexample TEXT, tested INTEGER);
+            CREATE TABLE ledger(i INTEGER PRIMARY KEY, body TEXT, hash TEXT);""")
+        cur.executemany("INSERT INTO derivations VALUES (?,?,?,?,?,?)",
+                        [(str(d["value"]), None if d["parent"] is None else str(d["parent"]), d["op"], str(d["seed"]),
+                          d["surface"], d["gen"]) for ds in self.values.values() for d in ds])
+        cur.executemany("INSERT INTO identities VALUES (?,?,?,?)",
+                        [(k, v["status"], None if v["counterexample"] is None else str(v["counterexample"]), v["tested"])
+                         for k, v in self.identities.items()])
+        cur.executemany("INSERT INTO ledger VALUES (?,?,?)",
+                        [(i, b, h) for i, (b, h) in enumerate(zip(self.ledger._records, self.ledger._hashes[1:]))])
+        con.commit()
+        con.close()
+
+    @classmethod
+    def load_sqlite(cls, path, **kw):
+        con = sqlite3.connect(path)
+        rows = con.execute("SELECT value, parent, op, seed, surface, gen FROM derivations").fetchall()
+        seeds = sorted({int(v) for v, _, op, *_ in rows if op == "seed"})
+        p = cls(seeds, **kw)
+        p.values, p.first, p.origin = {}, {}, {}
+        p.graph = {"nodes": {}, "edges": []}
+        for v, par, op, seed, surf, gen in rows:
+            d = {"value": int(v), "parent": None if par is None else int(par), "op": op, "seed": int(seed), "surface": surf, "gen": gen}
+            if int(v) not in p.values:
+                p.first[int(v)] = d
+                p.graph["nodes"][v] = {"first_gen": gen, "op": op}
+            p.values.setdefault(int(v), []).append(d)
+            p.origin.setdefault(int(v), set()).add(int(seed))
+            if par is not None:
+                p.graph["edges"].append([par, v, op])
+        for name, status, ce, tested in con.execute("SELECT name, status, counterexample, tested FROM identities"):
+            if name in p.identities:
+                p.identities[name].update(status=status, counterexample=None if ce is None else int(ce), tested=tested)
+        led = con.execute("SELECT body, hash FROM ledger ORDER BY i").fetchall()
+        p.ledger = Ledger.restore([b for b, _ in led], [h for _, h in led])
+        con.close()
         return p
 
     def report(self):

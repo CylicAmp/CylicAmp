@@ -1773,4 +1773,9 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   held-out seeds, counterexamples kept; new operators by composition; learned surface offset; connected seeds; minimal paths;
   fixed points and cycles; novelty against a known list; evidence-based selection; a step budget that stops when a
   generation adds nothing; save / load of the knowledge graph.
+- **P04 development step, mirrored here** (`panning_engine.py`, `accept_run`, `save_sqlite` / `load_sqlite`; 38 tests): the
+  owner's EGOR controller — one accepted seed is one step N → N + 1 = N(1 + 1/N), repeats add provenance only. From seed 246:
+  population 101 after 100 steps, every step exact; 298 of the 300 surface pairs comparable (the value 0 has no lower
+  surface); 390 provenance connections with this repo's 13 calculations (EGOR reports 299 with its own seed and operator set).
+  SQLite save / load keeps every value, the identity statuses and the hash-chained ledger, and refuses a tampered chain.
 
