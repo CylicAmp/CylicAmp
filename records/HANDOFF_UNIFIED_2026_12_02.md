@@ -1744,3 +1744,9 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - **Digit sphere and O(3)** (`math/theorems/pasted_bloch_digit_sphere_audit_2026_12_02.py`,
   `math/theorems/pasted_o3_extension_parabola_palindromes_audit_2026_12_02.py`): ζ = −cos θ; ζ(d) = (24 − P)/(26 − P) with the
   parabolic spear P = d(10 − d); the ten root-7 palindromes.
+- **Coprime chance = 6/π²** (`math/theorems/pasted_coprime_probability_built_2026_12_04.py`): the brackets 3/4, 8/9, 24/25 …
+  and the partial products 0.75, 0.67, 0.64, 0.63 right; the limit is 1/ζ(2) = 6/π² = 0.6079271. On the repo: the grid 1..9
+  has 55 coprime ordered pairs of 81; 1..37 has 863 of 1369; 1..1000 has 608,383 of 10⁶. The bracket at 37 is 1368/1369
+  (1369 = the harvest's p = q modulus; 1368 = 37² − 1, the F₃₇ rank-one factor). p² − 1 = (p − 1)(p + 1) is divisible by 24
+  for p ≥ 5, the same reason as the ledger's twin centres. Archimedes' bounds pin 0.60744 < 6/π² < 0.60822.
+
