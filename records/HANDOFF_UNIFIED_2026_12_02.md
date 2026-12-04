@@ -1764,4 +1764,13 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   owner's step-share chart (ledger t398–t405; handoff §5.4); the surfaces are the equilibrium triple (n − 1, n, n + 1) → nnn
   (T435); the outer surfaces multiply to 1 − 1/n², the coprime bracket: over all n the product is (N + 1)/2N → 1/2, over the
   primes 6/π².
+- **P04 panning engine built** (`panning_engine.py`, tests `tests/test_panning_engine.py`, 36 tests): the owner's 35 P04
+  requirements, each with its own test, built on `inbetween_flow.py` and the P03 growth rule — three surfaces n − 1, n, n + 1
+  recursing separately; the population controller expands exactly 8g values in generation g (growth 1/g while supply lasts);
+  exact fractions; a hash-chained append-only ledger; every value stored once with all its derivations; each calculation
+  checked by an independent second implementation; full periods mod 9, 37, 73, 333 and transfer of x → ax (a permutation
+  iff gcd(a, m) = 1); identities generated, labelled PROVEN / VERIFIED / FAILED / OPEN, re-tested every generation and on
+  held-out seeds, counterexamples kept; new operators by composition; learned surface offset; connected seeds; minimal paths;
+  fixed points and cycles; novelty against a known list; evidence-based selection; a step budget that stops when a
+  generation adds nothing; save / load of the knowledge graph.
 
