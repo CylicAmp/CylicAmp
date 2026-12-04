@@ -1753,4 +1753,10 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   2997 all right. The half-way power splits each: 2¹⁸ = 147 by 2701 (gcds 73, 37); 2¹⁸ = **73** by 333 (73² = 16·333 + 1, the
   order-2 element of H = ⟨10, 64⟩; gcds 9, 37); 2⁵⁴ = 406 by 2997 (gcds 81, 37). 2⁹ − 1 = 511 = 7 × 73 (ledger t465) is why
   73 has order 9 (eight 9-cycles, §8.6). Q(2997) = 486.
+- **IGOR ontology test** (the owner's tool; `math/theorems/owner_igor_ontology_test_built_2026_12_04.py`): every number right
+  — 264 candidates; the kernel cos(θᵢ − θⱼ) has rank 2 and eigenvalues m/2 twice (4.5, 18.5, 36.5, 166.5), K² = (m/2)K,
+  P = (2/m)K a projection; μ² = |μ|; square-free 24, 46, 204, 608, 1,215 and coprime pairs 863, 3,319, 67,631, 608,383,
+  2,433,175. Built: K = UUᵀ, the Gram matrix of points on one circle; the product kernel cos(2πij/m) has rank (m + 1)/2 and
+  the ZEOM cosine operator rank 36; IGOR's 863 and 608,383 equal the repo's own 6/π² run. Missing: the recovered
+  expressions, the new seeds and the run log.
 
