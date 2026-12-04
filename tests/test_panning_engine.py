@@ -1,125 +1,156 @@
-"""Panning engine P04: one test per requirement R01-R35 of the owner's P04 audit (panning_engine.py)."""
+"""Panning engine P04: one test per requirement R01-R35 (panning_engine.py). Each test fails when its feature is broken
+(rebuilt 2026-12-04 after a null-control review: 33 of 34 single-feature mutations had passed the first suite)."""
 import importlib.util
 import pathlib
+import sqlite3
 from fractions import Fraction as F
+
+import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location("panning_engine", ROOT / "panning_engine.py")
 PE = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(PE)
-SEEDS = [14134725141, 246, 57, 1089]
+SEEDS = [57, 246, 1089, 14134725141]
 
 
-def run(gens=3, **kw):
+def fresh(gens=3, **kw):
     p = PE.Panner(SEEDS, **kw)
     p.run(gens)
     return p
 
 
-P = run()
+P = fresh()
 
 
-def test_R01_three_surfaces():
-    q = PE.Panner([100])
-    assert q.frontier[100] == {"-": [99], "0": [100], "+": [101]}
+def test_R01_three_surfaces_each_expanded():
+    early = {(d["seed"], d["surface"]) for ds in P.values.values() for d in ds if d["gen"] in (1, 2)}
+    assert early == {(s, x) for s in P.train for x in "-0+"}                 # every surface of every seed is expanded
+    assert PE.Panner([100]).frontier == {(100, "-"): [99], (100, "0"): [100], (100, "+"): [101]}
 
 
 def test_R02_reciprocal_population_growth():
-    q = PE.Panner(SEEDS, base=4, budget=10 ** 6)
-    q.run(3)
-    exp = [g["expanded"] for g in q.growth]
-    assert exp[:3] == [4, 8, 12] and [F(b - a, a) for a, b in zip(exp, exp[1:3])] == [F(1, 1), F(1, 2)]
-    assert all(PE.capacity(g, 8) * (1 + F(1, g)) == PE.capacity(g + 1, 8) for g in range(1, 200))
+    exp = [g["expanded"] for g in P.growth]
+    assert exp[:3] == [8, 16, 24]
+    assert all(g["rate"] == g["target"] for g in P.growth[1:3])
+    assert all(PE.capacity(g) * (1 + F(1, g)) == PE.capacity(g + 1) for g in range(1, 300))
 
 
 def test_R03_exact_fractions():
-    assert PE.window(7) == (F(6, 7), F(1), F(8, 7)) and all(isinstance(x, F) for x in PE.window(3))
+    assert all(isinstance(g["rate"], F) and isinstance(g["target"], F) for g in P.growth[1:])
+    assert PE.window(7) == (F(6, 7), F(1), F(8, 7))
 
 
-def test_R04_immutable_ledger():
+def test_R04_immutable_hash_chained_ledger():
     L = PE.Ledger()
-    L.append({"a": 1})
-    L.append({"b": 2})
-    assert L.verify() and not hasattr(L, "remove") and not hasattr(L, "pop")
-    L._records[0] = '{"a": 9}'                                   # tampering is detected
-    assert not L.verify()
+    for i in range(3):
+        L.append({"i": i})
+    assert L.verify()
+    L2 = PE.Ledger()
+    L2._records, L2._hashes = L._records[::-1], [L._hashes[0]] + L._hashes[1:][::-1]
+    assert not L2.verify()                                                   # records are chained in order
+    L._records.append('{"forged": 1}')
+    assert not L.verify()                                                    # an extra record is caught
+    L._records.pop()                                                         # remove the forgery
+    tip, n = L.tip, len(L)
+    L._records.pop()
+    L._hashes.pop()
+    assert L.verify() and len(L) == 2                                        # a cut chain verifies on its own ...
+    with pytest.raises(ValueError):
+        PE.Ledger.restore(L._records, L._hashes[1:], tip, n)                 # ... and is refused against its stored tip
 
 
-def test_R05_independent_surface_recursion():
-    seed = P.train[0]
-    sides = P.frontier[seed]
-    assert set(sides) == {"-", "0", "+"}
-    assert {d["surface"] for ds in P.values.values() for d in ds if d["seed"] == seed} >= {"-", "0", "+"}
+def test_R05_surfaces_recurse_independently():
+    q = PE.Panner([246], budget=10 ** 6)
+    q.run(2)
+    lanes = {k: set(v) for k, v in q.lanes.items()}
+    assert lanes[(246, "-")] != lanes[(246, "+")]
+    for (s, side), seen in q.lanes.items():                                  # every member grew inside its own lane
+        start = {s, s - 1, s + 1}
+        for v in seen - start:
+            assert any((op, v) in set(q.children.get(n, [])) for n in seen for op in q.operators), (s, side, v)
 
 
-def test_R06_three_pair_comparison():
-    c = P.compare(1089)
-    assert set(c["agree"]) == {"-0", "0+", "-+"} and all(isinstance(v, list) for v in c["agree"].values())
+def test_R06_three_pair_comparison_recorded():
+    assert P.compare(1000)["agree"] == {"-0": [], "0+": [], "-+": ["flip-gap"]}
+    assert {c["gen"] for c in P.comparisons} == {g["gen"] for g in P.growth}
+    assert all(set(c["agree"]) <= {"-0", "0+", "-+"} for c in P.comparisons)
 
 
-def test_R07_automatic_replanting():
-    gen1_new = {v for v, d in P.first.items() if d["gen"] == 1}
-    expanded_gen2 = {d["parent"] for ds in P.values.values() for d in ds if d["gen"] == 2}
-    assert expanded_gen2 and expanded_gen2 <= gen1_new | set(P.train) | {s - 1 for s in P.train} | {s + 1 for s in P.train}
+def test_R07_replanting_expands_generation_one_discoveries():
+    gen1 = {v for v, d in P.first.items() if d["gen"] == 1}
+    parents2 = {d["parent"] for ds in P.values.values() for d in ds if d["gen"] == 2}
+    assert parents2 & gen1
 
 
-def test_R08_compression_with_provenance():
-    multi = [v for v, ds in P.values.items() if len(ds) > 1]
-    assert multi and len(P.values) < len(P.ledger)                # stored once, every derivation kept
-    assert all({"parent", "op", "seed", "surface", "gen"} <= set(d) for d in P.values[multi[0]])
+def test_R08_provenance_differs_between_derivations():
+    assert len({(d["parent"], d["op"]) for d in P.values[9]}) > 1
+    assert len(P.values) < len(P.ledger.records("derivation"))
 
 
 def test_R09_paths_and_discoveries_separate():
-    recs = P.ledger.records()
+    recs = P.ledger.records("derivation")
     assert sum(r["new"] for r in recs) == len(P.values) and any(not r["new"] for r in recs)
 
 
-def test_R10_growth_recalculated():
-    g = P.growth
-    assert g[1]["rate"] == F(g[1]["expanded"] - g[0]["expanded"], g[0]["expanded"]) and g[1]["target"] == F(1, 1)
+def test_R10_growth_rates_recomputed_each_generation():
+    for a, b in zip(P.growth, P.growth[1:]):
+        assert b["rate"] == F(b["expanded"] - a["expanded"], a["expanded"])
+    assert len(P.ledger.records("growth")) == len(P.growth)
 
 
-def test_R11_independent_verification():
-    assert P.failures == [f for f in P.failures if f["kind"] != "verification"]     # the twins agreed on every event
-    for op, (a, b) in PE.BASE.items():
-        assert all(a(n) == b(n) for n in (1, 10, 246, 1089, 99991, 14134725141)), op
+def test_R11_independent_verification_catches_a_broken_twin():
+    q = PE.Panner([246], generate=False)
+    q.operators["flip"] = (lambda n: [PE.flip(n)], lambda n: [0])
+    q.step(1)
+    assert any(f["kind"] == "verification" and f["op"] == "flip" for f in q.failures)
+    assert all(PE.mod_by_digits(n, m) == n % m for n in (0, 7, 999, 14134725141) for m in PE.DOMAINS)
 
 
 def test_R12_complete_modular_periods():
-    assert PE.period(1, 2, 37) == 36 and PE.period(1, 2, 73) == 9 and PE.period(1, 26, 37) == 3 and PE.period(1, 2, 9) == 6
+    assert [PE.period(1, 2, m) for m in (37, 73, 9)] == [36, 9, 6] and PE.period(1, 26, 37) == 3
+    assert PE.period(3, 3, 9) is None
 
 
-def test_R13_cross_domain_transfer():
-    t = PE.transfer(2)
-    assert {m: t[m]["order"] for m in t} == {9: 6, 37: 36, 73: 9, 333: 36}
+def test_R13_cross_domain_transfer_runs():
+    assert {m: P.transfers[2][m]["order"] for m in PE.DOMAINS} == {9: 6, 37: 36, 73: 9, 333: 36}
 
 
-def test_R14_persistent_learning(tmp_path):
+def test_R14_save_load_continues_like_an_uninterrupted_run(tmp_path):
+    a = PE.Panner(SEEDS)
+    a.run(2)
     f = tmp_path / "s.json"
-    P.save(f)
-    q = PE.Panner.load(f)
-    assert set(q.values) == set(P.values)
-    assert {k for k, v in q.identities.items() if v["status"] == "FAILED"} >= {k for k, v in P.identities.items() if v["status"] == "FAILED"}
+    a.save(f)
+    b = PE.Panner.load(f)
+    assert {v: len(d) for v, d in b.values.items()} == {v: len(d) for v, d in a.values.items()}
+    assert {k: (v["status"], v["counterexample"]) for k, v in b.identities.items()} == \
+           {k: (v["status"], v["counterexample"]) for k, v in a.identities.items()}
+    a.run(1)
+    b.run(1)
+    assert set(a.values) == set(b.values) and a.ledger.tip == b.ledger.tip
 
 
-def test_R15_complete_execution_records():
-    st = P.state()
-    assert st["ledger_len"] == len(P.ledger) and st["ledger_tip"] == P.ledger.tip and st["growth"]
+def test_R15_every_event_kind_in_the_ledger():
+    assert {"derivation", "growth", "identity"} <= {r["kind"] for r in P.ledger.records()}
 
 
 def test_R16_unsuccessful_tests_kept():
-    assert any(f["kind"] == "identity" for f in P.failures)
+    fails = [f for f in P.failures if f["kind"] == "identity"]
+    assert fails and len(P.ledger.records("identity")) == len(fails)
 
 
-def test_R17_invariants():
-    inv = P.invariants()
-    assert "flip-gap = 0 mod 9" in inv and inv["flip-gap = 0 mod 9"] > 0
+def test_R17_invariants_exact():
+    assert set(P.invariants()) == {"flip-gap = 0 mod 3", "flip-gap = 0 mod 9"}
 
 
-def test_R18_status_classification():
+def test_R18_labels_from_the_handoff():
     st = {k: v["status"] for k, v in P.identities.items()}
-    assert st["flip-gap n = 0 mod 9"] == "PROVEN" and st["flip-sum n = 0 mod 11"] == "FAILED"
-    assert set(st.values()) <= {"PROVEN", "VERIFIED", "FAILED", "OPEN"}
+    assert set(st.values()) <= {"EXECUTED", "FAILED", "OPEN"}
+    assert st["flip-gap n = 0 mod 9"] == "EXECUTED" and P.identities["flip-gap n = 0 mod 9"]["reference"] == "10 = 1 mod 9"
+    q = PE.Panner([246])
+    before = {k: v["status"] for k, v in q.identities.items()}
+    q.test_identities([], 1)
+    assert {k: v["status"] for k, v in q.identities.items()} == before                     # nothing tested: unchanged
 
 
 def test_R19_multidomain():
@@ -128,114 +159,138 @@ def test_R19_multidomain():
 
 
 def test_R20_observation_separate_from_population():
-    assert PE.window(4) == (F(3, 4), 1, F(5, 4)) and PE.capacity(4, 8) == 32               # window shrinks, capacity grows
-    assert PE.window(5)[2] - PE.window(5)[0] < PE.window(4)[2] - PE.window(4)[0] and PE.capacity(5, 8) > PE.capacity(4, 8)
+    w4, w5 = PE.window(4), PE.window(5)
+    assert w5[2] - w5[0] < w4[2] - w4[0] and PE.capacity(5) > PE.capacity(4)
 
 
-def test_R21_new_operators():
+def test_R21_generated_operators_are_used():
+    assert any("." in d["op"] for ds in P.values.values() for d in ds)
+    assert P.operators["mod37.digits"][0](99) == [18] and P.operators["flip.digits"][0](19) == [1]
+
+
+def test_R22_learned_resolution_applied():
+    assert P.learn_resolution([9])[0] == 1
     q = PE.Panner([246])
-    made = q.generate_operators()
-    assert "root.flip" in made and q.operators["root.flip"][0](1089) == [9] and q.operators["mod9.digits"][0](99) == [0]
-
-
-def test_R22_learned_resolution():
-    k, score = P.learn_resolution([10, 99, 246, 1000])
-    assert k in (1, 2, 3) and score[k] == max(score.values())
+    k, _ = q.learn_resolution([246])
+    q.run(1)
+    assert q.offset == k
 
 
 def test_R23_connected_seeds():
     c = P.connections()
-    assert c and all(len(s) > 1 for s in c.values())
+    assert c and set().union(*P.origin.values()) <= set(SEEDS)
+    assert all(len(s) > 1 and set(s) <= set(P.train) for s in c.values())
 
 
-def test_R24_heldout_testing():
-    assert P.held and P.heldout_result and all(P.heldout_result.values())
+def test_R24_heldout_catches_what_training_did_not():
+    q = PE.Panner(SEEDS)
+    q._add_identity("n < 10^10", lambda n: n < 10 ** 10, "test")
+    q.run(2)
+    assert q.held == [14134725141]
+    assert any(f["kind"] == "heldout" and f["name"] == "n < 10^10" for f in q.failures)
 
 
-def test_R25_minimal_representation():
-    v = next(v for v, d in P.first.items() if d["gen"] == 2)
-    path = P.minimal_path(v)
-    assert path[-1] == v and path[0] in set(SEEDS) and len(path) >= 3
+def test_R25_minimal_path_is_shortest():
+    path = P.minimal_path(11)
+    assert path[0] in P.train and path[-1] == 11 and len(path) == 2
 
 
 def test_R26_information_preserving_transfer():
-    t = PE.transfer(3)
-    assert t[37]["permutation"] and not t[9]["permutation"] and not t[333]["permutation"]
+    t = P.transfers[3]
+    assert t[37]["permutation"] and not t[9]["permutation"] and not t[333]["permutation"] and t[73]["order"] == 12
 
 
-def test_R27_structural_detection():
-    s = P.structures()
-    assert s["fixed"]["root"] and all(1 <= n <= 9 for n in s["fixed"]["root"]) and s["flip 2-cycles"]
+def test_R27_structures():
+    cyc = P.structures()["flip 2-cycles"]
+    assert cyc and all(n != PE.flip(n) and n % 10 for pair in cyc for n in pair)
 
 
-def test_R28_identity_generation():
-    assert len(P.identities) >= 10 and all("test" in v for v in P.identities.values())
+def test_R28_identities_generated_from_operators():
+    gen = [k for k, v in P.identities.items() if v["origin"] == "generated"]
+    assert len(gen) > 100 and any(P.identities[k]["status"] == "EXECUTED" for k in gen)
 
 
-def test_R29_recursive_identity_testing():
-    tested = {k: v["tested"] for k, v in P.identities.items() if v["status"] == "PROVEN"}
-    assert tested and min(tested.values()) > len(SEEDS)                                     # re-tested every generation
+def test_R29_identities_retested_each_generation():
+    q = PE.Panner(SEEDS)
+    counts = []
+    for g in (1, 2, 3):
+        q.step(g)
+        counts.append(len(q.identities["flip-gap n = 0 mod 9"]["tested"]))
+    assert counts[0] < counts[1] < counts[2] and q.identities["flip-gap n = 0 mod 9"]["per_gen"] == [1, 2, 3]
 
 
-def test_R30_novelty_tracking():
-    nov = P.novelty(known=["flip-gap n = 0 mod 9"])
-    assert "flip-gap n = 0 mod 9" not in nov and "root(flip n) = root n" in nov
+def test_R30_novelty_tracked_and_persisted():
+    assert "flip-sum n = 0 mod 11" not in P.novel and "flip-gap n = 0 mod 9" in P.novel
+    q = PE.Panner(SEEDS, known=P.known)
+    q.run(1)
+    assert "flip-gap n = 0 mod 9" not in q.novel
 
 
-def test_R31_counterexample_learning():
-    assert ("n = flip(flip n)", 10) in P.counterexamples or any(n == "n = flip(flip n)" for n, _ in P.counterexamples)
-    assert PE.flip(PE.flip(10)) != 10
+def test_R31_counterexamples_learned():
+    assert any(nm == "n = flip(flip n)" for nm, _ in P.counterexamples)
+    assert all(not P.identities[nm]["test"](n) for nm, n in P.counterexamples)
+    assert P.identities["n = flip(flip n) (n not ending in 0)"]["status"] == "EXECUTED"
 
 
-def test_R32_knowledge_graph():
-    g = P.graph
-    assert len(g["nodes"]) == len(P.values) and len(g["edges"]) == len(P.ledger) - len(SEEDS)
+def test_R32_knowledge_graph_matches_ledger():
+    assert len(P.graph["nodes"]) == len(P.values)
+    assert sorted(map(tuple, P.graph["edges"])) == sorted(
+        (str(r["parent"]), str(r["value"]), r["op"]) for r in P.ledger.records("derivation") if r["parent"] is not None)
 
 
-def test_R33_evidence_based_selection():
+def test_R33_evidence_orders_expansion():
     top = P.select(3)
-    assert len(top) == 3 and len(P.values[top[0]]) == max(len(d) for d in P.values.values())
+    assert len(P.values[top[0]]) == max(len(d) for d in P.values.values())
 
 
-def test_R34_deduplication():
-    assert len(P.values) == len(set(P.values)) and len(P.graph["nodes"]) == len(P.values)
+def test_R34_no_value_expanded_twice():
+    gens_by_parent = {}
+    for ds in P.values.values():
+        for d in ds:
+            if d["gen"] >= 1:
+                gens_by_parent.setdefault(d["parent"], set()).add(d["gen"])
+    assert all(len(g) == 1 for g in gens_by_parent.values())
 
 
-def test_R35_budgeted_productive_recursion():
-    q = PE.Panner(SEEDS, budget=50)
+def test_R35_budget_and_productive_stop():
+    q = PE.Panner(SEEDS, budget=100)
     q.run(10)
-    assert q.spent <= 50 + len(PE.BASE) and len(q.growth) < 10
+    assert q.spent <= 100
+    r = PE.Panner([20, 30, 40], budget=10 ** 9, generate=False, holdout=0)
+    r.operators = {"mod9": PE.BASE["mod9"]}
+    r.run(10)
+    assert len(r.growth) < 10 and r.growth[-1]["added"] == 0 and r.ledger.records("stop")[-1]["reason"] == "no new values"
+
+
+def test_P04_egor_controller_one_acceptance_one_step():
+    for s in (246, 10):
+        q = PE.Panner([s], holdout=0)
+        a = q.accept_run(101)
+        assert a["population"] == 101 and len(a["steps"]) == 100 and a["comparisons"] > 0
+        assert all(st["next"] == st["N"] + 1 and st["rate"] == F(1, st["N"]) for st in a["steps"])
+        assert sum(r["new"] for r in q.ledger.records("derivation") if r["gen"] == -1) == 100
+        assert len({st["value"] for st in a["steps"]}) == 100
+
+
+def test_P04_sqlite_restart_and_tampering(tmp_path):
+    db = tmp_path / "egor.db"
+    P.save_sqlite(db)
+    q = PE.Panner.load_sqlite(db)
+    assert {v: len(d) for v, d in q.values.items()} == {v: len(d) for v, d in P.values.items()}
+    assert q.ledger.tip == P.ledger.tip
+    for sql in ("UPDATE ledger SET body = '{}' WHERE i = 0",
+                "DELETE FROM ledger WHERE i = (SELECT MAX(i) FROM ledger)",
+                "UPDATE meta SET v = replace(v, '\"FAILED\"', '\"EXECUTED\"')"):
+        P.save_sqlite(db)
+        con = sqlite3.connect(db)
+        con.execute(sql)
+        con.commit()
+        con.close()
+        with pytest.raises(ValueError):
+            PE.Panner.load_sqlite(db)
 
 
 def test_requirements_listed():
     r = PE.requirements()
     assert list(r) == [f"R{i:02d}" for i in range(1, 36)]
-    names = {n for n in globals() if n.startswith("test_R")}
-    assert {n[5:8] for n in names} >= set(r)
-
-
-def test_P04_egor_controller_one_acceptance_one_step():
-    q = PE.Panner([246], holdout=0)
-    a = q.accept_run(101)
-    assert a["population"] == 101 and len(a["steps"]) == 100
-    assert all(s["next"] == s["N"] + 1 and s["rate"] == F(1, s["N"]) for s in a["steps"])     # N (1 + 1/N) = N + 1
-    assert [s["N"] for s in a["steps"]] == list(range(1, 101))
-    assert a["connections"] > 0 and a["comparisons"] <= 3 * 100                                # repeats do not grow N
-
-
-def test_P04_sqlite_restart(tmp_path):
-    db = tmp_path / "egor.db"
-    P.save_sqlite(db)
-    q = PE.Panner.load_sqlite(db)
-    assert set(q.values) == set(P.values) and q.ledger.tip == P.ledger.tip and q.ledger.verify()
-    assert {k: v["status"] for k, v in q.identities.items()} == {k: v["status"] for k, v in P.identities.items()}
-    import sqlite3
-    con = sqlite3.connect(db)
-    con.execute("UPDATE ledger SET body = '{}' WHERE i = 0")
-    con.commit()
-    con.close()
-    try:
-        PE.Panner.load_sqlite(db)
-        assert False, "a tampered ledger must be refused"
-    except ValueError:
-        pass
+    assert {n[5:8] for n in globals() if n.startswith("test_R")} >= set(r)

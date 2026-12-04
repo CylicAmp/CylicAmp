@@ -1778,4 +1778,13 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   population 101 after 100 steps, every step exact; 298 of the 300 surface pairs comparable (the value 0 has no lower
   surface); 390 provenance connections with this repo's 13 calculations (EGOR reports 299 with its own seed and operator set).
   SQLite save / load keeps every value, the identity statuses and the hash-chained ledger, and refuses a tampered chain.
+- **Panning engine rebuilt after review** (`panning_engine.py`, `tests/test_panning_engine.py`, 38 tests): an adversarial
+  review found that 33 of 34 single-feature mutations had passed the first test suite and that several helpers were never
+  called by the run. Now: held-out seeds stay out of training; generated operators and 1,700+ generated identities (op1 n =
+  op2 n mod d) are used in the run; finite passes are labelled EXECUTED (the handoff's labels; a known proof is a separate
+  reference); counterexamples refine identities (flip(flip n) = n restated for n not ending in 0); each value is expanded
+  once and other surfaces reuse its results; every surface gets a turn each generation; the budget is checked per
+  operation; the ledger catches extra or missing records and reloads are rebuilt from the verified ledger, so tampering
+  with the database (a record, the last row, or a stored status) is refused; a reloaded engine continues exactly like an
+  uninterrupted run.
 
