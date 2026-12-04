@@ -11,6 +11,9 @@ asserted.
      1147 = 31 x 37: 270     1517 = 37 x 41: 360   1591 = 37 x 43: 378    2701 = 37 x 73: 648 (W = 2592 = phi)
    Each class has exactly 4 roots. 333 = 9 x 37 has 54 classes and 999 = 27 x 37 has 162, also 4 roots each (the formula
    (p-1)(q-1)/4 is for pq; for odd prime powers it is phi(N)/4 the same way).
+   Closed form (from the pasted integration audit of 2026-12-04): Q(37p) = 36(p - 1)/4 = 9(p - 1) for every odd prime
+   p != 37 (checked for all p < 1000), so Q(37p) and W(37p) = 36(p - 1) always have root 9. At p = 37 the formula gives
+   324, not the 666 below: the audit's "p odd prime" needs p != 37.
    37^2 = 1369, the p = q case the ledger leaves open: 666 classes (= 37 x 36 / 2 = 18 x 37), 2 roots each, no split.
    666 is the owner's equilibrium number (567 -> 666, owner_369_729_189_rotations_flips_2026_11_19.py).
 2. THE ORDER METHOD IS A SQUARE-CLASS WITNESS. The November 17 handoff, section 14, factors 2701 by gcd(2701, 2^18 - 1) = 73
@@ -55,6 +58,9 @@ TABLE = {111: 18, 259: 54, 407: 90, 481: 108, 629: 144, 703: 162, 851: 198, 1073
 for N, Q in TABLE.items():
     c = classes(N)
     assert len(c) == Q and all(len(v) == 4 for v in c.values()) and 4 * Q == totient(N)
+from sympy import primerange
+assert all(len(classes(37 * pr)) == 9 * (pr - 1) for pr in primerange(3, 120) if pr != 37)
+assert all((9 * (pr - 1)) % 9 == 0 for pr in primerange(3, 1000)) and 9 * (37 - 1) == 324 != 666
 c1369 = classes(1369)
 assert len(c1369) == 666 == 37 * 36 // 2 == 18 * 37 and all(len(v) == 2 for v in c1369.values())
 assert all(gcd(a + b, 1369) == 1369 for v in c1369.values() for a, b in combinations(v, 2))          # the 2 roots are x, -x
