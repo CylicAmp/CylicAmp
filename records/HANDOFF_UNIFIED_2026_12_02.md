@@ -1759,4 +1759,9 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   2,433,175. Built: K = UUᵀ, the Gram matrix of points on one circle; the product kernel cos(2πij/m) has rank (m + 1)/2 and
   the ZEOM cosine operator rank 36; IGOR's 863 and 608,383 equal the repo's own 6/π² run. Missing: the recovered
   expressions, the new seeds and the run log.
+- **EGOR growth rule P03** (the owner's; `math/theorems/owner_growth_rule_100_over_n_built_2026_12_04.py`): g(n) = 100/n %,
+  the table, the surfaces (1 − 1/n, 1, 1 + 1/n) and ∏(1 + 1/n) = N + 1 all right; 40,000 exact checks re-run. It is the
+  owner's step-share chart (ledger t398–t405; handoff §5.4); the surfaces are the equilibrium triple (n − 1, n, n + 1) → nnn
+  (T435); the outer surfaces multiply to 1 − 1/n², the coprime bracket: over all n the product is (N + 1)/2N → 1/2, over the
+  primes 6/π².
 
