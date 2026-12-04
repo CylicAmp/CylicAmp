@@ -1749,4 +1749,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   has 55 coprime ordered pairs of 81; 1..37 has 863 of 1369; 1..1000 has 608,383 of 10⁶. The bracket at 37 is 1368/1369
   (1369 = the harvest's p = q modulus; 1368 = 37² − 1, the F₃₇ rank-one factor). p² − 1 = (p − 1)(p + 1) is divisible by 24
   for p ≥ 5, the same reason as the ledger's twin centres. Archimedes' bounds pin 0.60744 < 6/π² < 0.60822.
+- **Order of 2 table** (`math/theorems/pasted_order_of_2_table_built_2026_12_04.py`): φ, λ, ord₂ for 9, 37, 73, 81, 333, 2701,
+  2997 all right. The half-way power splits each: 2¹⁸ = 147 by 2701 (gcds 73, 37); 2¹⁸ = **73** by 333 (73² = 16·333 + 1, the
+  order-2 element of H = ⟨10, 64⟩; gcds 9, 37); 2⁵⁴ = 406 by 2997 (gcds 81, 37). 2⁹ − 1 = 511 = 7 × 73 (ledger t465) is why
+  73 has order 9 (eight 9-cycles, §8.6). Q(2997) = 486.
 
