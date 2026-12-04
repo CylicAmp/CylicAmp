@@ -1729,7 +1729,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 
 - **Harvest on the owner's moduli** (`math/theorems/harvest_built_on_owner_work_2026_12_04.py`): square classes Q and split
   witnesses W = 4Q for 37p — 111: 18, 259: 54, 407: 90, 481: 108, 629: 144, 703: 162, 851: 198, 1073: 252, 1147: 270,
-  1517: 360, 1591: 378, 2701: 648 (W = 2592 = φ); 333: 54, 999: 162. 37² = 1369 (the case p = q): 666 classes, 2 roots each,
+  1517: 360, 1591: 378, 2701: 648 (W = 2592 = φ); 333: 54, 999: 162. Closed form Q(37p) = 9(p − 1) for odd primes p ≠ 37 (root 9 always). 37² = 1369 (the case p = q): 666 classes, 2 roots each,
   no split; 666 is the owner's equilibrium number. The 2701 factoring by order in §14 (gcd(2701, 2¹⁸ − 1) = 73) is a witness
   of the square class of 1: 2¹⁸ leaves 147, and 1, 147, 2554, 2700 are the four roots of 1. The 18 squares by 37 are 6 whole
   137-orbits (IC, C3, D7, SA_ST_A, NEG_H, SA_ST_B); none is mixed. The 2 × 2 minors of 1 2 3 / 4 5 6 / 7 8 9 form the
