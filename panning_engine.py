@@ -110,6 +110,19 @@ BASE = {
 for _m in DOMAINS:
     BASE[f"mod{_m}"] = ((lambda m: lambda n: [n % m])(_m), (lambda m: lambda n: [mod_by_digits(n, m)])(_m))
 
+SHAPES = {                                                    # R31: shapes a refined identity can exclude
+    "n not ending in 0": lambda n: n % 10 != 0, "n not divisible by 3": lambda n: n % 3 != 0,
+    "n not divisible by 11": lambda n: n % 11 != 0, "n odd": lambda n: n % 2 == 1,
+}
+ALMOST_TRUE = 6                                               # an identity that passed 5 values before failing is worth refining
+
+
+def _digest(st):
+    """sha256 of every saved field except the ledger itself (the ledger carries this digest in its last checkpoint)."""
+    body = json.loads(json.dumps({k: v for k, v in st.items() if k != "ledger"}, default=str))
+    return hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
+
+
 KNOWN_PROOFS = {                                              # references, not certificates (status stays EXECUTED)
     "root(flip n) = root n": "10 = 1 mod 9", "flip-gap n = 0 mod 9": "10 = 1 mod 9",
     "digits n = n mod 9 (mod 9)": "10 = 1 mod 9", "blocks n = n (mod 999)": "1000 = 1 mod 999",
@@ -191,12 +204,12 @@ def transfer(mult, domains=DOMAINS):
 
 # ---------------------------------------------------------------- the engine
 class Panner:
-    def __init__(self, seeds, offset=1, base=8, budget=20000, holdout=0.25, known=(), generate=True):
+    def __init__(self, seeds, offset=None, base=8, budget=20000, holdout=0.25, known=(), generate=True):
         seeds = sorted(set(seeds))
         if min(seeds) < 1:
             raise ValueError("seeds must be positive")
         self.ledger = Ledger()
-        self.offset, self.base, self.budget, self.spent, self.gen = offset, base, budget, 0, 0
+        self.base, self.budget, self.spent, self.gen, self.generate = base, budget, 0, 0, generate
         self.values, self.first, self.origin = {}, {}, {}
         self.failures, self.counterexamples, self.growth, self.comparisons = [], [], [], []
         self.graph = {"nodes": {}, "edges": []}
@@ -206,6 +219,9 @@ class Panner:
         self.children = {}                                        # n -> [(op, v)] from its one expansion (R34)
         cut = max(1, int(len(seeds) * (1 - holdout))) if len(seeds) > 1 else 1
         self.train, self.held = seeds[:cut], seeds[cut:]          # R24: held seeds stay out until heldout()
+        self._hv = None
+        self.offset = offset if offset is not None else self.learn_resolution(self.train)[0]     # R22: learned, then planted
+        offset = self.offset
         self.lanes = {(s, side): set() for s in self.train for side in "-0+"}     # R05: per-lane seen sets
         self.frontier = {}
         for s in self.train:
@@ -285,6 +301,12 @@ class Panner:
             self._add_identity(f"{p} n = {q} n (mod {d})",
                                (lambda fp, fq, d: lambda n: fp(n)[0] % d == fq(n)[0] % d)(fp, fq, d), "generated")
 
+    def held_values(self):
+        """R24: the held seeds and every calculation of them -- kept out of training, used only by heldout()."""
+        if self._hv is None or self._hv[0] != tuple(self.held):
+            self._hv = (tuple(self.held), sorted({v for s in self.held for op in BASE for v in BASE[op][0](s)} | set(self.held)))
+        return self._hv[1]
+
     def test_identities(self, values, gen):
         """R29: each identity is tested on the values new to it this generation; counted by distinct value and generation."""
         for name, rec in self.identities.items():
@@ -307,13 +329,21 @@ class Panner:
             rec["per_gen"].append(gen)
         self._learn_from_counterexamples()
 
-    def _learn_from_counterexamples(self, force=False):
-        """R31: a failed identity is restated on the domain that excludes its counterexamples' shape and tried again."""
-        rec = self.identities.get("n = flip(flip n)")
-        name = "n = flip(flip n) (n not ending in 0)"
-        if rec and (force or rec["status"] == "FAILED") and name not in self.identities:
-            self._add_identity(name, rec["test"], "refined")
-            self.identities[name]["domain"] = lambda n: n % 10 != 0
+    def _add_refined(self, base_name, shape):
+        name = f"{base_name} ({shape})"
+        if name not in self.identities and base_name in self.identities:
+            self._add_identity(name, self.identities[base_name]["test"], "refined")
+            self.identities[name]["domain"] = SHAPES[shape]
+        return name
+
+    def _learn_from_counterexamples(self):
+        """R31: an identity that passed ALMOST_TRUE - 1 values and then failed is restated on each shape that excludes its
+        counterexample, and tried again from scratch (refined identities are not refined again)."""
+        for name, rec in list(self.identities.items()):
+            if rec["status"] == "FAILED" and rec["origin"] != "refined" and len(rec["tested"]) >= ALMOST_TRUE:
+                for shape, inside in SHAPES.items():
+                    if not inside(rec["counterexample"]):
+                        self._add_refined(name, shape)
 
     # -- one generation (R01, R02, R05, R06, R07, R10, R20, R33, R35)
     def step(self, gen):
@@ -334,9 +364,11 @@ class Panner:
             seed, side = key
             if n in self.children or n in done:                   # R34: a value is expanded once; other lanes reuse it
                 for op, v in self.children.get(n, []):
-                    if v >= 0 and v not in self.lanes[key]:                           # R05: the lane still grows
-                        self.lanes[key].add(v)
-                        nxt[key].append(v)
+                    if v >= 0:
+                        self._record(v, n, op, seed, side, gen)                       # R23: this lane's seed reaches v too
+                        if v not in self.lanes[key]:                                  # R05: the lane still grows
+                            self.lanes[key].add(v)
+                            nxt[key].append(v)
                 continue
             done.add(n)
             expanded += 1
@@ -354,10 +386,12 @@ class Panner:
         added = len(self.values) - before
         prev = self.growth[-1]["expanded"] if self.growth else None
         g = {"kind": "growth", "gen": gen, "capacity": cap, "expanded": expanded, "added": added,
-             "rate": F(expanded - prev, prev) if prev else None, "target": F(1, gen - 1) if gen > 1 else None}  # R10
+             "rate": F(expanded - prev, prev) if prev else None, "target": F(1, gen - 1) if gen > 1 else None,   # R10
+             "window": [str(x) for x in window(gen - 1)] if gen > 1 else None}                                    # R20
         self.growth.append(g)
         self.ledger.append(g)
-        train_values = [v for v in self.values if self.origin[v] <= set(self.train)]
+        held = set(self.held_values())
+        train_values = [v for v in self.values if self.origin[v] <= set(self.train) and v not in held]
         self.test_identities(train_values, gen)                                       # R29
         return added
 
@@ -370,8 +404,6 @@ class Panner:
                           for a, b in (("-", "0"), ("0", "+"), ("-", "+")) if a in res and b in res}}
 
     def run(self, generations=3):
-        if self.gen == 0:
-            self.offset = self.learn_resolution(sorted(self.train))[0]               # R22, applied
         for g in range(self.gen + 1, self.gen + generations + 1):
             added = self.step(g)
             if added == 0 or self.spent + len(self.operators) > self.budget:         # R35: productive / budget
@@ -385,7 +417,7 @@ class Panner:
     # -- learning (R17, R22, R23, R24, R25, R27, R30)
     def heldout(self):
         """R24: identities that passed on training values are tested on the held seeds and their calculations."""
-        held_vals = sorted({v for s in self.held for op in BASE for v in BASE[op][0](s)} | set(self.held))
+        held_vals = self.held_values()
         res = {}
         for name, rec in self.identities.items():
             if rec["status"] != "EXECUTED":
@@ -462,24 +494,33 @@ class Panner:
 
     # -- the owner's EGOR P04 controller: one accepted value = one step N -> N + 1
     def accept_run(self, target=101):
-        accepted = set(self.values)
-        pop = len(self.train)
+        """Accepted population = the training seeds; each new value is one step N -> N + 1; a value already accepted is a
+        repeat (provenance only); a value already expanded by step() is read from `children`, not expanded again (R34)."""
+        accepted = set(self.train)
+        pop = len(accepted)
         steps, comparisons, connections = [], 0, 0
-        queue = [v for _, vals in sorted(self.frontier.items()) for v in vals]
-        i = 0
-        while pop < target and i < len(queue) and self.spent + len(BASE) <= self.budget:
+        queue, i = sorted(accepted), 0
+        while pop < target and i < len(queue):
             n = queue[i]
+            if n not in self.children and self.spent + len(BASE) > self.budget:         # R35: budget before each expansion
+                break
             i += 1
             for op in BASE:
-                for v in self._apply(op, n):
+                if n in self.children:
+                    outs, recorded = [v for o, v in self.children[n] if o == op], True
+                else:
+                    outs, recorded = self._apply(op, n), False
+                for v in outs:
                     new = v not in accepted
                     if new and pop >= target:
                         continue
-                    self._record(v, n, op, self.first.get(n, {}).get("seed", n), "0", -1)
+                    if not recorded:
+                        self._record(v, n, op, self.first.get(n, {}).get("seed", n), "0", -1)
                     if not new:
                         connections += 1
                         continue
                     steps.append({"N": pop, "rate": F(1, pop), "next": pop * (1 + F(1, pop)), "value": v})
+                    self.ledger.append({"kind": "accept", "value": v, "parent": n, "N": pop})
                     pop += 1
                     accepted.add(v)
                     queue.append(v)
@@ -490,7 +531,7 @@ class Panner:
     # -- persistence: the ledger is the source of truth (R04, R14, R15, R32)
     def state(self):
         return {"train": self.train, "held": self.held, "offset": self.offset, "base": self.base, "budget": self.budget,
-                "spent": self.spent, "gen": self.gen,
+                "spent": self.spent, "gen": self.gen, "generate": self.generate, "operators": sorted(self.operators),
                 "frontier": [[k[0], k[1], v] for k, v in self.frontier.items()],
                 "lanes": [[k[0], k[1], sorted(v)] for k, v in self.lanes.items()],
                 "identities": {k: {"status": v["status"], "counterexample": v["counterexample"], "tested": sorted(v["tested"]),
@@ -500,16 +541,34 @@ class Panner:
                 "ledger": {"bodies": self.ledger._records, "hashes": self.ledger._hashes[1:], "tip": self.ledger.tip,
                            "length": len(self.ledger)}}
 
+    def checkpoint(self):
+        """Seal everything that is not itself a ledger record: the digest of the saved fields goes into the chain."""
+        self.ledger.append({"kind": "checkpoint", "state_sha": _digest(self.state())})
+        return self.ledger.tip
+
     def save(self, path):
+        """Returns the ledger tip: keep it outside this file (an anchor); a forger who re-chains every record and rewrites the
+        stored fields is detected only against an anchor held elsewhere."""
+        tip = self.checkpoint()
         pathlib.Path(path).write_text(json.dumps(self.state(), default=str) + "\n")
+        return tip
 
     @classmethod
-    def _from_state(cls, st):
+    def _from_state(cls, st, anchor=None):
         L = Ledger.restore(st["ledger"]["bodies"], st["ledger"]["hashes"], st["ledger"]["tip"], st["ledger"]["length"])
-        p = cls(st["train"] + st["held"], offset=st["offset"], base=st["base"], budget=st["budget"], known=st["known"])
+        if anchor is not None and L.tip != anchor:
+            raise ValueError("ledger tip differs from the external anchor")
+        cps = L.records("checkpoint")
+        if not cps or cps[-1]["state_sha"] != _digest(st):
+            raise ValueError("saved fields differ from the last checkpoint in the ledger")
+        p = cls(st["train"] + st["held"], offset=st["offset"], base=st["base"], budget=st["budget"], known=st["known"],
+                generate=st["generate"])
+        if sorted(p.operators) != st["operators"]:
+            raise ValueError("operator set differs from the saved one")
         p.train, p.held = st["train"], st["held"]
         p.values, p.first, p.origin, p.failures, p.growth, p.children = {}, {}, {}, [], [], {}
         p.graph = {"nodes": {}, "edges": []}
+        order = []
         for r in L.records():                                     # rebuild everything from the verified ledger
             if r["kind"] == "derivation":
                 d = {k: r[k] for k in ("value", "parent", "op", "seed", "surface", "gen")}
@@ -521,7 +580,11 @@ class Panner:
                 if d["parent"] is not None:
                     p.graph["edges"].append([str(d["parent"]), str(d["value"]), d["op"]])
                     if d["gen"] >= 1:
-                        p.children.setdefault(d["parent"], []).append((d["op"], d["value"]))
+                        kids = p.children.setdefault(d["parent"], [])
+                        if (d["op"], d["value"]) not in kids:
+                            kids.append((d["op"], d["value"]))
+                            if len(kids) == 1:
+                                order.append((d["gen"], d["parent"]))
             elif r["kind"] in ("verification", "identity", "heldout"):
                 p.failures.append(r)
             elif r["kind"] == "growth":
@@ -529,9 +592,13 @@ class Panner:
                 for k in ("rate", "target"):
                     r[k] = None if r[k] in (None, "None") else F(r[k])
                 p.growth.append(r)
+        p.offset = st["offset"]
+        p.comparisons = [{"gen": g, "value": n, **p.compare(n)} for g, n in order]                  # R06, recomputed
         ledger_cx = {(f["name"], f["counterexample"]) for f in p.failures if f["kind"] in ("identity", "heldout")}
-        if "n = flip(flip n) (n not ending in 0)" in st["identities"]:
-            p._learn_from_counterexamples(force=True)
+        for name in st["identities"]:                                                                # refined identities
+            for shape in SHAPES:
+                if name.endswith(f" ({shape})"):
+                    p._add_refined(name[:-len(f" ({shape})")], shape)
         for name, rec in st["identities"].items():
             if name not in p.identities:
                 raise ValueError(f"unknown identity {name}")
@@ -549,10 +616,11 @@ class Panner:
         return p
 
     @classmethod
-    def load(cls, path):
-        return cls._from_state(json.loads(pathlib.Path(path).read_text()))
+    def load(cls, path, anchor=None):
+        return cls._from_state(json.loads(pathlib.Path(path).read_text()), anchor)
 
     def save_sqlite(self, path):
+        tip = self.checkpoint()
         con = sqlite3.connect(path)
         con.executescript("DROP TABLE IF EXISTS ledger; DROP TABLE IF EXISTS meta;"
                           "CREATE TABLE ledger(i INTEGER PRIMARY KEY, body TEXT, hash TEXT);"
@@ -564,15 +632,16 @@ class Panner:
         con.execute("INSERT INTO meta VALUES ('state', ?)", (json.dumps(st, default=str),))
         con.commit()
         con.close()
+        return tip
 
     @classmethod
-    def load_sqlite(cls, path):
+    def load_sqlite(cls, path, anchor=None):
         con = sqlite3.connect(path)
         rows = con.execute("SELECT body, hash FROM ledger ORDER BY i").fetchall()
         st = json.loads(con.execute("SELECT v FROM meta WHERE k = 'state'").fetchone()[0])
         con.close()
         st["ledger"]["bodies"], st["ledger"]["hashes"] = [b for b, _ in rows], [h for _, h in rows]
-        return cls._from_state(st)
+        return cls._from_state(st, anchor)
 
     def report(self):
         status = {}
