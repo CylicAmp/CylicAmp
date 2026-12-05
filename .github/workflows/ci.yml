@@ -1,0 +1,28 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main, all-work, "claude/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build, Lint, and Audit Axioms
+        uses: leanprover/lean-action@v1
+        with:
+          # The Lean project is the lean/ folder (lakefile.lean, lean-toolchain), not the repository root.
+          lake-package-directory: lean
+          auto-config: false
+          use-github-cache: true
+          build: true
+          lint: true
+          axiom-audit: true
+          # Default allowlist: propext,Classical.choice,Quot.sound
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
+          axiom-audit-root: "CylicAmp"
