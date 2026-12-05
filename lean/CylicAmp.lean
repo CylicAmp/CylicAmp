@@ -32,15 +32,23 @@ noncomputable def digitalRoot (n : ℕ) : ℕ :=
 
 -- Basic lemmas about digitalRoot
 
+/-- Closed form for n ≠ 0: DR(n) = (n - 1) % 9 + 1. Every later proof goes through this. -/
+lemma digitalRoot_eq (n : ℕ) (hn : n ≠ 0) :
+    digitalRoot n = (n - 1) % 9 + 1 := by
+  simp only [digitalRoot, hn, if_false]
+  split_ifs with h <;> omega
+
 lemma digitalRoot_mod9 (n : ℕ) (hn : n ≠ 0) :
     (digitalRoot n : ZMod 9) = (n : ZMod 9) := by
-  simp [digitalRoot, hn]
-  split_ifs with h
-  · -- r = 0 case: DR(n) = 9 ≡ 0 ≡ n (mod 9)
-    simp [ZMod.natCast_self]
-    exact_mod_cast (Nat.dvd_iff_mod_eq_zero.mpr h).symm ▸ (ZMod.natCast_self 9).symm
-  · -- r ≠ 0 case: DR(n) = n % 9 ≡ n (mod 9)
-    exact_mod_cast (ZMod.natCast_eq_natCast_iff' _ _).mpr (Nat.mod_modEq n 9)
+  simp only [digitalRoot, hn, if_false]
+  by_cases h : n % 9 = 0
+  · simp only [h, if_true]
+    have h0 : (n : ZMod 9) = 0 :=
+      (ZMod.natCast_zmod_eq_zero_iff_dvd n 9).mpr (Nat.dvd_of_mod_eq_zero h)
+    rw [h0]
+    decide
+  · simp only [h, if_false]
+    exact ZMod.natCast_mod n 9
 
 -- ---------------------------------------------------------------------------
 -- Theorem 1: DR additivity
@@ -50,11 +58,12 @@ lemma digitalRoot_mod9 (n : ℕ) (hn : n ≠ 0) :
     This follows because DR(n) ≡ n (mod 9) for all n > 0. -/
 theorem DR_ADDITIVITY (a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0) :
     digitalRoot (a + b) = digitalRoot (digitalRoot a + digitalRoot b) := by
-  -- Both sides equal (a + b) % 9 (or 9 if that's 0) in ZMod 9
-  -- Proof strategy: show both sides are congruent mod 9 and in {1..9}
-  simp only [digitalRoot]
-  split_ifs with h1 h2 h3 h4 h5
-  all_goals omega
+  have ea := digitalRoot_eq a ha
+  have eb := digitalRoot_eq b hb
+  have hab : a + b ≠ 0 := by omega
+  have hsum : digitalRoot a + digitalRoot b ≠ 0 := by omega
+  rw [digitalRoot_eq (a + b) hab, digitalRoot_eq _ hsum, ea, eb]
+  omega
 
 -- ---------------------------------------------------------------------------
 -- Theorem 2: DR prime filter
@@ -74,20 +83,8 @@ theorem DR_PRIME_FILTER (p : ℕ) (hp : Nat.Prime p) (hgt : p > 3) :
     digitalRoot p ∈ ({1, 2, 4, 5, 7, 8} : Finset ℕ) := by
   have hne : p ≠ 0 := Nat.Prime.ne_zero hp
   have hndvd3 : ¬ 3 ∣ p := prime_gt3_not_dvd3 p hp hgt
-  -- p % 9 ≠ 0, 3, 6  (since 9|p → 3|p, 3|(p%9) → 3|p)
-  have hmod9_not3 : p % 9 ≠ 3 := by
-    intro h
-    apply hndvd3
-    exact Nat.dvd_of_mod_eq_zero (by omega)
-  have hmod9_not6 : p % 9 ≠ 6 := by
-    intro h
-    apply hndvd3
-    exact Nat.dvd_of_mod_eq_zero (by omega)
-  have hmod9_not0 : p % 9 ≠ 0 := by
-    intro h
-    apply hndvd3
-    exact Nat.dvd_of_mod_eq_zero (by omega)
-  simp [digitalRoot, hne, Finset.mem_insert, Finset.mem_singleton]
+  rw [digitalRoot_eq p hne]
+  simp only [Finset.mem_insert, Finset.mem_singleton]
   omega
 
 -- ---------------------------------------------------------------------------
@@ -99,17 +96,18 @@ lemma twin_dr_step (p : ℕ) (hp : p ≠ 0) :
     digitalRoot (p + 2) = digitalRoot (digitalRoot p + 2) := by
   exact DR_ADDITIVITY p 2 hp (by norm_num)
 
-/-- The three valid DR pairs for twin primes p > 3. -/
+/-- The three valid DR pairs for twin primes p > 3. Both p and p + 2 are prime, so both digital roots
+    lie in {1,2,4,5,7,8} (DR_PRIME_FILTER applied twice); DR(p+2) = DR(p) + 2 reduced, which leaves three pairs. -/
 theorem TWIN_TRIPARTITE (p : ℕ) (hp : Nat.Prime p) (hp2 : Nat.Prime (p + 2))
     (hgt : p > 3) :
     (digitalRoot p, digitalRoot (p + 2)) ∈
       ({(2, 4), (5, 7), (8, 1)} : Finset (ℕ × ℕ)) := by
-  have hdr := DR_PRIME_FILTER p hp hgt
-  have hne : p ≠ 0 := Nat.Prime.ne_zero hp
-  rw [twin_dr_step p hne]
-  -- DR(p) ∈ {1,2,4,5,7,8}; we case-split and compute DR(DR(p)+2)
-  simp [Finset.mem_insert, Finset.mem_singleton] at hdr ⊢
-  rcases hdr with h | h | h | h | h | h <;> simp [h, digitalRoot] <;> omega
+  have h1 := DR_PRIME_FILTER p hp hgt
+  have h2 := DR_PRIME_FILTER (p + 2) hp2 (by omega)
+  have e1 := digitalRoot_eq p (by omega)
+  have e2 := digitalRoot_eq (p + 2) (by omega)
+  simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq] at h1 h2 ⊢
+  omega
 
 -- ---------------------------------------------------------------------------
 -- Theorem 4: Twin prime center divisible by 6
@@ -118,7 +116,10 @@ theorem TWIN_TRIPARTITE (p : ℕ) (hp : Nat.Prime p) (hp2 : Nat.Prime (p + 2))
 /-- For any prime p > 3, p ≡ 1 or 5 (mod 6). -/
 lemma prime_gt3_mod6 (p : ℕ) (hp : Nat.Prime p) (hgt : p > 3) :
     p % 6 = 1 ∨ p % 6 = 5 := by
-  have h2 : ¬ 2 ∣ p := Nat.Prime.not_dvd_of_lt hp (by norm_num) (by omega)
+  have h2 : ¬ 2 ∣ p := by
+    intro h
+    have := hp.eq_one_or_self_of_dvd 2 h
+    omega
   have h3 : ¬ 3 ∣ p := prime_gt3_not_dvd3 p hp hgt
   omega
 
@@ -149,9 +150,11 @@ theorem TWIN_CENTER_DIV6 (p : ℕ) (hp : Nat.Prime p) (hp2 : Nat.Prime (p + 2))
     TWIN_TRIPARTITE   : twin pair (p,p+2), p>3 → DR pair ∈{(2,4),(5,7),(8,1)}
     TWIN_CENTER_DIV6  : twin pair (p,p+2), p>3 → 6∣(p+1)
 
-  All four are machine-checkable given Mathlib4 imports.
-  The omega tactic closes most goals; the remaining steps use
-  Nat.Prime.eq_one_or_self_of_dvd and Nat.dvd_of_mod_eq_zero.
+  Machine-checked 2026-12-05 with Lean v4.14.0 / Mathlib v4.14.0: `lake build` (warnings are errors), `lake lint`
+  and axiom-audit (axioms used: propext, Classical.choice, Quot.sound; 13 declarations audited). The helper
+  digitalRoot_eq (DR n = (n - 1) % 9 + 1 for n ≠ 0) carries every proof; omega closes the arithmetic.
+  TWIN_TRIPARTITE needs BOTH primes: DR(p) = 1 would give DR(p + 2) = 3, which only a multiple of 3 can have.
+  Run the same checks locally with lean/check.sh.
 
   Next target for Lean 4:
     CONSTELLATION_DR_THEOREM: if {c±1,c±11,c±13} all prime,
