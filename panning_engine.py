@@ -20,7 +20,7 @@ import pathlib
 import sqlite3
 from fractions import Fraction as F
 
-from sympy import factorint
+from sympy import factorint, isprime
 
 DOMAINS = (9, 37, 73, 333)                                   # R19
 
@@ -87,6 +87,14 @@ def factors(n):
     return sorted(factorint(n)) if n > 1 else []
 
 
+def factors_certified(n):
+    """Second implementation for large n: the factorization is accepted only if its prime powers multiply back to n and each
+    base is prime (unique factorization); a wrong factorization yields [-1], which cannot equal the primary's list."""
+    f = factorint(n)
+    ok = math.prod(p ** e for p, e in f.items()) == n and all(isprime(p) for p in f)
+    return sorted(f) if ok else [-1]
+
+
 def factors_trial(n):
     out, d = [], 2
     while d * d <= n:
@@ -105,7 +113,7 @@ BASE = {
     "flip": (lambda n: [flip(n)], lambda n: [flip_arith(n)]),
     "flip-gap": (lambda n: [abs(n - flip(n))], lambda n: [abs(n - flip_arith(n))]),
     "flip-sum": (lambda n: [n + flip(n)], lambda n: [n + flip_arith(n)]),
-    "factor": (factors, lambda n: factors_trial(n) if n < 10 ** 12 else factors(n)),
+    "factor": (factors, lambda n: factors_trial(n) if n < 10 ** 12 else factors_certified(n)),
 }
 for _m in DOMAINS:
     BASE[f"mod{_m}"] = ((lambda m: lambda n: [n % m])(_m), (lambda m: lambda n: [mod_by_digits(n, m)])(_m))
@@ -217,6 +225,8 @@ class Panner:
         self.novel = []
         self.heldout_result = {}
         self.children = {}                                        # n -> [(op, v)] from its one expansion (R34)
+        self.cache = {}                                           # (n, op) -> outputs: every operation is applied once (R34)
+        self._seen, self._accepts = set(), set()                  # (parent, op, value) derived; (value, parent, N) accepted
         cut = max(1, int(len(seeds) * (1 - holdout))) if len(seeds) > 1 else 1
         self.train, self.held = seeds[:cut], seeds[cut:]          # R24: held seeds stay out until heldout()
         self._hv = None
@@ -251,6 +261,7 @@ class Panner:
             self.graph["nodes"][str(value)] = {"first_gen": gen, "op": op}
         if parent is not None:
             self.graph["edges"].append([str(parent), str(value), op])
+            self._seen.add((parent, op, value))
         self.ledger.append({"kind": "derivation", **d, "new": new})
         return new
 
@@ -263,6 +274,12 @@ class Panner:
             self.failures.append(f)
             self.ledger.append(f)
         return x
+
+    def _outputs(self, op, n):
+        """R34: an operation on a value is applied (and paid for) once, whoever asks: step() or accept_run()."""
+        if (n, op) not in self.cache:
+            self.cache[(n, op)] = self._apply(op, n)
+        return self.cache[(n, op)]
 
     # -- operators (R21) and identities (R18, R28, R29, R31)
     def generate_operators(self, names=("digits", "root", "flip", "mod9", "mod37")):
@@ -356,13 +373,13 @@ class Panner:
         queue = [(k, per[k][0]) for k in lanes if per[k]]                             # R01: every surface gets a turn
         queue += sorted(((k, n) for k in lanes for n in per[k][1:]), key=lambda kn: ev(kn[1]))
         nxt = {key: [] for key in self.lanes}
-        done, expanded = set(), 0
+        expanded = 0
         for key, n in queue:
             if expanded >= cap or self.spent + len(self.operators) > self.budget:     # R35: budget per operation
                 nxt[key].append(n)                                                    # waiting, not dropped
                 continue
             seed, side = key
-            if n in self.children or n in done:                   # R34: a value is expanded once; other lanes reuse it
+            if n in self.children:                                # R34: a value is expanded once; other lanes reuse it
                 for op, v in self.children.get(n, []):
                     if v >= 0:
                         self._record(v, n, op, seed, side, gen)                       # R23: this lane's seed reaches v too
@@ -370,11 +387,10 @@ class Panner:
                             self.lanes[key].add(v)
                             nxt[key].append(v)
                 continue
-            done.add(n)
             expanded += 1
             kids = []
             for op in self.operators:
-                for v in self._apply(op, n):
+                for v in self._outputs(op, n):
                     self._record(v, n, op, seed, side, gen)
                     kids.append((op, v))
                     if v >= 0 and v not in self.lanes[key]:                           # R05: per-lane replanting
@@ -391,7 +407,7 @@ class Panner:
         self.growth.append(g)
         self.ledger.append(g)
         held = set(self.held_values())
-        train_values = [v for v in self.values if self.origin[v] <= set(self.train) and v not in held]
+        train_values = [v for v in self.values if v not in held]                      # R24: held calculations never train
         self.test_identities(train_values, gen)                                       # R29
         return added
 
@@ -483,6 +499,9 @@ class Panner:
 
     def track_novelty(self):
         """R30: identities that passed and are not in the known set; they join it (persisted)."""
+        failed = {k for k, v in self.identities.items() if v["status"] == "FAILED"}
+        self.novel = [k for k in self.novel if k not in failed]                   # falsified by a later run: no longer novel
+        self.known -= failed
         new = sorted(k for k, v in self.identities.items() if v["status"] == "EXECUTED" and k not in self.known)
         self.novel.extend(new)
         self.known |= set(new)
@@ -495,32 +514,32 @@ class Panner:
     # -- the owner's EGOR P04 controller: one accepted value = one step N -> N + 1
     def accept_run(self, target=101):
         """Accepted population = the training seeds; each new value is one step N -> N + 1; a value already accepted is a
-        repeat (provenance only); a value already expanded by step() is read from `children`, not expanded again (R34)."""
+        repeat (provenance only). Idempotent: operations already applied (by step() or an earlier call) are read from the
+        cache, derivations and accept events already in the ledger are not written again."""
         accepted = set(self.train)
         pop = len(accepted)
         steps, comparisons, connections = [], 0, 0
         queue, i = sorted(accepted), 0
         while pop < target and i < len(queue):
             n = queue[i]
-            if n not in self.children and self.spent + len(BASE) > self.budget:         # R35: budget before each expansion
+            if any((n, op) not in self.cache for op in BASE) and self.spent + len(BASE) > self.budget:   # R35
                 break
             i += 1
             for op in BASE:
-                if n in self.children:
-                    outs, recorded = [v for o, v in self.children[n] if o == op], True
-                else:
-                    outs, recorded = self._apply(op, n), False
-                for v in outs:
+                for v in self._outputs(op, n):
                     new = v not in accepted
                     if new and pop >= target:
                         continue
-                    if not recorded:
-                        self._record(v, n, op, self.first.get(n, {}).get("seed", n), "0", -1)
+                    if (n, op, v) not in self._seen:
+                        seed = n if n in self.train else self.first.get(n, {}).get("seed", n)   # a seed is credited to itself
+                        self._record(v, n, op, seed, "0", -1)
                     if not new:
                         connections += 1
                         continue
                     steps.append({"N": pop, "rate": F(1, pop), "next": pop * (1 + F(1, pop)), "value": v})
-                    self.ledger.append({"kind": "accept", "value": v, "parent": n, "N": pop})
+                    if (v, n, pop) not in self._accepts:
+                        self._accepts.add((v, n, pop))
+                        self.ledger.append({"kind": "accept", "value": v, "parent": n, "N": pop})
                     pop += 1
                     accepted.add(v)
                     queue.append(v)
@@ -534,6 +553,8 @@ class Panner:
                 "spent": self.spent, "gen": self.gen, "generate": self.generate, "operators": sorted(self.operators),
                 "frontier": [[k[0], k[1], v] for k, v in self.frontier.items()],
                 "lanes": [[k[0], k[1], sorted(v)] for k, v in self.lanes.items()],
+                "identity_order": list(self.identities),
+                "expanded": {str(n): {o: v for (m, o), v in self.cache.items() if m == n} for n in sorted({m for m, _ in self.cache})},
                 "identities": {k: {"status": v["status"], "counterexample": v["counterexample"], "tested": sorted(v["tested"]),
                                    "per_gen": v["per_gen"]} for k, v in self.identities.items()},
                 "counterexamples": self.counterexamples, "known": sorted(self.known), "novel": self.novel,
@@ -543,12 +564,14 @@ class Panner:
 
     def checkpoint(self):
         """Seal everything that is not itself a ledger record: the digest of the saved fields goes into the chain."""
-        self.ledger.append({"kind": "checkpoint", "state_sha": _digest(self.state())})
+        self.ledger.append({"kind": "checkpoint", "state_sha": _digest(self.state()), "events": len(self.ledger)})
         return self.ledger.tip
 
     def save(self, path):
-        """Returns the ledger tip: keep it outside this file (an anchor); a forger who re-chains every record and rewrites the
-        stored fields is detected only against an anchor held elsewhere."""
+        """Returns the ledger tip: keep it outside this file (an anchor). Without an anchor the file is only checked against
+        itself: the chain must verify, the last record must be the checkpoint, and the checkpoint must match the stored
+        fields. A forger who rewrites records AND the stored fields, appends a new checkpoint and re-chains everything
+        produces a file that is self-consistent; only an anchor kept elsewhere detects that."""
         tip = self.checkpoint()
         pathlib.Path(path).write_text(json.dumps(self.state(), default=str) + "\n")
         return tip
@@ -558,8 +581,10 @@ class Panner:
         L = Ledger.restore(st["ledger"]["bodies"], st["ledger"]["hashes"], st["ledger"]["tip"], st["ledger"]["length"])
         if anchor is not None and L.tip != anchor:
             raise ValueError("ledger tip differs from the external anchor")
-        cps = L.records("checkpoint")
-        if not cps or cps[-1]["state_sha"] != _digest(st):
+        recs = L.records()
+        if not recs or recs[-1]["kind"] != "checkpoint" or recs[-1]["events"] != len(recs) - 1:
+            raise ValueError("the ledger does not end with its checkpoint")
+        if recs[-1]["state_sha"] != _digest(st):
             raise ValueError("saved fields differ from the last checkpoint in the ledger")
         p = cls(st["train"] + st["held"], offset=st["offset"], base=st["base"], budget=st["budget"], known=st["known"],
                 generate=st["generate"])
@@ -569,7 +594,13 @@ class Panner:
         p.values, p.first, p.origin, p.failures, p.growth, p.children = {}, {}, {}, [], [], {}
         p.graph = {"nodes": {}, "edges": []}
         order = []
-        for r in L.records():                                     # rebuild everything from the verified ledger
+        p.cache, p._seen, p._accepts = {}, set(), set()
+        for n, ops in st["expanded"].items():
+            for o, vals in ops.items():
+                p.cache[(int(n), o)] = list(vals)
+        for r in recs:                                            # rebuild everything from the verified ledger
+            if r["kind"] == "accept":
+                p._accepts.add((r["value"], r["parent"], r["N"]))
             if r["kind"] == "derivation":
                 d = {k: r[k] for k in ("value", "parent", "op", "seed", "surface", "gen")}
                 if d["value"] not in p.values:
@@ -578,6 +609,7 @@ class Panner:
                 p.values.setdefault(d["value"], []).append(d)
                 p.origin.setdefault(d["value"], set()).add(d["seed"])
                 if d["parent"] is not None:
+                    p._seen.add((d["parent"], d["op"], d["value"]))
                     p.graph["edges"].append([str(d["parent"]), str(d["value"]), d["op"]])
                     if d["gen"] >= 1:
                         kids = p.children.setdefault(d["parent"], [])
@@ -595,7 +627,7 @@ class Panner:
         p.offset = st["offset"]
         p.comparisons = [{"gen": g, "value": n, **p.compare(n)} for g, n in order]                  # R06, recomputed
         ledger_cx = {(f["name"], f["counterexample"]) for f in p.failures if f["kind"] in ("identity", "heldout")}
-        for name in st["identities"]:                                                                # refined identities
+        for name in st["identity_order"]:                                                            # refined, in creation order
             for shape in SHAPES:
                 if name.endswith(f" ({shape})"):
                     p._add_refined(name[:-len(f" ({shape})")], shape)
@@ -608,6 +640,8 @@ class Panner:
                 raise ValueError(f"identity {name} has a ledger counterexample but is stored as {rec['status']}")
             p.identities[name].update(status=rec["status"], counterexample=rec["counterexample"],
                                       tested=set(rec["tested"]), per_gen=list(rec["per_gen"]))
+        if list(p.identities) != st["identity_order"]:
+            raise ValueError("identity set or order differs from the saved one")
         p.counterexamples = [tuple(c) for c in st["counterexamples"]]
         p.ledger, p.spent, p.gen, p.novel = L, st["spent"], st["gen"], st["novel"]
         p.frontier = {(s, side): v for s, side, v in st["frontier"]}

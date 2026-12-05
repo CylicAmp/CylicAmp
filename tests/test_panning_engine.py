@@ -489,3 +489,345 @@ def test_requirements_listed():
     r = PE.requirements()
     assert list(r) == [f"R{i:02d}" for i in range(1, 36)]
     assert {n[5:8] for n in globals() if n.startswith("test_R")} >= set(r)
+
+
+# ================================================================ null-control additions (third pass, 2026-12-05)
+STATE_FIELDS = ["train", "held", "offset", "base", "budget", "spent", "gen", "generate", "operators", "frontier", "lanes",
+                "identities", "counterexamples", "known", "novel", "heldout", "identity_order", "expanded"]
+LIT_SHAPES = {"n not ending in 0": lambda n: n % 10 != 0, "n not divisible by 3": lambda n: n % 3 != 0,
+              "n not divisible by 11": lambda n: n % 11 != 0, "n odd": lambda n: n % 2 == 1}
+
+
+def _bare():
+    q = PE.Panner([246], generate=False, holdout=0)
+    q.identities.clear()
+    return q
+
+
+def test_NC_offset_is_learned_from_the_training_seeds_only_and_negatives_are_not_planted():
+    q = PE.Panner([57, 77])                                                  # 57 trains, 77 is held
+    assert q.train == [57] and q.held == [77]
+    assert q.learn_resolution([57])[0] == 1 and q.learn_resolution([57, 77])[0] == 3   # the held seed would change the answer
+    assert q.offset == 1 and q.frontier == {(57, "-"): [56], (57, "0"): [57], (57, "+"): [58]}
+    s = PE.Panner([1])                                                       # n - k >= 0 guard when learning
+    assert s.offset == 1 and s.frontier == {(1, "-"): [0], (1, "0"): [1], (1, "+"): [2]}
+    r = PE.Panner([1], offset=2)                                             # 1 - 2 < 0: that surface is not planted
+    assert r.frontier == {(1, "0"): [1], (1, "+"): [3]} and sorted(r.values) == [1, 3] and r.lanes[(1, "-")] == set()
+
+
+def test_NC_held_values_cover_every_held_seed_and_follow_the_held_list():
+    q = PE.Panner([57, 246, 1089, 5000, 7000, 9000, 11000, 13000])
+    assert q.held == [11000, 13000]
+    hv = set(q.held_values())
+    for s in q.held:                                                         # not only the first held seed
+        assert {s, PE.flip(s), PE.digits(s), PE.root(s), PE.blocks(s)} <= hv
+    assert 31 in hv and PE.flip(13000) == 31
+    q.held = [57]                                                            # the cache follows the list it was built from
+    assert 57 in q.held_values() and 11000 not in q.held_values() and 31 not in q.held_values()
+    assert all(P.origin[v] <= set(P.train) for v in P.values)                # why the origin filter in step() is vacuous
+
+
+def test_NC_reuse_records_each_lanes_own_derivation():
+    q = PE.Panner([50, 60], holdout=0, generate=False)                       # lane (50,-) expands 7, lane (60,+) reuses it
+    q.frontier = {(50, "-"): [7], (60, "+"): [7]}
+    q.step(1)
+    assert q.children[7] and q.spent == len(PE.BASE)
+    for op, v in q.children[7]:
+        ds = [d for d in q.values[v] if d["parent"] == 7 and d["op"] == op]
+        assert sorted((d["seed"], d["surface"], d["gen"]) for d in ds) == [(50, "-", 1), (60, "+", 1)], (op, v)
+
+
+@pytest.mark.parametrize("fmt", ["json", "sqlite"])
+@pytest.mark.parametrize("key", STATE_FIELDS)
+def test_NC_every_saved_field_is_sealed_by_the_digest(tmp_path, key, fmt):
+    q = _small()
+    assert set(q.state()) - {"ledger"} == set(STATE_FIELDS)                  # a new saved field must be added to the list
+    f = tmp_path / ("s.json" if fmt == "json" else "s.db")
+
+    def edit(st):
+        v = st[key]
+        if key == "identities":
+            name = next(iter(v))
+            v[name]["tested"] = v[name]["tested"] + [123456789]              # a field no cross-check reads
+        elif isinstance(v, bool):
+            st[key] = not v
+        elif isinstance(v, int):
+            st[key] = v + 1
+        elif isinstance(v, list):
+            st[key] = v + [v[-1]]
+        else:
+            v["zz-extra"] = True
+    if fmt == "json":
+        q.save(f)
+        st = json.loads(f.read_text())
+        assert st[key]
+        edit(st)
+        f.write_text(json.dumps(st))
+        with pytest.raises(ValueError):
+            PE.Panner.load(f)
+    else:
+        q.save_sqlite(f)
+        con = sqlite3.connect(f)
+        st = json.loads(con.execute("SELECT v FROM meta WHERE k = 'state'").fetchone()[0])
+        assert st[key]
+        edit(st)
+        con.execute("UPDATE meta SET v = ? WHERE k = 'state'", (json.dumps(st),))
+        con.commit()
+        con.close()
+        with pytest.raises(ValueError):
+            PE.Panner.load_sqlite(f)
+
+
+def test_NC_the_last_checkpoint_is_the_one_that_counts(tmp_path):
+    a = PE.Panner(SEEDS, budget=2500)
+    a.run(1)
+    f1 = tmp_path / "1.json"
+    a.save(f1)
+    a.accept_run(60)                                                         # changes spent only among the non-ledger fields
+    f2 = tmp_path / "2.json"
+    tip = a.save(f2)
+    b = PE.Panner.load(f2, anchor=tip)                                       # the first checkpoint's digest is stale here
+    assert b.spent == a.spent and b.ledger.tip == tip
+    st1, st2 = json.loads(f1.read_text()), json.loads(f2.read_text())
+    assert st1["spent"] < st2["spent"] and st1["identities"] == st2["identities"]   # no cross-check can catch the roll-back
+    st1["ledger"] = st2["ledger"]                                            # old fields under the new ledger
+    (tmp_path / "3.json").write_text(json.dumps(st1))
+    with pytest.raises(ValueError):
+        PE.Panner.load(tmp_path / "3.json")
+
+
+def test_NC_digest_is_canonical_json(tmp_path):
+    q = _small()
+    f = tmp_path / "c.json"
+    q.save(f)
+    f.write_text(json.dumps(json.loads(f.read_text()), sort_keys=True, indent=2))   # same fields, other key order and layout
+    b = PE.Panner.load(f)
+    assert {v: len(d) for v, d in b.values.items()} == {v: len(d) for v, d in q.values.items()}
+
+
+def test_NC_anchor_is_enforced_by_both_loaders(tmp_path):
+    q = _small()
+    f, db = tmp_path / "a.json", tmp_path / "a.db"
+    tip = q.save(f)
+    q.save_sqlite(db)
+    tip_db = q.ledger.tip
+    assert PE.Panner.load(f, anchor=tip).ledger.tip == tip and PE.Panner.load_sqlite(db, anchor=tip_db).ledger.tip == tip_db
+    for bad in ("0" * 64, "", tip_db):                                       # wrong, empty and a stale (older) tip are all refused
+        with pytest.raises(ValueError):
+            PE.Panner.load(f, anchor=bad)
+    for bad in ("0" * 64, "", tip):
+        with pytest.raises(ValueError):
+            PE.Panner.load_sqlite(db, anchor=bad)
+
+
+def test_NC_operator_set_is_checked_independently_of_the_digest(tmp_path):
+    db = tmp_path / "o.db"
+    q = _small()
+    q.save_sqlite(db)
+    _forge(db, lambda st: st.update(operators=sorted(st["operators"])[::-1]))   # same length, other order; digest and chain re-sealed
+    with pytest.raises(ValueError):
+        PE.Panner.load_sqlite(db)
+    q.save_sqlite(db)
+    _forge(db, lambda st: st.update(generate=False))                         # built without generated operators: the set differs
+    with pytest.raises(ValueError):
+        PE.Panner.load_sqlite(db)
+
+
+def test_NC_non_default_offset_base_and_split_survive_a_reload(tmp_path):
+    a = PE.Panner([100], base=3)                                             # learned offset 2, capacity 3 * gen
+    assert a.offset == 2
+    a.run(2)
+    f = tmp_path / "o.json"
+    tip = a.save(f)
+    b = PE.Panner.load(f, anchor=tip)
+    assert (b.offset, b.base) == (2, 3) and b.comparisons == a.comparisons and b.comparisons
+    assert b.compare(100) == a.compare(100) and a.compare(100) != PE.Panner([100], offset=1).compare(100)
+    a.run(1)
+    b.run(1)
+    assert a.ledger.tip == b.ledger.tip and [g["capacity"] for g in b.growth] == [3, 6, 9]
+    h = PE.Panner(SEEDS, holdout=0)                                          # the split is restored, not recomputed
+    h.run(1)
+    assert h.held == [] and h.train == sorted(SEEDS)
+    h.save(tmp_path / "h.json")
+    c = PE.Panner.load(tmp_path / "h.json")
+    assert c.train == h.train and c.held == []
+
+
+def test_NC_growth_records_come_back_as_exact_fractions(tmp_path):
+    a = PE.Panner(SEEDS, budget=2500)
+    a.run(2)
+    f = tmp_path / "g.json"
+    a.save(f)
+    b = PE.Panner.load(f)
+    assert b.growth == a.growth and b.growth[0]["rate"] is None
+    assert all(isinstance(g["rate"], F) and isinstance(g["target"], F) for g in b.growth[1:])
+
+
+def test_NC_refinement_needs_six_tested_values_and_uses_the_shapes_literally():
+    q = _bare()
+    q._add_identity("A", lambda n: n != 10, "test")                          # fails on its 5th value: 4 passed + the failure
+    q._add_identity("B", lambda n: n != 20, "test")                          # fails on its 6th value
+    q._add_identity("C", lambda n: n != 66, "test")                          # fails on its 7th value
+    q.test_identities([1, 2, 3, 4, 10, 20, 66], 1)
+    assert [len(q.identities[k]["tested"]) for k in "ABC"] == [5, 6, 7]
+    assert all(q.identities[k]["status"] == "FAILED" for k in "ABC")
+    refined = {k for k, v in q.identities.items() if v["origin"] == "refined"}
+    assert refined == {"B (n not ending in 0)", "B (n odd)", "C (n not divisible by 3)", "C (n not divisible by 11)", "C (n odd)"}
+    assert all(q.identities[k]["status"] == "OPEN" and q.identities[k]["tested"] == set() for k in refined)   # from scratch
+    more = [1, 3, 21, 22, 23, 24, 25, 30, 33, 40, 44, 55]                    # 1 and 3 were tested by the base: tried again
+    q.test_identities(more, 2)
+    for name in refined:
+        shape = name.split(" (", 1)[1][:-1]
+        assert q.identities[name]["tested"] == {n for n in more if LIT_SHAPES[shape](n)}, name
+        assert q.identities[name]["status"] == "EXECUTED"
+
+
+def test_NC_refined_identities_keep_the_base_test_and_are_not_refined_again():
+    q = _bare()
+    q._add_identity("D", lambda n: n not in (20, 66), "test")
+    q.test_identities([1, 2, 3, 4, 10, 20], 1)                               # D fails on 20 after 6 values -> two shapes
+    assert set(q.identities) == {"D", "D (n not ending in 0)", "D (n odd)"}
+    q.test_identities([21, 22, 23, 24, 25, 66], 2)                           # 66 is inside "(n not ending in 0)", outside "(n odd)"
+    r = q.identities["D (n not ending in 0)"]
+    assert r["status"] == "FAILED" and r["counterexample"] == 66 and len(r["tested"]) == 6     # the base test still applies
+    assert q.identities["D (n odd)"]["status"] == "EXECUTED" and q.identities["D (n odd)"]["tested"] == {21, 23, 25}
+    assert set(q.identities) == {"D", "D (n not ending in 0)", "D (n odd)"}  # a refined identity is not refined again
+    assert q.counterexamples == [("D", 20), ("D (n not ending in 0)", 66)]
+
+
+def test_NC_accept_run_ledger_matches_steps_in_fifo_order_and_charges_the_budget_exactly():
+    q = PE.Panner(SEEDS, holdout=0)
+    a = q.accept_run(60)
+    recs = q.ledger.records("accept")
+    der = {(r["parent"], r["value"]) for r in q.ledger.records("derivation") if r["gen"] == -1}
+    assert [r["value"] for r in recs] == [s["value"] for s in a["steps"]] and len(recs) == 56
+    assert all((r["parent"], r["value"]) in der for r in recs) and not {r["value"] for r in recs} & set(q.train)
+    order = sorted(q.train) + [r["value"] for r in recs]                     # FIFO: a parent never comes before an earlier one
+    pos = {v: i for i, v in enumerate(order)}
+    pp = [pos[r["parent"]] for r in recs]
+    assert pp == sorted(pp) and recs[0]["parent"] == min(q.train)
+    c = PE.Panner([246], holdout=0)
+    r = c.accept_run(101)
+    assert r["comparisons"] == sum(len(c.compare(s["value"])["agree"]) for s in r["steps"]) == 298   # value 0 has one pair, not 3
+    b = PE.Panner([246], holdout=0, budget=50)
+    assert b.accept_run(101)["population"] < 101 and b.spent == (50 // len(PE.BASE)) * len(PE.BASE)   # cost = len(BASE) per expansion
+
+
+# ---------------------------------------------------------------- defects found by the third pass (each was a reproducer first)
+def test_N3_novel_and_known_drop_an_identity_a_later_run_falsifies():
+    p = PE.Panner([246], budget=10 ** 6)
+    p.run(1)
+    assert "n = flip(flip n)" in p.novel and p.identities["n = flip(flip n)"]["status"] == "EXECUTED"
+    p.run(1)
+    assert p.identities["n = flip(flip n)"]["status"] == "FAILED"
+    assert p.novel and all(p.identities[n]["status"] == "EXECUTED" for n in p.novel)
+    assert all(p.identities[n]["status"] == "EXECUTED" for n in p.known if n in p.identities)
+    assert len(p.novel) == len(set(p.novel)) == len({k for k, v in p.identities.items() if v["status"] == "EXECUTED"})
+
+
+def test_N3_every_operation_is_applied_once_across_step_and_accept_run():
+    assert P.spent == len(P.cache)                                           # spent counts applications; the cache holds each once
+    q = PE.Panner([246], holdout=0)
+    q.accept_run(30)
+    spent, derivs, accepts = q.spent, len(q.ledger.records("derivation")), len(q.ledger.records("accept"))
+    again = q.accept_run(30)
+    assert q.spent == spent and len(q.ledger.records("derivation")) == derivs and len(q.ledger.records("accept")) == accepts
+    assert again["population"] == 30 and [s["N"] for s in again["steps"]] == list(range(1, 30))
+    fresh = PE.Panner([246], holdout=0)
+    assert fresh.accept_run(60)["connections"] == q.accept_run(60)["connections"]      # extending a run == running it once
+    assert q.spent == fresh.spent and q.ledger.tip == fresh.ledger.tip
+    calls = []
+    r = PE.Panner([246], holdout=0, generate=False)
+    orig = r._apply
+    r._apply = lambda op, n: (calls.append((op, n)), orig(op, n))[1]
+    r.accept_run(30)
+    r.step(1)                                                                # step() after accept_run reuses its work
+    r.accept_run(60)
+    assert calls and len(calls) == len(set(calls)) == r.spent == len(r.cache)
+
+
+def test_N3_the_cache_and_identity_order_survive_a_reload(tmp_path):
+    a = PE.Panner([246], budget=10 ** 6)
+    a.run(1)
+    a.accept_run(40)
+    f = tmp_path / "c.json"
+    tip = a.save(f)
+    b = PE.Panner.load(f, anchor=tip)
+    assert b.cache == a.cache and list(b.identities) == list(a.identities) and b.spent == a.spent
+    calls = []
+    orig = b._apply
+    b._apply = lambda op, n: (calls.append((op, n)), orig(op, n))[1]
+    assert b.accept_run(40)["population"] == 40 and not calls                # nothing is applied again after the reload
+    a.run(2)
+    b._apply = orig
+    b.run(2)
+    assert a.ledger.tip == b.ledger.tip
+
+
+def test_N3_accept_run_credits_a_seed_to_itself_even_when_it_is_another_seeds_surface():
+    q = PE.Panner([100, 102], holdout=0, generate=False)                     # offset 2: 102 is the + surface of 100
+    assert q.offset == 2 and q.first[102]["seed"] == 100
+    q.accept_run(60)
+    recs = [d for ds in q.values.values() for d in ds if d["gen"] == -1 and d["parent"] == 102]
+    assert recs and {d["seed"] for d in recs} == {102}
+    assert q.origin[PE.flip(102)] == {102}                                   # 201 is reached only from 102
+
+
+def test_N3_load_refuses_records_appended_after_the_last_checkpoint(tmp_path):
+    q = PE.Panner([246, 57])
+    q.run(2)
+    f = tmp_path / "s.json"
+    q.save(f)
+    st = json.loads(f.read_text())
+    h = st["ledger"]["hashes"][-1]
+    for rec in ({"kind": "derivation", "value": 999999, "parent": 246, "op": "forged", "seed": 246, "surface": "0", "gen": 2, "new": True},
+                {"kind": "verification", "op": "flip", "input": 246, "a": [1], "b": [2]}):
+        body = json.dumps(rec, sort_keys=True, default=str)
+        h = hashlib.sha256((h + body).encode()).hexdigest()
+        st["ledger"]["bodies"].append(body)
+        st["ledger"]["hashes"].append(h)
+    st["ledger"]["tip"], st["ledger"]["length"] = h, len(st["ledger"]["bodies"])       # stored fields untouched, chain extended
+    f.write_text(json.dumps(st))
+    with pytest.raises(ValueError):
+        PE.Panner.load(f)
+
+
+def test_N3_reordering_identities_in_the_file_does_not_change_the_resumed_run(tmp_path):
+    a = PE.Panner([246], budget=10 ** 6)
+    a.run(1)
+    f = tmp_path / "s.json"
+    a.save(f)
+    st = json.loads(f.read_text())
+    st["identities"] = dict(reversed(list(st["identities"].items())))                  # same content, other key order
+    f.write_text(json.dumps(st))
+    b = PE.Panner.load(f)
+    a.run(3)
+    b.run(3)
+    assert a.ledger.tip == b.ledger.tip and a.counterexamples == b.counterexamples
+    st = json.loads(f.read_text())
+    st["identity_order"] = st["identity_order"][::-1]                                  # the order list itself is sealed
+    f.write_text(json.dumps(st))
+    with pytest.raises(ValueError):
+        PE.Panner.load(f)
+
+
+def test_N3_a_forged_counterexample_for_a_really_failed_identity_is_refused(tmp_path):
+    db = tmp_path / "cx.db"
+    q0 = _small()
+    q0.save_sqlite(db)
+    name = next(k for k, v in q0.identities.items() if v["status"] == "FAILED")
+    cx = q0.identities[name]["counterexample"]
+    assert (name, cx) in {(f["name"], f["counterexample"]) for f in q0.failures if f["kind"] == "identity"}
+    _forge(db, lambda st: st["identities"][name].update(counterexample=cx + 1))        # same name, another counterexample
+    with pytest.raises(ValueError):
+        PE.Panner.load_sqlite(db)
+
+
+def test_N3_the_factor_twin_is_not_the_primary_above_ten_to_the_twelve(monkeypatch):
+    n = 2 * 3 * 1000003 * 999999000001                                       # > 10**12
+    assert n > 10 ** 12 and PE.BASE["factor"][1](n) == PE.BASE["factor"][0](n) == [2, 3, 1000003, 999999000001]
+    good_primary, twin = PE.BASE["factor"]
+    monkeypatch.setitem(PE.BASE, "factor", (lambda m: [2, 3] if m > 10 ** 12 else good_primary(m), twin))   # a broken primary
+    assert PE.BASE["factor"][1](n) != PE.BASE["factor"][0](n)
+    monkeypatch.setattr(PE, "factorint", lambda m: {4: 1} if m > 10 ** 12 else {m: 1})    # a factorization that is not prime
+    assert PE.factors_certified(n) == [-1]
