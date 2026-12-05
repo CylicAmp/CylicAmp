@@ -1808,7 +1808,22 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   save now seals them with a `checkpoint` record holding their digest; `load(path, anchor=tip)` also refuses a different
   tip -- a forger who re-chains every record and rewrites the stored fields is detected only against an anchor kept
   elsewhere); `generate=False` and the operator set were not persisted (they are, and a different operator set is refused).
-  43 tests now, each killing its mutation; the third mutation pass over the 40 survivors and the new code is in section 23.2.
+  43 tests after that pass.
+- **Third mutation pass on the engine** (178 mutations: the 40 pass-2 survivors re-applied plus the new code; 118 killed,
+  60 survived, 4 real bugs; fixed in commit 98bf432, 99 tests now): 9 of the 10 re-applied survivors were already killed;
+  the 57 survivors in the new code were test gaps (every saved field sealed by the digest, the last checkpoint is the one
+  that counts, the anchor on both loaders, the operator set checked apart from the digest, the six-value refinement
+  threshold and the four shapes read literally, FIFO order and exact budget of `accept_run`, the offset / base / train
+  split restored) and are now tested. Real bugs fixed: `accept_run` credited the wrong seed when a training seed is also
+  another seed's surface (seeds 100 and 102 at offset 2: every child of 102 was credited to 100); `accept_run` was not
+  idempotent and did not share work with `step()` (a second call doubled `spent` 66 -> 132 and the ledger records
+  78 -> 153; now one cache applies each (value, operation) once, `spent` equals the cache size, and the cache is saved);
+  an identity falsified by a later `run()` stayed in `novel` and `known`; a loaded file accepted records appended after its
+  last checkpoint (it must now end with its checkpoint); restored identity order followed the file's key order, so a
+  re-serialised file resumed differently (the order is now a sealed list); the `factor` twin was the primary itself at or
+  above 10^12 (it is now a certificate: the prime powers multiply back and each base is prime). The honest limit stays:
+  without an anchor a forger who rewrites the records and the stored fields, appends a new checkpoint and re-chains
+  everything is not detected.
 - **Owner's cube-root script** (pasted 2026-12-05; `math/theorems/pasted_cube_roots_crt_factoring_audit_2026_12_05.py`): all
   1,118 assertions and every printed count right (259: 8/16, 511: 8/16, 2701: 8/16, 18907: 48/64, 53599: 224/256). Built on
   the repo: 137 is one of the 8 = 2^3 cube roots of 1 that are nonidentity at 7, 37 and 73 -- Phi_3(137) = 18907 =
