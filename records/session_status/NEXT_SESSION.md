@@ -1,7 +1,22 @@
 # Where the work stands -- read this first in a new session (updated 2026-10-22)
 
 Everything below is on GitHub, branch claude/add-torus-animation-6Ey5Z. A session ending loses nothing
-that is listed here. The owner's messages are all in owner_work/messages/ (#1 to #414), word for word.
+that is listed here. The owner's messages are not stored (the recording was removed 2026-10-26); the owner's math lines are quoted in the
+files that check them and in owner_work/PROCESS.md.
+
+## State on 2026-12-05 (read first)
+- Where everything is: records/INDEX_OF_RECORDS_2026_12_05.md (built from the tree; nothing moved). The merged handoff is
+  records/HANDOFF_UNIFIED_2026_12_02.md; sections 23 and 23.1 hold everything built since 12-02.
+- Built 2026-12-04/05 and checked in CI (Tests #723 to #730, Lean CI #2): the P04 panning engine (panning_engine.py, 43 tests,
+  two adversarial null-control passes), the EGOR original-engine rebuild (egor_engine.py, 79 tests), the cube-root audit,
+  the P04 report audit, and the Lean CI (lean/ now builds: manifest, lakefile, 11 proof errors fixed, lean/check.sh).
+- One number corrected in the handoff: the engine's accept_run connections are 515 (390 was the pre-rebuild figure).
+- Open asks that block a check: the archive's engine.py (the original P04 restart / immutability tests); the P04 blanks
+  (the calculation column, the acceptance condition, "5 -> 7 seed eight cycles", "sync interval 72", "56 digit-modulus
+  systems"); IGOR's recovered expressions, new seeds and log; the six harvest moduli and their script; the D_bal script;
+  the poster's reflection invariant and H_9 claim. Not re-run yet: reflexive polygons "11 of 16", t476/t477 Jacobi values,
+  t475 Rademacher ratios, t505 sourced figures.
+- Lean: leanchecker / nanoda not enabled (cost on Mathlib not measured); `lake exe cache get` needs network.
 
 ## State on 2026-11-19 (read first)
 - main and this branch have diverged: main holds 53 commits this branch lacks (2026-10-31 to 2026-11-18: k=6..9

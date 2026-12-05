@@ -1776,7 +1776,11 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - **P04 development step, mirrored here** (`panning_engine.py`, `accept_run`, `save_sqlite` / `load_sqlite`; 38 tests): the
   owner's EGOR controller — one accepted seed is one step N → N + 1 = N(1 + 1/N), repeats add provenance only. From seed 246:
   population 101 after 100 steps, every step exact; 298 of the 300 surface pairs comparable (the value 0 has no lower
-  surface); 390 provenance connections with this repo's 13 calculations (EGOR reports 299 with its own seed and operator set).
+  surface); provenance connections with this repo's 11 calculations -- **corrected 2026-12-05**: the 390 written here was the
+  figure at commit 9175bca (and "13 calculations" was wrong: the engine has 11). The same accept rule gives 440 at 7945294
+  (the planted surfaces 245 and 247 were counted as accepted while the population counter stayed at 1: 103 accepted for a
+  population of 101) and **515 at 78a56d3 and now** (accepted = the training seeds); asserted in
+  `math/theorems/pasted_p04_original_package_report_audit_2026_12_05.py` (EGOR reports 299 with its own seed and operator set).
   SQLite save / load keeps every value, the identity statuses and the hash-chained ledger, and refuses a tampered chain.
 - **Panning engine rebuilt after review** (`panning_engine.py`, `tests/test_panning_engine.py`, 38 tests): an adversarial
   review found that 33 of 34 single-feature mutations had passed the first test suite and that several helpers were never
@@ -1787,4 +1791,52 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   operation; the ledger catches extra or missing records and reloads are rebuilt from the verified ledger, so tampering
   with the database (a record, the last row, or a stored status) is refused; a reloaded engine continues exactly like an
   uninterrupted run.
+
+### 23.1 Added 2026-12-05 (built on the repository)
+
+- **Second adversarial pass on the panning engine** (95 mutations, 40 survived the 38-test suite, 11 engine bugs; the review's
+  own list is kept in the session scratch, the fixes are in commit 78a56d3). Real bugs found and fixed in `panning_engine.py`:
+  the learned surface offset was never applied to the planted surfaces (it is now learned at construction: seed 100 plants
+  98 / 100 / 102, seed 246 stays at 1); held seeds and all their calculations were trained on (the filter was a no-op; they
+  are now excluded from training, tested only by `heldout()`, and a planted claim false only on a held calculation is caught
+  there and nowhere else); a value reached from two seeds credited only the first seed (reuse across surfaces is now
+  recorded per lane, so `connections()` sees it); counterexample learning was one hard-coded identity (now four shapes,
+  an identity that passed 5 values and then failed is restated on each shape that excludes its counterexample; 98 refined
+  identities pass at seeds 57, 246, 1089 + held 14134725141); `accept_run` re-expanded values `step()` had expanded and
+  did not stop exactly at the target (it now starts from the training seeds, reads `children`, records an `accept` event per
+  step); the stored fields beyond the ledger (spent, budget, known, frontier, lanes, statuses) were unchecked on load (every
+  save now seals them with a `checkpoint` record holding their digest; `load(path, anchor=tip)` also refuses a different
+  tip -- a forger who re-chains every record and rewrites the stored fields is detected only against an anchor kept
+  elsewhere); `generate=False` and the operator set were not persisted (they are, and a different operator set is refused).
+  43 tests now, each killing its mutation; the third mutation pass over the 40 survivors and the new code is in section 23.2.
+- **Owner's cube-root script** (pasted 2026-12-05; `math/theorems/pasted_cube_roots_crt_factoring_audit_2026_12_05.py`): all
+  1,118 assertions and every printed count right (259: 8/16, 511: 8/16, 2701: 8/16, 18907: 48/64, 53599: 224/256). Built on
+  the repo: 137 is one of the 8 = 2^3 cube roots of 1 that are nonidentity at 7, 37 and 73 -- Phi_3(137) = 18907 =
+  7 x 37 x 73, 137 -> (4, 26, 64), the omega of the Eisenstein split of the 2026-10-27 audit; the map x -> 137x mod 2701 has
+  order 3 (864 three-cycles on the units), reducing to the repo's 137-map x -> 26x mod 37 and to x -> 64x mod 73; success
+  fraction = 1 - 2/R for R = 2^k roots (only b in {a, 1/a} fail), true for any primes = 1 mod 3; the roots of 2701 map
+  one-to-one onto the harvest's class of 1 ({1, 147, 2554, 2700}); a root is a square root of -3.
+- **P04 original-package report** (pasted 2026-12-05; `egor_engine.py`, `tests/test_egor_engine.py` 79 tests,
+  `math/theorems/pasted_p04_original_package_report_audit_2026_12_05.py`): 99 + 100 + 100 = 299, E(N) = 3N - 1, 300
+  comparisons, population 101, 1 boundary row -- all right under the reading used (operators n - 1, n, n + 1; accept x > 0),
+  which the report leaves blank. The counts do not fix the reading: start 1 with x > 0, start 1 with x >= 0 and start 2 with
+  x > 0 give the same seven numbers for N >= 2. The rebuild's immutability claim was false for `INSERT OR REPLACE` until the
+  review (fixed: collision triggers). MISSING, blocks one check: the archive's `engine.py`, so the package's own restart and
+  immutability tests are not re-run.
+- **Lean CI** (owner's paste; `.github/workflows/ci.yml`, `lean/`, `lean/check.sh`,
+  `math/theorems/pasted_lean_ci_workflow_audit_2026_12_05.py`): every input in the paste exists in the action's `action.yml`.
+  Five faults found by running it (the first CI run failed on the first): no `lake-manifest.json`; `lakefile.lean` did not
+  parse under Lean v4.14.0 (`name := "CylicAmp"` is a String where a Name is expected); no default target (`lake build`
+  built nothing in 0.6 s and said "Build completed successfully"); `lake lint` had no lint driver; and `lean/CylicAmp.lean`
+  did not compile (11 errors; `Nat.Prime.not_dvd_of_lt` is not a Mathlib name; TWIN_TRIPARTITE as written never used the
+  second prime, and DR(p) = 1 gives DR(p + 2) = 3, so the claim needs it). All fixed; the four theorem statements are
+  unchanged. Now: `lake build` 2,505 jobs with warnings as errors, `lake lint` passed, axiom-audit 13 declarations audited,
+  axioms used only propext, Classical.choice, Quot.sound; negative control (one `sorry`, one `native_decide`) fails
+  axiom-audit with exit 1 and the build fails on the `sorry`. Lean CI #2 and Tests #729 passed on 7941c7e. Not enabled:
+  leanchecker and nanoda (the paste's optional hardening; cost of the replay on Mathlib not measured).
+- **Source check of the flag claims** (`records/source_check_flag_claims_2026_12_05.md` / `.json`, primary sources, retrieved
+  2026-12-05): four of five claims right, one wrong as worded (`/rewind` does not clear context; only `/clear` does); two
+  sub-clauses have no wording at a primary source ("even with training off", and a `[cyber]` flag counting as a
+  usage-policy flag). The docs state that editing and retrying is not supported in cloud sessions on the mobile app.
+- **Index** of where everything is: `records/INDEX_OF_RECORDS_2026_12_05.md` (nothing was moved or deleted).
 
