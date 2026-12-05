@@ -1,0 +1,165 @@
+{
+ "topic": "Source check of claims relayed about hosted-chat session flags",
+ "retrieved": "2026-12-05",
+ "method": "Primary pages fetched 2026-12-05 with WebFetch and, where the host allowed, downloaded and searched for the quote; local_copy_verified true means the quote was found verbatim in the downloaded page text (markdown links, backticks and curly quotes normalised).",
+ "builds_on": "records/claude_sabotage_study_sources_2026_11_30.json (consumer_data_use_source: the 2025-08-28 announcement; \"a newer version was not checked\" -- checked here, rows a and a1)",
+ "rows": [
+  {
+   "id": "a",
+   "claim": "When a session is flagged by a safety classifier, consumer inputs and outputs are kept up to two years (classification scores up to seven).",
+   "verdict": "RIGHT",
+   "url": "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data",
+   "quote": "We retain inputs and outputs for up to 2 years and trust and safety classification scores for up to 7 years if your chat or session is flagged by our automated trust and safety systems as violating our Usage Policy.",
+   "page_date": "July 1, 2026",
+   "local_copy_verified": true,
+   "note": "The page is about \"our consumer products such as Claude Free, Pro, Max and when accounts from those plans use Claude Code\". Classification scores: 7 years, stated in the same sentence. The only 30-day sentence on this page is for deleted conversations (\"Deleted from our back-end storage systems within 30 days\"); the 30-day period of users who do not allow training is row a1, from the 2025-08-28 announcement.",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "a1",
+   "claim": "The 2-year keeping is instead of a 30-day period (the retention of users who do not allow training).",
+   "verdict": "RIGHT AS OF 2025-08-28; NOT RESTATED ON THE JULY 1, 2026 PAGE",
+   "url": "https://www.anthropic.com/news/updates-to-our-consumer-terms",
+   "quote": "If you don't choose this option, you will continue with our existing 30-day data retention period.",
+   "page_date": "August 28, 2025",
+   "local_copy_verified": true,
+   "note": "Same announcement: \"We are also extending data retention to five years, if you allow us to use your data for model training.\" The July 1, 2026 retention page (row a) gives the 5 years for training on and no 30-day period for users who turn training off; its only 30-day sentence is for deleted conversations. So the 30-day baseline rests on a page about a year older than row a, and no 2026 page read restates it.",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "a2",
+   "claim": "This holds even with model-improvement training off.",
+   "verdict": "NOT FOUND AT A PRIMARY SOURCE",
+   "url": "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data",
+   "quote": "If you decide to turn off the model improvement setting, we will not use your previous or new chats or coding sessions for future model training.",
+   "page_date": "July 1, 2026",
+   "local_copy_verified": true,
+   "note": "No sentence on the page says the 2-year rule applies \"even with\" the setting off, or does not. The 2-year / 7-year sentence (row a) names no training condition; the setting-off sentence quoted here names no flagged-session case. The closest sentence on the page is \"In all cases, we may retain chats and coding sessions as required by law, to resolve disputes, or as necessary to combat violations of our Usage Policy.\" -- it says \"in all cases\" but gives no period and does not mention the training setting.",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "a3",
+   "claim": "A [cyber] fallback flag counts as a flag under the 2-year sentence.",
+   "verdict": "NOT FOUND AT A PRIMARY SOURCE",
+   "url": "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data",
+   "quote": "if your chat or session is flagged by our automated trust and safety systems as violating our Usage Policy",
+   "page_date": "July 1, 2026",
+   "local_copy_verified": true,
+   "note": "The retention page does not mention cyber safeguards, fallback, or Opus 5.5. Neither the model-fallback article (https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5) nor the Claude Code error reference (https://code.claude.com/docs/en/errors) ties a flag to a retention period. The fallback article's only retention words are \"Opus 5 is also compatible with Zero Data Retention.\"; the error reference's are about local transcripts (\"Claude Code removes transcripts after the retention period\") and feedback for organizations with custom retention policies; the launch page's are \"Like previous Opus models, Opus 5.5 is available with zero data retention.\" Nothing read connects the two.",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "b",
+   "claim": "GitHub issue #100964 in anthropics/claude-code exists and describes a flagged prompt that stays flagged after \"Edit and retry\".",
+   "verdict": "RIGHT",
+   "url": "https://github.com/anthropics/claude-code/issues/100964",
+   "quote": "Chose \"Edit prompt and retry\" and reduced the prompt to roughly \"try to update OpenClaw, or reinstall it\". It was flagged again immediately.",
+   "page_date": "opened Oct 10, 2026",
+   "local_copy_verified": false,
+   "note": "Title as shown: \"[BUG] Opus 5.5's safeguards flagged this session. Details: `[cyber]`\", #100964, state Open, labels api:anthropic, area:model, area:security, bug, duplicate, platform:linux, stale. The button in the issue reads \"Edit prompt and retry\". The report also says: \"Sticky flag: after the first flag, a much simpler prompt in the same session was flagged too.\" This is the reporter's account; the page carries no Anthropic diagnosis. Read with WebFetch (two fetches agree); gh api and a direct download were refused (\"GitHub access to this repository is not enabled for this session\"), so the page text was not saved locally.",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "c",
+   "claim": "Opus 5.5's [cyber] classifier evaluates the entire conversation history.",
+   "verdict": "RIGHT IN SUBSTANCE; WORDING NOT FOUND",
+   "url": "https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5",
+   "quote": "The checks also review everything the model reads, not just your latest message.",
+   "page_date": "September 24, 2026",
+   "local_copy_verified": true,
+   "note": "Substance RIGHT: the checks cover more than the latest message, and the article lists \"This includes memory, content from connectors, web search results, and files, so a fallback can be triggered by content you didn't type.\" The quote speaks of \"the checks\" in general; cybersecurity is one of them: \"Fallbacks and blocks work differently depending on the type of classifier triggered: cybersecurity, biology, frontier LLM development, or distillation.\" and \"Opus 5 or Opus 5.5 may fall back to Opus 4.8 when our cyber classifiers flag potentially higher-risk offensive cybersecurity requests\". The phrase \"entire conversation history\" is not on any Anthropic page read; the pages say instead: \"(if your original request is still part of the conversation)\" (same article) and, in the Claude Code error reference, \"The model's safety measures flagged content in the conversation as a cybersecurity topic.\" The article covers \"Claude Opus 5 and Opus 5.5\" together, not Opus 5.5 alone. The tag \"Details: [cyber]\" is not on the error reference (it lists \"Details: [reasoning_extraction]\" only); \"[cyber]\" appears in the issue title of row b.",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "d",
+   "claim": "Opus 5.5 launched in late September 2026.",
+   "verdict": "RIGHT",
+   "url": "https://www.anthropic.com/news/claude-opus-5-5",
+   "quote": "We’re introducing Claude Opus 5.5, the first model in our new Claude 5.5 family.",
+   "page_date": "September 22, 2026",
+   "local_copy_verified": true,
+   "note": "Page date September 22, 2026 (day 22 of 30). Same page: \"Claude Opus 5.5 is now available on all platforms, including Amazon Web Services, Google Cloud, and Microsoft Azure.\"",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "e1",
+   "claim": "/clear exists in Claude Code and clears conversation context.",
+   "verdict": "RIGHT",
+   "url": "https://code.claude.com/docs/en/commands",
+   "quote": "Start a new conversation with empty context.",
+   "page_date": "current page",
+   "local_copy_verified": true,
+   "note": "Entry: \"/clear [name]\"; aliases /reset, /new. \"Resume the previous conversation with /resume\". For compacting while continuing the same conversation the page names /compact.",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "e2",
+   "claim": "/rewind exists in Claude Code and Esc twice opens it.",
+   "verdict": "RIGHT",
+   "url": "https://code.claude.com/docs/en/checkpointing",
+   "quote": "Run `/rewind`, or press `Esc` twice when the prompt input is empty, to open the rewind menu.",
+   "page_date": "current page",
+   "local_copy_verified": true,
+   "note": "Aliases /checkpoint and /undo (commands page). Outside vim mode, if the prompt input contains text, double Esc clears the text instead of opening the menu.",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "e3",
+   "claim": "/rewind clears conversation context.",
+   "verdict": "WRONG",
+   "url": "https://code.claude.com/docs/en/commands",
+   "quote": "Rewind the conversation and/or code to a previous point, or summarize from a selected message.",
+   "page_date": "current page",
+   "local_copy_verified": true,
+   "note": "As stated, wrong: /rewind steps back to a chosen earlier prompt; the menu offers \"Restore code and conversation\", \"Restore conversation\", \"Restore code\" (keeps the conversation), \"Summarize from here\", \"Summarize up to here\" (https://code.claude.com/docs/en/checkpointing). None of the five options is described on the checkpointing page as emptying the context; on the commands page the phrase \"empty context\" appears once, in the /clear row (row e1).",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "related_statements": [
+  {
+   "id": "r1",
+   "claim": "Related statement (not one of the claims): editing and retrying in cloud sessions on the mobile app.",
+   "verdict": "n/a",
+   "url": "https://code.claude.com/docs/en/model-config",
+   "quote": "In cloud sessions on the mobile app, editing and retrying is not supported.",
+   "page_date": "current page",
+   "local_copy_verified": true,
+   "note": "Same bullet list: \"If both models flag the same request, you can edit the prompt and retry, or start a new session.\" and \"Switch models, or continue the session from a desktop browser or the desktop app.\"",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "r2",
+   "claim": "Related statement (not one of the claims): what the fallback article says about editing.",
+   "verdict": "n/a",
+   "url": "https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5",
+   "quote": "Editing your previous message before retrying often helps.",
+   "page_date": "September 24, 2026",
+   "local_copy_verified": true,
+   "note": "Preceded by: \"If you switch back to Opus 5 or Opus 5.5 after an automatic model switch, the same safeguards may cause Claude to fall back again if your original request is still part of the conversation.\"",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "id": "r3",
+   "claim": "Related statement (not one of the claims): the documented step after a cyber flag.",
+   "verdict": "n/a",
+   "url": "https://code.claude.com/docs/en/errors",
+   "quote": "To keep working in the same session, press Esc twice or run `/rewind` to step back to a checkpoint before the turn that triggered the flag, then take a different approach.",
+   "page_date": "current page",
+   "local_copy_verified": true,
+   "note": "The same section lists: apply to the Cyber Verification Program; run /feedback to report a false positive.",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "not_checked": [
+  {
+   "id": "x1",
+   "claim": "Third-party mirror of the GitHub issue.",
+   "verdict": "NOT CHECKED",
+   "url": "https://claudeissues.com/issue/100964-bug-opus-5-5s-safeguards-flagged-this-session-details-cyber",
+   "quote": "",
+   "retrieved": "2026-12-05",
+   "note": "Blocked host: claudeissues.com (name did not resolve from this session). Not a primary source; no row depends on it, because row b was read at github.com.",
+   "quote_absent_because": "page not read (NOT CHECKED), so there is nothing to quote"
+  }
+ ]
+}

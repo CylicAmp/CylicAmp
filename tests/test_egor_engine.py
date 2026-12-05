@@ -4,6 +4,11 @@ The archive's engine.py is not available; these tests pin the rebuild to every n
 1 boundary, per-operator 99 / 100 / 100, E(N) = 3N - 1) and to the rules stated in egor_engine.py's docstring. Mutation
 guards at the end show that the numbers do move when a rule is changed -- and, found while writing them, that accepting zero
 does NOT move the counts for N >= 2 (only the table contents and N = 1), see test_accepting_zero_*.
+
+Found in the 2026-12-05 review and fixed with tests: INSERT OR REPLACE rewrote any row of any table because SQLite deletes the
+colliding row without firing the DELETE trigger (test_replace_is_refused_on_every_table), and no test pinned the edge rows
+themselves -- a mutant writing dst = n in every edge row passed all 78 tests (test_edge_kinds_100_new_199_repeat now compares
+all 299 (src, op, dst, kind) rows).
 """
 import pathlib
 import sqlite3
@@ -56,7 +61,7 @@ def test_verified_table_numbers():
 
 def test_per_operator_edges_99_100_100():
     assert E100.edges_by_op() == {"in": 99, "normal": 100, "out": 100}
-    assert sum(E100.edges_by_op().values()) == 99 + 100 + 100 == 299
+    assert sum(E100.edges_by_op().values()) == 299
 
 
 def test_missing_connection_is_the_first_pan_in_one_minus_one_is_zero():
@@ -73,6 +78,14 @@ def test_missing_connection_is_the_first_pan_in_one_minus_one_is_zero():
 def test_edge_kinds_100_new_199_repeat():
     kinds = dict(E100.db.execute("SELECT kind, count(*) FROM edges GROUP BY kind").fetchall())
     assert kinds == {"new": 100, "repeat": 199}
+    # the 299 rows themselves, in order: seed n is the n-th processed, seeds 1..n exist, its pan-out n + 1 is the only new one
+    want = []
+    for n in range(1, 101):
+        if n > 1:                                                # the pan-in of seed 1 is 0: boundary, no edge
+            want.append((n, "in", n - 1, "repeat"))
+        want += [(n, "normal", n, "repeat"), (n, "out", n + 1, "new")]
+    assert len(want) == 299
+    assert E100.db.execute("SELECT src, op, dst, kind FROM edges ORDER BY seq").fetchall() == want
 
 
 @pytest.mark.parametrize("N", range(1, 51))
@@ -277,6 +290,47 @@ def test_delete_is_refused_on_every_table(tmp_path):
     _refused_on_file(path, "DELETE FROM edges")
 
 
+def test_replace_is_refused_on_every_table(tmp_path):
+    # INSERT OR REPLACE / REPLACE INTO deletes the row it collides with WITHOUT firing the DELETE trigger, so with only the UPDATE
+    # and DELETE guards one statement rewrote history in every table (found in review, 2026-12-05)
+    e = fresh(20)
+    before = e.snapshot()
+    probes = [
+        "INSERT OR REPLACE INTO seeds(seq, value, parent, op) VALUES (1, 999, NULL, 'plant')",           # collides on seq
+        "INSERT OR REPLACE INTO seeds(seq, value, parent, op) VALUES (500, 2, NULL, 'plant')",           # collides on the UNIQUE value
+        "REPLACE INTO seeds(seq, value, parent, op) VALUES (1, 999, NULL, 'plant')",
+        "INSERT OR REPLACE INTO edges(seq, src, dst, op, kind) VALUES (1, 7, 7, 'in', 'new')",
+        "REPLACE INTO edges(seq, src, dst, op, kind) VALUES (2, 8, 8, 'in', 'new')",
+        "INSERT OR REPLACE INTO comparisons(seq, seed, op, result, relative, outcome) VALUES (1, 1, 'in', 5, '5', 'new')",
+        "INSERT OR REPLACE INTO boundary(seq, seed, op, value) VALUES (1, 1, 'in', 42)",
+    ]
+    for sql in probes:
+        _refused(e.db, sql)
+    assert e.snapshot() == before                                # nothing was rewritten
+    assert e.run(5) == 5 and e.counts()["processed"] == 25       # the guard does not block the engine's own inserts (NULL seq)
+    # the guard is in the file: a bare connection to a reopened file is refused too
+    path = str(tmp_path / "replace.db")
+    a = Engine(path)
+    a.plant(1)
+    a.run(5)
+    a.close()
+    _refused_on_file(path, "INSERT OR REPLACE INTO edges(seq, src, dst, op, kind) VALUES (1, 9, 9, 'in', 'new')")
+    _refused_on_file(path, "INSERT OR REPLACE INTO seeds(seq, value, op) VALUES (1, 77, 'plant')")
+    # null control: with the UPDATE and DELETE guards alone (the engine before this fix) the same REPLACE goes through
+    db = sqlite3.connect(":memory:")
+    db.executescript(SCHEMA)
+    for t in TABLES:
+        for verb in ("UPDATE", "DELETE"):
+            db.execute(f"CREATE TRIGGER {t}_{verb} BEFORE {verb} ON {t} BEGIN SELECT RAISE(ABORT, '{t} are immutable'); END")
+    db.execute("INSERT INTO edges(src, dst, op, kind) VALUES (1, 2, 'out', 'new')")
+    db.commit()                                                  # _refused rolls back: the row must be committed to be there to refuse
+    _refused(db, "UPDATE edges SET dst = 9")
+    _refused(db, "DELETE FROM edges")
+    assert db.execute("SELECT count(*) FROM edges").fetchone()[0] == 1
+    db.execute("INSERT OR REPLACE INTO edges(seq, src, dst, op, kind) VALUES (1, 7, 7, 'in', 'new')")
+    assert db.execute("SELECT src, dst, op FROM edges").fetchall() == [(7, 7, "in")]
+
+
 def test_without_the_triggers_the_same_statements_succeed_so_the_refusal_is_the_triggers():
     db = sqlite3.connect(":memory:")
     db.executescript(SCHEMA)                                     # the tables only, no guards
@@ -339,7 +393,7 @@ def test_accepting_all_integers_gives_3N_edges_no_boundary_and_a_bigger_populati
     for N in (1, 2, 3, 10, 100):
         c = fresh(N, cls=AcceptAll).counts()
         assert c["edges"] == 3 * N and c["boundary"] == 0 and c["comparisons"] == 3 * N
-        assert c["population"] == N + 2 != N + 1                 # seed 1 gives birth to both 0 and 2
+        assert c["population"] == N + 2                          # seed 1 gives birth to both 0 and 2 (the x > 0 engine: N + 1)
     assert report(fresh(100, cls=AcceptAll)) != GENUINE
 
 

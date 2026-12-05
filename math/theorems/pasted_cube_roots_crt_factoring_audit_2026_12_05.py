@@ -41,8 +41,10 @@ z2701_37x73_qed.py, theorem_295 / theorem_109 / theorem_304; prior-art run (the 
 theorem_105, sigma3_eisenstein_gf37, theorem_109, theorem_432, e8_coset_incidence, primitive_roots_mod37, theorem_115,
 connection_map, repunit_sq_euler_phi, theorem_245, carmichael_dr_audit, theorem_302, theorem_304. All opened (headers and
 the gcd / cube-root / omega lines): the cube roots there are all modulo a PRIME (T109: IC = {1,10,26} = mu_3(F_37); T295: every prime = 1 mod 3 has two primitive cube roots;
-T419 sigma3) or modulo 54 / 56 (T432); none takes a pair of cube roots modulo a composite and splits it by gcd. Nothing
-filed; the split is new here, on the harvest's class method.)
+T419 = math/lemmas/sigma3_eisenstein_gf37.py) or modulo 54 (T432: 37 is a cube root of 1 mod 54, cube roots {1, 19, 37}; its
+base-56 entry is modulo 55 and names no cube root); none takes a pair of cube roots modulo a composite and splits it by gcd.
+Nothing filed; the split is new to this corpus (only the repo was searched here, not the outside literature), on the
+harvest's class method.)
   1. Phi_3(137) = 137^2 + 137 + 1 = 18907 = 7 x 37 x 73 (T299 use 1, T302, the 2026-10-27 audit): 137 -> (4, 26, 64) there,
      each of order 3, so 137 is one of the 8 = 2^3 roots of n = 18907 (nonidentity at every prime). The roots of the paste
      ARE the roots of Phi_3 mod n, i.e. the ring maps Z[omega] -> Z/n, omega -> r (T299 use 2: Z[x]/(Phi_3) = Z[omega]).
@@ -165,8 +167,10 @@ assert [PRINTED[n][1:] for n in sorted(PRINTED)] == [(8, 16), (8, 16), (8, 16), 
 assert sum(len(v) for v in SEED_ROWS.values()) == 20
 # the assertion count in closed form: 1 + (1 if n <= 20000) + 3 R^2 + 1 per modulus
 assert sum(2 + (n <= 20000) + 3 * len(r) ** 2 for n, (r, _, _) in PRINTED.items()) == 1118
-assert [2 + 1 + 3 * 16, 2 + 1 + 3 * 64, 2 + 0 + 3 * 256] == [51, 195, 770]
-assert 3 * 51 + 195 + 770 == 1118
+_per_n = {n: 2 + (n <= 20000) + 3 * len(r) ** 2 for n, (r, _, _) in PRINTED.items()}
+assert [_per_n[n] for n in sorted(_per_n)] == [51, 51, 51, 195, 770] and sum(_per_n.values()) == 1118   # (R=4: 51) x 3 + (R=8: 195) + (R=16: 770)
+assert sum(len(r) ** 2 for r, _, _ in PRINTED.values()) == 16 + 16 + 16 + 64 + 256 == 368               # ordered pairs checked
+assert sorted({p for ps in PASTE_MODULI for p in ps}) == [7, 13, 19, 31, 37, 73] and max(PRINTED) == 53599 == 7 * 13 * 19 * 31
 
 # independent re-checks of the printed numbers, not through the paste's code
 for n, (roots, succ, tot) in PRINTED.items():
@@ -178,13 +182,13 @@ for n, (roots, succ, tot) in PRINTED.items():
     assert Fraction(succ, tot) == 1 - Fraction(2, len(roots))
 assert [str(Fraction(s, t)) for _, s, t in PRINTED.values()] == ["1/2", "1/2", "1/2", "3/4", "7/8"]
 assert all(max(factorint(n)) <= 73 for n in PRINTED)          # the paste's moduli factor instantly: scope note
-assert 137 not in PRINTED[53599][0] and 18907 % 53599 != 0
+assert 137 not in PRINTED[53599][0] and not (pow(137, 3, 53599) == 1 and gcd(136, 53599) == 1) and 18907 % 53599 != 0
 
 # null control: put the identity in the root list (all 3^k cube roots) and the paste's own fraction check fails
 _n = 259
 _all = [x for x in range(1, _n) if pow(x, 3, _n) == 1]
 _succ = sum(1 < gcd(a * pow(b, -1, _n) - 1, _n) < _n for a in _all for b in _all)
-assert len(_all) == 9 and Fraction(_succ, 81) != 1 - Fraction(2, 9)
+assert len(_all) == 9 and _succ == 9 * (3 ** 2 - 2 ** 2 - 1) == 36 and Fraction(_succ, 81) != 1 - Fraction(2, 9)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -251,7 +255,7 @@ assert all(TABLE[tuple(3 - ei for ei in e)] == pow(TABLE[e], -1, N) for e in TAB
 # the roots of the divisors are the reductions of those eight, each hit 8 / R times
 for d in (259, 511, 2701):
     red = Counter(r % d for r in ROOTS_18907)
-    assert sorted(red) == PRINTED[d][0] and set(red.values()) == {8 // len(PRINTED[d][0]) * 1} == {2}
+    assert sorted(red) == PRINTED[d][0] and set(red.values()) == {len(ROOTS_18907) // len(PRINTED[d][0])} == {2}
     assert 137 in PRINTED[d][0]
 
 # the roots are the ring maps Z[omega] -> Z/18907 (a + b w -> a + b r); x not a root is not one
@@ -305,6 +309,7 @@ PRIME_SETS = [(7,), (13,), (37,),                                               
               (7, 13, 19, 31, 37),                                                   # k = 5
               (13, 19, 31, 37, 43, 61)]                                              # k = 6
 assert all(isprime(p) and p % 3 == 1 for ps in PRIME_SETS for p in ps)
+assert len(PRIME_SETS) == 15 and round(max(prod(ps) for ps in PRIME_SETS) / 1e8, 1) == 7.4     # SCOPE: largest checked ~7.4e8
 
 
 def analyse(ps):
@@ -345,7 +350,7 @@ def brute(n):                       # no CRT: straight from the definition, any 
 for n in (7 ** 2 * 13, 7 * 13 ** 2, 7 ** 2 * 13 ** 2, 37 ** 2):                  # prime powers, 1 mod 3 primes
     roots, success = brute(n)
     R = 2 ** len(factorint(n))
-    assert len(roots) == R and success == R * (R - 2) and (R == 2 or Fraction(success, R * R) == 1 - Fraction(2, R))
+    assert len(roots) == R and success == R * (R - 2) and Fraction(success, R * R) == 1 - Fraction(2, R)
 # scope boundary: a prime not = 1 mod 3 (or 3) has no nonidentity cube root, so the root list is empty
 for p in primerange(2, 300):
     assert len(local_roots(p)) == (2 if p % 3 == 1 else 0)
@@ -400,7 +405,11 @@ for n, (roots, succ, _) in PRINTED.items():
     for c, m in mult.items():
         assert m == 2 ** sum(1 for p in factorint(n) if c % p == 1)       # a free (2 choices) where c = 1, forced elsewhere
 assert [len([x for x in range(m) if pow(x, 3, m) == 1]) for m in (M, N)] == [9, 27]          # all cube roots of 1: 3^k
-assert 3 ** 2 - 2 ** 2 - 1 == 4 and 3 ** 3 - 2 ** 3 - 1 == 18 and 4 * 2 == 8 and 12 * 2 + 6 * 4 == 48
+_by_ones = {n: dict(Counter(sum(1 for p in factorint(n) if c % p == 1) for c in range(n)
+                            if pow(c, 3, n) == 1 and 1 < gcd(c - 1, n) < n)) for n in (M, N)}
+assert _by_ones == {M: {1: 4}, N: {1: 12, 2: 6}}        # mixed c = 1 at exactly j primes: 4 | 12 + 6 = 18 mixed quotients
+assert [sum(_by_ones[n].values()) for n in (M, N)] == [3 ** 2 - 2 ** 2 - 1, 3 ** 3 - 2 ** 3 - 1] == [4, 18]
+assert [sum(m * 2 ** j for j, m in _by_ones[n].items()) for n in (M, N)] == [4 * 2, 12 * 2 + 6 * 4] == [8, 48]   # pairs per c = 2^j
 
 # ---------------------------------------------------------------------------------------------------------------------
 # 6. The order-of-2 table: 2^12, 2^24 are two of the four roots of 2701; 137 is not a power of 2
@@ -408,6 +417,8 @@ assert 3 ** 2 - 2 ** 2 - 1 == 4 and 3 ** 3 - 2 ** 3 - 1 == 18 and 4 * 2 == 8 and
 assert pow(2, 12, M) == 1395 and pow(2, 24, M) == 1305 and pow(2, 36, M) == 1
 assert pow(2, 12, 37) == 26 and pow(2, 12, 73) == 8 and pow(8, 3, 73) == 1 and 2 ** 9 == 7 * 73 + 1
 assert {pow(2, k, M) for k in range(36)} & set(PRINTED[M][0]) == {1395, 1305}
+assert len({pow(2, k, M) for k in range(36)}) == 36 and min(k for k in range(1, 40) if pow(2, k, M) == 1) == 36   # order exactly 36
+assert {pow(2, k, M) for k in range(36)} & {x for x in range(M) if pow(x, 3, M) == 1} == {1, 1395, 1305}   # its only cube roots of 1
 assert 137 not in {pow(2, k, M) for k in range(36)} and 2563 not in {pow(2, k, M) for k in range(36)}
 assert gcd(2 ** 12 - 1, M) == 1 and gcd(2 ** 18 - 1, M) == 73 and pow(2, 18, M) == 147
 assert (gcd(137 * pow(1395, -1, M) - 1, M), gcd(137 * 1395 - 1, M)) == (37, 73)     # the pair splits; neither root alone

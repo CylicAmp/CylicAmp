@@ -2,7 +2,7 @@
 """
 Pasted report (2026-12-05, from another tool, relayed by the owner): "P04 -- Original package recovered and verified".
 The archive's download links are not reachable here and its engine.py is NOT available, so the engine was rebuilt from the
-report's own rules (egor_engine.py, tests/test_egor_engine.py: 78 tests) and every number of the report was re-derived two
+report's own rules (egor_engine.py, tests/test_egor_engine.py: 79 tests) and every number of the report was re-derived two
 other ways: a closed form, and a pure-Python simulation with no sqlite and no Engine class.
 
 The report's lines, as pasted (the Calculation column and the acceptance condition are blank in the paste; the READING USED
@@ -14,12 +14,13 @@ is in egor_engine.py: operators in = n - 1, normal = n, out = n + 1; accept x > 
                                                                                       RIGHT  (one boundary row (seed 1, in, 0); no seed 0, no edge to 0)
   "for 100 processed seeds: Pan in 99, Normal 100, Pan out 100 connections, total 299" RIGHT  99 + 100 + 100 = 299 = (N - 1) + N + N
   "The missing connection is the initial pan-in operation: 1-1=0"                     RIGHT  the pan-in of seed 1 is 1 - 1 = 0; the other 99 pan-ins are > 0
-  "E(N) = 3N - 1"                                                                     RIGHT  N = 1..50 by actual runs, 1..300 by closed form and simulation
+  "E(N) = 3N - 1"                                                                     RIGHT  N = 1..60, 100, 400 by actual runs (1..50 in the tests), 1..300 by closed form and simulation
   assert population == 101; assert edges == 299 (e.plant(1); e.run(100))              RIGHT  runs verbatim on the rebuild
   verified table: processed 100, accepted population 101, exact growth transitions 100, surface comparisons 300,
     provenance connections 299, boundary records 1                                    RIGHT  all six
   restart test Pass; immutability tests 2/2                                           RIGHT  for the rebuild (run here: restart 40 + 60 = 100 straight, row for
-                                                                                      row; UPDATE and DELETE each refused); the archive's own tests are not re-run (MISSING below)
+                                                                                      row; UPDATE, DELETE and REPLACE each refused on all four tables, also from a bare connection to
+                                                                                      the file); the archive's own tests are not re-run (MISSING below)
   "the repository's 390 connections vs the original 299"                              390 RIGHT for the engine of commit 9175bca, WRONG for the engine now
                                                                                       (7945294: 440; 78a56d3 and the working file: 515) -- a correction to the handoff
   "explained by different seeds / acceptance / operators"                             RIGHT, each one measured below (seed 246 vs 1; zero accepted vs excluded;
@@ -43,6 +44,11 @@ FOUND while building the guards (not in the report):
   4. The rebuilt engine as first committed (7945294) counts the surfaces 245 and 247 as already accepted while the population
      counter stays at 1: at the end its accepted set has 103 members against a population of 101. From the second review (78a56d3)
      `accepted` holds the seeds only (accepted set = population = 101) and the connections are 515.
+  5. Found reviewing the rebuild (2026-12-05): its "immutable" guard (UPDATE and DELETE triggers) did not stop INSERT OR REPLACE --
+     SQLite deletes the colliding row without firing the DELETE trigger, so one statement rewrote a row of any table while the report's
+     two immutability tests (UPDATE, DELETE) still passed. Fixed in egor_engine.py (a BEFORE INSERT collision trigger per table); the
+     probes below and tests/test_egor_engine.py::test_replace_is_refused_on_every_table fail without it. A trigger cannot stop
+     DROP TRIGGER / DROP TABLE by a connection, or editing the file outside SQLite.
 
 BUILT ON THE REPO:
   The owner's P03 growth rule (owner_growth_rule_100_over_n_built_2026_12_04.py): every growth step of the engine is N -> N + 1 with
@@ -109,6 +115,26 @@ EG = load_path("egor_engine", ROOT / "egor_engine.py")
 FLOW = load_path("inbetween_flow", ROOT / "inbetween_flow.py")
 PE = load_path("panning_engine_live", ROOT / "panning_engine.py")
 Engine = EG.Engine
+TABLE_NAMES = ("seeds", "edges", "comparisons", "boundary")
+
+
+def must_refuse(db, sql):
+    """The statement must fail with the engine's own trigger message; a syntax error or a missing table does not count."""
+    try:
+        db.execute(sql)
+    except sqlite3.DatabaseError as err:
+        db.rollback()
+        assert "immutable" in str(err), (sql, str(err))
+        return
+    raise AssertionError("not refused: " + sql)
+
+
+REWRITES = ([f"UPDATE {t} SET seq = seq + 1000" for t in TABLE_NAMES] + [f"DELETE FROM {t}" for t in TABLE_NAMES] +
+            ["INSERT OR REPLACE INTO seeds(seq, value, op) VALUES (1, 999, 'plant')",
+             "INSERT OR REPLACE INTO seeds(seq, value, op) VALUES (500, 2, 'plant')",              # collides on the UNIQUE value
+             "REPLACE INTO edges(seq, src, dst, op, kind) VALUES (1, 7, 7, 'in', 'new')",
+             "INSERT OR REPLACE INTO comparisons(seq, seed, op, result, relative, outcome) VALUES (1, 1, 'in', 5, '5', 'new')",
+             "INSERT OR REPLACE INTO boundary(seq, seed, op, value) VALUES (1, 1, 'in', 42)"])
 
 
 # ---------------------------------------------------------------- independent count: no sqlite, no Engine class
@@ -150,7 +176,7 @@ for N in range(1, 301):
     by_op = {op: sum(1 for e in edges if e[1] == op) for op in ("in", "normal", "out")}
     assert by_op == (cf if N > 1 else {"in": 0, "normal": 1, "out": 1})
     assert sum(1 for e in edges if e[3] == "new") == N                         # growth steps N -> N + 1
-    checks += 6
+    checks += 5                                                                # the five assert statements above
 assert 99 + 100 + 100 == 299 == 3 * 100 - 1 and 3 * 100 == 300
 for N in list(range(1, 61)) + [100, 400]:
     e = Engine(":memory:")
@@ -199,16 +225,41 @@ with tempfile.TemporaryDirectory() as d:
     a.close()
     b = Engine(os.path.join(d, "r.db"))
     b.run(60)
+    assert set(want) == set(TABLE_NAMES)                                       # the snapshot covers all four tables
     assert b.snapshot() == want and b.snapshot() == E100.snapshot()
     b.close()
-for sql in ("UPDATE seeds SET value = value + 1", "DELETE FROM edges"):
+    bare = sqlite3.connect(os.path.join(d, "r.db"))                             # the guard is in the file, not in the Engine object
     try:
-        E100.db.execute(sql)
-        raise AssertionError("not refused: " + sql)
-    except sqlite3.DatabaseError as err:
-        assert "immutable" in str(err)
-        E100.db.rollback()
+        for sql in REWRITES:
+            must_refuse(bare, sql)
+    finally:
+        bare.close()
+snap100 = E100.snapshot()
+for sql in ["UPDATE seeds SET value = value + 1", "DELETE FROM edges"] + REWRITES:      # the report's two probes, then every table x UPDATE / DELETE / REPLACE
+    must_refuse(E100.db, sql)
+assert E100.snapshot() == snap100                                              # nothing was rewritten
 assert E100.counts()["edges"] == 299 and E100.counts()["population"] == 101
+
+# the rebuilt engine against the simulation for other starts and for the zero-accepting reading (tests/ pins these too; here they rest
+# on the sqlite-free simulation): processing order, all edge rows, boundary rows, seeds in birth order
+class AcceptZero(Engine):
+    def accepts(self, x):
+        return x >= 0
+
+
+for cls, acc in ((Engine, lambda x: x > 0), (AcceptZero, lambda x: x >= 0)):
+    for s in (1, 2, 7, 246):
+        for N in (1, 5, 30, 100):
+            eng = cls(":memory:")
+            eng.plant(s)
+            eng.run(N)
+            order, seeds, edges, boundary = simulate(s, N, acc)
+            tag = (cls.__name__, s, N)
+            assert [v for (v,) in eng.db.execute("SELECT DISTINCT seed FROM comparisons ORDER BY seq")] == order, tag
+            assert [r[:4] for r in eng.db.execute("SELECT src, op, dst, kind FROM edges ORDER BY seq")] == edges, tag
+            assert eng.db.execute("SELECT seed, op, value FROM boundary").fetchall() == boundary, tag
+            assert [v for (v,) in eng.db.execute("SELECT value FROM seeds ORDER BY seq")] == seeds, tag
+            checks += 4
 
 # ---------------------------------------------------------------- 3N - 1 against 3N, and what the counts cannot tell
 for s in range(1, 31):
@@ -217,11 +268,13 @@ for s in range(1, 31):
         hole = 1 if N >= 2 * (s - 1) else 0
         assert len(edges) == 3 * N - hole and len(boundary) == hole, (s, N)
         assert (1 in order) == bool(hole)                                      # the zero appears exactly when seed 1 is processed
+        checks += 2
         if s >= 2 and N >= 2 * (s - 1):
             assert order.index(1) + 1 == 2 * (s - 1)                           # seed 1 is processed at position 2(s - 1)
+            checks += 1
         if s >= 2 and not hole:
             assert len(seeds) == N + 2                                         # population N + 2 until the zero is reached
-        checks += 2
+            checks += 1
 order, seeds, edges, boundary = simulate(246, 100)
 assert len(edges) == 300 and boundary == []                                    # the repo's seed 246: no zero is reached
 e246 = Engine(":memory:")
@@ -239,7 +292,10 @@ assert simulate(1, 100, lambda x: x >= 0)[1][:3] == [1, 0, 2] and simulate(1, 10
 variants = {"start 1, x > 0": simulate(1, 100), "start 1, x >= 0": simulate(1, 100, lambda x: x >= 0), "start 2, x > 0": simulate(2, 100)}
 assert {(len(v[1]), len(v[2]), len(v[3]), tuple(sum(1 for e in v[2] if e[1] == op) for op in ("in", "normal", "out")))
         for v in variants.values()} == {(101, 299, 1, (99, 100, 100))}          # the same report numbers from three readings
-assert len({tuple(v[1]) for v in variants.values()} | {tuple(v[3]) for v in variants.values()}) > 3
+assert len({tuple(v[1]) for v in variants.values()}) == 3                       # three different seed lists, so the contents tell the readings apart
+assert variants["start 1, x >= 0"][3] == [(0, "in", -1)]
+assert variants["start 1, x > 0"][3] == variants["start 2, x > 0"][3] == [(1, "in", 0)]
+assert variants["start 1, x > 0"][1][:3] == [1, 2, 3] and variants["start 2, x > 0"][1][:3] == [2, 1, 3]
 
 # ---------------------------------------------------------------- the P03 growth rule, and the equilibrium triple
 runpy.run_path(str(ROOT / "math/theorems/owner_growth_rule_100_over_n_built_2026_12_04.py"))   # fails here if P03 fails
@@ -342,7 +398,8 @@ elif src_old is not None:
 
 if __name__ == "__main__":
     print("P04 report right under the stated reading: E(N) = 3N - 1, 99 + 100 + 100 = 299, 300 comparisons, population 101,")
-    print(f"  {checks} closed-form / simulation checks; rebuilt engine re-run for N = 1..60, 100, 400; restart and immutability right")
+    print(f"  {checks} assert statements in the closed-form / simulation / engine-vs-simulation loops; rebuilt engine re-run for N = 1..60, 100, 400")
+    print("  restart right; UPDATE, DELETE and REPLACE refused on all four tables (also from a bare connection to the file)")
     print("  same seven numbers from start 1 / x > 0, start 1 / x >= 0 and start 2 / x > 0 (N = 100): the counts do not fix the reading")
     print(f"  panning_engine accept_run seed 246: population 101, comparisons 298, connections {live['connections']} ({live_rule}); {history}")
     print("  handoff correction: 390 is the 9175bca figure; calculations are 11, not 13")

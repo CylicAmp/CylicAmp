@@ -30,8 +30,13 @@ acceptance condition blank, so the rules below are the READING USED, chosen to f
     restart     all state is in the database file (a seed is processed iff it has comparison rows), and each seed is written
                 in one transaction, so Engine(path) on an existing file continues exactly where the earlier one stopped,
                 even after a crash in the middle of a seed.
-    immutable   SQLite triggers RAISE on UPDATE or DELETE of every table (the report's tests cover seeds and edges; the
-                other two are guarded the same way because the engine never rewrites them).
+    immutable   SQLite triggers RAISE on UPDATE, on DELETE and on INSERT OR REPLACE / REPLACE INTO of every table (the
+                report's tests cover seeds and edges; the other two are guarded the same way because the engine never
+                rewrites them). REPLACE needs its own trigger: SQLite deletes the row it collides with WITHOUT firing the
+                DELETE trigger, so with only UPDATE and DELETE guards one REPLACE statement rewrote any row of any table
+                (found in review 2026-12-05; tests/test_egor_engine.py::test_replace_is_refused_on_every_table).
+                NOT stopped, because a trigger cannot stop it: DROP TRIGGER / DROP TABLE by a connection, and editing the
+                file outside SQLite. The guard is against rewriting rows by statement, not against schema changes.
 
 Counts that follow from these rules, for seed 1 and N processed seeds (derived independently in
 math/theorems/pasted_p04_original_package_report_audit_2026_12_05.py): population N + 1, comparisons 3N, edges 3N - 1 (in
@@ -85,6 +90,14 @@ def _guards():
         for verb in ("UPDATE", "DELETE"):
             out.append(f"CREATE TRIGGER IF NOT EXISTS {t}_no_{verb.lower()} BEFORE {verb} ON {t} "
                        f"BEGIN SELECT RAISE(ABORT, '{t} are immutable'); END;")
+        # INSERT OR REPLACE / REPLACE INTO removes the row it collides with without firing the DELETE trigger, so a collision
+        # on the primary key (and, for seeds, on the UNIQUE value) is refused before the insert. The engine's own inserts leave
+        # seq NULL (auto-assigned), which never collides.
+        clash = f"(NEW.seq IS NOT NULL AND EXISTS (SELECT 1 FROM {t} WHERE seq = NEW.seq))"
+        if t == "seeds":
+            clash += " OR EXISTS (SELECT 1 FROM seeds WHERE value = NEW.value)"
+        out.append(f"CREATE TRIGGER IF NOT EXISTS {t}_no_replace BEFORE INSERT ON {t} WHEN {clash} "
+                   f"BEGIN SELECT RAISE(ABORT, '{t} are immutable'); END;")
     return "\n".join(out)
 
 
@@ -118,8 +131,10 @@ class Engine:
             if not self.accepts(x):
                 self.db.execute("INSERT INTO boundary(seed, op, value) VALUES (NULL, 'plant', ?)", (x,))
                 return False
-            cur = self.db.execute("INSERT OR IGNORE INTO seeds(value, parent, op) VALUES (?, NULL, 'plant')", (x,))
-            return cur.rowcount == 1
+            if self.db.execute("SELECT 1 FROM seeds WHERE value = ?", (x,)).fetchone():
+                return False
+            self.db.execute("INSERT INTO seeds(value, parent, op) VALUES (?, NULL, 'plant')", (x,))
+            return True
 
     def _next_unprocessed(self):
         row = self.db.execute("SELECT value FROM seeds s WHERE NOT EXISTS "
