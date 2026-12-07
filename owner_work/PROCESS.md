@@ -1058,3 +1058,37 @@ File: `math/theorems/pasted_seven_wave_audit_2026_11_28.py`.
 **Checks:** right, every number; the totals grow as the triangular numbers 1, 3, 6, 10, the same layer 0 1 3 6 the handoff puts between rows.
 File: `math/theorems/pasted_l_shape_blocks_audit_2026_11_28.py`.
 
+
+## 2026-12-05 — the cube-root script (a paste from the owner's tool)
+
+**As relayed:** the script that lists, for n = 7·37, 7·73, 37·73, 7·37·73, 7·13·19·31, the cube roots of 1 that are not 1 at any prime, and for each pair a, b of them takes u = gcd(a/b − 1, n) and v = gcd(a·b − 1, n); it prints "if 137 in roots: seed 137, b, product, quotient, factors".
+
+**Process:** CRT: the roots are the choices of ω or ω² at each prime (2^k roots); the pair splits n unless b = a or b = 1/a; so successes = R(R − 2) of R² ordered pairs, fraction 1 − 2/R.
+
+**Checks:** right, every printed number: 259 → 8/16, 511 → 8/16, 2701 → 8/16, 18907 → 48/64, 53599 → 224/256; 1,118 assertions pass. 137 is one of the 8 roots of 18907 = 137² + 137 + 1 = 7 × 37 × 73, at (4, 26, 64); x → 137x mod 2701 has order 3.
+File: `math/theorems/pasted_cube_roots_crt_factoring_audit_2026_12_05.py`.
+
+## 2026-12-05 — P04 original package report (299 = 3N − 1)
+
+**As relayed:** "starting seed x = 1 … three operators (in, normal, out) … Pan in 99, Normal 100, Pan out 100, total 299 … The missing connection is the initial pan-in operation: 1 − 1 = 0 … E(N) = 3N − 1".
+
+**Process:** each processed seed n gives three results n − 1, n, n + 1; 100 seeds give 300 comparisons; the seed 1 gives 0 on the lower surface, which is a boundary row and not a connection: 300 − 1 = 299.
+
+**Checks:** right: 99 + 100 + 100 = 299 = 3 × 100 − 1, population 101, 1 boundary row. The counts do not fix the reading: start 1 with x > 0, start 1 with x ≥ 0 and start 2 with x > 0 give the same seven numbers for N ≥ 2. The calculation column and the acceptance condition are blank in the paste; the archive's engine.py is the one missing item.
+File: `math/theorems/pasted_p04_original_package_report_audit_2026_12_05.py`, rebuild `egor_engine.py`.
+
+## 2026-12-05 — Lean CI (lean-action, axiom audit)
+
+**As relayed:** a workflow with `leanprover/lean-action@v1`, build, lint, axiom-audit with the allowlist propext, Classical.choice, Quot.sound; warningAsError; the local sequence lake exe cache get, lake build, lake lint, lake exe axiom-audit.
+
+**Checks:** every input in the paste exists. Five faults found by running it: no lake-manifest.json; lakefile.lean did not parse (`name := "CylicAmp"` is a String where a Name is needed); no default target (lake build built nothing); no lint driver; lean/CylicAmp.lean had 11 compile errors. All fixed, the four theorem statements unchanged: build 2,505 jobs, lint passed, axiom-audit 13 declarations, axioms used only propext, Classical.choice, Quot.sound; a copy with one sorry and one native_decide fails the audit.
+File: `math/theorems/pasted_lean_ci_workflow_audit_2026_12_05.py`, `.github/workflows/ci.yml`, `lean/check.sh`.
+
+## 2026-12-07 — EGOR V6, recursive certification
+
+**As relayed:** "Above that boundary it recursively checks Pocklington certificates. For each certified prime divisor q of F, where F divides N-1 and F^2>N, a witness a is checked for a^(N-1)=1 mod N and gcd(a^((N-1)/q)-1,N)=1 … The certificate builder tries bases 2..65 … exact multiplicative order by removing prime factors from N-1 … integer keys sorted differently before and after JSON loading … 119 old rules are preserved; seven new rules give 126 … Eight of the twelve branches are completely factored, four remain unresolved (97,157,169,195)".
+
+**Process:** N − 1 is factored at limit 100000, composite pieces again at 1000000; large certified primes q are collected until F² > N; one base per q; every prime p | N then has F | p − 1, so p > √N and N is prime. The order of a is found by stripping q from N − 1 while a^(t/q) = 1.
+
+**Checks:** right, every line of the mathematics: the certifier accepts 98 primes (3 small, 3 Mersenne, 6 safe primes above 2^64, all 86 primes in [2^64, 2^64 + 4096]) and refuses every composite tested, also with the probable-prime hint removed (Carmichael number above 2^64, prime squares); isprime equals a 12-base Miller-Rabin on 230,000 values; the order step equals n_order for every prime below 1500; the JSON fault is real ({9, 10} sorts 9, 10 then "10", "9"). Arithmetic: 119 + 7 = 126, 8 + 4 = 12. Missing, each blocking one check: certify_update.py, results.json, state/ (the V5 hash 3e4fabd8…, the 126 rules, the eight/four branch split, the byte-identical replay); what P_m and the twelve branches are.
+File: `math/theorems/pasted_egor_v6_pocklington_certification_built_2026_12_07.py`.
