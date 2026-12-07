@@ -66,3 +66,7 @@ Owner: "you're trying to put the burden on me solely." The public record
 | ASSUMPTION | #1 | #1, #2 |
 
 Eight months apart, the same behaviours, from the same product.
+
+---
+
+Owner, 2026-12-07, on reading the table above: *"I call it the darkest pattern."*
