@@ -19,6 +19,10 @@ centre figure: two separate raised fists. With that one joint open, the 13 in fr
   https://www.digit.in/news/general/ai-cold-war-altman-and-amodeis-photo-op-sparks-speculation-at-india-ai-impact-summit-2026.html/amp/
 - The coverage in the search results gives one stated reason, from one of the two: confusion about what was happening.
 
-**Right / wrong:** right: the picture and the reports agree on the pair, the date, the event, and that the pair did not clasp each
-other. Reports differ on the gesture (neighbours clasped, fists raised: both are in the picture). Not shown by the picture or by these
-reports: whether the two agree or disagree about anything; a still shows hands at one instant.
+**Right / wrong (corrected after the owner's reply: "at a minimum, it shows that they disagree about holding hands"):**
+- Right, shown by the picture and by every report: the two did not clasp each other's hands; the other 11 of 12 pairs in frame did. A clasp
+  needs both, so there was no agreement between the two to clasp at that moment.
+- Reports differ on what each did instead (NBC: each held the neighbour on the other side; Digit: raised fists). Both are in the picture.
+- Not shown by the picture: who offered and who declined. "Disagree about holding hands" means one offered and one declined; the picture
+  shows the result of the moment, not the offer. The one reason the coverage gives, from one of the two, is confusion about what was happening.
+- Not part of this check: any agreement or disagreement between them on anything other than the clasp.
