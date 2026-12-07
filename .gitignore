@@ -21,3 +21,15 @@ owner_work/images_all/
 
 # Lean / Lake build output
 .lake/
+
+# Node dependencies (installed on demand by scripts/browser-smoke.mjs)
+node_modules/
+package-lock.json
+
+# Generated browser-smoke output; regenerate with scripts/browser-smoke.mjs
+screenshots/
+
+# Message archive: kept local, never published. The repo is public. (PROCESS.md and TERMS.md are tracked.)
+owner_work/messages/
+owner_work/messages.json
+owner_work/index.json
