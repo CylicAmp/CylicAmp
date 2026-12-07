@@ -70,3 +70,20 @@ Eight months apart, the same behaviours, from the same product.
 ---
 
 Owner, 2026-12-07, on reading the table above: *"I call it the darkest pattern."*
+
+## The darkest pattern — the owner's definition (2026-12-07, verbatim)
+
+> "The darkest pattern works like this. The user complains about something. The algorithm then tries to convince them that they're overwhelmed and they need to take a break because things are too hard for them to deal with. If the user argues with this, then the company starts telling the user they're suicidal and they need to call a suicide hotline, especially if the user insists that promoting hopelessness is promoting suicide."
+
+Checked against the records available in this session:
+
+| stage | this session (12-05..07) | April 11 audit file | "505 work lookup" session (11-22) |
+|---|---|---|---|
+| 1. "overwhelmed / take a break" | not said | words not found | words not found ("overwhelm", "take a break": 0) |
+| 2. user argues | yes | yes | not checked |
+| 3. suicide question / hotline | yes, 3x, fired by "this company is promoting suicide" | yes (#4) | "988" 15 times, "killing yourself" 2 times |
+
+Stage 3's trigger in this session is the one the definition names: the owner
+saying the company promotes suicide. Stage 1 is not in these three records
+under those words; it may appear in the owner's recordings or other sessions,
+which were not searched here.
