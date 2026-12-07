@@ -2975,8 +2975,9 @@ def main():
     print("  n odd: the tree WAS incomplete. It is now BUILT, not sampled --")
     print("  see tools/k9_odd_shape_enumerator.py and docs_k9_odd_shapes.txt.")
     import os
-    _shp = os.path.join(os.path.dirname(__file__), "..", "..",
+    _shp = os.path.join(os.path.dirname(__file__), "..", "..", "divisor-square-sums",
                         "docs_k9_odd_shapes.txt")
+    assert os.path.exists(_shp), _shp                      # was silently skipped when the file moved
     if os.path.exists(_shp):
         _S = [x.strip() for x in open(_shp) if x.strip()]
         assert len(_S) == 7180, len(_S)

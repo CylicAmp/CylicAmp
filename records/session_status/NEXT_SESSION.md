@@ -4,7 +4,20 @@ Everything below is on GitHub, branch claude/add-torus-animation-6Ey5Z. A sessio
 that is listed here. The owner's messages are not stored (the recording was removed 2026-10-26); the owner's math lines are quoted in the
 files that check them and in owner_work/PROCESS.md.
 
-## State on 2026-12-05 (read first)
+## State on 2026-12-07 (read first)
+- main (58 commits, 2026-10-13 to 2026-12-05) is merged into this branch: 0 commits on main that this branch lacks, 330 on the branch
+  that main lacks. Conflicts settled: owner identity hook, settings without the message recorder, this branch's CLAUDE.md and README,
+  .gitignore keeps the message archive off GitHub (owner_work/messages/ ignored; PROCESS.md and TERMS.md tracked), the
+  lowest-set-bit collatz_inverse_gaps.py, tests/test_owner_record.py stays removed. Full suite on the merged tree: 946 passed.
+- The top folder was reorganized (151 entries -> 72): 80 files and folders moved with `git mv` into docs/, docs/legal/, visuals/,
+  experiments/, other_projects/ (the security platform with its tests and Dockerfile, kev_integrator, llm_eval, tls_pipeline),
+  records/audits/ and divisor-square-sums/. Nothing was deleted. `docs/MOVED_2026_12_07.tsv` lists old and new paths; four code
+  references were updated (ancient_sources_check, theorem_245, the lwe audit, the Dockerfile moved with its platform). The
+  README has a repository map and each new folder has its own README. INDEX.md regenerated (1,329 files).
+- The one step left for the GitHub front page: main is still the old state. This branch is a superset of main, so main can be
+  fast-forwarded to it (the owner did that on 2026-10-13: 84bdbbb -> ef3baae). That push needs the owner's permission.
+
+## State on 2026-12-05
 - Where everything is: records/INDEX_OF_RECORDS_2026_12_05.md (built from the tree; nothing moved). The merged handoff is
   records/HANDOFF_UNIFIED_2026_12_02.md; sections 23 and 23.1 hold everything built since 12-02.
 - Built 2026-12-04/05 and checked in CI (Tests #723 to #730, Lean CI #2): the P04 panning engine (panning_engine.py, 43 tests,

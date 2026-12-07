@@ -113,8 +113,8 @@ print("[ok] checksum reproduced with no secret key: authenticates nothing")
 
 # --- Fault 3: the named next target does not exist in this repo ---
 assert not os.path.exists("math/evolutionary_sims.py")
-assert os.path.exists("replicator_mutator_sim.py")
-assert os.path.exists("entropy_replicator_sim.py")
+assert os.path.exists("experiments/replicator_mutator_sim.py")
+assert os.path.exists("experiments/entropy_replicator_sim.py")
 print("[ok] math/evolutionary_sims.py: confirmed absent from the repository")
 
 print("\nlwe_error_injection audit: code runs exactly as claimed; the LWE and")

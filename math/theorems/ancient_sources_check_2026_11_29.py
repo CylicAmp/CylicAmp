@@ -28,7 +28,7 @@ lines = L + [list(c) for c in zip(*L)] + [[L[i][i] for i in range(3)], [L[i][2 -
 assert all(sum(l) == 15 for l in lines) and len(lines) == 8
 assert 2 * 3 * 5 * 7 * 11 * 13 + 1 == 30031 and factorint(30031) == {59: 1, 509: 1}
 assert 119 ** 2 + 120 ** 2 == 169 ** 2
-assert "## 8. Ancient sources" in (ROOT / "LITERATURE_MAP.md").read_text()
+assert "## 8. Ancient sources" in (ROOT / "docs" / "LITERATURE_MAP.md").read_text()
 assert (ROOT / "math" / "theorems" / "theorem_104_lo_shu_gf37.py").exists()
 
 if __name__ == "__main__":

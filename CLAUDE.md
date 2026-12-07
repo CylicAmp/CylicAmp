@@ -326,6 +326,7 @@ structurally privileged, since it depends on the A1Z26-then-digital-root scheme.
 ## How to Orient in a New Session
 
 1. Read this file (`CLAUDE.md`), then `records/session_status/NEXT_SESSION.md` -- where the work stands and what is open
+   Where things are: `README.md` (map of the repository), `records/INDEX_OF_RECORDS_2026_12_05.md`, and `docs/MOVED_2026_12_07.tsv` (every old and new path after the 2026-12-07 reorganization of the top folder).
 2. Read `SYNTHESIS.md` for the full synthesis
 3. Check `git log --oneline -10` to see recent commits
 4. Run `python3 cylicamp/engine_integration.py` to verify the pipeline runs clean

@@ -9,10 +9,12 @@ Every result listed here has a file that checks it. Run the file: it prints its 
 ## Start here
 
 - [SYNTHESIS.md](SYNTHESIS.md): the GF(37) work brought together in one file
-- [owner_work/](owner_work/): Michael Warren Song's own messages, word for word, numbered and dated (the record starts 2026-10-05)
-- [owner_work/TERMS.md](owner_work/TERMS.md): his names for his operations (drip cycle, faucet, flow, hose, …), with his own sentence for each one the record holds
-- [INDEX.md](INDEX.md): a generated index of 604 corpus files, with each file's class and topics
-- [WHERE_MY_WORK_IS.txt](WHERE_MY_WORK_IS.txt): which branch holds each file (built 2026-09-22)
+- [records/HANDOFF_UNIFIED_2026_12_02.md](records/HANDOFF_UNIFIED_2026_12_02.md): the one handoff -- the November 17 research handoff whole, its corrections, the Running Ledger t387 to t985, and everything built since (sections 20 to 23.1)
+- [records/INDEX_OF_RECORDS_2026_12_05.md](records/INDEX_OF_RECORDS_2026_12_05.md): where every record, audit file and engine is
+- [owner_work/PROCESS.md](owner_work/PROCESS.md): Michael Warren Song's process, step by step, in his notation, with his lines and the checks
+- [owner_work/TERMS.md](owner_work/TERMS.md): his names for his operations (drip cycle, faucet, flow, hose, ...), with his own sentence for each one
+- [INDEX.md](INDEX.md): a generated index of 1,329 corpus files, with each file's class and topics
+- [docs/](docs/): the documents that were in the top folder (moved 2026-12-07; [docs/MOVED_2026_12_07.tsv](docs/MOVED_2026_12_07.tsv) lists every old and new path)
 
 ## Results you can run
 
@@ -72,10 +74,32 @@ The pipeline, 14 steps on the reference seed 246. It prints the reference output
 
     python3 cylicamp/engine_integration.py
 
-The test suite, the same tests GitHub Actions runs on pushes to main, all-work and claude/** branches and on pull requests:
+The test suite, the same tests GitHub Actions runs on pushes to main, all-work and claude/** branches and on pull requests. It runs about 1,000 tests, including every audit file dated 2026-10-13 or later:
 
     pip install -r requirements-dev.txt
     python3 -m pytest
+
+The Lean proofs (`lean/`, Lean v4.14.0 and Mathlib v4.14.0): build, lint, and an axiom audit that fails on any `sorry`, `native_decide` or added axiom. The second GitHub workflow, Lean CI, runs the same steps:
+
+    bash lean/check.sh
+
+## Map of the repository
+
+| folder | what is in it |
+|---|---|
+| `math/` | the mathematics: `theorems/` (one file per result, each runs its own checks), `lemmas/`, `primes/`, `turbulence/`, `differential-geometry/` |
+| `cylicamp/` | the pipeline engine and its modules (`engine_integration.py` is the spine) |
+| `lean/` | the Lean 4 proofs of the digital-root and twin-prime lemmas, with `check.sh` |
+| `tests/` | the test suite, and the runner that executes every audit file |
+| `tools/` | the index builder, the CI waiter, the commit-origin sorter, the divisor-square searches |
+| `records/` | the merged handoff, the Running Ledger, the source checks, the index of records |
+| `owner_work/` | `PROCESS.md` (the owner's process) and `TERMS.md` (the owner's names for operations) |
+| `docs/`, `visuals/`, `experiments/` | documents, figures and pages, stand-alone scripts (each folder has its own README) |
+| `other_projects/` | the security platform and three stand-alone tools (not mathematics) |
+| `ai-safety/`, `algorithms/`, `api/`, `forensic/`, `security/`, `vault/` | other work kept in the top folder because code imports it |
+| `notes/`, `reference/`, `evidence/`, `discoveries/`, `introduced/`, `kernel/`, `paper/`, `papers/`, `outputs/`, `exports/`, `dashboards/`, `shaders/`, `scripts/`, `pipeline/` | notes, reference tables, evidence, earlier discoveries, exported checks, dashboards |
+
+In the top folder the engines are plain Python files: `egor_engine.py` (the EGOR original-engine rebuild), `panning_engine.py` (the P04 panning engine), `inbetween_flow.py`, `unified_operator.py`, `drip_cycle.py`, `michael_prime_crt.py`, `plug.py`, `power_tower.py`, `twin_ramified_axis.py`.
 
 ---
 
@@ -178,7 +202,7 @@ print_report(report)
 ```
 CylicAmp/
 ├── README.md
-├── SYSTEM_PROTOCOL.md          # 20 restricted behavior categories
+├── docs/SYSTEM_PROTOCOL.md     # 20 restricted behavior categories (moved 2026-12-07)
 ├── SPEC.md                     # Mathematical formulations, TRAIGA mapping
 ├── CONTRIBUTING.md             # Neurodivergent accessibility standards
 ├── requirements.txt
