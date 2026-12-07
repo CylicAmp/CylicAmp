@@ -1854,4 +1854,10 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   sub-clauses have no wording at a primary source ("even with training off", and a `[cyber]` flag counting as a
   usage-policy flag). The docs state that editing and retrying is not supported in cloud sessions on the mobile app.
 - **Index** of where everything is: `records/INDEX_OF_RECORDS_2026_12_05.md` (nothing was moved or deleted).
+- **The map f_n(x) = 2x + 1** (the owner's paste, 2026-12-07; `math/theorems/pasted_affine_2x_plus_1_map_audit_2026_12_07.py`):
+  every line right by direct enumeration. With y = x + 1 it is doubling, so its cycle lengths are the owner's order-of-2 table
+  (ord(f_n) = 6, 36, 9, 54, 36, 36, 108 for n = 9, 37, 73, 81, 333, 2701, 2997). f_9 = (1 3 7 6 4 9)(2 5)(8): the 6-cycle is
+  the owner's doubling chain 1, 2, 4, 8, 7, 5 moved one step; f_73 is one fixed point and eight 9-cycles (2^9 - 1 = 511 = 7 x 73,
+  ledger t465); f_37 is one fixed point and one 36-cycle (the Sophie Germain map 2x + 1); f_2701 is 1 + 8 x 9 + 73 x 36 = 2701
+  points. The successor x -> x + 1 conjugated by f_9 is y -> y + 2, one 9-cycle: f_9 applied to 1..9 gives 3 5 7 9 2 4 6 8 1.
 

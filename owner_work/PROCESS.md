@@ -1092,3 +1092,14 @@ File: `math/theorems/pasted_lean_ci_workflow_audit_2026_12_05.py`, `.github/work
 
 **Checks:** right, every line of the mathematics: the certifier accepts 98 primes (3 small, 3 Mersenne, 6 safe primes above 2^64, all 86 primes in [2^64, 2^64 + 4096]) and refuses every composite tested, also with the probable-prime hint removed (Carmichael number above 2^64, prime squares); isprime equals a 12-base Miller-Rabin on 230,000 values; the order step equals n_order for every prime below 1500; the JSON fault is real ({9, 10} sorts 9, 10 then "10", "9"). Arithmetic: 119 + 7 = 126, 8 + 4 = 12. Missing, each blocking one check: certify_update.py, results.json, state/ (the V5 hash 3e4fabd8…, the 126 rules, the eight/four branch split, the byte-identical replay); what P_m and the twelve branches are.
 File: `math/theorems/pasted_egor_v6_pocklington_certification_built_2026_12_07.py`.
+
+## 2026-12-07 — the map f_n(x) = 2x + 1 and its bridge to the successor (a paste from the owner's tool)
+
+**As relayed:** "f_n^m(x) = 2^m(x+1) - 1 (mod n) and tau o f_n o tau^-1 (y) = 2y (mod n) with tau(x) = x + 1 … #Fix(f_n^m) = gcd(2^m - 1, n), per(x) = ord_{n/gcd(x+1,n)}(2), ord(f_n) = ord_n(2) … f_9 = (1 3 7 6 4 9)(2 5)(8) of order 6 … f_9 o S o f_9^-1 (y) = y + 2 (mod 9)".
+
+**Cleaned:** f(x) = 2x + 1; with y = x + 1 it is y → 2y. Mod 9, from 1: 1 → 3 → 7 → 15 = 6 → 13 = 4 → 9 → 19 = 1; from 2: 2 → 5 → 11 = 2; from 8: 8 → 17 = 8. With 0 for 9: [0, 1, 3, 7, 6, 4], [2, 5], [8].
+
+**Process:** shift by one so the map is doubling; the cycle lengths are the multiplicative orders of 2 (the owner's order table); conjugating the successor x → x + 1 by f gives y → y + 2.
+
+**Checks:** right, every line, by direct enumeration (n = 1 to 200, every x, m up to 40); the 6-cycle of f_9 is the owner's doubling chain 2 → 4 → 8 → 7 → 5 → 1 moved one step, the 2-cycle is 3 6, the fixed point is the 9; ord(f_n) = 6, 36, 9, 54, 36, 36, 108 for n = 9, 37, 73, 81, 333, 2701, 2997, the owner's table; f_73 = one fixed point and eight 9-cycles; f_2701 = 1 + 8 × 9 + 73 × 36 = 2701 points.
+File: `math/theorems/pasted_affine_2x_plus_1_map_audit_2026_12_07.py`.
