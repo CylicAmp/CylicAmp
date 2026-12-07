@@ -78,7 +78,7 @@ assert len(states) <= 1 + 3 * len(words)
 # 4. CI did not run the audit files; now it does
 test = (ROOT / "tests" / "test_session_audit_files.py").read_text()
 assert "test_audit_file_runs_clean" in test and "test_the_runner_can_fail" in test and "len(FILES) >= 50" in test
-workflow = next((ROOT / ".github" / "workflows").glob("*.yml")).read_text()
+workflow = (ROOT / ".github" / "workflows" / "tests.yml").read_text()        # by name: ci.yml (Lean CI) was added 2026-12-05
 assert "python -m pytest" in workflow
 assert re.search(r"def test_", test) and "subprocess.run" in test
 audit_dated = [p for f in ("math/theorems", "math/lemmas") for p in (ROOT / f).glob("*.py") if re.search(r"_2026_(10_(1[3-9]|2\d|3[01])|1[12]_\d\d)", p.stem)]
