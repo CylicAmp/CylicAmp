@@ -224,6 +224,7 @@ class Panner:
         self.known = set(known)                                   # R30: identities already known (persisted)
         self.novel = []
         self.heldout_result = {}
+        self.acceptance, self.transfers = None, {}                # set by accept_run() and run(); present on every engine
         self.children = {}                                        # n -> [(op, v)] from its one expansion (R34)
         self.cache = {}                                           # (n, op) -> outputs: every operation is applied once (R34)
         self._seen, self._accepts = set(), set()                  # (parent, op, value) derived; (value, parent, N) accepted
@@ -570,14 +571,23 @@ class Panner:
     def save(self, path):
         """Returns the ledger tip: keep it outside this file (an anchor). Without an anchor the file is only checked against
         itself: the chain must verify, the last record must be the checkpoint, and the checkpoint must match the stored
-        fields. A forger who rewrites records AND the stored fields, appends a new checkpoint and re-chains everything
-        produces a file that is self-consistent; only an anchor kept elsewhere detects that."""
+        fields. A forger who edits ANY record (or only one derivation value, or the order of records) and then rebuilds
+        the hash chain, the stored tip and the stored length -- and the checkpoint digest, if a stored field changed -- gives
+        a self-consistent file that loads with a different state: the ledger is not cross-checked against the stored fields.
+        Only an anchor kept elsewhere detects that."""
         tip = self.checkpoint()
         pathlib.Path(path).write_text(json.dumps(self.state(), default=str) + "\n")
         return tip
 
     @classmethod
     def _from_state(cls, st, anchor=None):
+        try:
+            return cls._restore(st, anchor)
+        except (KeyError, TypeError, AttributeError, IndexError) as e:           # damaged structure is a refusal too
+            raise ValueError(f"malformed saved state: {type(e).__name__}: {e}") from e
+
+    @classmethod
+    def _restore(cls, st, anchor=None):
         L = Ledger.restore(st["ledger"]["bodies"], st["ledger"]["hashes"], st["ledger"]["tip"], st["ledger"]["length"])
         if anchor is not None and L.tip != anchor:
             raise ValueError("ledger tip differs from the external anchor")
@@ -670,6 +680,8 @@ class Panner:
 
     @classmethod
     def load_sqlite(cls, path, anchor=None):
+        if not pathlib.Path(path).is_file():                                      # sqlite3.connect would create an empty file
+            raise FileNotFoundError(path)
         con = sqlite3.connect(path)
         rows = con.execute("SELECT body, hash FROM ledger ORDER BY i").fetchall()
         st = json.loads(con.execute("SELECT v FROM meta WHERE k = 'state'").fetchone()[0])

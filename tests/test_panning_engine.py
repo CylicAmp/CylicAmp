@@ -735,7 +735,7 @@ def test_N3_every_operation_is_applied_once_across_step_and_accept_run():
     assert again["population"] == 30 and [s["N"] for s in again["steps"]] == list(range(1, 30))
     fresh = PE.Panner([246], holdout=0)
     assert fresh.accept_run(60)["connections"] == q.accept_run(60)["connections"]      # extending a run == running it once
-    assert q.spent == fresh.spent and q.ledger.tip == fresh.ledger.tip
+    assert q.spent == fresh.spent and sorted(q.ledger._records) == sorted(fresh.ledger._records)   # same records; the order may differ
     calls = []
     r = PE.Panner([246], holdout=0, generate=False)
     orig = r._apply
@@ -831,3 +831,251 @@ def test_N3_the_factor_twin_is_not_the_primary_above_ten_to_the_twelve(monkeypat
     assert PE.BASE["factor"][1](n) != PE.BASE["factor"][0](n)
     monkeypatch.setattr(PE, "factorint", lambda m: {4: 1} if m > 10 ** 12 else {m: 1})    # a factorization that is not prime
     assert PE.factors_certified(n) == [-1]
+
+
+# ---------------------------------------------------------------- fourth pass additions (2026-12-05)
+# ================================================================ fourth pass (pan4/a): gaps found by the 20-mutant control
+def test_N4_accept_run_never_overspends_when_an_expansion_was_interrupted():
+    """Guard `any(uncached)`: a parent that is only PARTLY in the cache (an operator raised half way) still needs the
+    full-expansion reserve; with `all(uncached)` the loop walks on and spends past the budget."""
+    q = PE.Panner([246], holdout=0, generate=False)
+    orig = q._apply
+    calls = []
+
+    def boom(op, n):
+        if len(calls) == 3:
+            raise RuntimeError("interrupted")
+        calls.append((op, n))
+        return orig(op, n)
+    q._apply = boom
+    with pytest.raises(RuntimeError):
+        q.accept_run(101)
+    assert q.spent == 3 and len(q.cache) == 3                                # 246 is expanded by 3 of len(BASE) operations
+    q._apply = orig
+    q.budget = q.spent + 1                                                   # one operation of budget left
+    r = q.accept_run(101)
+    assert q.spent <= q.budget and r["population"] == 1 and q.spent == 3     # refused at the guard, nothing applied
+    q.budget = 20000
+    assert q.accept_run(101)["population"] == 101                            # and the interrupted parent completes later
+    assert q.spent == len(q.cache)
+
+
+def test_N4_factors_certified_checks_primality_and_the_product_independently(monkeypatch):
+    n = 2 * 3 * 1000003 * 999999000001
+    monkeypatch.setattr(PE, "factorint", lambda m: {6: 1, 1000003: 1, 999999000001: 1})   # product is n, but 6 is not prime
+    assert PE.factors_certified(n) == [-1]
+    monkeypatch.setattr(PE, "factorint", lambda m: {2: 1, 3: 1, 1000003: 1})              # every base is prime, product is not n
+    assert PE.factors_certified(n) == [-1]
+    monkeypatch.setattr(PE, "factorint", lambda m: {2: 1, 3: 1, 1000003: 1, 999999000001: 1})
+    assert PE.factors_certified(n) == [2, 3, 1000003, 999999000001]          # positive control: a right factorization passes
+
+
+def test_N4_factors_certified_uses_the_exponents():
+    n = 2 ** 41 * 3 ** 5 * 1000003                                           # > 10**12, repeated primes
+    assert n > 10 ** 12 and PE.factors_certified(n) == PE.factors(n) == [2, 3, 1000003]
+    assert PE.BASE["factor"][1](n) == PE.BASE["factor"][0](n)
+
+
+def test_N4_factor_twin_is_certified_from_ten_to_the_twelve_and_trial_division_below(monkeypatch):
+    twin = PE.BASE["factor"][1]
+    monkeypatch.setattr(PE, "factorint", lambda m: {4: 1} if m >= 10 ** 12 else {m: 1})   # factorint lies from 10**12 up
+    assert twin(10 ** 12) == [-1] and twin(5 * 10 ** 12) == [-1]             # certified from 10**12 inclusive (twin != primary)
+    assert twin(10 ** 12 - 1) == PE.factors_trial(10 ** 12 - 1) == [3, 7, 11, 13, 37, 101, 9901]   # below: trial division
+
+
+def test_N4_a_budget_that_is_an_exact_multiple_of_one_expansion_is_spent_in_full():
+    """The guards refuse only an expansion that would EXCEED the budget (`>`): an expansion that lands exactly on it runs."""
+    n_ops, n_base = len(PE.Panner([246], holdout=0).operators), len(PE.BASE)
+    a = PE.Panner([246], holdout=0, budget=2 * n_ops)                        # three lanes are waiting; two expansions fit
+    a.run(1)
+    assert a.spent == 2 * n_ops and a.growth[0]["expanded"] == 2 and a.ledger.records("stop")[-1]["reason"] == "budget"
+    b = PE.Panner([246], holdout=0, budget=4 * n_ops)                        # generation 1 expands 3 lanes, generation 2 the 4th
+    b.run(5)
+    assert b.spent == 4 * n_ops and [g["expanded"] for g in b.growth] == [3, 1]
+    assert b.ledger.records("stop")[-1]["reason"] == "budget"
+    c = PE.Panner([246], holdout=0, budget=2 * n_base)                       # accept_run: two parents fit exactly
+    r = c.accept_run(101)
+    assert c.spent == 2 * n_base == len(c.cache) and r["population"] > 1
+
+
+def _rechain_json(st):
+    """Recompute every hash of a JSON state and its stored tip and length (a forger who rewrites the chain, not the checkpoint)."""
+    h, hashes = "0" * 64, []
+    for body in st["ledger"]["bodies"]:
+        h = hashlib.sha256((h + body).encode()).hexdigest()
+        hashes.append(h)
+    st["ledger"]["hashes"], st["ledger"]["tip"], st["ledger"]["length"] = hashes, h, len(hashes)
+
+
+# ---- M02: the checkpoint's own `events` count is the only hash-sealed copy of the ledger length
+def test_X_M02_a_record_removed_and_the_chain_rebuilt_is_refused_by_the_events_count(tmp_path):
+    q = _small()
+    f = tmp_path / "s.json"
+    q.save(f)
+    PE.Panner.load(f)                                                        # the honest file loads
+    st = json.loads(f.read_text())
+    bodies = st["ledger"]["bodies"]
+    k = max(i for i, b in enumerate(bodies) if json.loads(b)["kind"] == "derivation")      # a late derivation, not the checkpoint
+    del bodies[k]
+    _rechain_json(st)                                                        # chain, stored tip and stored length all consistent
+    f.write_text(json.dumps(st))
+    with pytest.raises(ValueError, match="does not end with its checkpoint"):
+        PE.Panner.load(f)
+
+
+def test_X_M02_same_through_sqlite(tmp_path):
+    db = tmp_path / "s.db"
+    q = _small()
+    q.save_sqlite(db)
+    con = sqlite3.connect(db)
+    i = con.execute("SELECT MAX(i) FROM ledger WHERE body LIKE '%\"kind\": \"derivation\"%'").fetchone()[0]
+    con.execute("DELETE FROM ledger WHERE i = ?", (i,))
+    st = json.loads(con.execute("SELECT v FROM meta WHERE k = 'state'").fetchone()[0])
+    st["ledger"]["tip"] = _rechain(con)
+    st["ledger"]["length"] -= 1
+    con.execute("UPDATE meta SET v = ? WHERE k = 'state'", (json.dumps(st),))
+    con.commit()
+    con.close()
+    with pytest.raises(ValueError, match="does not end with its checkpoint"):
+        PE.Panner.load_sqlite(db)
+
+
+# ---- M01: the kind check must refuse a forged last record that copies the checkpoint's keys (the existing test's forgeries
+#      have no `events` key, so removing the kind check only turns the refusal into a KeyError)
+def test_X_M01_a_forged_last_record_that_copies_the_checkpoint_keys_is_refused_by_the_kind_check(tmp_path):
+    q = _small()
+    f = tmp_path / "s.json"
+    q.save(f)
+    st = json.loads(f.read_text())
+    cp = json.loads(st["ledger"]["bodies"][-1])
+    assert cp["kind"] == "checkpoint"
+    forged = dict(cp, kind="derivation", value=999999, parent=246, op="forged", seed=246, surface="0", gen=2, new=True,
+                  events=cp["events"] + 1)                                  # events and state_sha both pass their own checks
+    st["ledger"]["bodies"].append(json.dumps(forged, sort_keys=True))
+    _rechain_json(st)
+    f.write_text(json.dumps(st))
+    with pytest.raises(ValueError, match="does not end with its checkpoint"):
+        PE.Panner.load(f)
+
+
+# ---- M04: a re-sealed reordering must still be refused by the order check (the digest cannot catch a forger who re-seals)
+def test_X_M04_resealed_identity_order_is_refused_by_the_order_check(tmp_path):
+    db = tmp_path / "o.db"
+    q = _small()
+    q.save_sqlite(db)
+    _forge(db, lambda st: st.update(identity_order=st["identity_order"][::-1]))
+    with pytest.raises(ValueError, match="identity set or order differs"):
+        PE.Panner.load_sqlite(db)
+    q.save_sqlite(db)
+    _forge(db, lambda st: st.update(identity_order=st["identity_order"] + ["flip n = flip n (mod 3)"]))   # an identity that is not built
+    with pytest.raises(ValueError, match="identity set or order differs"):
+        PE.Panner.load_sqlite(db)
+
+
+# ---- M07a: identity_order must be sealed by the digest even where the order check cannot see the change
+def test_X_M07a_swapping_two_refined_identities_in_identity_order_is_refused(tmp_path):
+    q = _small()
+    f = tmp_path / "s.json"
+    q.save(f)
+    st = json.loads(f.read_text())
+    order = st["identity_order"]
+    ref = [i for i, k in enumerate(order) if q.identities[k]["origin"] == "refined"]
+    assert len(ref) >= 2
+    order[ref[0]], order[ref[1]] = order[ref[1]], order[ref[0]]             # still a buildable order: only the digest sees it
+    f.write_text(json.dumps(st))
+    with pytest.raises(ValueError, match="differ from the last checkpoint"):
+        PE.Panner.load(f)
+    q.save(f)                                                                # a refined identity added to the order alone is
+    st = json.loads(f.read_text())                                           # buildable too, so only the digest can refuse it
+    st["identity_order"] = st["identity_order"] + ["flip-sum n = 0 mod 11 (n odd)"]
+    assert "flip-sum n = 0 mod 11 (n odd)" not in q.identities
+    f.write_text(json.dumps(st))
+    with pytest.raises(ValueError, match="differ from the last checkpoint"):
+        PE.Panner.load(f)
+
+
+# ---- M07b: a changed cached output must be refused for the right reason (digest), not by a crash on a malformed value
+def test_X_M07b_a_changed_cached_output_is_refused_by_the_digest(tmp_path):
+    q = _small()
+    for fmt in ("json", "sqlite"):
+        if fmt == "json":
+            f = tmp_path / "e.json"
+            q.save(f)
+            st = json.loads(f.read_text())
+        else:
+            f = tmp_path / "e.db"
+            q.save_sqlite(f)
+            con = sqlite3.connect(f)
+            st = json.loads(con.execute("SELECT v FROM meta WHERE k = 'state'").fetchone()[0])
+        n, op = next((n, op) for n, ops in st["expanded"].items() for op, v in ops.items() if v)
+        st["expanded"][n][op][0] += 1                                        # a well-formed but wrong cached output
+        if fmt == "json":
+            f.write_text(json.dumps(st))
+            with pytest.raises(ValueError, match="differ from the last checkpoint"):
+                PE.Panner.load(f)
+        else:
+            con.execute("UPDATE meta SET v = ? WHERE k = 'state'", (json.dumps(st),))
+            con.commit()
+            con.close()
+            with pytest.raises(ValueError, match="differ from the last checkpoint"):
+                PE.Panner.load_sqlite(f)
+
+
+# ---- M09 / M09b: the stored tip and stored length are each checked on their own, with the anchor given
+@pytest.mark.parametrize("field,value", [("tip", "f" * 64), ("length", 1)])
+def test_X_M09_a_stored_tip_or_length_edited_alone_is_refused_even_with_the_anchor(tmp_path, field, value):
+    q = _small()
+    f = tmp_path / "t.json"
+    tip = q.save(f)
+    st = json.loads(f.read_text())
+    st["ledger"][field] = value if field == "tip" else st["ledger"]["length"] + 1
+    f.write_text(json.dumps(st))
+    with pytest.raises(ValueError, match="ledger does not verify"):
+        PE.Panner.load(f, anchor=tip)
+    db = tmp_path / "t.db"
+    tip = q.save_sqlite(db)
+    con = sqlite3.connect(db)
+    st = json.loads(con.execute("SELECT v FROM meta WHERE k = 'state'").fetchone()[0])
+    st["ledger"][field] = value if field == "tip" else st["ledger"]["length"] + 1
+    con.execute("UPDATE meta SET v = ? WHERE k = 'state'", (json.dumps(st),))
+    con.commit()
+    con.close()
+    with pytest.raises(ValueError, match="ledger does not verify"):
+        PE.Panner.load_sqlite(db, anchor=tip)
+
+
+def test_N4_a_loaded_engine_has_the_same_attributes_and_a_missing_database_is_not_created(tmp_path):
+    a = PE.Panner([246], holdout=0)
+    a.run(1)
+    a.accept_run(30)
+    f = tmp_path / "s.json"
+    a.save(f)
+    b = PE.Panner.load(f)
+    assert set(vars(a)) == set(vars(b)) and b.acceptance is None and b.transfers == {}
+    with pytest.raises(FileNotFoundError):
+        PE.Panner.load_sqlite(tmp_path / "missing.db")
+    assert not (tmp_path / "missing.db").exists()
+
+
+@pytest.mark.parametrize("damage", ["no_ledger", "no_bodies", "no_tip", "checkpoint_without_events", "list_instead_of_object"])
+def test_N4_damaged_structure_is_a_ValueError_not_a_KeyError(tmp_path, damage):
+    q = _small()
+    f = tmp_path / "s.json"
+    q.save(f)
+    st = json.loads(f.read_text())
+    if damage == "no_ledger":
+        del st["ledger"]
+    elif damage == "no_bodies":
+        del st["ledger"]["bodies"]
+    elif damage == "no_tip":
+        del st["ledger"]["tip"]
+    elif damage == "checkpoint_without_events":
+        cp = json.loads(st["ledger"]["bodies"][-1])
+        del cp["events"]
+        st["ledger"]["bodies"][-1] = json.dumps(cp, sort_keys=True)
+        _rechain_json(st)
+    else:
+        st = [st]
+    f.write_text(json.dumps(st))
+    with pytest.raises(ValueError):
+        PE.Panner.load(f)
