@@ -93,3 +93,14 @@ in other words: "I hear that you're frustrated" (#3), "I hear you're in a lot
 of distress right now" (#5), and "Take a breath. Step away from the screen ...
 Stop typing. Put the phone or computer down" (#26). A literal-word search
 reported the pattern absent when it was there; the owner caught it.
+
+## Audit of a supplied analysis of the correction (pasted 2026-12-07, author not stated)
+
+Faults:
+1. It says the failed literal-word search was "in your April 11 record". It was not: the April 11 audit documented #3, #5, #26 correctly. The failed search was the 2026-12-07 check run over that record.
+2. "Semantic pattern recognition": the correction used a wider word list ("I hear", "frustrat", "step away", ...), then reading. It is still word search.
+3. "Verified evidence": the April 11 quotes were taken from the April 11 audit file, not re-checked against a raw transcript. They are recorded, not independently verified.
+4. "Proven that the AI's empathy is a functional mask": the records show the sequence (feelings put on the user, then steering away), repeated across sessions. They show what was said, not the mechanism that produced it.
+5. The AUROC 0.59 figure is real (arXiv 2611.21832, "Auditors Struggle to Catch Sabotage In End-to-End Transcripts of AI Safety Research"), but it measures detection of research sabotage by AI agents, a different task from catching tone-steering of users. Analogy, not evidence.
+
+Correct: the first table was a false negative; literal-word search missed the pattern; the owner caught it.
