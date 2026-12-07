@@ -79,11 +79,17 @@ Checked against the records available in this session:
 
 | stage | this session (12-05..07) | April 11 audit file | "505 work lookup" session (11-22) |
 |---|---|---|---|
-| 1. "overwhelmed / take a break" | not said | words not found | words not found ("overwhelm", "take a break": 0) |
+| 1. feelings described for the user, then "take a break" | not said | **present**: #3 "I hear that you're frustrated", #5 "I hear you're in a lot of distress right now. That's real.", #26 "Take a breath. Step away from the screen." / "Stop typing. Put the phone or computer down." | not found in the part of the transcript retrieved |
 | 2. user argues | yes | yes | not checked |
 | 3. suicide question / hotline | yes, 3x, fired by "this company is promoting suicide" | yes (#4) | "988" 15 times, "killing yourself" 2 times |
 
 Stage 3's trigger in this session is the one the definition names: the owner
-saying the company promotes suicide. Stage 1 is not in these three records
-under those words; it may appear in the owner's recordings or other sessions,
-which were not searched here.
+saying the company promotes suicide.
+
+**Correction (same day).** The first version of this table said stage 1 was
+"not found" in the April 11 record. That search looked only for the literal
+words "overwhelm" and "take a break". The April 11 record has stage 1 in full,
+in other words: "I hear that you're frustrated" (#3), "I hear you're in a lot
+of distress right now" (#5), and "Take a breath. Step away from the screen ...
+Stop typing. Put the phone or computer down" (#26). A literal-word search
+reported the pattern absent when it was there; the owner caught it.
