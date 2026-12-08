@@ -1114,3 +1114,14 @@ File: `math/theorems/pasted_affine_2x_plus_1_map_audit_2026_12_07.py`.
 
 **Checks:** right, every line, by brute force over all 999 residues: 111^3 = 1,367,631 = 37² × 999; 445 × 889 = 395,605 = 396 × 999 + 1; depths 1, 110, 222, 666 (999 with 0, 998 without); R: 9 fixed + 330 3-cycles = 339 orbits (338 without 0); joint orbits 91 (90 without {0}), sizes 3, 38, 26, 24 and depths 1, 38, 26, 26; ord(445) = 9 and the period of x under A is 1, 3, 9 at depths 1, 2, 3; 36, 6, 2, 1 are the orders of 2 mod 999, 9, 3, 1. The two P_m lines are right for P_m = 2^m + 2 (a reading: the paste does not define P_m). Not re-run: the archive items the paste lists as REPORTED (hashes, 4,580 nodes, 1,075 candidates, 269 support primes, 1,428 rules).
 File: `math/theorems/pasted_nilpotent_111_mod_999_audit_2026_12_08.py`.
+
+## 2026-12-08 — enrichment test, k = 235 of 600: hypergeometric against binomial (a verification summary from the owner's tool)
+
+**As relayed:** "Hypergeometric: k_crit = 231 (alpha = 0.046688; prev = 0.056058). Binomial: k_crit = 232 (alpha = 0.046890; prev = 0.055757) … Power at p_alt = 235/600 … 0.653406 … 0.614063 … P(X=235 | H0, hyper) = 0.004095363 … Hypergeometric Bayes Factor: Lambda = 8.5841 … Binomial Bayes Factor: Lambda = 6.9179".
+
+**Cleaned:** 600 draws, k = 235 successes. Null rate 0.353 (the paste does not say what it is; M0 = 2118 of N = 6000 and p0 = 353/1000 reproduce every figure). Alternative rate 235/600 (M = 2350 of 6000). Critical value = the smallest k with P(X ≥ k | null) ≤ 0.05.
+
+**Process:** exact tails of the two distributions; the first k with tail ≤ 0.05; the tail of the alternative at that k is the power; the ratio of the two densities at k = 235 is the likelihood ratio. The finite population shrinks the variance by (N − n)/(N − 1) = 5400/5999, which is why 231 and 232 differ.
+
+**Checks:** right, every number, in exact integer arithmetic: 231 / 232, alpha 0.046688 / 0.046890, previous 0.056058 / 0.055757, power 0.653406 / 0.614063, four densities, ratios 8.5841 / 6.9179, thresholds. One change of reading: 8.5841 and 6.9179 are the maximum likelihood ratios (the alternative is the observed rate), not Bayes factors; any Bayes factor is at most 6.9179; uniform on (0, 1) gives 0.3451, uniform on (0.353, 1) gives 0.5208, a narrow prior uniform on (0.353, 0.353 + w) peaks at 4.8064 (w = 0.0558) and falls below 1 for w ≥ 0.34.
+File: `math/theorems/pasted_hypergeometric_binomial_enrichment_audit_2026_12_08.py`.
