@@ -1125,3 +1125,14 @@ File: `math/theorems/pasted_nilpotent_111_mod_999_audit_2026_12_08.py`.
 
 **Checks:** right, every number, in exact integer arithmetic: 231 / 232, alpha 0.046688 / 0.046890, previous 0.056058 / 0.055757, power 0.653406 / 0.614063, four densities, ratios 8.5841 / 6.9179, thresholds. One change of reading: 8.5841 and 6.9179 are the maximum likelihood ratios (the alternative is the observed rate), not Bayes factors; any Bayes factor is at most 6.9179; uniform on (0, 1) gives 0.3451, uniform on (0.353, 1) gives 0.5208, a narrow prior uniform on (0.353, 0.353 + w) peaks at 4.8064 (w = 0.0558) and falls below 1 for w ≥ 0.34.
 File: `math/theorems/pasted_hypergeometric_binomial_enrichment_audit_2026_12_08.py`.
+
+## 2026-12-08 — 112 · 212 · 307 · 312 · 412: the 157 progression shifted by 45, 307 kept (a paste from the owner's tool)
+
+**As relayed:** "157 −45 112 DR 4 mod 37 1 · 257 −45 212 DR 5 mod 37 27 · 307 0 307 DR 1 mod 37 11 · 357 −45 312 · 457 −45 412 … 157+457 = 257+357 = 614 … 112+412 = 212+312 = 524 … the new equilibrium is 262 = 307−45 = 2·131 … 28 → 53 → 78 → 103, Δ = 25 … 28+103 = 131 = 53+78, 131 = p_32 … 1228 = 4·307, 1048 = 8·131 … gaps 100, 95, 5, 100 … 1349 = 19·71, 1355 = 5·271, +6 … {112, 121, 211} mod 37 = {1, 10, 26} … PROVEN: Digit rotation corresponds exactly to multiplication by 10 modulo 37".
+
+**Cleaned:** 157 257 307 357 457 → take 45 off every term except 307 → 112 212 307 312 412; outer pair sums 614 → 524 (90 = 2 × 45); quarters 28 53 78 103; the three arrangements of the digits 1, 1, 2.
+
+**Process:** shift by 45 (45 = 9 × 5, so every digital root stays); add the outer pair and the inner pair (equal in each progression); divide the four shifted terms by 4 (they are 100 apart, so the quarters are 25 apart and first + last = second + third); read each number mod 37; rotate the digits of 112 (121, 211, 112) and multiply the residue by 10 (1 → 10 → 26 → 1).
+
+**Checks:** right, every number (recomputed, then run through the framework: records/gf37_audit_112_212_307_312_412_2026_12_08.txt). Two readings change a number: the original middle term is 307 in sections 1 to 5 and 121 in section 6 (with 121: 1349 = 19 × 71 and +6; with 307: 1535 = 5 × 307 and −180 = −4 × 45; new sum 1355 = 5 × 271, mean 271 = 307 − 36); and "digit rotation = ×10 mod 37" is right for 3-digit blocks and every length divisible by 3 (all 900 and all 900,000) and wrong for every other length (0 of 9000 four-digit numbers: 1121 → 1211 is 27, 10 × 1121 is 36). Built on the repo: {112, 121, 211} mod 37 = {1, 10, 26} = IC, their sum 444 = 12 × 37 and 1 + 10 + 26 = 37; 112 = 1 + T(1) with T = 111; 307 ∈ H = ⟨10, 64⟩ = {1, 10, 64, 73, 100, 307} mod 333, and the end gaps 100 ∈ H; 131 is a Sophie Germain prime (263) and 6 below 137.
+File: `math/theorems/pasted_112_212_307_312_412_shift_audit_2026_12_08.py`.

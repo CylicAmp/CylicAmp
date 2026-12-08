@@ -1873,4 +1873,11 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   (2350 of 6000). The finite population explains 231 against 232 (variance times 5400/5999). The two ratios are maximum likelihood ratios
   (the alternative is the observed rate); a Bayes factor is at most 6.9179 and is 0.3451 for a prior uniform on (0, 1), 0.5208 on (0.353, 1),
   and above 1 only for a prior narrower than w = 0.337 above the null (peak 4.8064).
+- **112, 212, 307, 312, 412** (the owner's paste, 2026-12-08; `math/theorems/pasted_112_212_307_312_412_shift_audit_2026_12_08.py`, framework run in
+  `records/gf37_audit_112_212_307_312_412_2026_12_08.txt`): every number right. The progression 157, 257, 307, 357, 457 shifted by 45 (all digital
+  roots kept, 45 = 9 x 5), 307 kept; equilibria 614 and 524; the quarters 28, 53, 78, 103 are 25 apart so first + last = second + third = 131
+  (forced; that 131 is prime and p_32 is not). Two readings change a number: the original middle term is 307 in sections 1 to 5 and 121 in section 6
+  (+6 with 121, -180 with 307); and rotation = x10 mod 37 holds for every length divisible by 3 and for no other length (0 of 9000 four-digit numbers).
+  {112, 121, 211} mod 37 = {1, 10, 26} = IC, summing to 444 = 12 x 37 as 1 + 10 + 26 = 37; 307 and the gap 100 are in the owner's H = <10, 64> mod 333;
+  131 is a Sophie Germain prime (263) and the sexy prime 6 below 137.
 
