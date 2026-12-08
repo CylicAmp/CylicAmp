@@ -1103,3 +1103,14 @@ File: `math/theorems/pasted_egor_v6_pocklington_certification_built_2026_12_07.p
 
 **Checks:** right, every line, by direct enumeration (n = 1 to 200, every x, m up to 40); the 6-cycle of f_9 is the owner's doubling chain 2 → 4 → 8 → 7 → 5 → 1 moved one step, the 2-cycle is 3 6, the fixed point is the 9; ord(f_n) = 6, 36, 9, 54, 36, 36, 108 for n = 9, 37, 73, 81, 333, 2701, 2997, the owner's table; f_73 = one fixed point and eight 9-cycles; f_2701 = 1 + 8 × 9 + 73 × 36 = 2701 points.
 File: `math/theorems/pasted_affine_2x_plus_1_map_audit_2026_12_07.py`.
+
+## 2026-12-08 — the 111 map on Z/999: nilpotence, accumulation, joint orbits (a verification summary from the owner's tool)
+
+**As relayed:** "T^3 = 111^3 == 0 mod 999; T^2 == 333 mod 999 … A = 445 mod 999, A^-1 = I - T = 889 mod 999, with 445 * 889 == 1 mod 999 … 1 + 110 + 222 + 666 = 999 … 9 fixed + 330 size-3 orbits = 339 orbits … 7 orbits mod 27 x 13 orbits mod 37 = 91 joint orbits … 3(1) + 38(3) + 26(9) + 24(27) = 999 … Depth 0: 1, Depth 1: 38, Depth 2: 26, Depth 3: 26 … ord_999(445) = 9; period_A(x) = 3^{d_T(x)-1} … 36 -> 6 -> 2 -> 1 … T(P_m) = 0 <=> m == 4 mod 6; T^2(P_m) = 0 <=> m == 0 mod 2".
+
+**Cleaned:** T x = 111 x, A x = (1 + 111 + 333) x = 445 x, R x = 10 x (the digit rotation abc → bca), all mod 999. Depth d(x) = how many times T is applied before 0.
+
+**Process:** 999 = 27 × 37 and 111 = 3 × 37, so T is "times 3" on Z/27 and 0 on Z/37; three times 3 is 27 = 0 (that is T^3 = 0); A is 1 + 3 + 9 = 13 on Z/27 and 1 on Z/37; A cubed is 10, the rotation, on Z/27, so the group of R and A is 13-powers × 10-powers and its orbits are products: 7 × 13 = 91.
+
+**Checks:** right, every line, by brute force over all 999 residues: 111^3 = 1,367,631 = 37² × 999; 445 × 889 = 395,605 = 396 × 999 + 1; depths 1, 110, 222, 666 (999 with 0, 998 without); R: 9 fixed + 330 3-cycles = 339 orbits (338 without 0); joint orbits 91 (90 without {0}), sizes 3, 38, 26, 24 and depths 1, 38, 26, 26; ord(445) = 9 and the period of x under A is 1, 3, 9 at depths 1, 2, 3; 36, 6, 2, 1 are the orders of 2 mod 999, 9, 3, 1. The two P_m lines are right for P_m = 2^m + 2 (a reading: the paste does not define P_m). Not re-run: the archive items the paste lists as REPORTED (hashes, 4,580 nodes, 1,075 candidates, 269 support primes, 1,428 rules).
+File: `math/theorems/pasted_nilpotent_111_mod_999_audit_2026_12_08.py`.
