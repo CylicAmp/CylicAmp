@@ -1940,3 +1940,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   with the extremes enclosed to 2.2e-8: least D after a jump 0.12246345596 at p = 7, sup before a jump 10.18625433747 at p = 967, D(1000) = 8.97506968012; lemma f'''' <= 88 / x^4 proved
   symbolically, Simpson error checked on all 7,960 panels. Right on every line; the file's two literal-tuple mutants are vacuous (run for real they are refused anyway) and it cannot see
   ERR = 0 (caught by comparison with mpmath); 8 real mutants all caught.
+- **"FARM 024: Extending the bounded prime curve"** (the owner's report, pasted 2026-12-09; `math/theorems/pasted_farm024_prime_curve_extension_audit_2026_12_09.py`, as given
+  `records/pasted_farm024_extended_prime_curve_as_given_2026_12_09.md`, rebuilt exact certificate `tools/prime_curve_certificate.py` with `tests/test_prime_curve_certificate.py`): right on every line.
+  Exact rational brackets to 10^5: sup D = 10.18625434 (967), 22.94188856 (8,597), 54.43644304 (88,789); least integers 11, 23, 55; first failure of 11 at the prime 1277 (D before the jump 11.3536411488,
+  x* = 1274.47101385009); all 9,588 gaps classified 3,820 / 5,768 / 0 by g against ln p, ln q; the even-gap band rule holds on every pair in a band. Not a global bound: sup D grows like 2 sqrt(x) / ln x and
+  pi(x) - li(x) changes sign infinitely often (Littlewood 1914). The report's certificate files were not in the paste; the builder replaces them.
