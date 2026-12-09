@@ -1970,3 +1970,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   as given `records/pasted_three_residuals_as_given_2026_12_09.md`): the identities, the three bounds and E = E_smooth + RR are right (the conditional bound is arXiv 2312.05628, x >= 101, exact threshold: it fails at 100; largest ratio 0.8824 at 222).
   Not as the note reads: RR is E to within a small E_smooth (|E_smooth| <= 19.8 for n <= 10^6; E_smooth + log n in [-1.04, 0.70] to 20,000), so the parts do not cancel; the 2n log 2 bound is 3,500 times the truth at 10^6;
   |R(t)| < log(t + 1) needs t > 0; Delta_p is undefined in the note (read as F(t) - F(t/p)).
+- **HARVEST 046, the digit-sum-10 field with labels 1, 2, 31, 2, 31, 2, 31, 2, 31** (the owner's pasted note, 2026-12-09; `math/theorems/pasted_harvest046_digit_sum_ten_field_audit_2026_12_09.py`, null-control beside it,
+  as given `records/pasted_harvest046_alternating_field_as_given_2026_12_09.md`): right on every line, all sums and 1110 = 30 x 37 forced by a + b = 10 (prior art `math/lemmas/aba_palindrome_walk.py`; OEIS A052224). The labels are 1 then
+  four copies of 2 | 31; the only mirror pair with unequal labels is (19, 91). Missing: the rule that assigns 1, 2, 31.
