@@ -1935,3 +1935,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   `records/harvest021_prime_curve.csv`): L(x) - 11 < pi(x) - 3 <= L(x) on [5, 1000] with L(x) = integral from 5 to x of dt / ln t, by exact rational arithmetic. Right on every
   line, checked against mpmath at all grid points and all 165 primes: the band is 0 <= D < 10.18626 (sup at p = 967, least D after a jump 0.12246 at p = 7), so 11 is the least
   integer constant; L(1000) = 173.97507 inside [173.94538, 174.00496]. Range [5, 1000] only; six mutants of the file all caught.
+- **The exact rational Simpson certificate on [5, 1000]** (the owner's file, pasted 2026-12-09 with no words; `math/theorems/pasted_simpson_exact_certificate_audit_2026_12_09.py`, as given
+  `records/pasted_simpson_exact_certificate_as_given_2026_12_09.py`, JSON `records/harvest022_exact_extrema.json`): the same band 0 <= D < 11 as the log-integral envelope
+  with the extremes enclosed to 2.2e-8: least D after a jump 0.12246345596 at p = 7, sup before a jump 10.18625433747 at p = 967, D(1000) = 8.97506968012; lemma f'''' <= 88 / x^4 proved
+  symbolically, Simpson error checked on all 7,960 panels. Right on every line; the file's two literal-tuple mutants are vacuous (run for real they are refused anyway) and it cannot see
+  ERR = 0 (caught by comparison with mpmath); 8 real mutants all caught.

@@ -1,0 +1,38 @@
+{
+  "domain": [
+    5,
+    1000
+  ],
+  "primes": 165,
+  "grid_points": 15921,
+  "quadrature_error_upper": "2.1384910300925925925925925925925926E-8",
+  "quadrature_error_exact": "473/22118400000",
+  "minimum_post_jump": {
+    "prime": 7,
+    "lower": "0.12246343624883969907407407407407407",
+    "upper": "0.12246345763575",
+    "lower_exact": "42323363567599/345600000000000",
+    "upper_exact": "489853830543/4000000000000"
+  },
+  "supremum_pre_jump": {
+    "prime": 967,
+    "lower": "10.186254317704589699074074074074074",
+    "upper": "10.1862543400515",
+    "lower_exact": "17601847460993531/1728000000000000",
+    "upper_exact": "20372508680103/2000000000000"
+  },
+  "D_at_1000": [
+    "8.9750696603427563657407407407407407",
+    "8.9750696827226666666666666666666667"
+  ],
+  "max_prime_bracket_width": "2.2376910300925925925925925925925926E-8",
+  "mutants_rejected": {
+    "dropped_log_tail": "5",
+    "floor_upper_rounding": "5",
+    "right_sum_as_upper": "panel weights",
+    "left_sum_as_lower": "panel weights",
+    "constant_10": "prime-count inequality",
+    "shifted_post_jump_test": "prime-count inequality"
+  },
+  "least_integer_constant": 11
+}
