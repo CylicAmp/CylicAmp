@@ -5,6 +5,7 @@ import subprocess
 import sys
 import time
 
+import pytest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
@@ -29,7 +30,10 @@ def test_token_pattern_finds_paths_and_skips_urls():
 
 def test_rename_map_follows_the_known_move_of_the_lemmas():
     ren = RM.rename_map()
-    assert ren.get("math/theorems/theorem_283_negation_antipodal_gf37.py") == "math/lemmas/theorem_283_negation_antipodal_gf37.py"
+    old = "math/theorems/theorem_283_negation_antipodal_gf37.py"
+    if old not in ren and RM.git("rev-parse", "--is-shallow-repository").strip() == "true":
+        pytest.skip("this clone lacks the history of the move; CI checks out one commit (Tests #764 failed here on 2026-12-09)")
+    assert ren.get(old) == "math/lemmas/theorem_283_negation_antipodal_gf37.py"
 
 
 def test_references_are_classified_and_the_framework_map_gap_is_found():

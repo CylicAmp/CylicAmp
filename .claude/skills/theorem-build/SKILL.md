@@ -72,3 +72,7 @@ use `with mp.workdps(40):` (an autouse fixture is enough), never an assignment a
 import; audit files in math/theorems/ run as separate processes and may set it.
 After adding a test file that touches shared state, run it together with the
 neighbours in one process (`pytest tests/test_power_tower.py tests/<new>.py`).
+
+A test must also not need git history: CI checks out a single commit (shallow), so `git log -M`, `git rev-list --count A..B` and any branch other than HEAD are
+absent there. `tests/test_repo_missing_check.py::test_rename_map_...` asserted a rename found through `git log --all -M` and failed in CI #764 (2026-12-09) while
+passing locally; it now skips when `git rev-parse --is-shallow-repository` is true. Check with `git clone --depth 1 file://$PWD /tmp/shallow` and run the new test there.
