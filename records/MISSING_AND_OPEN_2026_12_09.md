@@ -60,6 +60,10 @@ Older (still open):
 - The sweep tool itself: scripts that start worker processes (`tools/mutation_audit.py`, `tools/owner_walk_parallel.py`) left orphans holding the output pipe and stalled the run; each script now runs in its own process group that is
   killed on timeout (tested). `git ls-files` quoted non-ASCII names (`qed_alpha_z\316\261_structure.py` could not be opened); it now lists with `-z`.
 
+- CI on the commits of this check (`tools/ci_runs_report.py`, `records/ci_runs_2026_12_09.md`): Tests #760 (0be3f7e) failed on `tests/test_power_tower.py::test_family_across_x` (mpmath precision set at import in a new test); Tests #763 (ff53aec) and #764 (91f8643)
+  failed on `tests/test_repo_missing_check.py::test_rename_map_follows_the_known_move_of_the_lemmas` (the test needed git history, CI checks out one commit); each fixed in the next commit. The "2 annotations" on every failed run are one
+  warning (Node.js 20 deprecation of actions/checkout@v4 and actions/setup-python@v5, also present on the passing runs) and one failure ("Process completed with exit code 1"). The warning is left: the replacement versions could not be read from here.
+
 ## D3. Open, needs one answer from the owner
 
 - `main.py` calls `cylicamp.display.run(digit_set=(0, 1, 2))`; `run` is `run(d1=1, d2=2, d3=3, d4=4)`, so the call has raised TypeError since the file was made (one commit, 6d9b890). Which four digits are meant?

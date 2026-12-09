@@ -94,10 +94,46 @@ def summarize(data):
         for r in hit:
             out.append("- `%s`%s" % (r["file"], (" -- " + r["last_stderr"][:100]) if r["last_stderr"] and name not in ("environment",) else ""))
         out.append("")
+    part = partition(data)
+    out.append("## The same %d scripts in six classes (each non-clean script in exactly one)\n" % len(rows))
+    for k, v in part.items():
+        out.append("- %s: %d" % (k, len(v)))
+    out.append("")
     if left:
         out.append("## not classified: %d\n" % len(left))
         out += ["- `%s` -- %s %s" % (r["file"], r["status"], r["last_stderr"][:100]) for r in left]
     return "\n".join(out) + "\n"
+
+
+STALE_EXPECTATION = {"forensic/mdh/supplied/audit_paper_2026_10_02.py", "math/theorems/open_flags_ledger_2026_10_05.py"}
+CODE_DEFECT = {"main.py", "experiments/predictive_agi.py", "experiments/prime_server.py"}      # a wrong call; the 12-07 reorganization broke the prime_engine path of the other two
+BY_DESIGN = {"math/theorems/joy_framework_v25_2_audit.py"}                                     # an audit of a pasted framework that exits 1 because it finds faults
+NEEDS_INPUT_EXTRA = {"plug.py", "tools/cross_check.py"}                                        # pasted text on stdin; an API key
+
+
+def partition(data):
+    """The non-clean scripts in five classes that add up to all of them: environment / timeout / invocation (not defects), needs arguments or input or a key, exits 1 by design,
+    sweep artifact (fixed in this tool), stale expectation (fixed), code defect. Returns {class: [files]}."""
+    out = {"environment, timeout or invocation": [], "needs arguments, input or a key": [], "exits 1 by design": [], "sweep artifact (fixed)": [], "stale expectation (fixed)": [], "code defect": []}
+    for r in data["results"]:
+        if r["status"] == "ok":
+            continue
+        f = r["file"]
+        if f in STALE_EXPECTATION:
+            out["stale expectation (fixed)"].append(f)
+        elif f in CODE_DEFECT:
+            out["code defect"].append(f)
+        elif f in BY_DESIGN:
+            out["exits 1 by design"].append(f)
+        elif f.startswith('"'):
+            out["sweep artifact (fixed)"].append(f)
+        elif f in NEEDS_INPUT_EXTRA or any(k in r["last_stderr"] for k in ("arguments are required", "give a FILE", "no commands supplied", "EOF when reading")) \
+                or r["status"] == "IndexError" or (r["status"] == "ValueError" and "unpack" in r["last_stderr"]):
+            out["needs arguments, input or a key"].append(f)
+        else:
+            out["environment, timeout or invocation"].append(f)
+    assert sum(len(v) for v in out.values()) == sum(1 for r in data["results"] if r["status"] != "ok")
+    return out
 
 
 def main(argv):

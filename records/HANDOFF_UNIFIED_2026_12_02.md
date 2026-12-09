@@ -1960,3 +1960,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - **Script sweep of 2026-12-09** (`tools/run_all_scripts_sweep.py`, `records/script_sweep_2026_12_09.md`): 1,537 scripts, 1,400 clean; the 137 others by cause (timeouts 37, environment 29, arguments 38, module path 14, git history 2,
   optional packages 9, assertion or call errors 3, exit by design 5). Fixed: two experiments scripts broken by the 12-07 reorganization, two stale expectations (open flags 3 -> 4, lemma files 7 -> 38), `requirements-optional.txt`.
   Open: `main.py` calls `display.run(digit_set=(0, 1, 2))` (TypeError since it was made): which four digits?
+- **CI by commit** (`tools/ci_runs_report.py`, `records/ci_runs_2026_12_09.md`): maps a commit to its run number, result, times, annotations and failing tests (GitHub's emails give the commit and the time, not the run number).
+  2026-12-09: #760 = 0be3f7e (power-tower test, mpmath precision at import), #761 = 49b4919 and #762 = 4982804 passed, #763 = ff53aec and #764 = 91f8643 failed on the rename-history test (shallow clone), #765 = 69ffdbc is the fix.
+  The sweep's 137 non-clean scripts partition into six classes (environment / timeout / invocation 90, needs arguments / input / a key 40, exit 1 by design 1, sweep artifact 1, stale expectation 2, code defect 3) in `tools/run_all_scripts_sweep.py`.

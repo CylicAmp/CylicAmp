@@ -163,3 +163,19 @@ ran clean: 1400; did not: 137
 - `tools/cross_check.py`
 - `tools/repo_status.py`
 
+## The same 137 scripts in six classes (each non-clean script in exactly one)
+
+- environment, timeout or invocation: 90
+- needs arguments, input or a key: 40
+- exits 1 by design: 1
+- sweep artifact (fixed): 1
+- stale expectation (fixed): 2
+- code defect: 3
+
+
+## After the fixes (added by hand, 2026-12-09; the lists above are the sweep as it ran)
+
+Re-run of the scripts that were fixed (`--only`, same limit): `math/theorems/qed_alpha_zα_structure.py` ok (the listing now uses `git ls-files -z`); `math/theorems/open_flags_ledger_2026_10_05.py` ok; `forensic/mdh/supplied/audit_paper_2026_10_02.py` ok;
+`experiments/predictive_agi.py` now imports `prime_engine` and stops at its interactive prompt (EOFError with stdin closed); `experiments/prime_server.py` now imports `prime_engine` and stops at `import uvicorn` (optional package).
+Clean after the fixes: 1,403 of 1,537 (91.28%). The 29 ImportError and 22 ModuleNotFoundError of the first run are not all repository faults: 25 are this sandbox's PIL, 3 a missing pandas, 8 the package path of `cylicamp/` run as files, 9 optional packages,
+the rest relative imports and two sibling modules; only the two `prime_engine` cases were the repository's, and they are fixed. `main.py` (`run(digit_set=(0, 1, 2))` against `run(d1, d2, d3, d4)`) waits for the owner's digits.

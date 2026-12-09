@@ -75,3 +75,13 @@ def test_run_one_does_not_wait_for_orphaned_workers(tmp_path):
     t = time.time()
     r = SW.run_one(tmp_path, "spawner.py", 2)
     assert r["status"] == "timeout" and time.time() - t < 20                      # the first sweep hung here for minutes
+
+
+def test_the_committed_sweep_partitions_into_six_classes_summing_to_137():
+    import json
+    data = json.loads((ROOT / "records" / "script_sweep_2026_12_09.json").read_text())
+    part = SW.partition(data)
+    assert {k: len(v) for k, v in part.items()} == {"environment, timeout or invocation": 90, "needs arguments, input or a key": 40, "exits 1 by design": 1,
+                                                   "sweep artifact (fixed)": 1, "stale expectation (fixed)": 2, "code defect": 3}
+    assert sum(len(v) for v in part.values()) == 137 == data["scripts"] - data["counts"]["ok"] and data["counts"]["ok"] == 1400
+    assert len({f for v in part.values() for f in v}) == 137                                    # no script in two classes
