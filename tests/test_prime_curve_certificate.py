@@ -14,8 +14,16 @@ _spec = importlib.util.spec_from_file_location("prime_curve_certificate", ROOT /
 PC = importlib.util.module_from_spec(_spec)
 sys.modules["prime_curve_certificate"] = PC
 _spec.loader.exec_module(PC)
-mp.mp.dps = 40
 fr = lambda x: mp.mpf(x.numerator) / x.denominator
+
+
+@pytest.fixture(autouse=True)
+def _forty_digits():
+    """mpmath precision is process-global: set it for each test only, never at import (an import-time dps = 40 here made tests/test_power_tower.py fail in CI #760)."""
+    with mp.workdps(40):
+        yield
+
+
 C = PC.PrimeCurve(1000)
 
 

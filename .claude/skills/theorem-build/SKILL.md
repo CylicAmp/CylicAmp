@@ -52,11 +52,23 @@ Do not rewrite history. T237, T300 and T301 carry their corrections in place.
 ## Commit
 
 Run the file. All assertions must pass. Then commit — no asking — with the
-finding in the message, not the process, and end with:
+finding in the message, not the process. Commit messages carry no
+`Co-Authored-By` line and no Claude name (owner, 2026-10-15; CLAUDE.md); the
+commit-msg hook adds the plain `Session:` trailer. (An earlier version of this
+section told the session to add a `Co-Authored-By: Claude` line; that was out of
+date and is removed.)
 
-```
-Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01Km28W4mnsqabQahvMZU2Wz
-```
+Push to `claude/add-torus-animation-6Ey5Z`, then check the CI result
+(`bash tools/ci_wait.sh`) before reporting the push as passing.
 
-Push to `claude/add-torus-animation-6Ey5Z`.
+## Tests under tests/ share one process
+
+pytest imports every test module first and runs them after, in one process, so
+any global a test module sets at import time is the value every other test sees.
+mpmath's precision is such a global: `mp.mp.dps = 40` at the top of
+tests/test_prime_curve_certificate.py made tests/test_power_tower.py fail
+(`9.2e-41 < 1e-50`, CI #760, 2026-12-09) although each passed alone. In tests/
+use `with mp.workdps(40):` (an autouse fixture is enough), never an assignment at
+import; audit files in math/theorems/ run as separate processes and may set it.
+After adding a test file that touches shared state, run it together with the
+neighbours in one process (`pytest tests/test_power_tower.py tests/<new>.py`).
