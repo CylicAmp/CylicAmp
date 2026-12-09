@@ -119,7 +119,7 @@ for m, p in mods.items():
         E |= {(m, x) for x in xs if x in mods and x != m}
 inn = collections.Counter(v for _, v in E)
 lemmas = [m for m, p in mods.items() if "/math/lemmas/" in p]
-assert len(lemmas) == 7 and all(inn[m] == 0 for m in lemmas)
+assert len(lemmas) >= 7 and all(inn[m] == 0 for m in lemmas)      # 7 lemma files on 2026-10-02, 38 on 2026-12-09; the claim is that none is imported by another module
 assert len(E) < len(mods) / 10
 
 if __name__ == "__main__":

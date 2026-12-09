@@ -201,3 +201,6 @@ Records:
   (also dated 2026-11-22 / 11-28 and not listed above: `gf37_audit_doubling_diagram_2026_11_22.txt`, `gf37_audit_12_1_21_9240_2026_11_28.txt`, `gf37_audit_182_186_246_2026_11_28.txt`).
 - source checks: `source_check_flag_claims_2026_12_05.md` / `.json`, `source_check_weakest_link_photo_2026_12_07.md`.
 - `records/MISSING_AND_OPEN_2026_12_09.md`: every input the record names as missing, what is absent from every branch, what was stale and what was fixed (2026-12-09).
+- Added later on 2026-12-09: `records/script_sweep_2026_12_09.md` / `.json` (every script run once: 1,400 of 1,537 clean, the rest by cause), `requirements-optional.txt` (packages some scripts need that no requirements file lists),
+  `math/theorems/pasted_farm024_crossing_certificate_audit_2026_12_09.py` (+ `_nullcontrol`), `records/pasted_farm024_crossing_certificate_as_given_2026_12_09.md`, `records/farm024_crossing_ledger_2026_12_09.csv`
+  (the crossing ledger rebuilt, 661 rows with certified brackets), `records/gf37_audit_farm024_crossing_2026_12_09.txt`.

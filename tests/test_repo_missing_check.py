@@ -3,6 +3,7 @@ import importlib.util
 import pathlib
 import subprocess
 import sys
+import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -63,3 +64,10 @@ def test_run_one_runs_a_script_in_the_copy(tmp_path):
     assert SW.run_one(tmp_path, "good.py", 20)["status"] == "ok"
     assert SW.run_one(tmp_path, "bad.py", 20)["status"] == "AssertionError"
     assert SW.run_one(tmp_path, "slow.py", 1)["status"] == "timeout"
+
+
+def test_run_one_does_not_wait_for_orphaned_workers(tmp_path):
+    (tmp_path / "spawner.py").write_text("import subprocess, sys, time\nsubprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])\ntime.sleep(60)\n")
+    t = time.time()
+    r = SW.run_one(tmp_path, "spawner.py", 2)
+    assert r["status"] == "timeout" and time.time() - t < 20                      # the first sweep hung here for minutes

@@ -68,7 +68,8 @@ assert max(FIRST.values()) == 43068437 and min(FIRST.values()) > N
 out = subprocess.run([sys.executable, str(ROOT / "tools/build_index.py"), "--dupes"],
                      capture_output=True, text=True, cwd=ROOT).stdout
 line = [l for l in out.splitlines() if "self-flagged" in l][0]
-assert "(3)" in line and "selberg_maass_montgomery" in line
+assert "(4)" in line and "selberg_maass_montgomery" in line          # 2026-12-09: four, not three -- resonant_lattice_c12_supplied_audit_2026_10_11 was flagged after this ledger was written
+assert "resonant_lattice_c12_supplied_audit_2026_10_11" in line
 assert "audit_manifest_hashes_supplied_audit_2026_10_04" in line and "torus787_clusters_supplied_audit_2026_10_04" in line
 
 if __name__ == "__main__":

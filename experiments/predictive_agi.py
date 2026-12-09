@@ -32,7 +32,7 @@ import numpy as np
 from math import gcd
 from scipy.special import gamma
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'math', 'primes'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'math', 'primes'))
 from prime_engine import digital_root, _GRID_LABEL
 
 # ---------------------------------------------------------------------------

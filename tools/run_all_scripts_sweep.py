@@ -15,6 +15,7 @@ import json
 import os
 import pathlib
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -26,7 +27,7 @@ SKIP = re.compile(r"(^|/)test_|conftest|/__init__\.py$|^setup\.py$|^\.claude/|^o
 
 
 def candidates():
-    files = subprocess.run(["git", "ls-files", "*.py"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
+    files = subprocess.run(["git", "ls-files", "-z", "*.py"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\0")   # -z: no quoting of non-ASCII names
     return sorted(f for f in files if f and not SKIP.search(f))
 
 
@@ -44,16 +45,59 @@ def classify(returncode, stderr, timed_out):
 
 
 def run_one(copy, rel, timeout):
+    """Run one script in its own process group. On timeout the whole group is killed: a script that starts worker processes (multiprocessing, subprocess) leaves them holding the
+    output pipe, and `subprocess.run(timeout=...)` then waits for them forever (found 2026-12-09: tools/mutation_audit.py and tools/owner_walk_parallel.py stalled the first sweep)."""
     t = time.time()
     env = dict(os.environ, MPLBACKEND="Agg", PYTHONDONTWRITEBYTECODE="1", PYTHONHASHSEED="0")
+    proc = subprocess.Popen([sys.executable, rel], cwd=copy, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
     try:
-        r = subprocess.run([sys.executable, rel], cwd=copy, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
-        status = classify(r.returncode, r.stderr, False)
-        last = (r.stderr.strip().splitlines() or [""])[-1][:200]
-        code = r.returncode
+        _, stderr = proc.communicate(timeout=timeout)
+        status, last, code = classify(proc.returncode, stderr, False), (stderr.strip().splitlines() or [""])[-1][:200], proc.returncode
     except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        try:
+            proc.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            pass
         status, last, code = "timeout", "", None
     return {"file": rel, "status": status, "returncode": code, "seconds": round(time.time() - t, 1), "last_stderr": last}
+
+
+GROUPS = [
+    ("timeout", lambda r: r["status"] == "timeout", "ran longer than the timeout (not a failure)"),
+    ("environment", lambda r: "_imaging" in r["last_stderr"] or "PanicException" in r["last_stderr"] or "No module named 'pandas'" in r["last_stderr"],
+     "this sandbox's PIL / cryptography build or a missing pandas (requirements.txt lists pandas and pillow; CI has them)"),
+    ("needs arguments or input", lambda r: any(k in r["last_stderr"] for k in ("arguments are required", "give a FILE", "no commands supplied", "EOF when reading"))
+     or r["status"] in ("IndexError",) or (r["status"] == "ValueError" and "unpack" in r["last_stderr"]), "reads sys.argv or input()"),
+    ("run as a module or from another folder", lambda r: any(k in r["last_stderr"] for k in ("No module named 'cylicamp'", "No module named 'vault'", "No module named 'michael_prime_crt'", "relative import")),
+     "package-relative imports; run with `python -m` or from the repository root with PYTHONPATH"),
+    ("needs git history", lambda r: "CalledProcessError" in r["last_stderr"], "the throw-away copy has no .git"),
+    ("optional package, not in requirements.txt", lambda r: r["status"] == "ModuleNotFoundError", "gmpy2, torch, skyfield, playwright, anthropic, uvicorn (see requirements-optional.txt); prime_engine lives in math/primes"),
+    ("assertion or call error", lambda r: r["status"] in ("AssertionError", "TypeError"), "a script whose own check or call no longer matches the code or the repository"),
+    ("non-zero exit by design", lambda r: r["status"] == "error", "an audit that exits 1 when it finds faults, or a script that needs a key or pasted input"),
+]
+
+
+def summarize(data):
+    """Markdown summary of a sweep JSON: counts, and every non-ok script under the first rule of GROUPS that matches it."""
+    rows = [r for r in data["results"] if r["status"] != "ok"]
+    out = ["# Script sweep: %d scripts, timeout %d s, %d s elapsed\n" % (data["scripts"], data["timeout_seconds"], data["elapsed_seconds"]),
+           "ran clean: %d; did not: %d\n" % (data["counts"].get("ok", 0), len(rows))]
+    left = list(rows)
+    for name, test, why in GROUPS:
+        hit = [r for r in left if test(r)]
+        left = [r for r in left if not test(r)]
+        out.append("## %s: %d (%s)\n" % (name, len(hit), why))
+        for r in hit:
+            out.append("- `%s`%s" % (r["file"], (" -- " + r["last_stderr"][:100]) if r["last_stderr"] and name not in ("environment",) else ""))
+        out.append("")
+    if left:
+        out.append("## not classified: %d\n" % len(left))
+        out += ["- `%s` -- %s %s" % (r["file"], r["status"], r["last_stderr"][:100]) for r in left]
+    return "\n".join(out) + "\n"
 
 
 def main(argv):
@@ -62,7 +106,11 @@ def main(argv):
     ap.add_argument("--timeout", type=int, default=60)
     ap.add_argument("--out", default="records/script_sweep_2026_12_09.json")
     ap.add_argument("--only", default="", help="substring filter, for a partial run")
+    ap.add_argument("--summarize", default="", metavar="SWEEP_JSON", help="write the markdown summary of an existing sweep JSON to --out and stop")
     a = ap.parse_args(argv)
+    if a.summarize:
+        (ROOT / a.out).write_text(summarize(json.loads((ROOT / a.summarize).read_text())))
+        return 0
     files = [f for f in candidates() if a.only in f]
     with tempfile.TemporaryDirectory() as tmp:
         tar = subprocess.run(["git", "archive", "HEAD"], cwd=ROOT, capture_output=True, check=True).stdout

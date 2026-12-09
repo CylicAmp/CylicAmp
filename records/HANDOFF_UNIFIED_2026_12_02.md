@@ -1954,3 +1954,9 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   every owner input that blocks a check (consolidated from sections 20.5 and 21.2 and NEXT_SESSION, plus the items of 12-05 to 12-09), and what was stale and fixed (INDEX.md, INDEX_ALL.md, two index documents
   re-pointed to renamed files, the records index, NEXT_SESSION, `tools/theorem_index.py` for a fresh clone). All 1,635 Python files compile; the pipeline prints exactly the 16 reference lines; origin/main had 5 commits
   (one file) this branch lacked and was merged.
+- **FARM 024 crossing certificate** (a summary of a crossing ledger, pasted 2026-12-09; `math/theorems/pasted_farm024_crossing_certificate_audit_2026_12_09.py`, null-control beside it, rebuilt ledger
+  `records/farm024_crossing_ledger_2026_12_09.csv`, as given `records/pasted_farm024_crossing_certificate_as_given_2026_12_09.md`): the first and last crossings, their values and the nets are right. Wrong: the counts
+  (tau = 11: 52 up / 51 down, not 32 / 31; tau = 23: 279 / 278, not 114 / 113); the quoted brackets are 7.8e-8 and 1.41e-7 wide, not 1e-10; the "five deepest peaks" omit 20477 (26.08686) and the largest D(p^-) to 60209 is 42.19032 at 55603.
+- **Script sweep of 2026-12-09** (`tools/run_all_scripts_sweep.py`, `records/script_sweep_2026_12_09.md`): 1,537 scripts, 1,400 clean; the 137 others by cause (timeouts 37, environment 29, arguments 38, module path 14, git history 2,
+  optional packages 9, assertion or call errors 3, exit by design 5). Fixed: two experiments scripts broken by the 12-07 reorganization, two stale expectations (open flags 3 -> 4, lemma files 7 -> 38), `requirements-optional.txt`.
+  Open: `main.py` calls `display.run(digit_set=(0, 1, 2))` (TypeError since it was made): which four digits?

@@ -21,7 +21,7 @@ Endpoints:
 import sys
 import os
 import argparse
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "math", "primes"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "math", "primes"))
 
 from prime_engine import (
     is_prime, prime_generator, twin_prime_generator,

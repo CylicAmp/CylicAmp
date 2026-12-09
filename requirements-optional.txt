@@ -1,0 +1,8 @@
+# Packages that some scripts import and that requirements.txt / requirements-dev.txt do not list (pytest collects none of these scripts, so tests/test_requirements_cover_imports.py
+# does not see them). Found by the script sweep of 2026-12-09 (records/script_sweep_2026_12_09.md). Install only what a script you want to run needs.
+gmpy2            # experiments/sofia_search.py
+torch            # math/theorems/alpha_prime_inference_layer.py
+skyfield         # tools/chart_angles_nodes.py, tools/sun_longitude_range.py (astronomical dates)
+playwright       # experiments/scrape_evidence.py
+anthropic        # experiments/verbalized_sampler.py
+uvicorn          # experiments/prime_server.py, kernel/sovereign_kernel_v3.py

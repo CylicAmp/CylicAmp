@@ -45,8 +45,24 @@ Older (still open):
 
 ## D. Checked and right
 
+- The script sweep (every tracked script run once, 45 s limit, in a throw-away copy; `records/script_sweep_2026_12_09.md` and `.json`): 1,537 scripts, 1,400 ran clean. Of the 137 that did not: 37 ran past the limit,
+  29 are this sandbox (PIL's C module, a missing pandas, the cryptography panic; CI has them), 38 need arguments or input, 14 need a package path (`python -m` or PYTHONPATH), 2 need git history, 9 need a package that is in no
+  requirements file (now `requirements-optional.txt`), 3 are assertion or call errors, 5 exit non-zero by design (an audit that reports faults; a script that needs a key or pasted text). No script fails for a data file that is gone.
+
 - All 1,635 tracked Python files compile. The pipeline (`python3 cylicamp/engine_integration.py`, seed 246) prints exactly the 16 reference lines of CLAUDE.md; `pipeline_output.json` differs from the committed copy only in its timestamp.
 - CI on 4982804 (before this check's commits): Tests #762 and Lean CI #30 green; the audit files dated 2026-10-13 or later run inside the Tests job.
+
+## D2. Found by the sweep and fixed on 2026-12-09
+
+- `experiments/predictive_agi.py` and `experiments/prime_server.py` could not import `prime_engine`: the reorganization of 2026-12-07 moved them one folder down and their `sys.path` insertion still pointed at `./math/primes`. Now `../math/primes`.
+- `math/theorems/open_flags_ledger_2026_10_05.py` asserted three self-flagged UNVERIFIED files; the corpus has four since 2026-10-11 (`resonant_lattice_c12_supplied_audit_2026_10_11`). `forensic/mdh/supplied/audit_paper_2026_10_02.py`
+  asserted exactly 7 lemma files; there are 38 (the claim it makes, that no lemma is imported by another module, still holds). Both now state the 2026-12-09 counts.
+- The sweep tool itself: scripts that start worker processes (`tools/mutation_audit.py`, `tools/owner_walk_parallel.py`) left orphans holding the output pipe and stalled the run; each script now runs in its own process group that is
+  killed on timeout (tested). `git ls-files` quoted non-ASCII names (`qed_alpha_z\316\261_structure.py` could not be opened); it now lists with `-z`.
+
+## D3. Open, needs one answer from the owner
+
+- `main.py` calls `cylicamp.display.run(digit_set=(0, 1, 2))`; `run` is `run(d1=1, d2=2, d3=3, d4=4)`, so the call has raised TypeError since the file was made (one commit, 6d9b890). Which four digits are meant?
 
 ## E. Environment notes (not repository gaps)
 
