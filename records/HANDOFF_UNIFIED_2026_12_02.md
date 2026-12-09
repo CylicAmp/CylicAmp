@@ -1930,3 +1930,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   M_37 <= 3.7112 < 4, so theta = 1/2 gives no DHL[37,2]. Wrong in the manifest: phi^1.3824 = 1.9449 (not 2.287), OF = 2.8005 (not 2.487),
   787/369 is not pi^1.5, twin estimate 27.68 (not 35.4), phi^(1/8) = 1.0620, 847:42 is not phi^8, the zero spacing 2.0022 is not a constant, 2^p - 1 is composite for
   p = 1033, 1327, 1489, 2111, 5233, the pasted Hadamard product is wrong (3.469 against zeta(2) = 1.6449).
+- **The anchored logarithmic-integral envelope certificate** (the owner's file, pasted 2026-12-09 with no words;
+  `math/theorems/pasted_log_integral_envelope_certificate_audit_2026_12_09.py`, as given `records/pasted_log_integral_envelope_certificate_as_given_2026_12_09.py`, CSV
+  `records/harvest021_prime_curve.csv`): L(x) - 11 < pi(x) - 3 <= L(x) on [5, 1000] with L(x) = integral from 5 to x of dt / ln t, by exact rational arithmetic. Right on every
+  line, checked against mpmath at all grid points and all 165 primes: the band is 0 <= D < 10.18626 (sup at p = 967, least D after a jump 0.12246 at p = 7), so 11 is the least
+  integer constant; L(1000) = 173.97507 inside [173.94538, 174.00496]. Range [5, 1000] only; six mutants of the file all caught.
