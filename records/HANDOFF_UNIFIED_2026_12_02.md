@@ -1916,3 +1916,17 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   `math/theorems/mr_witness_audit_2026_10_02.py`); cubics with one real root wrong 412 of 1614, quartic [], degrees 5 to 20 return the diagonal;
   the LU loop skips the last pivot (rank n - 1 accepted); `cache_clear` then eviction raises KeyError; import changes decimal precision 28 -> 100;
   the stability score is 1.0 for right and wrong roots alike. Ten one-line repairs fix them (10 of 10 each make the audit fail alone; together they pass).
+- **`tools/ultimate_algorithms.py`** (2026-12-09; built from the grok.com link's module, every routine present: real strong Lucas test and Baillie-PSW,
+  deterministic Miller-Rabin to 3.3e24, Cardano, Ferrari, companion matrix, Durand-Kerner, LU with all n pivots, Cholesky, pivoted Householder QR,
+  Jacobi SVD, condition numbers, LRU / TTL cache with frozen-argument keys; `tests/test_ultimate_algorithms.py`, 51 tests). The six-lens adversarial pass over it
+  (a workflow of six attackers and two skeptics per finding) did NOT run: the 5-hour usage limit was reached and all six attack agents failed, so its empty
+  result means no check was made. The module stands on its 51 tests and the audit of the link; the pass is to be run again.
+- **The "Master Mathematical Research: EGOR / RH / Prime Gaps" collection** (the owner's paste, 2026-12-09;
+  `math/theorems/pasted_master_research_egor_rh_prime_gaps_audit_2026_12_09.py`, null-control `..._nullcontrol_2026_12_09.py`, rebuilt EGOR table
+  `tools/egor_verified_core.py`, framework run `records/gf37_audit_master_research_2026_12_09.txt`): every line of sections 2 to 6 is right, including
+  the 44,992 rules (the primes q < 10^6 with a divisibility class), the three window counts, the first-window minimum cover of 1,862 (exact: forced core
+  1,647 + 215 by an integer program), the bridges, the lift 37^2 | P_m iff m = 787 mod 1332, W37 / W38 / W39 and their residues mod 666. Blocked: that the
+  stored 83-term quotient 3.650103998209978 is attained (the matrix generator and coefficient vector of 02_Prime_Gaps are not in the paste);
+  M_37 <= 3.7112 < 4, so theta = 1/2 gives no DHL[37,2]. Wrong in the manifest: phi^1.3824 = 1.9449 (not 2.287), OF = 2.8005 (not 2.487),
+  787/369 is not pi^1.5, twin estimate 27.68 (not 35.4), phi^(1/8) = 1.0620, 847:42 is not phi^8, the zero spacing 2.0022 is not a constant, 2^p - 1 is composite for
+  p = 1033, 1327, 1489, 2111, 5233, the pasted Hadamard product is wrong (3.469 against zeta(2) = 1.6449).
