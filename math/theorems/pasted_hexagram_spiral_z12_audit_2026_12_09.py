@@ -56,7 +56,7 @@ THE SCANNER the paste offers ("a Python prime-density scanner across all 12 rays
   mod each prime) for the ten irreducible rays: observed / predicted between 0.97 and 1.04 at K = 2000 (ray 9: 260 of 260.0; ray 4: 290 of 290.2).
   Counts for turns 1..2000: ray 0: 584, 1: 1, 2: 385, 3: 254, 4: 290, 5: 231, 6: 286, 7: 224, 8: 292, 9: 260, 10: 387, 11: 0. Rays j and 12 - j are
   the same polynomial under k -> -k (so equal Bateman-Horn constants; the observed counts differ slightly, 385 / 387, 254 / 260, 290 / 292, 231 / 224). Ray 0, the centered dodecagonal numbers, is the
-  densest (Bateman-Horn constant 4.1465); Bateman-Horn does not apply to rays 1 and 11 (reducible).
+  densest (Bateman-Horn constant 4.1465 as a partial Euler product over p < 3000; the product converges slowly, the limit is near 4.1497); Bateman-Horn does not apply to rays 1 and 11 (reducible).
   Invariants: every ray takes exactly 19 values mod 37 and 37 values mod 73 (a quadratic over F_p takes (p + 1)/2 values: forced, any quadratic;
   19 = H_3 is the same number as the Flower of Life count, as (37 + 1)/2); 0 mod 37 occurs only on rays 0, 1, 11; the digital roots over one period of 9
   turns: rays 0, 3, 9 take 1 (six times) and 4 (three times), ray 6 takes 1 (three) and 7 (six), the other rays take each of 1..9 once.
@@ -95,12 +95,11 @@ def ring(k):
 def hexagram_points(K):
     """All lattice points in the union of the two big triangles (tips T_0, T_2, T_4 and T_1, T_3, T_5) of order K."""
     T = [(K * (E[i][0] + E[(i + 1) % 6][0]), K * (E[i][1] + E[(i + 1) % 6][1])) for i in range(6)]
-    cart = lambda p: (2 * p[0] + p[1], p[1])                    # Cartesian up to the positive factor sqrt3 on y: orientations are kept
 
     def inside(tri, p):
         s = []
         for a, b in ((0, 1), (1, 2), (2, 0)):
-            A, B, P = cart(tri[a]), cart(tri[b]), cart(p)
+            A, B, P = tri[a], tri[b], p                          # axial coordinates: the orientation sign is the same as in the plane
             s.append((B[0] - A[0]) * (P[1] - A[1]) - (B[1] - A[1]) * (P[0] - A[0]))
         return all(x >= 0 for x in s) or all(x <= 0 for x in s)
     tri1, tri2 = [T[0], T[2], T[4]], [T[1], T[3], T[5]]
@@ -156,7 +155,7 @@ assert len(tips24) == 6 and all(norm(t) == 12 * R * R > 4 * R * R and t not in W
 # ---- the rays and the units
 rows = []
 for j in range(12):
-    g = gcd(j, 12) if j else 12
+    g = gcd(j, 12)                                              # gcd(0, 12) = 12
     order = 12 // g
     cycle = {(j * k) % 12 for k in range(12)}
     assert len(cycle) == order and rows.append((j, g, order)) is None
@@ -185,8 +184,17 @@ assert all(N(j, k) % 3 == 1 for j in (0, 3, 6, 9) for k in range(1, 5000))
 for j in (1, 3, 5, 7, 9, 11):
     assert all((N(j, k) % 2 == 0) == (k % 2 == 1) for k in range(1, 5000))                           # alternates with the parity of k
 assert [(j, k) for j in (1, 3, 5, 7, 9, 11) for k in range(1, 5001, 2) if isprime(N(j, k))] == [(1, 1)] and N(1, 1) == 2
+assert [(j, k) for j in (2, 4, 8, 10) for k in range(1, 5000) if N(j, k) % 3 == 0 and isprime(N(j, k))] == [(2, 1)] and N(2, 1) == 3     # the one prime multiple of 3
 assert all(N(1, k) == (2 * k - 1) * (3 * k - 1) and N(11, k) == (2 * k + 1) * (3 * k + 1) for k in range(1, 3000))     # discriminant 1
-assert [((j - 6) ** 2 - 24) for j in (1, 11)] == [1, 1] and all(((j - 6) ** 2 - 24) not in (0, 1, 4, 9, 16) for j in (2, 3, 4, 5, 6, 7, 8, 9, 10))
+def disc(j):                                                  # the discriminant read off N itself: N(j, k) = a k^2 + b k + c
+    c = N(j, 0)
+    a = (N(j, 2) - 2 * N(j, 1) + c) // 2
+    b = N(j, 1) - c - a
+    return b * b - 4 * a * c
+
+
+assert [disc(j) for j in range(12)] == [12, 1, -8, -15, -20, -23, -24, -23, -20, -15, -8, 1]
+assert [j for j in range(12) if disc(j) >= 0 and math.isqrt(disc(j)) ** 2 == disc(j)] == [1, 11]       # only rays 1 and 11 are reducible
 assert all(not isprime(N(11, k)) for k in range(1, 5000)) and all(not isprime(N(1, k)) for k in range(2, 5000))
 assert all(any(isprime(N(j, k)) for k in range(2, 400, 2)) and not any(isprime(N(j, k)) for k in range(1, 400, 2)) for j in (3, 5, 7, 9))
 assert all(N(j, k) % 12 == (j * k + 1) % 12 for j in range(1, 12) for k in range(1, 400))            # the class mod 12 depends on k, not only on j
@@ -213,7 +221,10 @@ scan = ray_scan(2000)
 assert [scan[j]["count"] for j in range(12)] == [584, 1, 385, 254, 290, 231, 286, 224, 292, 260, 387, 0]
 for j in (0, 2, 3, 4, 5, 6, 7, 8, 9, 10):                                                           # the ten irreducible rays
     assert 0.97 <= scan[j]["count"] / scan[j]["expected"] <= 1.04, (j, scan[j])
-assert abs(scan[9]["expected"] - 260.0) < 0.5 and abs(scan[4]["expected"] - 290.2) < 0.5 and abs(scan[0]["const"] - 4.1465) < 5e-5
+EXPECTED = {0: 567.95, 2: 392.41, 3: 260.84, 4: 290.20, 5: 223.73, 6: 293.13, 7: 223.52, 8: 289.64, 9: 260.00, 10: 390.41}
+assert all(abs(scan[j]["expected"] - e) < 0.01 for j, e in EXPECTED.items())                         # the predicted count of each ray, to 0.01
+assert all(scan[j]["const"] == scan[12 - j]["const"] for j in range(1, 12))                           # j and 12 - j: equal Bateman-Horn constants
+assert abs(scan[0]["const"] - 4.1465) < 5e-5                                                          # a partial Euler product over p < 3000
 assert scan[0]["const"] == max(s["const"] for s in scan.values()) and scan[1]["count"] == 1 and scan[11]["count"] == 0
 assert scan[0]["classes"] == {1: 584, 5: 0, 7: 0, 11: 0}                                              # ray 0: every prime is 1 mod 12
 assert scan[5]["classes"] == {1: 60, 5: 58, 7: 60, 11: 53} and scan[7]["classes"] == {1: 54, 5: 58, 7: 59, 11: 53}
