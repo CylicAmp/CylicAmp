@@ -1880,4 +1880,11 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   (+6 with 121, -180 with 307); and rotation = x10 mod 37 holds for every length divisible by 3 and for no other length (0 of 9000 four-digit numbers).
   {112, 121, 211} mod 37 = {1, 10, 26} = IC, summing to 444 = 12 x 37 as 1 + 10 + 26 = 37; 307 and the gap 100 are in the owner's H = <10, 64> mod 333;
   131 is a Sophie Germain prime (263) and the sexy prime 6 below 137.
+- **The dual certificate on P_m = 1 + 5 x 2^m** (the owner's paste, 2026-12-09; `math/theorems/pasted_dual_certificate_5_2m_plus_1_audit_2026_12_09.py`):
+  this paste defines P_m = 1 + 5 x 2^m, which closes the 2026-12-08 question; both zero-detection lines (T(P_m) = 0 iff m = 4 mod 6, T^2(P_m) = 0
+  iff m even) are right for it, m = 0..2999. Rule 1483 is right (prime, order 1482, class 226 even, so inside the rule of 3). The certificate's logic
+  is right, checked by listing every subset of rules on 1,500 random set systems, with a counterexample for each premise (injective witnesses; no rule
+  covering two residual exponents). The five residual exponents are composite with prime factors 3, 2, 3, 4, 2 in number below 10^7 (complete lists in
+  the file); the ledger's families (2, 2, 2, 3, 2) are subsets of them and no single prime bound reproduces that pattern, so 637 and 48 are statements
+  about the ledger R. The ledger's rule list is the one item needed to replay 632, 5, 637 and 48.
 
