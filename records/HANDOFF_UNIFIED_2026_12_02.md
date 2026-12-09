@@ -1907,3 +1907,12 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   prime counts per ray for 2000 turns 584, 1, 385, 254, 290, 231, 286, 224, 292, 260, 387, 0, within 0.97 to 1.04 of Bateman-Horn on the ten
   irreducible rays. An independent blind derivation (an agent given only the paste) agreed on every number.
 
+- **The "Ultimate Mathematical Algorithms" code in a pasted grok.com link** (2026-12-09; as given in `records/pasted_ultimate_algorithms_as_given_2026_12_09.py`,
+  audit `math/theorems/pasted_ultimate_algorithms_grok_audit_2026_12_09.py`, null-control `..._nullcontrol_2026_12_09.py`): the link ends inside the QR
+  routine. Right: the deterministic Miller-Rabin table below 10^18, the Jacobi symbol, quadratics, three-real-root cubics, Durand-Kerner at degree >= 21,
+  LU with complete pivoting (P A Q = L U), the cache's TTL and LRU. Faults that change a result: the three classes cannot be constructed (`maxsize` vs
+  `max_size`); the memo key is `hash`, so lists raise TypeError and 2^61 - 1 returns False after 0; the Lucas step is a placeholder, so
+  3825123056546413051 and 318665857834031151167461 are returned prime for n >= 10^18 (the lower-certainty branch rejects both; prior art
+  `math/theorems/mr_witness_audit_2026_10_02.py`); cubics with one real root wrong 412 of 1614, quartic [], degrees 5 to 20 return the diagonal;
+  the LU loop skips the last pivot (rank n - 1 accepted); `cache_clear` then eviction raises KeyError; import changes decimal precision 28 -> 100;
+  the stability score is 1.0 for right and wrong roots alike. Ten one-line repairs fix them (10 of 10 each make the audit fail alone; together they pass).
