@@ -4,6 +4,16 @@ Everything below is on GitHub, branch claude/add-torus-animation-6Ey5Z. A sessio
 that is listed here. The owner's messages are not stored (the recording was removed 2026-10-26); the owner's math lines are quoted in the
 files that check them and in owner_work/PROCESS.md.
 
+## State on 2026-12-09 (read first)
+- Built and checked in CI since 12-07 (Tests #756 to #762, Lean CI #24 to #30): the EGOR rule table (`tools/egor_verified_core.py`: 44,992 rules, the pasted windows, the exact minimum cover 1,862), the whole
+  "Ultimate Mathematical Algorithms" module (`tools/ultimate_algorithms.py`, 51 tests), the exact prime-curve certificate to 10^5 (`tools/prime_curve_certificate.py`), and audits with null-controls of the master research
+  paste, the hexagram spiral, the log-integral and Simpson certificates, FARM 024 and its structural summary. Where everything is: `records/INDEX_OF_RECORDS_2026_12_05.md` section 12.
+- Repository check of 2026-12-09 (`tools/repo_missing_check.py`, `tools/run_all_scripts_sweep.py`): what is missing, what is absent from every branch and what was stale -- `records/MISSING_AND_OPEN_2026_12_09.md`
+  (read it instead of searching the handoffs). Stale indexes were regenerated, two index documents re-pointed to renamed files, `tools/theorem_index.py` fixed for a fresh clone.
+- origin/main had moved (5 commits of 2026-12-07, one file); merged into this branch on 12-09. This branch is again a superset of main; fast-forwarding main still needs the owner's permission ("put it on main").
+- Not done: the six-agent adversarial pass over `tools/ultimate_algorithms.py` (usage limit); the mpmath-vs-rational check of `tools/prime_curve_certificate.py` beyond 10^5.
+- Lesson: pytest runs every test module in one process; never set mpmath's precision at import in tests/ (CI #760). Recorded in the theorem-build skill.
+
 ## State on 2026-12-07 (read first)
 - main (58 commits, 2026-10-13 to 2026-12-05) is merged into this branch: 0 commits on main that this branch lacks, 330 on the branch
   that main lacks. Conflicts settled: owner identity hook, settings without the message recorder, this branch's CLAUDE.md and README,

@@ -62,7 +62,7 @@ Nothing in the files themselves was modified to produce this.
 | `heartbeat_3cycle.py` | 9 | Heartbeat Theorem: Universal 3-Cycle Under the 137/37 Map |
 | `holographic_manifold_gf37.py` | 25 | Holographic Memory Manifold on GF(37) — THEOREM 90 |
 | `intersection_cycle_theorem.py` | 21 | Intersection Cycle Theorem — GF(37) |
-| `jc3_falsification.py` | 10 | -*- coding: utf-8 -*- |
+| `theorem_259_jc3_falsification.py` | 10 | -*- coding: utf-8 -*- |
 | `lob_26_collatz_f37.py` | 10 | LoB 26 — Collatz Map T in F_37 |
 | `lob_591_592_595.py` | 7 | LoB 591/592/595 — Partition Congruence, Pulse Sync, Horizon Lock |
 | `mersenne_seam_kervaire_gf37.py` | 28 | Mersenne-SEAM Theorem and SEED-Shifted Kervaire Continuation on GF(37) — THEOREM 84 |
@@ -134,16 +134,16 @@ Nothing in the files themselves was modified to produce this.
 | `theorem_201_additive_coset_gf37.py` | 21 | Theorem 201: Additive Coset Structure in GF(37) — Sum Factorization and Coset Displaceme |
 | `theorem_202_harmonic_pairs_gf37.py` | 24 | Theorem 202: Harmonic Pairs and Fixed Points in GF(37) |
 | `theorem_203_diagonal_coset_sum_gf37.py` | 36 | Theorem 203: Diagonal Coset Sum Structure in GF(37) |
-| `theorem_213_matrix_operator_rh_digits_gf37.py` | 30 | Theorem 213: Discrete Matrix Operator and Riemann Zero Sovereign Digit Structure |
-| `theorem_215_gauge_holonomy_gf37.py` | 19 | Theorem 215: Gauge Theory, Holonomy, and GF(37) Discrete Bundle Structure |
-| `theorem_216_cot_serial_gf37.py` | 17 | Theorem 216: Chain-of-Thought Serialization and GF(37) Orbit Structure |
-| `theorem_217_nuclear_stability_gf37.py` | 43 | Theorem 217: Nuclear Stability, Z and N Numbers, and GF(37) Classification |
+| `theorem_368_matrix_operator_rh_digits_gf37.py` | 30 | Theorem 213: Discrete Matrix Operator and Riemann Zero Sovereign Digit Structure |
+| `theorem_370_gauge_holonomy_gf37.py` | 19 | Theorem 215: Gauge Theory, Holonomy, and GF(37) Discrete Bundle Structure |
+| `theorem_372_cot_serial_gf37.py` | 17 | Theorem 216: Chain-of-Thought Serialization and GF(37) Orbit Structure |
+| `theorem_373_nuclear_stability_gf37.py` | 43 | Theorem 217: Nuclear Stability, Z and N Numbers, and GF(37) Classification |
 | `theorem_220_barrier_c_mod3.py` | 25 | Theorem 220: The Barrier Theorem — c and the 3-Map |
 | `theorem_223_orbit_partition_riemann_gf37.py` | 15 | Theorem 223: Complete GF(37) Orbit Partition — Riemann Zero Coverage |
 | `theorem_225_manifold_m_d7_consistency.py` | 17 | Theorem 225: Temporal Stability Manifold M and D7-Consistency |
 | `theorem_228_affine_doubling_topology.py` | 46 | Theorem 228: Affine Doubling Topology on Z_{B-1} — General Base GF(37) |
 | `theorem_236_rule30_block_universality_gf37.py` | 19 | Theorem 236: Rule 30 Problem 3 — Block Universality and GF(37) Coverage Steps |
-| `theorem_237_rule30_normality_gf37.py` | 17 | Theorem 237: Rule 30 Normality — Block Frequency Convergence and GF(37) Extremes |
+| `theorem_374_rule30_normality_gf37.py` | 17 | Theorem 237: Rule 30 Normality — Block Frequency Convergence and GF(37) Extremes |
 | `theorem_238_rule30_complexity_gf37.py` | 13 | Theorem 238: Rule 30 Computational Complexity — GF(37) Modular Prediction and Irreducibi |
 | `theorem_240_rule30_path_to_problem2_gf37.py` | 11 | Theorem 240: Rule 30 — Logical Path to Problem 2 via GF(37) Orbit Convergence |
 | `theorem_241_rule30_right_boundary_2adic_gf37.py` | 25 | Theorem 241: Rule 30 Right Boundary — 2-adic Period Structure and GF(37) Classification |
@@ -195,9 +195,9 @@ Nothing in the files themselves was modified to produce this.
 | `all_prime_grids_full.py` | 15 | -*- coding: utf-8 -*- |
 | `alpha_grid_growth_pattern_connection.py` | 19 | Alpha Grid — Growth Pattern Connection |
 | `alternating_12_structures.py` | 51 | Alternating 1-2 Structures: sequences, palindromes, triples, tables |
-| `audit_corrections.py` | 11 | -*- coding: utf-8 -*- |
+| `theorem_249_audit_corrections.py` | 11 | -*- coding: utf-8 -*- |
 | `board_row_col_numbers_mod37.py` | 26 | 3×3 Board: Row and Column Numbers mod 37 |
-| `buckingham_pi_gf37.py` | 7 | Theorem 216: Buckingham Pi Theorem — Null Space and F_37 Bridge |
+| `theorem_216_buckingham_pi_gf37.py` | 7 | Theorem 216: Buckingham Pi Theorem — Null Space and F_37 Bridge |
 | `carmichael_37_structure.py` | 21 | Carmichael Numbers of Cyclotomic Type Divisible by 37 |
 | `cascade_8_13_24.py` | 14 | {8,13,24} CASCADE: Combinatorial Generation via Subset-Sum Closure |
 | `chi3_twin_prime_character.py` | 11 | -*- coding: utf-8 -*- |
@@ -217,7 +217,7 @@ Nothing in the files themselves was modified to produce this.
 | `dr_algebra.py` | 7 | CLOSED ALGEBRA ON DIGITAL ROOT CLASSES |
 | `dr_chain_52_25_41.py` | 28 | DR Chains: 52, 25, 41 |
 | `dr_grid_orbit.py` | 10 | DR Grid Orbit Structure |
-| `e8_theta_mod37.py` | 6 | -*- coding: utf-8 -*- |
+| `theorem_262_e8_theta_mod37.py` | 6 | -*- coding: utf-8 -*- |
 | `eleven_123_family.py` | 27 | 11 as 123-family representative |
 | `eleven_thirtyseven_ops.py` | 7 | 11 ↔ 37 OPERATIONAL ENCODING |
 | `emirp_dr_c0_eisenstein.py` | 16 | Emirp DR Closure and C0 Eisenstein Class — THEOREM 70 |
@@ -296,7 +296,7 @@ Nothing in the files themselves was modified to produce this.
 | `reversal_ladder_2357.py` | 7 | Theorem 384: Reversal Ladder — 2357, 291-Step Climb, and the 99² Lock |
 | `riemann_gf37_coverage.py` | 2 | !/usr/bin/env python3 |
 | `root_grid_dr6_dr7.py` | 12 | Root Grid Theorem — DR Classes 6 and 7 (Raw Archive v37.22) |
-| `rule30_mersenne_gf37.py` | 4 | -*- coding: utf-8 -*- |
+| `theorem_258_rule30_mersenne_gf37.py` | 4 | -*- coding: utf-8 -*- |
 | `sa_self_cycle_st_chain.py` | 29 | SA Self-Cycle and ST Digit Chain |
 | `scaling_sequences_gf37.py` | 24 | Scaling Sequences — GF(37) Structure |
 | `seed_orbit_convergence.py` | 4 | -*- coding: utf-8 -*- |
@@ -382,10 +382,10 @@ Nothing in the files themselves was modified to produce this.
 | `theorem_209_sum_qr_structure_gf37.py` | 37 | Theorem 209: Sum Structure and QR Partition of the GF(37) in GF(37) |
 | `theorem_210_trinity_dr_arithmetic_gf37.py` | 43 | Theorem 210: Digital Root Arithmetic of the Trinity {3,6,9} in GF(37) |
 | `theorem_211_permutation_diamond_gf37.py` | 44 | Theorem 211: {1,3,7} Permutation Diamond and 11-Ladder in GF(37) |
-| `theorem_212_1311_rotation_areas.py` | 20 | Theorem 212: 1311 Rotation Cycle — 3-Area Structure in GF(37) |
+| `theorem_367_1311_rotation_areas.py` | 20 | Theorem 212: 1311 Rotation Cycle — 3-Area Structure in GF(37) |
 | `theorem_212_twin_prime_rh_gf37.py` | 32 | Theorem 212: Twin Prime Structure and Riemann Hypothesis Critical Line in GF(37) |
 | `theorem_213_middle_digit_operation.py` | 40 | Theorem 213: Middle-Digit Operation on 3-Digit Numbers and GF(37) Orbits |
-| `theorem_214_2468145_sovereign_collapse_gf37.py` | 26 | Theorem 214: Sovereign Collapse of 2,468,145 in GF(37) |
+| `theorem_369_2468145_sovereign_collapse_gf37.py` | 26 | Theorem 214: Sovereign Collapse of 2,468,145 in GF(37) |
 | `theorem_214_dr_symmetric_pair_duality.py` | 26 | Theorem 214: DR Symmetric Pair Invariant and 4-5-9 Duality |
 | `theorem_215_246_equals_2x123_gf37.py` | 34 | Theorem 215: 246 = 2 × 123 — Seed as Primitive Root × Lucas Number in GF(37) |
 | `theorem_221_prime_index_137.py` | 8 | Theorem 221: Prime Index Chain — 137 is the 33rd Prime |
@@ -403,17 +403,17 @@ Nothing in the files themselves was modified to produce this.
 | `theorem_246_n167_cas_ext_prime_gf37.py` | 37 | Theorem 246: n = 167 — The CAS_EXT Prime (GF(37)) |
 | `theorem_247_n247_mult26_portrait_gf37.py` | 47 | Theorem 247: n = 247 — The 137-Map Multiplier Portrait (GF(37)) |
 | `theorem_248_n248_e8_resonance_gf37.py` | 36 | Theorem 248: n = 248 — E₈ Resonance (GF(37)) |
-| `theorem_249_n23456789_pandigital_prime_gf37.py` | 37 | Theorem 249: n = 23,456,789 — The 8-Digit Pandigital Prime (GF(37)) |
+| `theorem_375_n23456789_pandigital_prime_gf37.py` | 37 | Theorem 249: n = 23,456,789 — The 8-Digit Pandigital Prime (GF(37)) |
 | `theorem_251_n251_parity_architecture_gf37.py` | 25 | T251: n=251 — Parity Architecture of the Twin Prime Field |
 | `theorem_252_cyclic_cubic_gf37.py` | 42 | T252: Cyclic System of Cubic Equations — GF(37) Orbit Decomposition |
 | `theorem_254_elliptic_curves_gf37.py` | 12 | T254: Three Elliptic Curves over GF(37) — ANOM, TWIN, PRIME |
 | `theorem_255_n255_d7_binary_gf37.py` | 35 | T255: n=255 — D7 orbit, 2^8-1 binary architecture |
 | `theorem_257_fermat_prime_f3_gf37.py` | 24 | T257: n=257 — Fermat Prime F3, NQR17 orbit |
-| `theorem_258_n258_negh_gf37.py` | 33 | T258: n=258 — NEG_H orbit, 2*3*43 factorization |
-| `theorem_259_seam_fibonacci_gf37.py` | 44 | T259: n=259 — SEAM (7×37), Fibonacci mod 37 GF(37) |
+| `theorem_376_n258_negh_gf37.py` | 33 | T258: n=258 — NEG_H orbit, 2*3*43 factorization |
+| `theorem_377_seam_fibonacci_gf37.py` | 44 | T259: n=259 — SEAM (7×37), Fibonacci mod 37 GF(37) |
 | `theorem_260_n260_ic_casext_square_gf37.py` | 27 | T260: n=260 — IC orbit, CAS_EXT self-product closure |
 | `theorem_261_n261_dark_a_sa_st_a_c9_gf37.py` | 24 | T261: n=261 — DARK_A orbit, SA_ST_A × C9 closure |
-| `theorem_262_n262_c3_dark_a_square_gf37.py` | 23 | T262: n=262 — C3 orbit, DARK_A self-product closure |
+| `theorem_378_n262_c3_dark_a_square_gf37.py` | 23 | T262: n=262 — C3 orbit, DARK_A self-product closure |
 | `theorem_263_n263_c3_prime_gf37.py` | 20 | T263: n=263 — C3 orbit, prime |
 | `theorem_265_decimal_antipodal_gf37.py` | 20 | T265: 1/37 = 0.027027... — Decimal period, IC trinity, and antipodal orbit pairing |
 | `theorem_266_n123_multiples_dr369_gf37.py` | 14 | T266: 123×k — DR=6→3→9 cycle, pipeline seed at k=2, uniform orbit coverage |
@@ -438,7 +438,7 @@ Nothing in the files themselves was modified to produce this.
 | `three_tier_phase_engine.py` | 9 | -*- coding: utf-8 -*- |
 | `toroidal_projection.py` | 5 | Theorem 28: Toroidal Projection of Sovereign Anchors |
 | `torus_animation_137map.py` | 5 | -*- coding: utf-8 -*- |
-| `torus_z37_z81.py` | 1 | Theorem 217: Discrete Torus Dynamics on Z_37 x Z_81 |
+| `theorem_217_torus_z37_z81.py` | 1 | Theorem 217: Discrete Torus Dynamics on Z_37 x Z_81 |
 | `triangular_sovereign_structure.py` | 14 | Triangular Sovereign Structure |
 | `triplet_84_feature_table.py` | 31 | All 84 Triplets on the 3×3 Board: Complete Feature Table |
 | `triplet_partition_3x3.py` | 23 | 3×3 Triplet Partition GF(37) — GF(37) Connection |
@@ -451,7 +451,7 @@ Nothing in the files themselves was modified to produce this.
 | `twin_prime_lattice_patches.py` | 24 | TWIN PRIME LATTICE: 3×3 PATCH STRUCTURE AND TRACK SEEDS |
 | `two_digit_transition_gf37.py` | 43 | Two-Digit Transition Algebra — GF(37) |
 | `ulam_diagonal_b4k2_gf37.py` | 14 | Ulam Diagonal B(k) = 4k² + 1 — THEOREM 96 |
-| `universal_scope_81_149.py` | 8 | -*- coding: utf-8 -*- |
+| `theorem_237_universal_scope_81_149.py` | 8 | -*- coding: utf-8 -*- |
 | `verify_dr9_termination.py` | 5 | Layer 38: Computational Verification of DR=9 Termination |
 | `wallis_product_gf37.py` | 37 | Wallis Product for π/2 — GF(37) Structure of the Fractions and Partial Products |
 | `xx_collapse_matrix.py` | 11 | Theorem 29: XX Collapse — 119/911 Matrix Audit |

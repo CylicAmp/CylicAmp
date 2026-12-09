@@ -1,6 +1,6 @@
 # Theorem index — all branches
 
-345 numbered files, 339 distinct numbers, across 14 branches.
+352 numbered files, 345 distinct numbers, across 19 branches.
 
 ## Renumbered (8)
 
@@ -31,6 +31,7 @@ One number, more than one file. Searching the number finds the wrong one.
   - `math/theorems/ds_congruence_mod9.py`
   - `math/theorems/five_six_orbit.py`
   - `math/theorems/identity_cycle_sum_structure.py`
+  - `math/theorems/pasted_corpus_axioms_lattice_hamiltonian_audit_2026_10_24.py`
   - `math/theorems/twin_prime_rh_qr_gf37.py`
   - `math/theorems/twin_prime_structure.py`
 - **T2**
@@ -42,6 +43,7 @@ One number, more than one file. Searching the number finds the wrong one.
   - `math/theorems/ds_congruence_mod9.py`
   - `math/theorems/five_six_orbit.py`
   - `math/theorems/identity_cycle_sum_structure.py`
+  - `math/theorems/pasted_corpus_axioms_lattice_hamiltonian_audit_2026_10_24.py`
   - `math/theorems/twin_prime_rh_qr_gf37.py`
   - `math/theorems/twin_prime_structure.py`
 - **T3**
@@ -62,356 +64,15 @@ One number, more than one file. Searching the number finds the wrong one.
   - `math/theorems/theorem_151_digit_arrangement_seam_observable.py`
   - `math/theorems/theorem_158_counting_palindrome_seam.py`
 
-## Not on main (342 of 345)
+## Not on main (1 of 352)
 
 Invisible to a fresh clone.
 
 | T | file | branches |
 |---|---|---|
-| 1 | `math/theorems/ababab_convergence.py` | all-work, add-torus-animation-6Ey5Z |
-| 1 | `math/theorems/connection_map.py` | all-work, add-torus-animation-6Ey5Z |
-| 1 | `math/theorems/cubic_residue_cycle_structure.py` | all-work, add-torus-animation-6Ey5Z |
-| 1 | `math/theorems/cycle_symmetry_maps.py` | all-work, add-torus-animation-6Ey5Z |
-| 1 | `math/theorems/cylicamp_master.py` | all-work, signature-obfuscation-audit-ZEoCd |
-| 1 | `math/theorems/dr_spiral_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 1 | `math/theorems/ds_congruence_mod9.py` | all-work, signature-obfuscation-audit-ZEoCd |
-| 1 | `math/theorems/five_six_orbit.py` | all-work, add-torus-animation-6Ey5Z |
-| 1 | `math/theorems/identity_cycle_sum_structure.py` | all-work, add-torus-animation-6Ey5Z |
-| 1 | `math/theorems/twin_prime_rh_qr_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 1 | `math/theorems/twin_prime_structure.py` | all-work, add-torus-animation-6Ey5Z |
-| 58 | `math/theorems/theorem_58_sector_axiom_completion.py` | all-work, add-torus-animation-6Ey5Z |
-| 100 | `math/theorems/theorem_100_milestone_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 101 | `math/theorems/theorem_101_sophie_germain_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 103 | `math/theorems/theorem_103_easter_cycle_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 104 | `math/theorems/theorem_104_lo_shu_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 105 | `math/theorems/theorem_105_platonic_solids_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 106 | `math/theorems/theorem_106_mohr_mascheroni_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 107 | `math/theorems/theorem_107_convergences_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 108 | `math/theorems/theorem_108_serpentine_twin_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 109 | `math/theorems/theorem_109_137_twin_prime_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 110 | `math/theorems/theorem_110_mirror_reversal_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 111 | `math/theorems/theorem_111_ascending_descending_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 112 | `math/theorems/theorem_112_five_split_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 113 | `math/theorems/theorem_113_dual_focal_triads_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 114 | `math/theorems/theorem_114_heegner_rabinowitsch_differences_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 115 | `math/theorems/theorem_115_primitive_roots_difference_structure.py` | all-work, add-torus-animation-6Ey5Z |
-| 116 | `math/theorems/theorem_116_multiplicative_orders_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 117 | `math/theorems/theorem_117_discrete_log_base2_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 118 | `math/theorems/theorem_118_coset_structure_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 119 | `math/theorems/theorem_119_rabinowitsch_class_numbers_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 120 | `math/theorems/theorem_120_digit_algebra_007_008.py` | all-work, add-torus-animation-6Ey5Z |
-| 121 | `math/theorems/theorem_121_scientific_notation_007_008.py` | all-work, add-torus-animation-6Ey5Z |
-| 122 | `math/theorems/theorem_122_coin_banach_tarski_kakeya.py` | all-work, add-torus-animation-6Ey5Z |
-| 123 | `math/theorems/theorem_123_cayley_dickson_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 124 | `math/theorems/theorem_124_ic_string_dimensions.py` | all-work, add-torus-animation-6Ey5Z |
-| 125 | `math/theorems/theorem_125_exceptional_lie_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 126 | `math/theorems/theorem_126_jfunction_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 127 | `math/theorems/theorem_127_emirp_genesis_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 128 | `math/theorems/theorem_128_loeschian_speed_of_light.py` | all-work, add-torus-animation-6Ey5Z |
-| 129 | `math/theorems/theorem_129_digit_rotation_orbit.py` | all-work, add-torus-animation-6Ey5Z |
-| 130 | `math/theorems/theorem_130_pohlig_hellman_sylow_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 131 | `math/theorems/theorem_131_zeta_zero_bridge_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 132 | `math/theorems/theorem_132_dlp_algorithms_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 133 | `math/theorems/theorem_133_quaternion_rope_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 134 | `math/theorems/theorem_134_mirror_concatenation_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 135 | `math/theorems/theorem_135_triangular_numbers_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 136 | `math/theorems/theorem_136_cycle_sum_1332.py` | all-work, add-torus-animation-6Ey5Z |
-| 137 | `math/theorems/theorem_137_369_digital_roots_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 138 | `math/theorems/theorem_138_dr_law_orbit_multiplication.py` | all-work, add-torus-animation-6Ey5Z |
-| 139 | `math/theorems/theorem_139_gf7_gf37_structural_parallel.py` | all-work, add-torus-animation-6Ey5Z |
-| 140 | `math/theorems/theorem_140_fibonacci_e8_solfeggio_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 141 | `math/theorems/theorem_141_pisano_period_76_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 142 | `math/theorems/theorem_142_subgroup_tower_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 143 | `math/theorems/theorem_143_rsa_totient_twin_primes.py` | all-work, add-torus-animation-6Ey5Z |
-| 144 | `math/theorems/theorem_144_loop_cipher_negation_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 145 | `math/theorems/theorem_145_six_seven_triangles_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 146 | `math/theorems/theorem_146_look_and_say_142241_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 147 | `math/theorems/theorem_147_414_palindrome_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 148 | `math/theorems/theorem_148_single_digit_orbit_coverage_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 149 | `math/theorems/theorem_149_kakeya_jacobian_dimension_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 150 | `math/theorems/theorem_150_phi3_forcing_lucas_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 151 | `math/theorems/theorem_151_digit_arrangement_seam_observable.py` | all-work, add-torus-animation-6Ey5Z |
-| 151 | `math/theorems/theorem_158_counting_palindrome_seam.py` | all-work, add-torus-animation-6Ey5Z |
-| 152 | `math/theorems/theorem_152_x_space_observable_frame.py` | all-work, add-torus-animation-6Ey5Z |
-| 153 | `math/theorems/theorem_153_seed_nqr5_complement_collapse.py` | all-work, add-torus-animation-6Ey5Z |
-| 154 | `math/theorems/theorem_154_dr_fibonacci_trinity_period8.py` | all-work, add-torus-animation-6Ey5Z |
-| 155 | `math/theorems/theorem_155_first_primes_ic_collapse.py` | all-work, add-torus-animation-6Ey5Z |
-| 156 | `math/theorems/theorem_156_prime_pair_seed_orb_bridge.py` | all-work, add-torus-animation-6Ey5Z |
-| 157 | `math/theorems/theorem_157_repdigit_triple_seam.py` | all-work, add-torus-animation-6Ey5Z |
-| 159 | `math/theorems/theorem_159_layered_pair_sums.py` | all-work, add-torus-animation-6Ey5Z |
-| 160 | `math/theorems/theorem_160_aba_portal_palindromes.py` | all-work, add-torus-animation-6Ey5Z |
-| 161 | `math/theorems/theorem_161_atomics_gf37_embedding.py` | all-work, add-torus-animation-6Ey5Z |
-| 162 | `math/theorems/theorem_162_atomics_field_equations_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 163 | `math/theorems/theorem_163_gf37_c6_decomposition.py` | all-work, add-torus-animation-6Ey5Z |
-| 164 | `math/theorems/theorem_164_hmod_operator_algebra.py` | all-work, add-torus-animation-6Ey5Z |
-| 165 | `math/theorems/theorem_165_session_numbers_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 166 | `math/theorems/theorem_166_goldbach_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 167 | `math/theorems/theorem_167_twin_prime_chi_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 168 | `math/theorems/theorem_168_signed_digits_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 169 | `math/theorems/theorem_169_7666667_palindrome_chain.py` | all-work, add-torus-animation-6Ey5Z |
-| 170 | `math/theorems/theorem_170_qho_operator_separation.py` | all-work, add-torus-animation-6Ey5Z |
-| 171 | `math/theorems/theorem_171_digit_grid_raabe_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 172 | `math/theorems/theorem_172_triangular_seam_squaring_map.py` | all-work, add-torus-animation-6Ey5Z |
-| 173 | `math/theorems/theorem_173_hexagonal_homothety_orbit_products.py` | all-work, add-torus-animation-6Ey5Z |
-| 174 | `math/theorems/theorem_174_ehrhart_connes_bridge.py` | all-work, add-torus-animation-6Ey5Z |
-| 175 | `math/theorems/theorem_175_riemann_gf37_trinity.py` | all-work, add-torus-animation-6Ey5Z |
-| 176 | `math/theorems/theorem_176_birthday_biblical_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 177 | `math/theorems/theorem_177_123_expansion_algorithm.py` | all-work, add-torus-animation-6Ey5Z |
-| 178 | `math/theorems/theorem_178_3sat_lyapunov_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 179 | `math/theorems/theorem_179_three_geometries_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 180 | `math/theorems/theorem_180_periodic_table_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 181 | `math/theorems/theorem_181_otolith_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 182 | `math/theorems/theorem_182_spin_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 183 | `math/theorems/theorem_183_boundary_principle_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 184 | `math/theorems/theorem_184_skin_boundary_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 185 | `math/theorems/theorem_185_data_science_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 186 | `math/theorems/theorem_186_fractal_uncertainty_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 187 | `math/theorems/theorem_187_twelve_sequence_sphere_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 188 | `math/theorems/theorem_188_consolidated_framework.py` | all-work, add-torus-animation-6Ey5Z |
-| 189 | `math/theorems/theorem_189_three_zero_kdf_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 190 | `math/theorems/theorem_190_mws_framework_integrity.py` | all-work, add-torus-animation-6Ey5Z |
-| 191 | `math/theorems/theorem_191_lagrange_cf_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 192 | `math/theorems/theorem_192_hilbert_polya_delta_critique.py` | all-work, add-torus-animation-6Ey5Z |
-| 193 | `math/theorems/theorem_193_process_functions_zp.py` | all-work, add-torus-animation-6Ey5Z |
-| 194 | `math/theorems/theorem_194_mtls_ingestion_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 195 | `math/theorems/theorem_195_factorial_orbit_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 196 | `math/theorems/theorem_196_applied_framework_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 197 | `math/theorems/theorem_197_coset_3cycle_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 198 | `math/theorems/theorem_198_trinity_sequence_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 199 | `math/theorems/theorem_199_squaring_generation_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 200 | `math/theorems/theorem_200_quotient_z12z_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 201 | `math/theorems/theorem_201_additive_coset_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 202 | `math/theorems/theorem_202_harmonic_pairs_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 203 | `math/theorems/theorem_203_diagonal_coset_sum_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 204 | `math/theorems/theorem_204_lucas_sovereign_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 205 | `math/theorems/theorem_205_framework_algebra_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 206 | `math/theorems/theorem_206_pell_sqrt_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 207 | `math/theorems/theorem_207_binomial_sovereign_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 208 | `math/theorems/theorem_208_cubing_map_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 209 | `math/theorems/theorem_209_sum_qr_structure_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 210 | `math/theorems/theorem_210_trinity_dr_arithmetic_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 211 | `math/theorems/theorem_211_permutation_diamond_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 212 | `math/theorems/theorem_212_twin_prime_rh_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 213 | `math/theorems/theorem_213_middle_digit_operation.py` | all-work, add-torus-animation-6Ey5Z |
-| 214 | `math/theorems/theorem_214_dr_symmetric_pair_duality.py` | all-work, add-torus-animation-6Ey5Z |
-| 215 | `math/theorems/theorem_215_246_equals_2x123_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 216 | `math/theorems/theorem_216_buckingham_pi_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 217 | `math/theorems/theorem_217_torus_z37_z81.py` | all-work, add-torus-animation-6Ey5Z |
-| 218 | `math/theorems/theorem_218_nuclear_falsification.py` | all-work, add-torus-animation-6Ey5Z |
-| 219 | `math/theorems/theorem_219_annotated_map_observables.py` | all-work, add-torus-animation-6Ey5Z |
-| 220 | `math/theorems/theorem_220_barrier_c_mod3.py` | all-work, add-torus-animation-6Ey5Z |
-| 221 | `math/theorems/theorem_221_prime_index_137.py` | all-work, add-torus-animation-6Ey5Z |
-| 222 | `math/theorems/theorem_222_seed_times2_negh.py` | all-work, add-torus-animation-6Ey5Z |
-| 223 | `math/theorems/theorem_223_orbit_partition_riemann_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 224 | `math/theorems/theorem_224_d7_envelope_stability_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 225 | `math/theorems/theorem_225_manifold_m_d7_consistency.py` | all-work, add-torus-animation-6Ey5Z |
-| 226 | `math/theorems/theorem_226_cage_integrity_check.py` | all-work, add-torus-animation-6Ey5Z |
-| 227 | `math/theorems/theorem_227_s_old_d7_crossing.py` | all-work, add-torus-animation-6Ey5Z |
-| 228 | `math/theorems/theorem_228_affine_doubling_topology.py` | all-work, add-torus-animation-6Ey5Z |
-| 229 | `math/theorems/theorem_229_m9_terminal_singularity.py` | all-work, add-torus-animation-6Ey5Z |
-| 230 | `math/theorems/theorem_230_six_manifold.py` | all-work, add-torus-animation-6Ey5Z |
-| 231 | `math/theorems/theorem_231_236_permutations.py` | all-work, add-torus-animation-6Ey5Z |
-| 232 | `math/theorems/theorem_232_f_hexad_mirror_differences.py` | all-work, add-torus-animation-6Ey5Z |
-| 233 | `math/theorems/theorem_233_rule_30.py` | all-work, add-torus-animation-6Ey5Z |
-| 234 | `math/theorems/theorem_234_1137_decimal_shift.py` | all-work, add-torus-animation-6Ey5Z |
-| 235 | `math/theorems/theorem_235_rule30_open_problems_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 236 | `math/theorems/theorem_236_rule30_block_universality_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 237 | `math/theorems/theorem_237_universal_scope_81_149.py` | all-work, add-torus-animation-6Ey5Z |
-| 238 | `math/theorems/theorem_238_rule30_complexity_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 239 | `math/theorems/theorem_239_rule30_autocorrelation_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 240 | `math/theorems/theorem_240_rule30_path_to_problem2_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 241 | `math/theorems/theorem_241_rule30_right_boundary_2adic_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 242 | `math/theorems/theorem_242_rule30_left_vs_right_boundary_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 243 | `math/theorems/theorem_243_rule30_boundary_2adic_unified_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 244 | `math/theorems/theorem_244_rule30_right_boundary_period_formula_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 245 | `math/theorems/theorem_245_n130_divisor_square_sum_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 246 | `math/theorems/theorem_246_n167_cas_ext_prime_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 247 | `math/theorems/theorem_247_n247_mult26_portrait_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 248 | `math/theorems/theorem_248_n248_e8_resonance_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 249 | `math/theorems/theorem_249_audit_corrections.py` | all-work, add-torus-animation-6Ey5Z |
-| 250 | `math/theorems/theorem_250_n250_twin_prime_engine_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 251 | `math/theorems/theorem_251_n251_parity_architecture_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 252 | `math/theorems/theorem_252_cyclic_cubic_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 253 | `math/theorems/theorem_253_gf37_motive_framework.py` | all-work, add-torus-animation-6Ey5Z |
-| 254 | `math/theorems/theorem_254_elliptic_curves_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 255 | `math/theorems/theorem_255_n255_d7_binary_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 256 | `math/theorems/theorem_256_mahalanobis_gf37_orbits.py` | all-work, add-torus-animation-6Ey5Z |
-| 257 | `math/theorems/theorem_257_fermat_prime_f3_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 258 | `math/theorems/theorem_258_rule30_mersenne_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 259 | `math/theorems/theorem_259_jc3_falsification.py` | all-work, add-torus-animation-6Ey5Z |
-| 260 | `math/theorems/theorem_260_n260_ic_casext_square_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 261 | `math/theorems/theorem_261_n261_dark_a_sa_st_a_c9_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 262 | `math/theorems/theorem_262_e8_theta_mod37.py` | all-work, add-torus-animation-6Ey5Z |
-| 263 | `math/theorems/theorem_263_n263_c3_prime_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 264 | `math/theorems/theorem_264_a078358_oblong_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 265 | `math/theorems/theorem_265_decimal_antipodal_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 266 | `math/theorems/theorem_266_n123_multiples_dr369_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 267 | `math/theorems/theorem_267_n369_trio_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 268 | `math/theorems/theorem_268_cubic_k3_33_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 269 | `math/theorems/theorem_269_sophie_map_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 270 | `math/theorems/theorem_270_birthday_march3_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 271 | `math/theorems/theorem_271_collatz_map_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 272 | `math/theorems/theorem_272_easter_dates_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 273 | `math/theorems/theorem_273_easter_37year_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 274 | `math/theorems/theorem_274_seed_nqr17_inverse_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 275 | `math/theorems/theorem_275_inverse_orbit_map_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 276 | `math/theorems/theorem_276_kolakoski_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 277 | `math/theorems/theorem_277_planck_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 278 | `math/theorems/theorem_278_twin_prime_structure_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 279 | `math/theorems/theorem_279_twin_antipodal_gate_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 280 | `math/theorems/theorem_280_matrix_dimension_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 281 | `math/theorems/theorem_281_147_258_369_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 282 | `math/theorems/theorem_282_admissibility_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 283 | `math/theorems/theorem_283_negation_antipodal_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 284 | `math/theorems/theorem_284_operator_group_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 285 | `math/theorems/theorem_285_quotient_group_z12_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 286 | `math/theorems/theorem_286_subgroup_lattice_z12_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 287 | `math/theorems/theorem_287_anomalous_curve_orbit_partition.py` | all-work, add-torus-animation-6Ey5Z |
-| 288 | `math/theorems/theorem_288_j0_isomorphism_classes_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 289 | `math/theorems/theorem_289_quadratic_twist_h4_cosets_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 290 | `math/theorems/theorem_290_squaring_map_exact_sequence_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 291 | `math/theorems/theorem_291_iterated_squaring_sylow3_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 292 | `math/theorems/theorem_292_forced_extension_limits_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 293 | `math/theorems/theorem_293_anomalous_uniqueness_p37.py` | all-work, add-torus-animation-6Ey5Z |
-| 294 | `math/theorems/theorem_294_complete_cross_prime_table.py` | all-work, add-torus-animation-6Ey5Z |
-| 295 | `math/theorems/theorem_295_glv_generalization_secp256k1.py` | all-work, add-torus-animation-6Ey5Z |
-| 296 | `math/theorems/theorem_296_36gon_rotation_model.py` | all-work, add-torus-animation-6Ey5Z |
-| 297 | `math/theorems/theorem_297_block_separation.py` | all-work, add-torus-animation-6Ey5Z |
-| 298 | `math/theorems/theorem_298_j1728_gaussian_cm.py` | all-work, add-torus-animation-6Ey5Z |
-| 299 | `math/theorems/theorem_299_two_maps_from_phi3.py` | all-work, add-torus-animation-6Ey5Z |
-| 300 | `math/theorems/theorem_300_what_is_special_about_37.py` | all-work, add-torus-animation-6Ey5Z |
-| 301 | `math/theorems/theorem_301_cyclotomic_slot_table.py` | all-work, add-torus-animation-6Ey5Z |
-| 302 | `math/theorems/theorem_302_137map_is_decimal_shift.py` | all-work, add-torus-animation-6Ey5Z |
-| 303 | `math/theorems/theorem_303_block_map_is_27.py` | all-work, add-torus-animation-6Ey5Z |
-| 304 | `math/theorems/theorem_304_three_lists_meet_at_37.py` | all-work, add-torus-animation-6Ey5Z |
-| 305 | `math/theorems/theorem_305_claim_strength_cuts.py` | all-work, add-torus-animation-6Ey5Z |
-| 306 | `math/theorems/theorem_306_discrete_rope_circle_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 307 | `math/theorems/theorem_307_seed_orbit_residue_breakdown_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 308 | `math/theorems/theorem_308_reversal_build_mod37_period_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 309 | `math/theorems/theorem_309_alternating_digit_swap_chain_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 310 | `math/theorems/theorem_310_digit_chain_seam_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 311 | `math/theorems/theorem_311_triad_lock_and_subgrid_map_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 312 | `math/theorems/theorem_312_repdigit_chain_complete_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 313 | `math/theorems/theorem_313_add_nine_reversal_diagonal_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 314 | `math/theorems/theorem_314_twelve_double_closure_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 315 | `math/theorems/theorem_315_base_ten_block_and_cofactor_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 316 | `math/theorems/theorem_316_t120_seed_class_mod_333_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 317 | `math/theorems/theorem_317_cubic_quotient_mu3_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 318 | `math/theorems/theorem_318_permutation_vs_functional_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 319 | `math/theorems/theorem_319_lift_machine_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 320 | `math/theorems/theorem_320_ag23_lift_geometry_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 321 | `math/theorems/theorem_321_latin_phase_criterion_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 322 | `math/theorems/theorem_322_lift_criterion_theorem_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 323 | `math/theorems/theorem_323_order4_split_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 324 | `math/theorems/theorem_324_general_lift_magic_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 325 | `math/theorems/theorem_325_rotation_walk_shapes_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 326 | `math/theorems/theorem_326_all_roads_ap_triples_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 327 | `math/theorems/theorem_327_counting_stack_123_246_369_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 328 | `math/theorems/theorem_328_splits_percent_repunit_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 329 | `math/theorems/theorem_329_dr_orbit_invariance_refuted_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 330 | `math/theorems/theorem_330_row5_closure_residue_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 331 | `math/theorems/theorem_331_orbit_sum_37_74_negation_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 332 | `math/theorems/theorem_332_six_six_forced_inversion_closed_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 333 | `math/theorems/theorem_333_tier_test_base_dependence_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 334 | `math/theorems/theorem_334_base_inversion_negates_slope_orbit_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 335 | `math/theorems/theorem_335_transfer_gate_audit_falsified_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 336 | `math/theorems/theorem_336_twin_prime_orbit_alignment_null_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 337 | `math/theorems/theorem_337_sophie_germain_map_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 338 | `math/theorems/theorem_338_sg_137_generate_agl_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 339 | `math/theorems/theorem_339_orbit_index_safe_semiprimes_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 340 | `math/theorems/theorem_340_phi3_seam_interference_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 341 | `math/theorems/theorem_341_koopman_spectra_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 342 | `math/theorems/theorem_342_sandwich_numbers_sigma_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 343 | `math/theorems/theorem_343_eisenstein_reconciliation_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 344 | `math/theorems/theorem_344_no_golden_ratio_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 345 | `math/theorems/theorem_345_twin_midpoint_forbidden_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 346 | `math/theorems/theorem_346_collatz_137_proper_subgroup_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 347 | `math/theorems/theorem_347_prime_gap_chi_baselines_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 348 | `math/theorems/theorem_348_cycle_495_c9_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 349 | `math/theorems/theorem_349_cubic_map_conjugacy_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 350 | `math/theorems/theorem_350_kaprekar_rotation_decomposition_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 351 | `math/theorems/theorem_351_anchor_gap5_pairing_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 352 | `math/theorems/theorem_352_why_37_uniqueness_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 353 | `math/theorems/theorem_353_fa_trajectory_correction_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 354 | `math/theorems/theorem_354_fb_trajectory_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 355 | `math/theorems/theorem_355_conjugate_orbit_and_layer3_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 356 | `math/theorems/theorem_356_T_functional_graph_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 357 | `math/theorems/theorem_357_two_quotients_separated_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 358 | `math/theorems/theorem_358_no_semiconjugacy_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 359 | `math/theorems/theorem_359_length_vs_digital_root.py` | all-work, add-torus-animation-6Ey5Z |
-| 360 | `math/theorems/theorem_360_count_sum_operator_base_generic.py` | all-work, add-torus-animation-6Ey5Z |
-| 361 | `math/theorems/theorem_361_index_shift_primes_composites.py` | all-work, add-torus-animation-6Ey5Z |
-| 362 | `math/theorems/theorem_362_prime_pair_baseline_2_over_35.py` | all-work, add-torus-animation-6Ey5Z |
-| 363 | `math/theorems/theorem_363_ac_lead_oscillates_quadratic_census.py` | all-work, add-torus-animation-6Ey5Z |
-| 364 | `math/theorems/theorem_364_complement_involution_3663.py` | all-work, add-torus-animation-6Ey5Z |
-| 365 | `math/theorems/theorem_365_37_first_irregular_prime.py` | all-work, add-torus-animation-6Ey5Z |
-| 366 | `math/theorems/theorem_366_cyclotomic_membership_is_vacuous.py` | all-work, add-torus-animation-6Ey5Z |
-| 367 | `math/theorems/theorem_367_1311_rotation_areas.py` | all-work, add-torus-animation-6Ey5Z |
-| 368 | `math/theorems/theorem_368_matrix_operator_rh_digits_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 369 | `math/theorems/theorem_369_2468145_sovereign_collapse_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 370 | `math/theorems/theorem_370_gauge_holonomy_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 371 | `math/theorems/theorem_371_12321_rotation_reversal_d5.py` | all-work, add-torus-animation-6Ey5Z |
-| 372 | `math/theorems/theorem_372_cot_serial_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 373 | `math/theorems/theorem_373_nuclear_stability_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 374 | `math/theorems/theorem_374_rule30_normality_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 375 | `math/theorems/theorem_375_n23456789_pandigital_prime_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 376 | `math/theorems/theorem_376_n258_negh_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 377 | `math/theorems/theorem_377_seam_fibonacci_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 378 | `math/theorems/theorem_378_n262_c3_dark_a_square_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 379 | `math/theorems/theorem_379_shell_riemann_exact_error.py` | all-work, add-torus-animation-6Ey5Z |
-| 380 | `math/theorems/theorem_380_birthday_253_over_365_vs_ln2.py` | all-work, add-torus-animation-6Ey5Z |
-| 381 | `math/theorems/theorem_381_napkin_ring_volume_invariance.py` | all-work, add-torus-animation-6Ey5Z |
-| 382 | `math/theorems/coset_step_alignment.py` | all-work, add-torus-animation-6Ey5Z |
-| 383 | `math/theorems/period_999_2997.py` | all-work, add-torus-animation-6Ey5Z |
-| 384 | `math/theorems/reversal_ladder_2357.py` | all-work, add-torus-animation-6Ey5Z |
-| 385 | `math/theorems/twin_prime_consolidation.py` | all-work, add-torus-animation-6Ey5Z |
-| 386 | `math/theorems/penrose_tiktok_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 387 | `math/theorems/shell_buckling_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 388 | `math/theorems/unified_field_architecture.py` | all-work, add-torus-animation-6Ey5Z |
-| 389 | `math/theorems/decimal_trinity.py` | all-work, add-torus-animation-6Ey5Z |
-| 390 | `math/theorems/nines_complement_sa_h.py` | all-work, add-torus-animation-6Ey5Z |
-| 391 | `math/theorems/three_block_ladder.py` | all-work, add-torus-animation-6Ey5Z |
-| 392 | `math/theorems/prime_sum_coset_sequence.py` | all-work, add-torus-animation-6Ey5Z |
-| 393 | `math/theorems/prime_ap_imaginary_unit.py` | all-work, add-torus-animation-6Ey5Z |
-| 394 | `math/theorems/twin_prime_dr_convergence.py` | all-work, add-torus-animation-6Ey5Z |
-| 395 | `math/theorems/twin_gap_dr_chain.py` | all-work, add-torus-animation-6Ey5Z |
-| 396 | `math/theorems/ratio_177_133_identity.py` | all-work, add-torus-animation-6Ey5Z |
-| 397 | `math/theorems/dr_addition_table.py` | all-work, add-torus-animation-6Ey5Z |
-| 398 | `math/theorems/reversal_differences.py` | all-work, add-torus-animation-6Ey5Z |
-| 399 | `math/theorems/zero_ground_decimal.py` | all-work, add-torus-animation-6Ey5Z |
-| 400 | `math/theorems/fvk_gamma_extension.py` | all-work, add-torus-animation-6Ey5Z |
-| 401 | `math/theorems/all_prime_grids_coset.py` | all-work, add-torus-animation-6Ey5Z |
-| 402 | `math/theorems/mirror_seam_antipode.py` | all-work, add-torus-animation-6Ey5Z |
-| 403 | `math/theorems/cyclic_permutation_coset.py` | all-work, add-torus-animation-6Ey5Z |
-| 404 | `math/theorems/hydrogen_orbital_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 405 | `math/theorems/consecutive_digit_triples.py` | all-work, add-torus-animation-6Ey5Z |
-| 406 | `math/theorems/fibonacci_mathieu_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 407 | `math/theorems/ramanujan_pi_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 408 | `math/theorems/all_prime_grids_full.py` | all-work, add-torus-animation-6Ey5Z |
-| 409 | `math/theorems/heartbeat_6step_chambers.py` | all-work, add-torus-animation-6Ey5Z |
-| 410 | `math/theorems/twin_prime_pipe.py` | all-work, add-torus-animation-6Ey5Z |
-| 411 | `math/theorems/dhananjaya_prana_engine.py` | all-work, add-torus-animation-6Ey5Z |
-| 412 | `math/theorems/seed_orbit_convergence.py` | all-work, add-torus-animation-6Ey5Z |
-| 413 | `math/theorems/three_tier_phase_engine.py` | all-work, add-torus-animation-6Ey5Z |
-| 414 | `math/theorems/torus_animation_137map.py` | all-work, add-torus-animation-6Ey5Z |
-| 415 | `math/theorems/repunit_square_998001.py` | all-work, add-torus-animation-6Ey5Z |
-| 416 | `math/theorems/chi3_twin_prime_character.py` | all-work, add-torus-animation-6Ey5Z |
-| 417 | `math/theorems/spectral_embedding_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 418 | `math/theorems/pinn_rt_phase_field.py` | all-work, add-torus-animation-6Ey5Z |
-| 419 | `math/theorems/sigma3_eisenstein_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 420 | `math/theorems/ramanujan_tau_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 421 | `math/theorems/twin_prime_dr_pair.py` | all-work, add-torus-animation-6Ey5Z |
-| 422 | `math/theorems/theorem_422_lo_shu_dr9_antidiagonal_cycle_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 423 | `math/theorems/theorem_423_data_pipeline_correspondence_grade_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 424 | `math/theorems/theorem_424_rewrite_certificate_ledger_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 425 | `math/theorems/theorem_425_collatz_lob26_dynamics_descent_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 426 | `math/theorems/theorem_426_5n_plus_1_map_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 427 | `math/theorems/theorem_427_7n_plus_1_map_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 428 | `math/theorems/theorem_428_parity_word_determinant_sieve.py` | all-work, add-torus-animation-6Ey5Z |
-| 429 | `math/theorems/theorem_429_transversal_triple_partitions_gf37.py` | all-work, add-torus-animation-6Ey5Z |
-| 430 | `math/theorems/theorem_430_rank_one_trace_law_all_ones_gf37.py` | all-work, add-torus-animation-6Ey5Z |
+| 1 | `math/theorems/pasted_corpus_axioms_lattice_hamiltonian_audit_2026_10_24.py` | add-torus-animation-6Ey5Z |
 
-## Full inventory (345)
+## Full inventory (352)
 
 | T | title | file |
 |---|---|---|
@@ -424,8 +85,10 @@ Invisible to a fresh clone.
 | 1 | DS(n) ≡ n (mod 9) | `math/theorems/ds_congruence_mod9.py` |
 | 1 | TESLA_FLOW × 5 = SA∩ST. | `math/theorems/five_six_orbit.py` |
 | 1 | Pairwise sums of {1,10,26} = ORBIT_11 exactly. | `math/theorems/identity_cycle_sum_structure.py` |
+| 1 | 35 + 5r + c over r = 0..3, c = 0..4 is 35..54; every cell plus its opposite =  | `math/theorems/pasted_corpus_axioms_lattice_hamiltonian_audit_2026_10_24.py` |
 | 1 | DR QR/QNR SPLIT OF TWIN PRIME PAIRS [P] | `math/theorems/twin_prime_rh_qr_gf37.py` |
 | 1 | All primes greater than 3 are of the form 6n±1. | `math/theorems/twin_prime_structure.py` |
+| 24 | Fibonacci mod 9 | `math/theorems/digitwise_fibonacci.py` |
 | 28 | — | `math/theorems/theorem28_forensic_analysis.md` |
 | 28 | Toroidal Projection of Sovereign Anchors | `math/theorems/toroidal_projection.py` |
 | 29 | XX Collapse — 119/911 Matrix Audit | `math/theorems/xx_collapse_matrix.py` |
@@ -612,7 +275,7 @@ Invisible to a fresh clone.
 | 280 | — | `math/theorems/theorem_280_matrix_dimension_gf37.py` |
 | 281 | — | `math/theorems/theorem_281_147_258_369_gf37.py` |
 | 282 | — | `math/theorems/theorem_282_admissibility_gf37.py` |
-| 283 | — | `math/theorems/theorem_283_negation_antipodal_gf37.py` |
+| 283 | — | `math/lemmas/theorem_283_negation_antipodal_gf37.py` |
 | 284 | — | `math/theorems/theorem_284_operator_group_gf37.py` |
 | 285 | — | `math/theorems/theorem_285_quotient_group_z12_gf37.py` |
 | 286 | — | `math/theorems/theorem_286_subgroup_lattice_z12_gf37.py` |
@@ -639,10 +302,10 @@ Invisible to a fresh clone.
 | 307 | SEED Orbit Riemann Zero Coverage — Per-Residue Breakdown | `math/theorems/theorem_307_seed_orbit_residue_breakdown_gf37.py` |
 | 308 | The additive-reversal-build recurrence is eventually periodic | `math/theorems/theorem_308_reversal_build_mod37_period_gf37.py` |
 | 309 | The alternating-digit-swap chain is period-6 mod 37 by a | `math/theorems/theorem_309_alternating_digit_swap_chain_gf37.py` |
-| 310 | aba = 111a always hits SEAM, for every digit a | `math/theorems/theorem_310_digit_chain_seam_gf37.py` |
+| 310 | aba = 111a always hits SEAM, for every digit a | `math/lemmas/theorem_310_digit_chain_seam_gf37.py` |
 | 311 | The {3,6,9} triad is exactly the fixed set of dr(2A) = dr(T_A), | `math/theorems/theorem_311_triad_lock_and_subgrid_map_gf37.py` |
 | 312 | the complete repdigit chain a, aa, aaa, aaaa for every digit -- | `math/theorems/theorem_312_repdigit_chain_complete_gf37.py` |
-| 313 | n + 9 = rev(n) selects exactly the a-b = -1 diagonal | `math/theorems/theorem_313_add_nine_reversal_diagonal_gf37.py` |
+| 313 | n + 9 = rev(n) selects exactly the a-b = -1 diagonal | `math/lemmas/theorem_313_add_nine_reversal_diagonal_gf37.py` |
 | 314 | 12 is the unique number closed under both readings of "n + 9" | `math/theorems/theorem_314_twelve_double_closure_gf37.py` |
 | 315 | the block 10..18 -- base at one end, seed orbit at the other, | `math/theorems/theorem_315_base_ten_block_and_cofactor_gf37.py` |
 | 316 | the pipeline's T120/121 gate is exactly the class 246 mod 333, | `math/theorems/theorem_316_t120_seed_class_mod_333_gf37.py` |
@@ -748,9 +411,9 @@ Invisible to a fresh clone.
 | 416 | chi_{-3} Twin Prime Character -- Two Chambers Are One Character | `math/theorems/chi3_twin_prime_character.py` |
 | 417 | Spectral Embedding of the 137-Map Cayley Graph | `math/theorems/spectral_embedding_gf37.py` |
 | 418 | Discrete Phase-Field Correspondence | `math/theorems/pinn_rt_phase_field.py` |
-| 419 | σ₃ Divisibility, Cube Roots of -1, and the Eisenstein Splitting | `math/theorems/sigma3_eisenstein_gf37.py` |
+| 419 | σ₃ Divisibility, Cube Roots of -1, and the Eisenstein Splitting | `math/lemmas/sigma3_eisenstein_gf37.py` |
 | 420 | Ramanujan τ mod 37 — GF(37) Classification | `math/theorems/ramanujan_tau_gf37.py` |
-| 421 | Twin Prime DR Pair Theorem — Perfect Tripartition by m mod 3 | `math/theorems/twin_prime_dr_pair.py` |
+| 421 | Twin Prime DR Pair Theorem — Perfect Tripartition by m mod 3 | `math/lemmas/twin_prime_dr_pair.py` |
 | 422 | the 3x3 DR-9 family has 72 members, the diagonal calibration has | `math/theorems/theorem_422_lo_shu_dr9_antidiagonal_cycle_gf37.py` |
 | 423 | the data-pipeline correspondence, graded by the four cuts -- | `math/theorems/theorem_423_data_pipeline_correspondence_grade_gf37.py` |
 | 424 | the rewrite-certificate ledger as a subgroup filtration of | `math/theorems/theorem_424_rewrite_certificate_ledger_gf37.py` |
@@ -760,3 +423,8 @@ Invisible to a fresh clone.
 | 428 | the parity-word determinant sieve -- the sign argument closes a | `math/theorems/theorem_428_parity_word_determinant_sieve.py` |
 | 429 | the 3x3 digit grid is the transversality of two triple-partitions | `math/theorems/theorem_429_transversal_triple_partitions_gf37.py` |
 | 430 | A^2 = tr(A)·A for every rank-one A, so the n×n all-ones matrix | `math/theorems/theorem_430_rank_one_trace_law_all_ones_gf37.py` |
+| 431 | — | `math/theorems/theorem_431_factorial_square_residue_handoff_gf37.py` |
+| 432 | — | `math/theorems/theorem_432_carry_map_digital_root_rings_gf37.py` |
+| 433 | — | `math/theorems/theorem_433_orbit_structure_closure_gf37.py` |
+| 434 | Fermat's Little Theorem, general and at p=37 -- the fact every | `math/theorems/theorem_434_fermat_little_theorem_gf37.py` |
+| 435 | the equilibrium projection -- a 3-term AP collapses to its middle, | `math/theorems/theorem_435_equilibrium_projection_grid.py` |

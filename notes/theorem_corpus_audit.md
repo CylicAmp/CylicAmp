@@ -82,11 +82,11 @@ recording what the mutation test showed. None was patched to manufacture
 37-dependence — adding a check to make a mutation fail is precisely the error
 this audit exists to catch.
 
-- **`buckingham_pi_gf37.py`** — Tier A is CORRECT and is the *stronger*
+- **`theorem_216_buckingham_pi_gf37.py`** — Tier A is CORRECT and is the *stronger*
   statement: an integer null-space vector stays null modulo any prime not
   dividing the relevant minors. The only 37-specific detail is the cosmetic
   `-1 -> 36` relabelling.
-- **`torus_z37_z81.py`** — likewise general. The orbit period follows from
+- **`theorem_217_torus_z37_z81.py`** — likewise general. The orbit period follows from
   `gcd(STEP_A, P)` and `gcd(STEP_B, Q)` by CRT for any coprime pair; 37 and 81
   are the worked instance.
 - **`ramanujan_tau_gf37.py`** — Tier A here means UNDER-ASSERTION, not
@@ -118,7 +118,7 @@ than it is:
    they test. Pass 2 (literal mutation) exists for this, and moved 21 of those
    34 into Tier C.
 2. **A short timeout looks like a failure.** Two files reported as "does not
-   run" simply needed longer: `jc3_falsification.py` (29s) and
+   run" simply needed longer: `theorem_259_jc3_falsification.py` (29s) and
    `theorem_307_seed_orbit_residue_breakdown_gf37.py` (65s). Both pass. The
    tool now reports TIMEOUT separately from ASSERT and says to raise the
    timeout rather than assume breakage.

@@ -172,3 +172,32 @@ Built 2026-12-05 from `git ls-files`, `ls` of math/theorems, records, owner_work
 file for the dates, `pytest --collect-only` and a pytest run for the test counts, and a plain `python3` run of each of the 19 audit
 files for the statuses (a status is "ran clean" only where the exit code was 0). Files dated by name: a file dated 2026-12-05 that
 is added after this listing is not in section 4. Nothing was moved, renamed or deleted.
+
+## 12. Added 2026-12-05 .. 2026-12-09 (written 2026-12-09; the sections above stop at 2026-12-05)
+
+Engines, tools and their tests (each compared with sympy / numpy / mpmath in its test file):
+- `egor_engine.py` + `tests/test_egor_engine.py` (79 tests): the original P04 package rebuilt (operators n-1, n, n+1; accept x > 0; update / delete / replace refused).
+- `tools/egor_enumerate_orbits.py` + `tests/test_egor_enumerate_orbits.py`: the exact-cover certificate and the enumeration of minimum covers; `lean/CylicAmp/ExactCover.lean` (no sorry; `lean/check.sh`, `lean/lake-manifest.json`, `.github/workflows/ci.yml` = Lean CI).
+- `tools/egor_verified_core.py` + `tests/test_egor_verified_core.py`: the EGOR rule table for P_m = 5 * 2^m + 1 (44,992 rules for q < 10^6), windows, exact minimum cover, lifts.
+- `tools/ultimate_algorithms.py` + `tests/test_ultimate_algorithms.py` (51 tests): the pasted "Ultimate Mathematical Algorithms" module built whole (primality, polynomial roots, LU / Cholesky / QR / SVD, cache).
+- `tools/prime_curve_certificate.py` + `tests/test_prime_curve_certificate.py`: exact rational brackets of D(x) = integral_5^x dt / ln t - (pi(x) - 3) to 10^5.
+- `tools/repo_missing_check.py` and `tools/run_all_scripts_sweep.py`: the repository check of 2026-12-09 (what is named but absent; every script run once in a copy); output `records/repo_missing_check_2026_12_09.md`, `records/script_sweep_2026_12_09.json`.
+- `panning_engine.py` hardened (118 tests, `tests/test_panning_engine.py`).
+
+Audit files in math/theorems (as given in records/pasted_*_as_given_*; each with a mutation null-control inside or beside it):
+- 2026-12-05: `pasted_cube_roots_crt_factoring_audit`, `pasted_p04_original_package_report_audit`, `pasted_lean_ci_workflow_audit`.
+- 2026-12-07: `pasted_egor_v6_pocklington_certification_built`, `pasted_affine_2x_plus_1_map_audit`.
+- 2026-12-08: `pasted_nilpotent_111_mod_999_audit`, `pasted_hypergeometric_binomial_enrichment_audit`, `pasted_112_212_307_312_412_shift_audit`.
+- 2026-12-09: `pasted_dual_certificate_5_2m_plus_1_audit`, `pasted_exact_cover_lean_and_enumerator_audit`, `pasted_hexagram_spiral_z12_audit`, `pasted_ultimate_algorithms_grok_audit` (+ `_nullcontrol`),
+  `pasted_master_research_egor_rh_prime_gaps_audit` (+ `_nullcontrol`), `pasted_log_integral_envelope_certificate_audit`, `pasted_simpson_exact_certificate_audit`,
+  `pasted_farm024_prime_curve_extension_audit`, `pasted_farm024_structural_summary_audit` (+ `_nullcontrol`).
+
+Records:
+- as given: `pasted_ultimate_algorithms_as_given_2026_12_09.py`, `pasted_log_integral_envelope_certificate_as_given_2026_12_09.py`, `pasted_simpson_exact_certificate_as_given_2026_12_09.py`,
+  `pasted_master_research_egor_rh_prime_gaps_as_given_2026_12_09.md`, `pasted_farm024_extended_prime_curve_as_given_2026_12_09.md`, `pasted_farm024_structural_summary_as_given_2026_12_09.md`.
+- data written by the pasted files: `harvest021_prime_curve.csv`, `harvest022_exact_extrema.json`.
+- framework runs: `gf37_audit_112_212_307_312_412_2026_12_08.txt`, `gf37_audit_hexagram_spiral_2026_12_09.txt`, `gf37_audit_master_research_2026_12_09.txt`,
+  `gf37_audit_log_integral_envelope_2026_12_09.txt`, `gf37_audit_simpson_certificate_2026_12_09.txt`, `gf37_audit_farm024_2026_12_09.txt`, `gf37_audit_farm024_summary_2026_12_09.txt`
+  (also dated 2026-11-22 / 11-28 and not listed above: `gf37_audit_doubling_diagram_2026_11_22.txt`, `gf37_audit_12_1_21_9240_2026_11_28.txt`, `gf37_audit_182_186_246_2026_11_28.txt`).
+- source checks: `source_check_flag_claims_2026_12_05.md` / `.json`, `source_check_weakest_link_photo_2026_12_07.md`.
+- `records/MISSING_AND_OPEN_2026_12_09.md`: every input the record names as missing, what is absent from every branch, what was stale and what was fixed (2026-12-09).

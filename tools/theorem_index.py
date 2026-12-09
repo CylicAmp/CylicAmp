@@ -33,13 +33,19 @@ def git(*args):
 
 
 def branches():
+    """[(label, ref)]: the local refs/heads/scan/* branches if they exist (the original scan setup), else every branch of origin (without HEAD), else HEAD.
+    Before 2026-12-09 only scan/* was read, so in a fresh clone the tool fell back to HEAD, found 0 numbered files and overwrote INDEX_ALL.md with an empty index."""
     out = []
-    for line in git("for-each-ref", "--format=%(refname:short)",
-                    "refs/heads/scan/").splitlines():
+    for line in git("for-each-ref", "--format=%(refname)", "refs/heads/scan/").splitlines():
         line = line.strip()
         if line:
-            out.append(line)
-    return out or ["HEAD"]
+            out.append((line[len("refs/heads/scan/"):], line))
+    if not out:
+        for line in git("for-each-ref", "--format=%(refname)", "refs/remotes/origin/").splitlines():
+            line = line.strip()
+            if line and not line.endswith("/HEAD"):
+                out.append((line[len("refs/remotes/origin/"):], line))
+    return out or [("HEAD", "HEAD")]
 
 
 NUM_IN_NAME = re.compile(r"theorem[_-]?(\d+)", re.I)
@@ -50,17 +56,18 @@ CLASS = re.compile(r"^#\s*CLASS:\s*(\w+)", re.M)
 
 
 def scan():
-    files = defaultdict(set)            # path -> {branches}
-    for b in branches():
-        for path in git("ls-tree", "-r", "--name-only", b).splitlines():
+    files = defaultdict(set)            # path -> {branch labels}
+    refs = dict(branches())             # label -> ref
+    for label, ref in refs.items():
+        for path in git("ls-tree", "-r", "--name-only", ref).splitlines():
             if path.endswith((".py", ".md")) and (
                     "theorem" in path.lower() or path.startswith("math/")):
-                files[path].add(b.replace("scan/", ""))
+                files[path].add(label)
 
     records = []
     for path, brs in sorted(files.items()):
-        ref = sorted(brs)[0]
-        body = git("show", f"scan/{ref}:{path}")
+        ref = refs[sorted(brs)[0]]
+        body = git("show", f"{ref}:{path}")
         if not body:
             continue
         head = body[:4000]
