@@ -1945,3 +1945,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   Exact rational brackets to 10^5: sup D = 10.18625434 (967), 22.94188856 (8,597), 54.43644304 (88,789); least integers 11, 23, 55; first failure of 11 at the prime 1277 (D before the jump 11.3536411488,
   x* = 1274.47101385009); all 9,588 gaps classified 3,820 / 5,768 / 0 by g against ln p, ln q; the even-gap band rule holds on every pair in a band. Not a global bound: sup D grows like 2 sqrt(x) / ln x and
   pi(x) - li(x) changes sign infinitely often (Littlewood 1914). The report's certificate files were not in the paste; the builder replaces them.
+- **"Structural Audit & Status Summary: FARM 024"** (a summary of the FARM 024 results, pasted 2026-12-09; `math/theorems/pasted_farm024_structural_summary_audit_2026_12_09.py`, null-control
+  `..._nullcontrol_2026_12_09.py`, as given `records/pasted_farm024_structural_summary_as_given_2026_12_09.md`): the numbers, the lemma and the five straddling pairs are right. Wrong:
+  li(5) - 3 = 0.6345883100 (not ...3908); the integrals 7..11 and 53..59 are 1.8340 and 1.4908; the RH bound is sqrt(x) ln x / (8 pi), not O(sqrt x / ln x) (Littlewood rules that out);
+  D < 0 is proved at or before the first sign change of li - pi, not strictly before; the alternation of the peak primes mod 6 is forced and absent (99 record primes: 40 = 1, 59 = 5, 46 of 98 adjacent equal).
