@@ -1896,4 +1896,14 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   parity lemma uses propext and Quot.sound, the cover theorems add Classical.choice). The enumerator runs as pasted (48 covers of size 637 on a
   synthetic core, five real residual families) and now has `analyse`, which computes the certificate from any ledger {rule: exponents} and checks its
   premises; it agrees with listing every subset of rules on 700 random ledgers. The ledger's rule list is what a replay on the real data needs.
+- **The hexagram spiral on Z/12** (the owner's paste, 2026-12-09; `math/theorems/pasted_hexagram_spiral_z12_audit_2026_12_09.py`, framework run
+  `records/gf37_audit_hexagram_spiral_2026_12_09.txt`): the spiral is built on the triangular lattice (ring k = the hexagram outline of order k,
+  12k cells; a continuous spiral puts vertex 0 on a tip, ray j at 270 + 30 j degrees = the table's clock column). Every geometric and modular line is
+  right: 3601 cells, 300 of each pitch, vertex pitch jk mod 12, turns 12 and 24 the only turns up to 24 with all 12 vertices on C (25 C vertices with the
+  centre, 80 over turns 1 to 24), the 19 circles = the lattice of spacing 12 at norm <= 4. The blank formulas: vertex j of turn k is the cell
+  6k(k-1) + jk, label N_j(k) = 6k^2 + (j-6)k + 1, N_0(k) = 6k(k+1) + 1. Four readings change a result: rays 1 and 11 never give a prime
+  (N_1 = (2k-1)(3k-1), N_11 = (2k+1)(3k+1)); the role column "p = j mod 12" is not what the rays carry (ray 5 has primes in all four classes, ray 0
+  carries every prime = 1 mod 12); "composite for every odd k" fails at N_1(1) = 2; the major / minor statement holds on every unit ray. Scanner:
+  prime counts per ray for 2000 turns 584, 1, 385, 254, 290, 231, 286, 224, 292, 260, 387, 0, within 0.97 to 1.04 of Bateman-Horn on the ten
+  irreducible rays. An independent blind derivation (an agent given only the paste) agreed on every number.
 
