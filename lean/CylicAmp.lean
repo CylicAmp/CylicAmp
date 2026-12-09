@@ -16,6 +16,7 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Nat.Digits
 import Mathlib.Tactic
+import CylicAmp.ExactCover
 
 -- ---------------------------------------------------------------------------
 -- Digital Root definition

@@ -1887,4 +1887,13 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   covering two residual exponents). The five residual exponents are composite with prime factors 3, 2, 3, 4, 2 in number below 10^7 (complete lists in
   the file); the ledger's families (2, 2, 2, 3, 2) are subsets of them and no single prime bound reproduces that pattern, so 637 and 48 are statements
   about the ledger R. The ledger's rule list is the one item needed to replay 632, 5, 637 and 48.
+- **The exact-cover Lean specification and the enumerator** (the owner's paste, 2026-12-09;
+  `math/theorems/pasted_exact_cover_lean_and_enumerator_audit_2026_12_09.py`, `lean/CylicAmp/ExactCover.lean`, `tools/egor_enumerate_orbits.py`,
+  `tests/test_egor_enumerate_orbits.py`): the general subsumption theorem is right on all of N (both the class and the order even; an "if", with a
+  counterexample for odd order: q = 7, m = 5). The Lean file as pasted did not compile (an import with no built module, implicit type parameters on
+  `CoverSystem`, three `sorry`, a wrong cardinality lemma) and proved only the lower bound; completed as a Lean module in the project with the lower
+  bound, feasibility and `IsLeast 637`, no `sorry`; `lake build` (warnings as errors), `lake lint` and the axiom audit pass (38 declarations; the
+  parity lemma uses propext and Quot.sound, the cover theorems add Classical.choice). The enumerator runs as pasted (48 covers of size 637 on a
+  synthetic core, five real residual families) and now has `analyse`, which computes the certificate from any ledger {rule: exponents} and checks its
+  premises; it agrees with listing every subset of rules on 700 random ledgers. The ledger's rule list is what a replay on the real data needs.
 
