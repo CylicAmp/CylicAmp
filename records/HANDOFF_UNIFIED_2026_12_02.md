@@ -1949,3 +1949,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   `..._nullcontrol_2026_12_09.py`, as given `records/pasted_farm024_structural_summary_as_given_2026_12_09.md`): the numbers, the lemma and the five straddling pairs are right. Wrong:
   li(5) - 3 = 0.6345883100 (not ...3908); the integrals 7..11 and 53..59 are 1.8340 and 1.4908; the RH bound is sqrt(x) ln x / (8 pi), not O(sqrt x / ln x) (Littlewood rules that out);
   D < 0 is proved at or before the first sign change of li - pi, not strictly before; the alternation of the peak primes mod 6 is forced and absent (99 record primes: 40 = 1, 59 = 5, 46 of 98 adjacent equal).
+- **Repository check of 2026-12-09** (`tools/repo_missing_check.py`, `tools/run_all_scripts_sweep.py`, `tests/test_repo_missing_check.py`; output `records/MISSING_AND_OPEN_2026_12_09.md`): what the repository names but does not contain
+  (the 8 files `cylicamp/FRAMEWORK_MAP.md` names that exist on no branch, the generator of `math/theorems/CLASSIFICATION_INDEX.md`, 46 cited theorem numbers with no file: T73, T79, T81-T84, T382-T421),
+  every owner input that blocks a check (consolidated from sections 20.5 and 21.2 and NEXT_SESSION, plus the items of 12-05 to 12-09), and what was stale and fixed (INDEX.md, INDEX_ALL.md, two index documents
+  re-pointed to renamed files, the records index, NEXT_SESSION, `tools/theorem_index.py` for a fresh clone). All 1,635 Python files compile; the pipeline prints exactly the 16 reference lines; origin/main had 5 commits
+  (one file) this branch lacked and was merged.

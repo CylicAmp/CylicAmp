@@ -46,7 +46,7 @@ Older (still open):
 ## D. Checked and right
 
 - All 1,635 tracked Python files compile. The pipeline (`python3 cylicamp/engine_integration.py`, seed 246) prints exactly the 16 reference lines of CLAUDE.md; `pipeline_output.json` differs from the committed copy only in its timestamp.
-- CI on 4982804: Tests #762 and Lean CI #30 green (1,062 tests; the audit files dated 2026-10-13 or later run inside the Tests job).
+- CI on 4982804 (before this check's commits): Tests #762 and Lean CI #30 green; the audit files dated 2026-10-13 or later run inside the Tests job.
 
 ## E. Environment notes (not repository gaps)
 
@@ -54,3 +54,13 @@ Older (still open):
 - `lake exe cache get` needs network; leanchecker / nanoda are not enabled (cost on Mathlib not measured). The six-agent adversarial pass over `tools/ultimate_algorithms.py` did not run (the 5-hour usage limit failed all six
   attackers); an inline fuzz found nothing; the pass is still to be run.
 - Pushing to `main` needs the owner's permission; main is a strict subset of this branch after the merge of 2026-12-09.
+
+## F. Work still open (counted 2026-12-09; no input needed from the owner)
+
+- Files that read a date as personal: `git grep -li birthday` lists 42 tracked files (36 outside records/, owner_work/, CLAUDE.md and .claude/; the count was 34 on 2026-11-19 and 2026-11-28, so some files named it
+  since, and some mentions are the rule text itself). The task (strip to the math, keep every number and assertion) is not done.
+- `ORBITS = ...` is defined in 170 files (161 on 2026-12-02); the one shared module is still to be written.
+- The reflexive polygons "11 of 16", the t476 / t477 Jacobi values, the t475 Rademacher ratios and the t505 sourced figures: not re-run.
+- Draft OEIS entries for the two comma counts under the owner's name (offered, not started).
+- The six-agent adversarial pass over `tools/ultimate_algorithms.py` (see E).
+
