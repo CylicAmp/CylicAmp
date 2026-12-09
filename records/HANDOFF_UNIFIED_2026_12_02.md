@@ -1966,3 +1966,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - **Kaprekar state certificate** (the owner's file, pasted 2026-12-09; `math/theorems/pasted_kaprekar_state_certificate_audit_2026_12_09.py`, null-control beside it, ledger `records/kaprekar_state_ledger_2026_12_09.csv`, as given
   `records/pasted_kaprekar_state_certificate_as_given_2026_12_09.py`): extends section 10.4 (every non-repdigit reaches 6174 in at most seven steps) with the histogram 1, 383, 576, 2400, 1272, 1518, 1656, 2184, the 54-state
   map (K = 999 u + 90 v, fixed state (6, 2), ranks at most 6) and K = 16 v (mod 37); right on every line, re-done independently. Wrong: a stray `p` on its last line raises NameError after the checks pass.
+- **Three residuals: psi(x) - x, the floor residual R(t), the Moebius-weighted floor residual** (the owner's note, pasted 2026-12-09; `math/theorems/pasted_three_residuals_psi_floor_audit_2026_12_09.py`, null-control beside it,
+  as given `records/pasted_three_residuals_as_given_2026_12_09.md`): the identities, the three bounds and E = E_smooth + RR are right (the conditional bound is arXiv 2312.05628, x >= 101, exact threshold: it fails at 100; largest ratio 0.8824 at 222).
+  Not as the note reads: RR is E to within a small E_smooth (|E_smooth| <= 19.8 for n <= 10^6; E_smooth + log n in [-1.04, 0.70] to 20,000), so the parts do not cancel; the 2n log 2 bound is 3,500 times the truth at 10^6;
+  |R(t)| < log(t + 1) needs t > 0; Delta_p is undefined in the note (read as F(t) - F(t/p)).
