@@ -1348,3 +1348,14 @@ File: `math/theorems/pasted_farm070_decimal_block_audit_2026_12_10.py`, `..._nul
 File: `math/theorems/pasted_egor_security_harvest002_audit_2026_12_10.py`, `..._nullcontrol_2026_12_10.py`.
 **Follow-up, same day: the engine.** The owner pasted the HARVEST 002 engine (kept as `security/farm/harvest002_engine.py`, receipt `harvest002_engine.json`). Run: every count of the paste reproduced (114 = 16 + 49 + 49, 74 actions, 8,436 checks with 0 differences, 675 / 7,761, 50,616, mutants 675 / 140 / 110 / 110 / 88 / 88). "T" is the action's trusted flag. A third implementation written from the paste's guard agrees on the whole transition relation. Not covered by any check: one slot per principal, so a delegation replaces the receiver's capability -- A holding read turns B's read+write into read. The null-control (14 mutants, all killed) first exposed two gaps in the audit itself (an untested subset guard, a counts-only comparison); both fixed, and the lesson is in the null-control skill.
 
+
+## 2026-12-10 — FARM 094, "First-principle hunting" (another tool's write-up on the owner's coordinates 182 and 246)
+
+**Owner's coordinates, as relayed:** L(d) = 182 - d, R(d) = 246 + d (outward), the successful displacement 175 (L = 7, R = 421), and a "nine-digit rotation" that synchronizes when 9 | t.
+
+**Cleaned:** 182 - d and 246 + d add to 428 for every d; centre 214, distance t = 32 + d; L = 214 - t, R = 214 + t. With L and R the upper twins: (L - 2, L) and (R - 2, R), centres 213 - t and 213 + t.
+
+**Process (as the paste lays it out):** conservation (sum 428) -> four primes M - t - 1, M - t + 1, M + t - 1, M + t + 1, M = 213 -> exclusion law t != +-M +-1 (mod p) -> twin centres are multiples of 6, so M = 0 (mod 3) and t = M (mod 6); with 9 | t: t = 9 (mod 18) for odd M -> for 213, mod 5 forces t = 0 (mod 5): t = 45 or 135 fail, the exception t = 207 gives 5, 7, 419, 421 -> 207 - 32 = 175 -> census to M = 1000 -> 37 seam: 37 | M, 333 | t.
+
+**Checks:** right: every line -- 428, 214, 213, the exclusion law (2 / 3 / 4 residues, survival 3/5 2/5 1/5 ... 35/37 34/37 33/37), the 4,714 checks (= 5^2 + 7^2 + ... + 37^2, every residue pair, rerun), t = 9 (mod 18), 169 = 13^2, 259 = 7 x 37, 77 = 7 x 11, 5 7 419 421 prime, 175, the census 372 / 224 / 5 at 825 840 924 969 975 (t >= 1), 333 | t. Added: inward t = 15 (d = -17) also gives four primes for 213 -- 197, 199, 227, 229 -- but not 9 | t; among outward t, 207 is the only one, with or without 9 | t. The seam is reached first at M = 2664 = 24 x 111, t = 666: 1997, 1999, 3329, 3331 (centres 1998 = 9 x 222, 3330 = 15 x 222). Missing: the nine-digit rotation (why it synchronizes exactly when 9 | t). Null-control: 11 mutants, all killed. Framework run: `records/gf37_audit_farm094_2026_12_10.txt`.
+File: `math/theorems/pasted_farm094_double_twin_audit_2026_12_10.py`, `..._nullcontrol_2026_12_10.py`.
