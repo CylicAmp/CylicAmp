@@ -15,7 +15,7 @@ FAULTS THAT CHANGE A NUMBER OR A STATEMENT:
   3. "M decomposes directly across the J, S, B basis": three matrices cannot span the 2 x 2 matrices mod 9, and M is not in their span (the diagonal of a S + b J + c B is (c, -c), M's is (2, 8)).
      With I added, I, S, J, B are a basis of the 2 x 2 matrices mod 9 (their determinant is 49 = 4 mod 9, a unit) and M = 5 I + 8 S + 8 J + 6 B (mod 9), uniquely (8 J = J^-1). The paste shows only the
      split M = M_sym + M_skew.
-  4. "the symplectic rotation J governing the quarter-turn phase in the G_48 orbit": M is not an element of G_48 (the 48 elements were listed; M is not among them); M has order 6 and J order 4.
+  4. "the symplectic rotation J governing the quarter-turn phase in the G_48 orbit": M is not an element of G_48 (the 48 elements were listed; M is not among them). The order does not exclude it: 6 divides 48 and G_48 has two elements of order 6, but both have trace 7 mod 9 and M has trace 10 = 1 mod 9.
   5. "lambda^6 = 1 (mod 9)" read as a statement about roots: x^2 - x + 1 has no root mod 9 (only 2 mod 3, which does not lift). What is true is M^6 = I (mod 9), from Cayley-Hamilton.
 """
 import math
@@ -98,6 +98,14 @@ for g in (S, J, B):
         k += 1
     orders[g] = k
 assert (orders[S], orders[J], orders[B]) == (2, 4, 4)
+def order_of(g):
+    k, X = 1, g
+    while X != I:
+        X = mul(X, g)
+        k += 1
+    return k
+six = [g for g in G if order_of(g) == 6]
+assert len(six) == 2 and {(g[0][0] + g[1][1]) % 9 for g in six} == {7} and (M9[0][0] + M9[1][1]) % 9 == 1               # fault 4: why M is not one of them
 # fault 3: M is not in the span of S, J, B; with I the four are a basis and the coordinates are unique
 assert not any(red(tuple(tuple(a * S[i][j] + b * J[i][j] + c * B[i][j] for j in range(2)) for i in range(2))) == M9 for a in range(9) for b in range(9) for c in range(9))
 V = sympy.Matrix([[1, 0, 0, 1], [0, 1, 1, 0], [0, 1, 8, 0], [1, 4, 4, 8]]).T
