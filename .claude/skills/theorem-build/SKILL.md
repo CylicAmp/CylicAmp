@@ -81,3 +81,8 @@ A test that uses a tool loads it by file path (`importlib.util.spec_from_file_lo
 `import tool_name`: tests/test_requirements_cover_imports.py reads a bare import as an undeclared library and fails (tests/test_check_sha256sums.py, 2026-12-10).
 That commit (b87dd42) was pushed with the failure because the run was piped into `tail -1` -- the pipe returned tail's exit code 0. Never pipe the run in the
 commit chain; send its output to a file and read the file after (`pytest ... > out.txt 2>&1 && tail -1 out.txt && git commit ...`).
+
+A commit that adds any `.py` file runs `tests/test_requirements_cover_imports.py` in the chain first. It finds test files by NAME (`test_*.py`, `*_test.py`,
+`conftest.py`) anywhere outside its skip list and does not read `conftest.py` `collect_ignore`, so a kept script named `test_*.py` (a review harness,
+a pasted file) is read as a test and its imports must be declared. Name kept scripts anything else (`run_*.py`). Example: the 2026-12-10 security review
+harness was committed with `test_*.py` names and a `collect_ignore_glob` conftest; Tests #784 failed on `jose` and `uvicorn` (renamed to `run_*.py`).

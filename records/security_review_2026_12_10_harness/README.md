@@ -7,3 +7,6 @@ them point at the session's scratch folder; the reproduction for each finding is
 - `security-platform/`, `security_platform/` -- reproductions for SP-01..SP-24.
 - `kev-tls/`, `kev-tls-verify/` -- KEV integrator and TLS pipeline checks (Rust tests in `tls_copy/tests/review.rs`).
 - Secrets: only dummy local values (for example `local-test-only`).
+
+Renamed on adding (2026-12-10): the agents' `test_*.py` scripts are kept as `run_*.py`, so neither pytest nor `tests/test_requirements_cover_imports.py`
+(which finds test files by name, not through conftest) reads them as tests. The JSON names them by their old `test_` names.
