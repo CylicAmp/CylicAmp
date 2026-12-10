@@ -1989,4 +1989,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - **p36/run.py and FARM 059** (owner's upload and paste, 2026-12-10; `math/theorems/pasted_p36_crt333_channels_farm059_audit_2026_12_10.py`, null-control beside it; files in `records/p_files/`): p36/run.py matches its hash in the
   owner's list; as given it stops at p34/results.json (not uploaded); with that comparison removed every assertion passes and the cells, prime counts and 24 channels re-check by other methods. FARM 059: C - B = 3A - 8 = 1 mod 3
   and least energy 1 at (3, 6, 7) right; 840 = 10 x 28 x 3 needs the framework's definitions for the 28 (six free gaps give 462); the framework is not in the repository.
+- **Erdos-Straus JSON (Mordell's six classes mod 840, p <= 10^6)** (pasted, 2026-12-10, with a second upload of p36/run.py; `math/theorems/pasted_erdos_straus_840_audit_2026_12_10.py`, null-control beside it): the program is not here; the rule
+  (x = ceil(p/4) + k, y = p m, z = p n, least k then least m) rebuilt the JSON character for character, all 2,370 solved. The offsets are for that family: with any split the deepest is 14 (118,801) and 87,481 needs 7, not 15.
 
