@@ -83,6 +83,8 @@ SEAM CONDITIONS (palindrome ≡ 0 mod 37):
     27 and 17: 27×17=459=12×37+15 ≠ 1; check: 27×11=297≡297-8×37=1. So 27⁻¹=11.
     A+C ≡ 11×17×B = 187B ≡ 187-5×37=2 → A+C ≡ 2B (mod 37).
     For single digits: A+C=2B (B is the average of A and C).
+    (Why the congruence becomes equality: |A + C - 2B| <= 18 < 37. Checked on all 1,000 digit triples, 50 solutions, 45 of them
+     6-digit palindromes: pasted_palindrome_abccba_mod37_audit_2026_12_10.py.)
 
 STAIRCASE SEAM PALINDROMES:
   1221:  A=1, B=2=2×1 → SEAM.  (ABBA, B=2A)

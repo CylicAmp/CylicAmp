@@ -1980,4 +1980,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   page check `records/harvest051_source_check_2026_12_10.md`): every date and size right; "229x smaller" wrong (all lines over code lines; 154x / 204x like with like); Robin's inequality is not in the
   Waterloo material. Mathematics right: sum_j E_j = 37 sum f_r^2 for any six-layer split of K_37 (needs f_0 = 0), sum f_r^2 = (1/36) sum |P_chi|^2, 32/36 = 8/9. The proof's fields Q(sqrt(-d)), d prime = 9239 mod 18480,
   exclude the Eisenstein field (2 inert, 3 ramified there). HARVEST 050 is not in the repository.
+- **abccba mod 37** (pasted proof, 2026-12-10; `math/theorems/pasted_palindrome_abccba_mod37_audit_2026_12_10.py`, null-control beside it): right on every step; abccba = 37(2703a + 270b + 30c) - 10(a + c - 2b) exactly; 50 of the 1,000 forms,
+  but only 900 forms are 6-digit palindromes (a >= 1) and 45 of those are multiples of 37; the 50 are the forms divisible by 407 = 11 x 37. Prior art palindrome_gf37.py (Theorem 56), cross-referenced.
 
