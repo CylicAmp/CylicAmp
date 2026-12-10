@@ -1,10 +1,14 @@
+"""tools/check_sha256sums.py: MATCH / MISMATCH / MISSING / BAD LINE per entry of a SHA256SUMS list."""
 import hashlib
+import importlib.util
 import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-import check_sha256sums as cs  # noqa: E402
+_spec = importlib.util.spec_from_file_location("check_sha256sums_tool", ROOT / "tools" / "check_sha256sums.py")
+cs = importlib.util.module_from_spec(_spec)
+sys.modules["check_sha256sums_tool"] = cs
+_spec.loader.exec_module(cs)
 
 
 def test_match_mismatch_missing_and_bad_line(tmp_path):
