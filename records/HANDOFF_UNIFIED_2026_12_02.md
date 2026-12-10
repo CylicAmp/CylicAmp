@@ -1976,3 +1976,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - **Even metric lattice and the 2 x 2 matrix M = [[2, 4], [6, 8]]** (pasted note, 2026-12-10; `math/theorems/pasted_even_metric_lattice_2x2_audit_2026_12_10.py`, null-control beside it, as given
   `records/pasted_even_metric_lattice_2x2_as_given_2026_12_10.md`): the distances, trace, det, Phi_6 mod 9 and M's order 6 are right; <S, J, B> mod 9 (HARVEST 045, not in the repository) has order 48. Wrong: x^2 + 2 mod 10 (not x^2 - 2);
   5 is not a unit mod 10; M is not in the span of S, J, B (M = 5I + 8S + 8J + 6B mod 9 with I) and is not an element of G_48 (its two order-6 elements have trace 7 mod 9, M has trace 1).
+- **HARVEST 051 (verified RH / Dirichlet GRH, the 666-edge bound, the character bridge)** (pasted, 2026-12-10; `math/theorems/pasted_harvest051_rh_grh_bridge_audit_2026_12_10.py`, null-control beside it,
+  page check `records/harvest051_source_check_2026_12_10.md`): every date and size right; "229x smaller" wrong (all lines over code lines; 154x / 204x like with like); Robin's inequality is not in the
+  Waterloo material. Mathematics right: sum_j E_j = 37 sum f_r^2 for any six-layer split of K_37 (needs f_0 = 0), sum f_r^2 = (1/36) sum |P_chi|^2, 32/36 = 8/9. The proof's fields Q(sqrt(-d)), d prime = 9239 mod 18480,
+  exclude the Eisenstein field (2 inert, 3 ramified there). HARVEST 050 is not in the repository.
+
