@@ -30,6 +30,8 @@ From 2026-12-05 to 2026-12-09:
 - p34/results.json: read by the owner's p36/run.py at line 21 (six autocorrelation rows, 1,998 entries); not in the SHA256SUMS list and not uploaded. Blocks that replay; the rest of p36/run.py is checked.
 - FARM 059's displacement-energy framework (code, and the definitions of the gaps, the 37 seam, the rows, Q_1..Q_3 and the energy; FARM 025-058): not in the repository. Blocks its verification table (2,197 / 735,471 / 42,066) and the 28 in N_min = 10 x 28 x 3 = 840.
 
+- FARM 070 (2026-12-10): the rule behind the owner's 5 + 6 + 9 + 11 + 20 = 51 (55 - 51 = 4). Blocks placing the residual 4.
+
 Older (still open):
 - The hands-and-feet series; the 12-phalanx count (Lemma 5); how the 4 x 3 hand register gives 432. The text of Lemmas 2 and 4; the page "Egor Algorithm -- Logic, Rules, and Tests".
 - Where 75 and 48 in the 42 <-> 24 stack come from; the t983 matrix (permanent 256, determinant 48). The 4,812 orbit and 401; the Gaussian-bridge map (259 states); F_C and F_E; the n with phi(n) = 9792; the 8-station cycle.

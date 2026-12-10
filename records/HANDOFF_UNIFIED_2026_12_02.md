@@ -1991,4 +1991,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   and least energy 1 at (3, 6, 7) right; 840 = 10 x 28 x 3 needs the framework's definitions for the 28 (six free gaps give 462); the framework is not in the repository.
 - **Erdos-Straus JSON (Mordell's six classes mod 840, p <= 10^6)** (pasted, 2026-12-10, with a second upload of p36/run.py; `math/theorems/pasted_erdos_straus_840_audit_2026_12_10.py`, null-control beside it): the program is not here; the rule
   (x = ceil(p/4) + k, y = p m, z = p n, least k then least m) rebuilt the JSON character for character, all 2,370 solved. The offsets are for that family: with any split the deepest is 14 (118,801) and 87,481 needs 7, not 15.
+- **FARM 070 decimal blocks** (pasted, 2026-12-10; `math/theorems/pasted_farm070_decimal_block_audit_2026_12_10.py`, null-control beside it): every line right; F(t) = 10t + 45 holds for the blocks 00..99 and is 10 s(t) + 45 in general
+  (step -80 after each block ending in 9; root step +1 always). Open: the rule behind 5 + 6 + 9 + 11 + 20 = 51 (residual 4).
 

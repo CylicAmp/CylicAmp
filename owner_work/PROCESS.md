@@ -1324,3 +1324,14 @@ File: `math/theorems/pasted_p36_crt333_channels_farm059_audit_2026_12_10.py`, `.
 
 **Checks:** right: every field -- the rebuild matches the paste character for character; all 2,370 decompositions exact. What the offsets measure: the family y, z multiples of p. With any split allowed the deepest offset is 14 (first at 118,801), and 87,481 needs offset 7: 4/87481 = 1/21878 + 1/61739716 + 1/5401052095396. The six classes hold 2,370 primes against an average of 2,452.9 for six classes (Chebyshev's bias against squares). Outside the repo: checked to 10^14 (Swett 1999), 10^17 (Salez 2014), 10^18 claimed (2025 preprint). Null-control: 10 mutants, all killed. Framework run: `records/gf37_audit_erdos_straus_840_2026_12_10.txt`.
 File: `math/theorems/pasted_erdos_straus_840_audit_2026_12_10.py`, `..._nullcontrol_2026_12_10.py`.
+
+## 2026-12-10 — FARM 070, "Decimal block conservation" (another tool's write-up of the owner's sequence)
+
+**Owner's lines, as relayed in the paste:** "10+45+9+1=65" and "5+6+9+11+20=51" (the rest of the owner's sequence is not in the message or in owner_work/).
+
+**Cleaned:** 10 + 45 + 9 + 1 = 65, and 9 + 1 = 10, so 65 = 20 + 45. 5 + 6 + 9 + 11 + 20 = 51.
+
+**Process (as the paste lays it out):** 45 = 1 + ... + 9 = 14 + 15 + 16 = 1 + 44; the numbers 10 -> 19 with digit sums 1 -> 10, running 1 3 6 10 15 21 28 36 45 55, running number sums up to 145 = 100 + 45; the closing step 10 + 45 + 9 + 1 = 65 = the digit sums of 20 -> 29; the block law F(t) = 10t + 45 (45 -> 55 -> 65 -> ... -> 135, roots 9 -> 1 -> 2 -> ... -> 9); the reflection 14 + 41 = 15 + 40 = ... = 27 + 28 = 55, 14 x 55 = 770; 55 - 51 = 4 left unplaced.
+
+**Checks:** right: every line (45, the table, 145, 65 = 20 + 45, F(t) = 10t + 45 and its roots for the blocks 00 -> 99, 770, 51, residual 4). Range: the law needs t <= 9; for every t it is F(t) = 10 s(t) + 45, so after each block ending in 9 the step is -80, not 10 (90 -> 99 gives 135, 100 -> 109 gives 55); the root still steps by +1 (-80 leaves 1 after dividing by 9). Forced by base 10: in base b the block sum is b t + b(b - 1)/2. Prior art: 10 -> 19 digit sums = 55 = 14 + 41 in reversal_spans_supplied_audit_2026_10_04.py and two_line_loop_23_24.py. Missing: the rule behind 5 + 6 + 9 + 11 + 20 (blocks placing the 4). Null-control: 10 mutants, all killed. Framework run: `records/gf37_audit_farm070_2026_12_10.txt`.
+File: `math/theorems/pasted_farm070_decimal_block_audit_2026_12_10.py`, `..._nullcontrol_2026_12_10.py`.
