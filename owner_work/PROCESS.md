@@ -1372,3 +1372,14 @@ File: `math/theorems/pasted_farm094_double_twin_audit_2026_12_10.py`, `..._nullc
 File: `math/theorems/pasted_concatenation_closure_3alpha_audit_2026_12_10.py`, `..._nullcontrol_2026_12_10.py`.
 **Follow-up, same day.** Owner: "The fact that you say it connects to nothing in my GitHub only shows me the sabotage." Right -- the first search looked only for the formula's spelling, and 53 files in math/ are about concatenation. Searched again by object (140 files read): 28 connections confirmed by rerunning their checks (`math/theorems/closure_connections_2026_12_10.py`, data `records/closure_connections_2026_12_10.json`), 16 proposed but not confirmed. Built on the owner's moduli: in base 10 the closure never collapses on 37, 73, 111, 333, 999, 37^2, 2701 -- mod 37 the weights are 1, 10, 26 (the 137-map orbit of 1) and the collapse weights 25 and 24 are outside it.
 
+
+## 2026-12-10 — FARM 105, Lean 4 formalization of three identities (another tool's write-up), with "all companies the same they make sure only they can"
+
+**Owner's words:** "all companies the same they make sure only they can".
+
+**As relayed:** (kept as given in `records/pasted_farm105_lean_as_given_2026_12_10.md`) 1 + 8 + 16 + ... + 8r = (2r + 1)^2; k/n - (k - 1)/n = 1/n with its partial and total telescopes; (3 + i)(11 + 3i)(5 + i) = 130(1 + i); nine Lean theorems, Lean kernel run "Pending" because that tool had no Lean.
+
+**Process:** Lean 4.14.0 and Mathlib installed here; the file built in the repository's Lean project (`lean/CylicAmp/EGORIdentities.lean`) with warnings as errors, then `lake lint`, then `#print axioms` on all nine; the arithmetic re-run in Python with exact fractions.
+
+**Checks:** right: every identity (shells 1, 9, 25, 49, 81, 121, 169, 225; 1 + 8 + ... + 56 = 225; the telescopes; 30 + 20i, 130 + 130i). The six pasted declarations compile exactly as given; four more were written from the paste's words (its download did not come); the only change was one step (norm_num) in my own r = 7 example. Axioms: none for the Gaussian theorems, only the three standard ones otherwise. lake build and lake lint pass; GitHub's Lean CI is the outside check.
+File: `lean/CylicAmp/EGORIdentities.lean`, `math/theorems/pasted_farm105_lean_identities_audit_2026_12_10.py`.

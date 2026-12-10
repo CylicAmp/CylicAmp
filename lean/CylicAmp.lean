@@ -17,6 +17,7 @@ import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Nat.Digits
 import Mathlib.Tactic
 import CylicAmp.ExactCover
+import CylicAmp.EGORIdentities
 
 -- ---------------------------------------------------------------------------
 -- Digital Root definition
