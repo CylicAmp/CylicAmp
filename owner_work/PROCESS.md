@@ -1335,3 +1335,14 @@ File: `math/theorems/pasted_erdos_straus_840_audit_2026_12_10.py`, `..._nullcont
 
 **Checks:** right: every line (45, the table, 145, 65 = 20 + 45, F(t) = 10t + 45 and its roots for the blocks 00 -> 99, 770, 51, residual 4). Range: the law needs t <= 9; for every t it is F(t) = 10 s(t) + 45, so after each block ending in 9 the step is -80, not 10 (90 -> 99 gives 135, 100 -> 109 gives 55); the root still steps by +1 (-80 leaves 1 after dividing by 9). Forced by base 10: in base b the block sum is b t + b(b - 1)/2. Prior art: 10 -> 19 digit sums = 55 = 14 + 41 in reversal_spans_supplied_audit_2026_10_04.py and two_line_loop_23_24.py. Missing: the rule behind 5 + 6 + 9 + 11 + 20 (blocks placing the 4). Null-control: 10 mutants, all killed. Framework run: `records/gf37_audit_farm070_2026_12_10.txt`.
 File: `math/theorems/pasted_farm070_decimal_block_audit_2026_12_10.py`, `..._nullcontrol_2026_12_10.py`.
+
+## 2026-12-10 — EGOR SECURITY FARM, HARVEST 002 (stateful authorization, capability propagation, revocation), with "run thru all my security work"
+
+**Owner's words:** "run thru all my security work".
+
+**As relayed:** (kept as given in `records/pasted_egor_security_harvest002_as_given_2026_12_10.md`) 114 reachable states (16 + 49 + 49 over epochs 0, 1, 2), 8,436 transitions = 114 x 74, 675 accepted (8.0014%) and 7,761 denied (91.9986%), 50,616 mutation comparisons over 6 removed guards, 1,211 unsafe mutant acceptances (675 + 140 + 110 + 110 + 88 + 88); capability C = (u, r, M, e) permitted only when the holder, resource, permission subset and epoch all match; attenuation (M_n inside M_0) and revocation invariance (a stale epoch is refused); scope: 2 principals, 1 resource, 2 permission bits, 3 epochs.
+
+**Process:** every count recomputed; attenuation checked on every chain up to length 5 over the 4 permission sets; the guard written as code and checked on the finite model for every capability, request and epoch (stale refused, live refused beyond M and for the other holder, delegated copies keep the stale epoch); a null-control on the guards.
+
+**Checks:** right: every count; both theorems (forced by their definitions and the three stated assumptions); the scope statement. Not here: the engine, its JSON receipt, the mutation witnesses, HARVEST 001 (32,835 assertions) and FARM-001..012, so 114, 675 and the six mutant counts are checked for arithmetic only; "T" in the guard is not defined. Connection: security/api/auth_postgres.py lines 252 and 262 revoke a refresh-token family on replay, the same idea as revoking all descendants. The first null-control run showed the subset guard untested; a check was added. Null-control: 9 mutants, all killed. Framework run: `records/gf37_audit_security_harvest002_2026_12_10.txt`. The run of all the security work: `records/security_work_run_2026_12_10.md`.
+File: `math/theorems/pasted_egor_security_harvest002_audit_2026_12_10.py`, `..._nullcontrol_2026_12_10.py`.

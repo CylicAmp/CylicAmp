@@ -32,6 +32,8 @@ From 2026-12-05 to 2026-12-09:
 
 - FARM 070 (2026-12-10): the rule behind the owner's 5 + 6 + 9 + 11 + 20 = 51 (55 - 51 = 4). Blocks placing the residual 4.
 
+- EGOR SECURITY FARM (2026-12-10): the HARVEST 002 verification engine, its JSON receipt and mutation witnesses, HARVEST 001 (32,835 assertions) and FARM-001..012 -- none in the repository. Blocks checking 114 states, 675 accepted and the six mutant counts beyond their arithmetic; also what "T" in the guard stands for.
+
 Older (still open):
 - The hands-and-feet series; the 12-phalanx count (Lemma 5); how the 4 x 3 hand register gives 432. The text of Lemmas 2 and 4; the page "Egor Algorithm -- Logic, Rules, and Tests".
 - Where 75 and 48 in the 42 <-> 24 stack come from; the t983 matrix (permanent 256, determinant 48). The 4,812 orbit and 401; the Gaussian-bridge map (259 states); F_C and F_E; the n with phi(n) = 9792; the 8-station cycle.
