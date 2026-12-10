@@ -71,3 +71,17 @@ edges" passed all 163. The cause was not a test gap: the graph is a DAG, so
 once every node is reachable from the root the root already has no in-edges.
 The line was removed and the reachability check, whose reversal fails 16
 tests, was documented as the whole of D1.
+
+## Mutate the rule, not only the constants (added 2026-12-10)
+
+A null-control made only of changed constants tests the numbers, not the logic. Mutate the guards and rules too, one at a time, and every
+survivor shows a property the audit never checked. Two survivors from one audit
+(`math/theorems/pasted_egor_security_harvest002_audit_2026_12_10.py`):
+
+- replacing the subset guard `rM <= M` with `True` passed: the audit tested stale capabilities but never a live capability asking for more than it
+  holds. Fix: assert a live capability is refused beyond its permission set and for the other holder.
+- making delegation keep the receiver's old slot (`setdefault`) instead of replacing it passed: the second implementation was compared with the
+  engine on COUNTS only (states, accepted, mutant hits), and counts cannot tell two transition relations apart when another action (grant) reaches
+  every state anyway. Fix: compare the whole relation -- for every reachable state and action, the same next state and the same answer.
+
+Counts agreeing is a weak check; agreement on every transition is the strong one.

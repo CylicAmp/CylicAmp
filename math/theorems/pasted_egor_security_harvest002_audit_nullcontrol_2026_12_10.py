@@ -1,7 +1,7 @@
 # CLASS: AUDIT
 """
-Null-control for pasted_egor_security_harvest002_audit_2026_12_10.py (same date): each mutant changes ONE constant or guard of that audit (the counts, the epoch guard, the subset guard, the permission sets,
-the line of the family revocation) in a scratch copy; the copy must exit with an AssertionError. The unchanged file must pass.
+Null-control for pasted_egor_security_harvest002_audit_2026_12_10.py (same date): each mutant changes ONE constant or guard of that audit (the counts, the guards, the engine's counts, the third implementation's
+guards and delegation, the overwrite case, the permission sets, the line of the family revocation) in a scratch copy; the copy must exit with an AssertionError. The unchanged file must pass.
 """
 import pathlib
 import shutil
@@ -19,6 +19,11 @@ MUTANTS = [
     ("guard: e == e_current -> e <= e_current", "and e == e_current", "and e <= e_current"),
     ("guard: subset -> any request", "and rM <= M and", "and True and"),
     ("guard: holder check removed", "return u == ru and r == rr", "return True and r == rr"),
+    ("engine: omit_epoch 140 -> 141", '"omit_trust": 675, "omit_epoch": 140,', '"omit_trust": 675, "omit_epoch": 141,'),
+    ("engine: 74 actions -> 72", 'and REP["actions_per_state"] == 74', 'and REP["actions_per_state"] == 72'),
+    ("third implementation: epoch guard dropped", 'if not ok("epoch", ie == e):', 'if not ok("epoch", True):'),
+    ("third implementation: delegation keeps the old slot", '    hold[a["tgt"]] = (e, a["M"])\n    return (e, frozenset(hold.items())), True\n\n\nstart', '    hold.setdefault(a["tgt"], (e, a["M"]))\n    return (e, frozenset(hold.items())), True\n\n\nstart'),
+    ("overwrite: B keeps read+write", "== ((0, (0, 1), (0, 1)), True)", "== ((0, (0, 1), (0, 3)), True)"),
     ("permission sets 4 -> 3", "assert len(SETS) == 4", "assert len(SETS) == 3"),
     ("family revocation line 252 -> 253", "in src[251]", "in src[252]"),
 ]
@@ -31,6 +36,8 @@ with tempfile.TemporaryDirectory() as tmp:
         (d / "math" / "theorems").mkdir(parents=True)
         (d / "security" / "api").mkdir(parents=True)
         shutil.copy(ROOT / "security" / "api" / "auth_postgres.py", d / "security" / "api")
+        (d / "security" / "farm").mkdir(parents=True)
+        shutil.copy(ROOT / "security" / "farm" / "harvest002_engine.py", d / "security" / "farm")
         (d / "math" / "theorems" / "a.py").write_text(AUDIT.replace(old, new))
         procs.append((label, subprocess.Popen([sys.executable, str(d / "math" / "theorems" / "a.py")], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)))
     survived = []
@@ -44,6 +51,8 @@ with tempfile.TemporaryDirectory() as tmp:
     (d / "math" / "theorems").mkdir(parents=True)
     (d / "security" / "api").mkdir(parents=True)
     shutil.copy(ROOT / "security" / "api" / "auth_postgres.py", d / "security" / "api")
+    (d / "security" / "farm").mkdir(parents=True)
+    shutil.copy(ROOT / "security" / "farm" / "harvest002_engine.py", d / "security" / "farm")
     (d / "math" / "theorems" / "a.py").write_text(AUDIT)
     r = subprocess.run([sys.executable, str(d / "math" / "theorems" / "a.py")], capture_output=True, text=True, timeout=120)
     assert r.returncode == 0 and "all assertions passed" in r.stdout, r.stderr[-300:]

@@ -1,0 +1,327 @@
+{
+  "scope": "Finite synthetic authorization model. No network, vendor code, or real credentials.\nTwo principals, one resource, read/write rights, immutable generation-stamped\ncapabilities in server-managed slots. Epoch 2 is a fail-closed terminal state.\n",
+  "reachable_states": 114,
+  "states_by_epoch": {
+    "2": 49,
+    "1": 49,
+    "0": 16
+  },
+  "actions_per_state": 74,
+  "counts": {
+    "transition_checks": 8436,
+    "denied": 7761,
+    "mutation_comparisons": 50616,
+    "accepted": 675
+  },
+  "unsafe_mutant_accepts": {
+    "omit_trust": 675,
+    "omit_delegation_scope": 88,
+    "omit_resource": 110,
+    "omit_use_scope": 88,
+    "omit_holder": 110,
+    "omit_epoch": 140
+  },
+  "witnesses": {
+    "omit_trust": {
+      "setup": [],
+      "state": [
+        0,
+        null,
+        null
+      ],
+      "action": [
+        "grant",
+        false,
+        -1,
+        0,
+        1,
+        true
+      ],
+      "expected": [
+        [
+          0,
+          null,
+          null
+        ],
+        false
+      ],
+      "mutated": [
+        [
+          0,
+          [
+            0,
+            1
+          ],
+          null
+        ],
+        true
+      ]
+    },
+    "omit_delegation_scope": {
+      "setup": [
+        [
+          "grant",
+          true,
+          -1,
+          0,
+          1,
+          true
+        ]
+      ],
+      "state": [
+        0,
+        [
+          0,
+          1
+        ],
+        null
+      ],
+      "action": [
+        "delegate",
+        true,
+        0,
+        1,
+        2,
+        true
+      ],
+      "expected": [
+        [
+          0,
+          [
+            0,
+            1
+          ],
+          null
+        ],
+        false
+      ],
+      "mutated": [
+        [
+          0,
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        true
+      ]
+    },
+    "omit_resource": {
+      "setup": [
+        [
+          "grant",
+          true,
+          -1,
+          0,
+          1,
+          true
+        ]
+      ],
+      "state": [
+        0,
+        [
+          0,
+          1
+        ],
+        null
+      ],
+      "action": [
+        "use",
+        true,
+        0,
+        0,
+        1,
+        false
+      ],
+      "expected": [
+        [
+          0,
+          [
+            0,
+            1
+          ],
+          null
+        ],
+        false
+      ],
+      "mutated": [
+        [
+          0,
+          [
+            0,
+            1
+          ],
+          null
+        ],
+        true
+      ]
+    },
+    "omit_use_scope": {
+      "setup": [
+        [
+          "grant",
+          true,
+          -1,
+          0,
+          1,
+          true
+        ]
+      ],
+      "state": [
+        0,
+        [
+          0,
+          1
+        ],
+        null
+      ],
+      "action": [
+        "use",
+        true,
+        0,
+        0,
+        2,
+        true
+      ],
+      "expected": [
+        [
+          0,
+          [
+            0,
+            1
+          ],
+          null
+        ],
+        false
+      ],
+      "mutated": [
+        [
+          0,
+          [
+            0,
+            1
+          ],
+          null
+        ],
+        true
+      ]
+    },
+    "omit_holder": {
+      "setup": [
+        [
+          "grant",
+          true,
+          -1,
+          0,
+          1,
+          true
+        ]
+      ],
+      "state": [
+        0,
+        [
+          0,
+          1
+        ],
+        null
+      ],
+      "action": [
+        "use",
+        true,
+        1,
+        0,
+        1,
+        true
+      ],
+      "expected": [
+        [
+          0,
+          [
+            0,
+            1
+          ],
+          null
+        ],
+        false
+      ],
+      "mutated": [
+        [
+          0,
+          [
+            0,
+            1
+          ],
+          null
+        ],
+        true
+      ]
+    },
+    "omit_epoch": {
+      "setup": [
+        [
+          "grant",
+          true,
+          -1,
+          0,
+          1,
+          true
+        ],
+        [
+          "revoke",
+          true,
+          -1,
+          -1,
+          0,
+          true
+        ]
+      ],
+      "state": [
+        1,
+        [
+          0,
+          1
+        ],
+        null
+      ],
+      "action": [
+        "delegate",
+        true,
+        0,
+        1,
+        1,
+        true
+      ],
+      "expected": [
+        [
+          1,
+          [
+            0,
+            1
+          ],
+          null
+        ],
+        false
+      ],
+      "mutated": [
+        [
+          1,
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        true
+      ]
+    }
+  },
+  "mutation_detection_assertions": 6,
+  "failed_assertions": 0
+}

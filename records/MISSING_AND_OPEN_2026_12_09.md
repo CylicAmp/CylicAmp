@@ -32,7 +32,7 @@ From 2026-12-05 to 2026-12-09:
 
 - FARM 070 (2026-12-10): the rule behind the owner's 5 + 6 + 9 + 11 + 20 = 51 (55 - 51 = 4). Blocks placing the residual 4.
 
-- EGOR SECURITY FARM (2026-12-10): the HARVEST 002 verification engine, its JSON receipt and mutation witnesses, HARVEST 001 (32,835 assertions) and FARM-001..012 -- none in the repository. Blocks checking 114 states, 675 accepted and the six mutant counts beyond their arithmetic; also what "T" in the guard stands for.
+- EGOR SECURITY FARM (2026-12-10): HARVEST 001 (32,835 assertions) and FARM-001..012 are not in the repository. (The HARVEST 002 engine arrived the same day: security/farm/harvest002_engine.py; every count checked.)
 
 Older (still open):
 - The hands-and-feet series; the 12-phalanx count (Lemma 5); how the 4 x 3 hand register gives 432. The text of Lemmas 2 and 4; the page "Egor Algorithm -- Logic, Rules, and Tests".
