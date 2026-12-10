@@ -19,6 +19,8 @@ From 2026-12-05 to 2026-12-09:
 
 - The rule that assigns the labels 1, 2, 31, 2, 31, 2, 31, 2, 31 to 19, 28, 37, 46, 55, 64, 73, 82, 91 (HARVEST 046): blocks the check whether the label 1 on 19 breaks the rule or belongs to it.
 
+- HARVEST 045 (the group G_48 = <S, J, B> mod 9 and what was found about it): cited on 2026-12-10, not in the repository; the group was rebuilt from the generators (order 48). Blocks any check of HARVEST 045's other claims.
+
 Older (still open):
 - The hands-and-feet series; the 12-phalanx count (Lemma 5); how the 4 x 3 hand register gives 432. The text of Lemmas 2 and 4; the page "Egor Algorithm -- Logic, Rules, and Tests".
 - Where 75 and 48 in the 42 <-> 24 stack come from; the t983 matrix (permanent 256, determinant 48). The 4,812 orbit and 401; the Gaussian-bridge map (259 states); F_C and F_E; the n with phi(n) = 9792; the 8-station cycle.

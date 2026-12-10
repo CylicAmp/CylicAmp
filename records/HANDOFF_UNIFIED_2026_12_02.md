@@ -1973,3 +1973,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - **HARVEST 046, the digit-sum-10 field with labels 1, 2, 31, 2, 31, 2, 31, 2, 31** (the owner's pasted note, 2026-12-09; `math/theorems/pasted_harvest046_digit_sum_ten_field_audit_2026_12_09.py`, null-control beside it,
   as given `records/pasted_harvest046_alternating_field_as_given_2026_12_09.md`): right on every line, all sums and 1110 = 30 x 37 forced by a + b = 10 (prior art `math/lemmas/aba_palindrome_walk.py`; OEIS A052224). The labels are 1 then
   four copies of 2 | 31; the only mirror pair with unequal labels is (19, 91). Missing: the rule that assigns 1, 2, 31.
+- **Even metric lattice and the 2 x 2 matrix M = [[2, 4], [6, 8]]** (pasted note, 2026-12-10; `math/theorems/pasted_even_metric_lattice_2x2_audit_2026_12_10.py`, null-control beside it, as given
+  `records/pasted_even_metric_lattice_2x2_as_given_2026_12_10.md`): the distances, trace, det, Phi_6 mod 9 and M's order 6 are right; <S, J, B> mod 9 (HARVEST 045, not in the repository) has order 48. Wrong: x^2 + 2 mod 10 (not x^2 - 2);
+  5 is not a unit mod 10; M is not in the span of S, J, B (M = 5I + 8S + 8J + 6B mod 9 with I) and is not an element of G_48.
