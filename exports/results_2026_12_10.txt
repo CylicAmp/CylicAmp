@@ -1,0 +1,63 @@
+RESULTS OF 2026-12-10 -- Michael Warren Song (CylicAmp)
+Plain text. Every line is checked by exports/checks_2026_12_10.py (plain Python 3, no libraries) and by the audit files named.
+
+1. abccba (6-digit palindrome) mod 37
+   abccba = 37 x (2703a + 270b + 30c) - 10 x (a + c - 2b)
+   37 divides abccba exactly when a + c = 2b (all 1000 triples)
+   50 of the 1000 forms; 45 of the 900 real 6-digit palindromes (a = 1..9)
+   file: math/theorems/pasted_palindrome_abccba_mod37_audit_2026_12_10.py
+
+2. M = [[2, 4], [6, 8]]
+   trace 10, det -8; x^2 - 10x - 8 is x^2 + 2 mod 10 (not x^2 - 2) and x^2 - x + 1 mod 9
+   M^3 = -I, so M has order 6 mod 9; M = 5I + 8S + 8J + 6B mod 9; M is not in G_48
+   file: math/theorems/pasted_even_metric_lattice_2x2_audit_2026_12_10.py
+
+3. HARVEST 051
+   dates and sizes right; "229x smaller" wrong: 154x (all lines) or 204x (code lines)
+   f_r = pi(x;37,r) - (pi(x)-1)/36: sum f_r = 0, the 666 edges give 37 x sum f_r^2 (needs f_0 = 0)
+   sum f_r^2 = (1/36) x sum of |P_chi|^2 over the 35 nonprincipal characters; 32/36 = 8/9
+   13 and 37 split in Z[omega]; the proof's fields Q(sqrt(-d)), d prime = 9239 mod 18480, exclude Q(sqrt(-3))
+   file: math/theorems/pasted_harvest051_rh_grh_bridge_audit_2026_12_10.py
+
+4. 64-state JSON: triangle i + j + k = 2, the 6 axis permutations
+   fixed counts 64 16 16 4 4 16 -> 20 orbits; with complement 10 orbits
+   file: math/theorems/pasted_axis_orbits_64_states_audit_2026_12_10.py
+
+5. p36/run.py (SHA-256 matches line 11 of the list)
+   216 units mod 333 in 24 cells of 9; 78,498 primes to 10^6, 78,496 in cells
+   missing: p34/results.json
+   file: math/theorems/pasted_p36_crt333_channels_farm059_audit_2026_12_10.py
+
+6. FARM 059
+   A + B + C = 16, 2A + B = 12 -> C - B = 3A - 8 = 1 mod 3; least energy 1 at (3, 6, 7); 10 x 28 x 3 = 840
+   missing: the framework (needed for the 28)
+
+7. Erdos-Straus 4/p = 1/x + 1/y + 1/z, p <= 10^6 in 1 121 169 289 361 529 mod 840
+   2370 primes, all solved; histogram 861 520 584 131 113 96 8 33 4 9 1 3 2 2 2 1
+   deepest 87481 at offset 15 in the family y = p m, z = p n; with any split it needs only 7
+   file: math/theorems/pasted_erdos_straus_840_audit_2026_12_10.py
+
+8. FARM 070 decimal blocks
+   F(t) = 10t + 45 for t = 0..9; in general F(t) = 10 x digitsum(t) + 45 (135 -> 55 after 99)
+   sum 14..41 = 770; 5 + 6 + 9 + 11 + 20 = 51, residual 4 (its rule is missing)
+   file: math/theorems/pasted_farm070_decimal_block_audit_2026_12_10.py
+
+9. EGOR SECURITY FARM HARVEST 002 (engine: security/farm/harvest002_engine.py, standard library only)
+   114 states (16 / 49 / 49), 74 actions, 8436 checks, 675 accepted, 7761 denied, 50616 mutation comparisons
+   mutants 675 / 140 / 110 / 110 / 88 / 88; a delegation replaces the receiver's capability
+   file: math/theorems/pasted_egor_security_harvest002_audit_2026_12_10.py
+
+10. FARM 094 double twins around 214
+   M = 213: t = 207 -> 5, 7, 419, 421; 207 - 32 = 175; inward t = 15 -> 197, 199, 227, 229
+   census to 1000: 372 configurations, 224 midpoints, max 5 at 825 840 924 969 975
+   first 37-seam configuration: M = 2664, t = 666 -> 1997, 1999, 3329, 3331
+   missing: the nine-digit rotation
+   file: math/theorems/pasted_farm094_double_twin_audit_2026_12_10.py
+
+11. Closure 3(alpha a + b) = a (mod m)
+   m solutions, the multiples of (3, 1 - 3 alpha); diagonal points gcd(3 alpha + 2, m)
+   153 -> 5, 408 -> 1, 3072 -> 1 (mod 37); 90009 and 930009 -> 3 (mod 21); 2784 pairs mod 2784
+   base 10 never collapses on 37, 73, 111, 333, 999, 37^2, 2701; 28 connections to earlier files
+   files: math/theorems/pasted_concatenation_closure_3alpha_audit_2026_12_10.py, math/theorems/closure_connections_2026_12_10.py
+
+12. Security work: records/security_work_run_2026_12_10.md (76 findings, all confirmed)
