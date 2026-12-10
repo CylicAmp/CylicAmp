@@ -1986,4 +1986,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   with S3 on the axes (state n = bits of n - 1); the rebuild matches the paste character for character; every count right. Open: the ragged layout behind "ragged_fixed_zeros": 9, and why the blocks are 12, 19, 21, 44.
 - **SHA256SUMS list for p36 / p40 / p41 / p42** (owner's upload, 2026-12-10): 12 well-formed lines, 12 distinct hashes and paths; the files themselves did not arrive (not in the upload, the repository, its history or Drive). Saved as
   `records/sha256sums_p36_p42_as_given_2026_12_10.txt`; checker `tools/check_sha256sums.py` (MATCH / MISMATCH / MISSING per file, tests in `tests/test_check_sha256sums.py`); today: 12 missing.
+- **p36/run.py and FARM 059** (owner's upload and paste, 2026-12-10; `math/theorems/pasted_p36_crt333_channels_farm059_audit_2026_12_10.py`, null-control beside it; files in `records/p_files/`): p36/run.py matches its hash in the
+  owner's list; as given it stops at p34/results.json (not uploaded); with that comparison removed every assertion passes and the cells, prime counts and 24 channels re-check by other methods. FARM 059: C - B = 3A - 8 = 1 mod 3
+  and least energy 1 at (3, 6, 7) right; 840 = 10 x 28 x 3 needs the framework's definitions for the 28 (six free gaps give 462); the framework is not in the repository.
 

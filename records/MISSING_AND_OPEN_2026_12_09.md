@@ -25,7 +25,10 @@ From 2026-12-05 to 2026-12-09:
 
 - The 64-state JSON of 2026-12-10: the ragged layout's row lengths (blocks the check of "ragged_fixed_zeros": 9; 9 = 15 - 6 fits rows 6, 5, 4 or a 3 x 5 block), and the rule that picked the blocks 12, 19, 21, 44.
 
-- The 12 files of the SHA256SUMS list uploaded 2026-12-10 (p42: transfer.log, run.py, README.md, transfer.json, transfer.py, execution.log, results.json; p41: ordinates.json, results.json, run.py; p36: run.py; p40: results.json): only the list arrived; the files are not in the upload, the repository, its history or the owner's Drive. Blocks the hash check and any audit of their contents. When they arrive: `python3 tools/check_sha256sums.py records/sha256sums_p36_p42_as_given_2026_12_10.txt <folder>`.
+- The 12 files of the SHA256SUMS list uploaded 2026-12-10 (p36/run.py arrived later the same day and matches; 11 still missing) (p42: transfer.log, run.py, README.md, transfer.json, transfer.py, execution.log, results.json; p41: ordinates.json, results.json, run.py; p36: run.py; p40: results.json): only the list arrived; the files are not in the upload, the repository, its history or the owner's Drive. Blocks the hash check and any audit of their contents. When they arrive: `python3 tools/check_sha256sums.py records/sha256sums_p36_p42_as_given_2026_12_10.txt <folder>`.
+
+- p34/results.json: read by the owner's p36/run.py at line 21 (six autocorrelation rows, 1,998 entries); not in the SHA256SUMS list and not uploaded. Blocks that replay; the rest of p36/run.py is checked.
+- FARM 059's displacement-energy framework (code, and the definitions of the gaps, the 37 seam, the rows, Q_1..Q_3 and the energy; FARM 025-058): not in the repository. Blocks its verification table (2,197 / 735,471 / 42,066) and the 28 in N_min = 10 x 28 x 3 = 840.
 
 Older (still open):
 - The hands-and-feet series; the 12-phalanx count (Lemma 5); how the 4 x 3 hand register gives 432. The text of Lemmas 2 and 4; the page "Egor Algorithm -- Logic, Rules, and Tests".

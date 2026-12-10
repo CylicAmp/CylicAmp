@@ -108,7 +108,7 @@ def summarize(data):
 STALE_EXPECTATION = {"forensic/mdh/supplied/audit_paper_2026_10_02.py", "math/theorems/open_flags_ledger_2026_10_05.py"}
 CODE_DEFECT = {"main.py", "experiments/predictive_agi.py", "experiments/prime_server.py"}      # a wrong call; the 12-07 reorganization broke the prime_engine path of the other two
 BY_DESIGN = {"math/theorems/joy_framework_v25_2_audit.py"}                                     # an audit of a pasted framework that exits 1 because it finds faults
-NEEDS_INPUT_EXTRA = {"plug.py", "tools/cross_check.py"}                                        # pasted text on stdin; an API key
+NEEDS_INPUT_EXTRA = {"plug.py", "tools/cross_check.py", "records/p_files/p36/run.py"}                                        # pasted text on stdin; an API key; the owner's p36/run.py reads p34/results.json, not uploaded
 
 
 def partition(data):
