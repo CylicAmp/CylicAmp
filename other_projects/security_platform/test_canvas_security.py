@@ -94,13 +94,19 @@ async def test_cleanup_failure_isolation():
     config = {
         "container_engine": "docker",
         "image_name": "security-scanner-image:latest",
-        "timeout_term": 0.001
+        "timeout_term": 0.001,
+        "timeout_kill": 0.01
     }
     connector = ContainerizedScannerConnector(config)
-    with patch('asyncio.create_subprocess_exec') as mock_exec:
+    # os.killpg / os.getpgid are patched as in the escalation test above: unpatched, this test sent a real SIGTERM and SIGKILL to the
+    # process group of whatever process held PID 12345 (MockProcess.pid) on the machine running the tests (found 2026-12-10, SP-04).
+    with patch('asyncio.create_subprocess_exec') as mock_exec, \
+         patch('os.killpg') as mock_killpg, \
+         patch('os.getpgid', return_value=999):
         mock_exec.side_effect = [MockTimeoutProcess(), RuntimeError("Engine lock failure")]
         with pytest.raises(RuntimeError, match="CLEANUP_FAILURE"):
             await connector.search(["1.1.1.1"])
+        assert mock_killpg.called
 
 
 def test_target_policy_bypass_attempts():
