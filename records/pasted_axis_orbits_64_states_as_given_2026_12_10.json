@@ -1,0 +1,318 @@
+{
+  "axis_complement_fixed_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "axis_complement_orbit_sizes": {
+    "2": 2,
+    "6": 6,
+    "12": 2
+  },
+  "axis_complement_orbits": 10,
+  "axis_fixed_counts": [
+    64,
+    16,
+    16,
+    4,
+    4,
+    16
+  ],
+  "axis_orbit_sizes": {
+    "1": 4,
+    "3": 12,
+    "6": 4
+  },
+  "axis_orbit_weights": {
+    "0": 1,
+    "1": 2,
+    "2": 4,
+    "3": 6,
+    "4": 4,
+    "5": 2,
+    "6": 1
+  },
+  "axis_orbits": 20,
+  "blocks": {
+    "12": {
+      "axis_orbit": [
+        12,
+        38,
+        57
+      ],
+      "bits": "001011",
+      "row_signature": [
+        1,
+        1,
+        1
+      ],
+      "transpose_fixed": true,
+      "weight": 3
+    },
+    "19": {
+      "axis_orbit": [
+        7,
+        19,
+        21
+      ],
+      "bits": "010010",
+      "row_signature": [
+        1,
+        1,
+        0
+      ],
+      "transpose_fixed": false,
+      "weight": 2
+    },
+    "21": {
+      "axis_orbit": [
+        7,
+        19,
+        21
+      ],
+      "bits": "010100",
+      "row_signature": [
+        1,
+        1,
+        0
+      ],
+      "transpose_fixed": true,
+      "weight": 2
+    },
+    "44": {
+      "axis_orbit": [
+        44,
+        46,
+        58
+      ],
+      "bits": "101011",
+      "row_signature": [
+        2,
+        1,
+        1
+      ],
+      "transpose_fixed": true,
+      "weight": 4
+    }
+  },
+  "fibers": [
+    {
+      "signature": [
+        0,
+        0,
+        0
+      ],
+      "size": 1
+    },
+    {
+      "signature": [
+        0,
+        0,
+        1
+      ],
+      "size": 1
+    },
+    {
+      "signature": [
+        0,
+        1,
+        0
+      ],
+      "size": 2
+    },
+    {
+      "signature": [
+        0,
+        1,
+        1
+      ],
+      "size": 2
+    },
+    {
+      "signature": [
+        0,
+        2,
+        0
+      ],
+      "size": 1
+    },
+    {
+      "signature": [
+        0,
+        2,
+        1
+      ],
+      "size": 1
+    },
+    {
+      "signature": [
+        1,
+        0,
+        0
+      ],
+      "size": 3
+    },
+    {
+      "signature": [
+        1,
+        0,
+        1
+      ],
+      "size": 3
+    },
+    {
+      "signature": [
+        1,
+        1,
+        0
+      ],
+      "size": 6
+    },
+    {
+      "signature": [
+        1,
+        1,
+        1
+      ],
+      "size": 6
+    },
+    {
+      "signature": [
+        1,
+        2,
+        0
+      ],
+      "size": 3
+    },
+    {
+      "signature": [
+        1,
+        2,
+        1
+      ],
+      "size": 3
+    },
+    {
+      "signature": [
+        2,
+        0,
+        0
+      ],
+      "size": 3
+    },
+    {
+      "signature": [
+        2,
+        0,
+        1
+      ],
+      "size": 3
+    },
+    {
+      "signature": [
+        2,
+        1,
+        0
+      ],
+      "size": 6
+    },
+    {
+      "signature": [
+        2,
+        1,
+        1
+      ],
+      "size": 6
+    },
+    {
+      "signature": [
+        2,
+        2,
+        0
+      ],
+      "size": 3
+    },
+    {
+      "signature": [
+        2,
+        2,
+        1
+      ],
+      "size": 3
+    },
+    {
+      "signature": [
+        3,
+        0,
+        0
+      ],
+      "size": 1
+    },
+    {
+      "signature": [
+        3,
+        0,
+        1
+      ],
+      "size": 1
+    },
+    {
+      "signature": [
+        3,
+        1,
+        0
+      ],
+      "size": 2
+    },
+    {
+      "signature": [
+        3,
+        1,
+        1
+      ],
+      "size": 2
+    },
+    {
+      "signature": [
+        3,
+        2,
+        0
+      ],
+      "size": 1
+    },
+    {
+      "signature": [
+        3,
+        2,
+        1
+      ],
+      "size": 1
+    }
+  ],
+  "padding": {
+    "ragged_fixed_zeros": 9,
+    "rectangular_3x6_fixed_zeros": 12
+  },
+  "states": 64,
+  "transpose_weights": {
+    "0": 1,
+    "1": 2,
+    "2": 3,
+    "3": 4,
+    "4": 3,
+    "5": 2,
+    "6": 1
+  },
+  "weights": {
+    "0": 1,
+    "1": 6,
+    "2": 15,
+    "3": 20,
+    "4": 15,
+    "5": 6,
+    "6": 1
+  }
+}

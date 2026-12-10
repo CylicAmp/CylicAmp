@@ -23,6 +23,8 @@ From 2026-12-05 to 2026-12-09:
 
 - HARVEST 050 (the 37 x 37 symbol lattice, its symbol vectors W_r and the centered Gram matrix G_c = 32 (I - 11^T/37)): cited on 2026-12-10 by HARVEST 051, not in the repository. Blocks the check of G_c itself; the bridge ||sum f_r W_r||^2 = (8/9) sum |P_chi|^2 is checked given G_c.
 
+- The 64-state JSON of 2026-12-10: the ragged layout's row lengths (blocks the check of "ragged_fixed_zeros": 9; 9 = 15 - 6 fits rows 6, 5, 4 or a 3 x 5 block), and the rule that picked the blocks 12, 19, 21, 44.
+
 Older (still open):
 - The hands-and-feet series; the 12-phalanx count (Lemma 5); how the 4 x 3 hand register gives 432. The text of Lemmas 2 and 4; the page "Egor Algorithm -- Logic, Rules, and Tests".
 - Where 75 and 48 in the 42 <-> 24 stack come from; the t983 matrix (permanent 256, determinant 48). The 4,812 orbit and 401; the Gaussian-bridge map (259 states); F_C and F_E; the n with phi(n) = 9792; the 8-station cycle.

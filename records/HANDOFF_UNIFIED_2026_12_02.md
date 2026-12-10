@@ -1982,4 +1982,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   exclude the Eisenstein field (2 inert, 3 ramified there). HARVEST 050 is not in the repository.
 - **abccba mod 37** (pasted proof, 2026-12-10; `math/theorems/pasted_palindrome_abccba_mod37_audit_2026_12_10.py`, null-control beside it): right on every step; abccba = 37(2703a + 270b + 30c) - 10(a + c - 2b) exactly; 50 of the 1,000 forms,
   but only 900 forms are 6-digit palindromes (a >= 1) and 45 of those are multiples of 37; the 50 are the forms divisible by 407 = 11 x 37. Prior art palindrome_gf37.py (Theorem 56), cross-referenced.
+- **64-state JSON (axis orbits, complement, transpose, fibers, padding)** (pasted, 2026-12-10, no code; `math/theorems/pasted_axis_orbits_64_states_audit_2026_12_10.py`, null-control beside it): rebuilt from the triangle i + j + k = 2
+  with S3 on the axes (state n = bits of n - 1); the rebuild matches the paste character for character; every count right. Open: the ragged layout behind "ragged_fixed_zeros": 9, and why the blocks are 12, 19, 21, 44.
 
