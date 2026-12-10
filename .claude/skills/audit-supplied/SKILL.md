@@ -7,6 +7,15 @@ description: Audit an analysis someone hands you — a document, another model's
 
 Reproduce, then classify, then check the null, then report.
 
+## 0. Name what the copy dropped (added 2026-12-10)
+
+Text copied from a chat page loses its formulas: "for nonzero residues , with .", or a line ending "produces the homogeneous linear
+congruence:" followed by prose. Keep the paste whole as given, then run `python3 tools/paste_gaps.py records/<the as-given file>` and list
+every gap it finds in the audit file. Recover each dropped formula from the paste's own text and examples where they fix it (the
+3(alpha a + b) = a closure paste of 2026-12-10: all seven dropped displays were fixed by its own examples -- d_b = gcd(3 alpha - 1, m) from
+the m = 6 and m = 21 rows, and so on) and assert the recovered form; where nothing fixes it, name it as missing and ask. The tool misses a
+display dropped right before a list or a table -- read those by hand.
+
 ## 1. Reproduce every number
 
 Recompute independently before commenting on anything. Say so plainly when
