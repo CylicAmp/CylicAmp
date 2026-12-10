@@ -1984,4 +1984,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   but only 900 forms are 6-digit palindromes (a >= 1) and 45 of those are multiples of 37; the 50 are the forms divisible by 407 = 11 x 37. Prior art palindrome_gf37.py (Theorem 56), cross-referenced.
 - **64-state JSON (axis orbits, complement, transpose, fibers, padding)** (pasted, 2026-12-10, no code; `math/theorems/pasted_axis_orbits_64_states_audit_2026_12_10.py`, null-control beside it): rebuilt from the triangle i + j + k = 2
   with S3 on the axes (state n = bits of n - 1); the rebuild matches the paste character for character; every count right. Open: the ragged layout behind "ragged_fixed_zeros": 9, and why the blocks are 12, 19, 21, 44.
+- **SHA256SUMS list for p36 / p40 / p41 / p42** (owner's upload, 2026-12-10): 12 well-formed lines, 12 distinct hashes and paths; the files themselves did not arrive (not in the upload, the repository, its history or Drive). Saved as
+  `records/sha256sums_p36_p42_as_given_2026_12_10.txt`; checker `tools/check_sha256sums.py` (MATCH / MISMATCH / MISSING per file, tests in `tests/test_check_sha256sums.py`); today: 12 missing.
 
