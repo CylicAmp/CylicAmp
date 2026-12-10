@@ -25,6 +25,9 @@ RIGHT -- every statement, checked on every modulus m = 1..60 and every weight al
 No statement changes a number. Redundant, found by the null-control: both 'and 9 does not divide m' clauses (decoupling; maximal diagonal) follow from the
 congruence beside them -- if 9 | m then m/3 is a multiple of 3, and 3 alpha - 1 and 3 alpha + 2 are never multiples of 3. Wording only: the w = 1 check (3, 79) -> 109 is 10 x 3 + 79, not a digit concatenation (79 has two digits).
 
+CONNECTIONS: 28, each rerun and asserted, in closure_connections_2026_12_10.py (records/closure_connections_2026_12_10.json); the closure never collapses on
+the owner's moduli 37, 73, 111, 333, 999, 37^2, 2701 in base 10.
+
 FALSIFICATION: any assertion failing.
 """
 from math import gcd

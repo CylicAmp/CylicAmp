@@ -1,0 +1,298 @@
+{
+ "confirmed": [
+  {
+   "file": "math/theorems/affine_causal_processes_gf37.py",
+   "quoted_statement": "line 77: \"Define \u2338(a, b) = (a \u00b7 10^k + b) mod 37, where k = 1 if b \u2208 {0,...,9}, k = 2 if b \u2208 {10,...,36}.\" lines 79-80: \"10 \u2261 10 mod 37 (short branch: k=1) / 100 \u2261 26 mod 37 (long branch: k=2 ...)\"",
+   "connection": "T76's \u2338 is the closure's concatenation alpha*a + b mod 37, with weight alpha = 10 (w = 1) on the short branch and alpha = 26 (w = 2) on the long branch. So the x3 closure 3\u00b7\u2338(a,b) = a (mod 37) on a, b = 0..36 has exactly the pairs of S(37,10) with b <= 9 plus the pairs of S(37,26) with b >= 10. Rule b = 15a on the short branch and b = -a on the long branch. 37 solutions: 10 short (0,0) (3,8) (5,1) (8,9) (10,2) (15,3) (20,4) (25,5) (30,6) (35,7), and 27 long (b = 37 - a, a = 1..27). This settles only the x3 equation on \u2338, not T76's open 3-party scan.",
+   "direction": "refines",
+   "check_code": "pi=lambda a,b:(a*pow(10,1 if b<=9 else 2,37)+b)%37\nsol={(a,b) for a in range(37) for b in range(37) if (3*pi(a,b)-a)%37==0}\npred={(a,b) for (a,b) in S(37,10) if b<=9}|{(a,b) for (a,b) in S(37,26) if b>=10}\nassert sol==pred and all(b==15*a%37 for a,b in sol if b<=9) and all(b==(-a)%37 for a,b in sol if b>=10)"
+  },
+  {
+   "file": "math/theorems/theorem_188_consolidated_framework.py",
+   "quoted_statement": "line 76: \"10^L mod 37 cycles {10, 26, 1} for L = 1, 2, 3 (period 3 = ord\u2083\u2087(26))\"; line 78: \"Concat-mod-37: 10a+b (b<10) or 26a+b (b\u226510)\"",
+   "connection": "T188 Section 9 gives the closure's three mod-37 weights and its width period. For m = 37, L_eff = ord of 10 mod 37/gcd(37,9) = 3, and S(37, 10^w) depends only on w mod 3. The three sets (weights 10, 26, 1) are distinct.",
+   "direction": "reinforces",
+   "check_code": "assert [pow(10,L,37) for L in (1,2,3)]==[10,26,1] and n_order(10,37)==3\nsets=[frozenset(S(37,pow(10,w,37))) for w in range(1,13)]\nassert all(sets[i]==sets[i+3] for i in range(9)) and len(set(sets[:3]))==3"
+  },
+  {
+   "file": "math/lemmas/abcabc_mod37_orbit.py",
+   "quoted_statement": "line 7: \"ABCABC = ABC \u00d7 1001,  and  1001 \u2261 2 (mod 37)\" (core theorem ABCABC \u2261 2\u00b7ABC (mod 37))",
+   "connection": "ABCABC is the closure's diagonal a = b at w = 3 (alpha = 1000 = 1 mod 37). 3\u00b7ABCABC - ABC = (3\u00b72 - 1)\u00b7ABC = 5\u00b7ABC, and 5 = 3\u00b7alpha + 2 is the closure's diagonal coefficient. d_diag = gcd(5, 37) = 1. So 3\u00b7ABCABC = ABC (mod 37) exactly when 37 | ABC: 28 blocks out of 000..999 (0, 37, ..., 999).",
+   "direction": "refines",
+   "check_code": "assert 1001%37==2 and 3*2-1==3*1+2==5\nassert all((3*1001*x-x)%37==5*x%37 for x in range(1000))\nassert [x for x in range(1000) if (3*int(f'{x:03d}{x:03d}')-x)%37==0]==list(range(0,1000,37))"
+  },
+  {
+   "file": "math/theorems/mirror_table_mod37_audit.py",
+   "quoted_statement": "line 10: \"because  ABAB = AB \u00d7 101  and  101 \u2261 27 (mod 37),  so\" (ABAB \u2261 T \u27fa AB \u00d7 27 \u2261 T)",
+   "connection": "ABAB is the closure's diagonal at w = 2 (alpha = 100 = 26). 3\u00b727 - 1 = 80 = 6 = 3\u00b726 + 2 (mod 37), and gcd(6, 37) = 1. So 3\u00b7ABAB = AB (mod 37) only for AB = 00, 37, 74.",
+   "direction": "refines",
+   "check_code": "assert 101%37==27 and (3*27-1)%37==(3*26+2)%37==6\nassert [x for x in range(100) if (3*int(f'{x:02d}{x:02d}')-x)%37==0]==[0,37,74]"
+  },
+  {
+   "file": "math/theorems/pasted_palindrome_abccba_mod37_audit_2026_12_10.py",
+   "quoted_statement": "line 21: \"And abccba = abc x 1000 + cba = abc + cba (mod 37), with abc + cba = 101(a + c) + 20b = 222b = 6 x 37 x b when a + c = 2b.\"",
+   "connection": "abccba is the closure's w = 3 concatenation abc||cba with alpha = 1000 = 1 (mod 37). The closure rule b = 24a gives: 3\u00b7abccba = abc (mod 37) exactly when cba = 24\u00b7abc (mod 37). Of the 900 six-digit palindromes, 23 close: 111111, 125521, 139931, 222222, 236632, 333333, 347743, 430034, 444444, 458854, 541145, 555555, 569965, 652256, 666666, 763367, 777777, 860068, 874478, 888888, 971179, 985589, 999999. Of the 45 multiples of 37 among the 900, only the 9 repdigits close.",
+   "direction": "hands off",
+   "check_code": "pals=[(a,b,c) for a in range(1,10) for b in range(10) for c in range(10)]\nnum=lambda a,b,c:int(f'{a}{b}{c}{c}{b}{a}'); L=lambda a,b,c:100*a+10*b+c; R=lambda a,b,c:100*c+10*b+a\nassert all(num(*t)==1000*L(*t)+R(*t) for t in pals)\nclose=[t for t in pals if (3*num(*t)-L(*t))%37==0]\nassert close==[t for t in pals if (R(*t)-24*L(*t))%37==0]"
+  },
+  {
+   "file": "math/theorems/theorem_136_cycle_sum_1332.py",
+   "quoted_statement": "line 76: \"1st 246 642 246||642 = 246642 0 SEAM\"; line 83: \"The 6-digit number is divisible by 37 iff both halves are 1st-position elements\" (table: 426||624, 624||426 -> 14; 264||462, 462||264 -> 23)",
+   "connection": "T136 (and T134) work with 3-digit-block concatenations at alpha = 1000 = 1, and study 37 | a||b: the line b = -a. The closure's line at the same weight is b = 24a. The two lines meet only at (0,0), because 25 is not 0 mod 37. So none of T136's six concatenations closes under x3. The residues 0, 0, 14, 14, 23, 23 are right.",
+   "direction": "contrasts",
+   "check_code": "pairs=[(246,642),(642,246),(426,624),(624,426),(264,462),(462,264)]\nassert [(a*1000+b)%37 for a,b in pairs]==[0,0,14,14,23,23]\nassert not any((3*(a*1000+b)-a)%37==0 for a,b in pairs)\nassert {(a,b) for a in range(37) for b in range(37) if (a+b)%37==0} & S(37,1)=={(0,0)}"
+  },
+  {
+   "file": "math/theorems/ababab_convergence.py",
+   "quoted_statement": "line 10: \"10101 = 10^4 + 10^2 + 10^0.\"; line 15: \"Therefore 10101 \u2261 10 + 26 + 1 = 37 \u2261 0 = SEAM.\"",
+   "connection": "The closure's three mod-37 weights {10, 26, 1} are the three summands of 10101 mod 37, so they add to 0. The pairing rules are b = (3^-1 - alpha)a = (25 - alpha)a, so the three rules add to 3\u00b725 - 0 = 75 = 1: 15 + 36 + 24 = 75 = 1 (mod 37). The ABABAB fact is why the rules add to 1.",
+   "direction": "explains",
+   "check_code": "ws=[pow(10,w,37) for w in (1,2,3)]\nassert ws==[10,26,1] and sum(ws)%37==0 and 10101%37==0\nrules=[(pow(3,-1,37)-al)%37 for al in ws]\nassert rules==[15,36,24] and sum(rules)%37==1==(3*25-sum(ws))%37"
+  },
+  {
+   "file": "math/theorems/pasted_invariants_grid_and_1_137_audit_2026_10_22.py",
+   "quoted_statement": "line 39: \"For a row a, a + p, a + q the remainder by 37 is 26 x p + q, for every a.\"",
+   "connection": "26p + q is the closure's w = 2 value alpha\u00b7p + q with alpha = 100 = 26 (the 10101a part drops out). The closure's w = 2 rule b = -a gives: for every 2-digit row N = a|a+p|a+q, 3N = p (mod 37) exactly when q = -p (mod 37), whatever a is. Checked on all 729,000 rows; 19,720 close.",
+   "direction": "hands off",
+   "check_code": "rows=[(a,p,q) for a in range(10,100) for p in range(-89,90) for q in range(-89,90) if 10<=a+p<=99 and 10<=a+q<=99]\nN=lambda a,p,q:10000*a+100*(a+p)+(a+q)\nassert all(N(a,p,q)%37==(26*p+q)%37 for a,p,q in rows)\nassert all(((3*N(a,p,q)-p)%37==0)==((q+p)%37==0) for a,p,q in rows)"
+  },
+  {
+   "file": "math/theorems/five_roots_7_2026_10_17.py",
+   "quoted_statement": "line 19: \"Sum 656 = 2^4 x 41, root 8. Concatenated 743538617, root 8 (forced: digital roots add).\" (same forced fact in theorem_155_first_primes_ic_collapse.py lines 12-13: \"concatenate then add: 23 + 5 = 28 -> DR(28)=1\" / \"digits then add: 2+3 + 5 = 10 -> DR(10)=1\")",
+   "connection": "\"Digital roots add\" under concatenation is a||b = a + b (mod 9), from 10 = 1 mod 9. That is the closure's mod-9 result: alpha drops out. For every split n = a||b, 3n = a (mod 9) exactly when a is 0, 3 or 6 mod 9 and b = a/3 (mod 3). Checked on every split of 1..19999. For 743538617 (root 8), 3\u00b78 = 24 = 6, so a split closes only if its prefix has root 6. The prefix roots are 7, 2, 5, 1, 4, 3, 9, 1, so no split closes.",
+   "direction": "reinforces",
+   "check_code": "n=743538617; s=str(n); sp=[(int(s[:i]),int(s[i:])) for i in range(1,len(s))]\nassert n%9==8 and [a%9 for a,_ in sp]==[7,2,5,1,4,3,0,1] and not any((3*n-a)%9==0 for a,_ in sp)\nfor x in range(1,20000):\n  t=str(x)\n  for i in range(1,len(t)):\n    a,b=int(t[:i]),int(t[i:]); assert ((3*x-a)%9==0)==(a%3==0 and (b-(a%9)//3)%3==0)\nassert (23+5)%9==(2+3+5)%9==1"
+  },
+  {
+   "file": "math/theorems/concatenation_123_repunit.py",
+   "quoted_statement": "line 47: \"10^n mod 37 cycles with period 3: {10, 26, 1, 10, 26, 1, ...}\"; lines 50-52: \"n \u2261 1 (mod 3): N_n \u2261 12 ... n \u2261 2 (mod 3): N_n \u2261 12 ... n \u2261 0 (mod 3): N_n \u2261 0 = SEAM\"",
+   "connection": "T77's N_n is (R_n||2R_n)||3R_n, a concatenation with block width n and weight alpha = 10^n. Its three regimes are the closure's three width classes. With a = R_n||2R_n and b = 3R_n, the closure 3\u00b7N_n = a (mod 37) holds exactly when n = 0 mod 3. For n not 0 mod 3, N_n = a = 12, so 3N_n = 36, not 12. The rule b = (25 - 10^n)a gives the same verdict for n = 1..12.",
+   "direction": "hands off",
+   "check_code": "for n in range(1,13):\n  R=int('1'*n); a=R*10**n+2*R; b=3*R; N=int('1'*n+'2'*n+'3'*n)\n  assert N==a*10**n+b and N%37==(12 if n%3 else 0)\n  c=(3*N-a)%37==0\n  assert c==(n%3==0)==((b-(25-pow(10,n,37))*a)%37==0)"
+  },
+  {
+   "file": "math/theorems/riemann_first_zero_141.py",
+   "quoted_statement": "line 205: \"141141 = 141 concatenated with itself\"; line 209: \"347743 = 347 concatenated with its reversal 743\"; asserted residues 141141 % 37 == 23 and 347743 mod 37 = 17",
+   "connection": "Both are w = 3 concatenations (alpha = 1). 347743 = 347||743 closes: 3\u00b717 = 51 = 14 = 347 (mod 37), and 743 = 3 = 24\u00b714, rule b = 24a. It is one of the 23 closing palindromes of connection C5. 141141 = 141||141 is on the diagonal: 3\u00b723 = 69 = 32, but 141 = 30, so it does not close (5\u00b7141 is not 0 mod 37, as C3 requires).",
+   "direction": "hands off",
+   "check_code": "assert 141141%37==23 and 347743%37==17 and 347%37==14 and 743%37==3 and 141%37==30\nassert (3*347743-347)%37==0 and (743-24*347)%37==0\nassert (3*141141)%37==32 and (3*141141-141)%37!=0 and (5*141)%37!=0"
+  },
+  {
+   "file": "math/theorems/palindrome_1234_audit.py",
+   "quoted_statement": "line 6: \"Number: 12344321 = 1234 concatenated with its reversal 4321\"; line 11: \"Palindromes mod 37: exactly {3, 7, 11, 15}\"",
+   "connection": "Each perm||reverse is a w = 4 concatenation, alpha = 10^4 = 10 (mod 37), and the closure rule is rev = 15\u00b7perm (mod 37). The residues {3, 7, 11, 15} are right. Closing would need perm = 3\u00b7residue, i.e. perm mod 37 in {9, 21, 33, 8}. No permutation of 1234 lands there, so none of the 24 palindromes closes.",
+   "direction": "contrasts",
+   "check_code": "from itertools import permutations\npals=[int(''.join(map(str,p))+''.join(map(str,p[::-1]))) for p in permutations([1,2,3,4])]\nassert sorted({x%37 for x in pals})==[3,7,11,15] and pow(10,4,37)==10\nh=[x//10**4 for x in pals]\nclose=[x for x,hh in zip(pals,h) if (3*x-hh)%37==0]\nassert close==[x for x,hh in zip(pals,h) if ((x%10**4)-15*hh)%37==0]==[]"
+  },
+  {
+   "file": "math/theorems/decimal_trinity.py",
+   "quoted_statement": "decimal_trinity.py:30-33: \"Position 0 (ones): 10^0 = 1 / Position 1 (tens): 10^1 = 10 / Position 2 (hundreds): 10^2 = 26 / Position 3 (thousands): 10^3 = 1 <- return to monad, comma\"",
+   "connection": "The closure's three weights alpha = 10^w mod 37 are these place-value positions: w = 0, 1, 2 give 1, 10, 26 (IC), and w = 3 returns to 1. So S(37, 10^w) takes exactly 3 values as w runs over 0..8, and the width period L_eff = ord of 10 mod 37/gcd(37,9) = 3 is the comma return of this file.",
+   "direction": "reinforces",
+   "check_code": "from sympy import n_order\nS=lambda m,al: frozenset((a,b) for a in range(m) for b in range(m) if (3*(al*a+b)-a)%m==0)\nW=[pow(10,w,37) for w in range(6)]\nprint(W, pow(10,2,37)==26==137%37, n_order(10,37), len({S(37,pow(10,w,37)) for w in range(9)}))\nassert W==[1,10,26,1,10,26] and n_order(10,37)==3 and len({S(37,pow(10,w,37)) for w in range(9)})==3"
+  },
+  {
+   "file": "math/theorems/pasted_112_212_307_312_412_shift_audit_2026_12_08.py",
+   "quoted_statement": "pasted_112_212_307_312_412_shift_audit_2026_12_08.py:29-30: \"rot(x) - 10x = -(10^L - 1) a for the leading digit a, 37 is prime, a is 1..9, and 37 divides 10^L - 1 only when 3 | L (ord_37(10) = 3)\"; line 21 of the nilpotent file gives the same identity: \"10 x abc = bca + 999a\"",
+   "connection": "The closure's weight-equivalence and this file's rotation rule are one condition. S(37, 10^u) = S(37, 10^v) exactly when 37 | 10^|u-v| - 1, which happens exactly when 3 | u - v. Rotation equals x10 mod 37 for every L-digit number exactly when 3 | L (true for L = 3 and 6, false for L = 1, 2, 4, 5). The rotation is itself a width-1 concatenation: rot(abc) = bc||a = 10*bc + a, which is 10*abc mod 37 for all 900 three-digit blocks.",
+   "direction": "reinforces",
+   "check_code": "S=lambda m,al: frozenset((a,b) for a in range(m) for b in range(m) if (3*(al*a+b)-a)%m==0)\nok=all((S(37,pow(10,u,37))==S(37,pow(10,v,37)))==((pow(10,abs(u-v),37)-1)%37==0)==(abs(u-v)%3==0) for u in range(12) for v in range(12))\nrot=lambda x:int(str(x)[1:]+str(x)[0])\nbyL={L:all((rot(x)-10*x)%37==0 for x in range(10**(L-1),10**L)) for L in range(1,7)}\nrc=all((10*(x%100)+x//100-10*x)%37==0 for x in range(100,1000))\nprint(ok, byL, rc); assert ok and all(byL[L]==(L%3==0) for L in byL) and rc"
+  },
+  {
+   "file": "math/theorems/tripling_6cycle_gf37.py",
+   "quoted_statement": "tripling_6cycle_gf37.py:5-7: \"THE KEY FACT: 3^6 \u2261 26 mod 37 ... the 12 137-orbits form exactly two disjoint 6-cycles under \u00d73.\" Line 15: \"\u2192 O3={21,25,28} \u2192 IC={1,10,26} \u2192 O1\"; line 23: \"\u2192 PM_ORB={14,29,31} \u2192 PR_5={5,13,19} \u2192 DARK_A\"",
+   "connection": "At m = 37 the closure 3N = a (N = a||b) is one step of this tripling map. For every nonzero solution at all three weights, N = 25a and 3N = a, so orbit(a) is the x3-successor of orbit(N) in the two 6-cycles. The affine slopes 3*alpha are {3, 30, 4}, the orbit of 3, and each of them permutes the 12 orbits exactly as x3 does. The paste's examples sit on the cycles: 51 = 14 mod 37 is in {14,29,31}, which goes to {5,13,19} where a = 5 lives. 136 and 1024 are both 25 mod 37, in {21,25,28}, which goes to IC where a = 1 lives.",
+   "direction": "explains",
+   "check_code": "S=lambda m,al: frozenset((a,b) for a in range(m) for b in range(m) if (3*(al*a+b)-a)%m==0)\nO=lambda x: frozenset({x%37,10*x%37,26*x%37})\nok=all((3*((al*a+b)%37))%37==a and (al*a+b)%37==25*a%37 for al in (1,10,26) for a,b in S(37,al) if a)\nsame=all(O(3*al*x)==O(3*x) for al in (1,10,26) for x in range(1,37))\nex=[(n, sorted(O(n)), sorted(O(3*n))) for n in (51,136,1024)]\nprint(ok, sorted({3*pow(10,w,37)%37 for w in range(3)}), same, ex); assert ok and same"
+  },
+  {
+   "file": "math/theorems/theorem_271_collatz_map_gf37.py",
+   "quoted_statement": "theorem_271_collatz_map_gf37.py:6: \"Its inverse is C\u207b\u00b9(y) = (y\u22121)/3 = (y\u22121)\u00d725 mod 37 (since 3\u207b\u00b9\u226125 mod 37).\" Line 13: \"18 \u2208 SEED is the unique fixed point of C.\" Line 18: \"C(12) = 3\u00d712+1 = 37 \u2261 0 = SEAM (mod 37).\" Line 64: \"a=4: fixed=12\u2208SA_ST_A\"",
+   "connection": "The closure's affine step T_b(a) = 3(alpha a + b) with alpha = 1 (w = 0 mod 3) and b = 25 = 3^-1 is exactly C(x) = 3x + 1 mod 37. The closure's fixed-point rule gives d_b = gcd(2, 37) = 1 point, a_0 = -3*25*2^-1 = 18, which is T271's fixed point. At alpha = 26 (w = 2 mod 3), T_25 is 4x + 1, with fixed point 12, T271's table entry for a = 4. As concatenations: 3*18025 = 18 mod 37 (18||025), and 3*12025 = 0 mod 37, which is T271's SEAM preimage 12.",
+   "direction": "reinforces (T271's 3x+1 and 4x+1 are members of the closure's T_b family; the two derivations of the fixed points 18 and 12 agree)",
+   "check_code": "T=lambda al,b,a:(3*(al*a+b))%37\nprint(all(T(1,25,x)==(3*x+1)%37 for x in range(37)), [x for x in range(37) if T(1,25,x)==x], (-3*25*pow(2,-1,37))%37,\n      [x for x in range(37) if T(26,25,x)==x], (3*18025)%37, (3*1225)%37, (3*12025)%37)\nassert [x for x in range(37) if T(1,25,x)==x]==[18] and [x for x in range(37) if T(26,25,x)==x]==[12] and (3*18025)%37==18 and (3*12025)%37==0"
+  },
+  {
+   "file": "math/theorems/dhananjaya_prana_engine.py",
+   "quoted_statement": "dhananjaya_prana_engine.py:44-45: \"4 / 3 mod 37 = 4 \u00d7 pow(3,-1,37) mod 37 = 4 \u00d7 25 = 100 mod 37 = 26 in H. The ratio 4/3 in GF(37) = 26 = the 137-map multiplier.\"",
+   "connection": "4/3 = 26 is the closure's slope at width w = 2: 3*alpha = 3*26 = 78 = 4 mod 37. The three slopes 3*10^w for w = 0, 1, 2 are 3, 30, 4, the orbit {3, 4, 30} named in this file. Each extra digit of b multiplies the slope by 10.",
+   "direction": "reinforces",
+   "check_code": "print((4*pow(3,-1,37))%37, (3*26)%37, [(3*pow(10,w,37))%37 for w in range(3)]); assert (4*pow(3,-1,37))%37==26 and (3*26)%37==4"
+  },
+  {
+   "file": "math/theorems/theorem_118_coset_structure_gf37.py",
+   "quoted_statement": "theorem_118_coset_structure_gf37.py:16-18: \"The 12 left cosets of H_3 are exactly the 12 orbits of the 137-map. Proof: for any a, its coset a\u00b7H_3 = {a, 10a, 26a}\"; line 24: \"The 12 cosets \u2194 residues 1\u201312 mod 12 in \u2124/36\u2124.\" (Same partition in theorem_302_137map_is_decimal_shift.py:37: \"orbit(x) = {x, 26x, 26^2 x} = {x, 100x, 10x} = x * {1, 10, 100}\")",
+   "connection": "At every weight, S(37, alpha) is closed under (a, b) -> (10a, 10b). Its 36 nonzero pairs are 12 triples, one for each coset of H_3 = IC. The pairing b = c*a, with c = 25 - alpha in {24, 15, 36}, moves the coset index (dlog_2 mod 12) by a fixed 5, 1 or 6 for w = 0, 1, 2 mod 3. At w = 0 mod 3, a in IC pairs with b in the seed orbit {18, 24, 32}: (1,24), (10,18), (26,32). The paste's 1024 is the pair (1, 24).",
+   "direction": "refines",
+   "check_code": "S=lambda m,al: frozenset((a,b) for a in range(m) for b in range(m) if (3*(al*a+b)-a)%m==0)\nO=lambda x: frozenset({x%37,10*x%37,26*x%37}); dl={pow(2,k,37):k for k in range(36)}\nout={}\nfor al in (1,10,26):\n    s=S(37,al); nz=[(a,b) for a,b in s if a]; c=(25-al)%37\n    assert all((10*a%37,10*b%37) in s for a,b in s) and len({O(a) for a,_ in nz})==12\n    assert all(b==c*a%37 and (dl[b]-dl[a])%12==dl[c]%12 for a,b in nz)\n    out[al]=(c,dl[c]%12)\nic=sorted(b for a,b in S(37,1) if a in (1,10,26))\nprint(out, ic, [(3*(1000*a+b))%37 for a,b in sorted(S(37,1)) if a in (1,10,26)]); assert ic==[18,24,32]"
+  },
+  {
+   "file": "math/lemmas/abcabc_mod37_orbit.py",
+   "quoted_statement": "abcabc_mod37_orbit.py:7-8: \"ABCABC = ABC \u00d7 1001, and 1001 \u2261 2 (mod 37) \u2192 ABCABC \u2261 2 \u00b7 ABC (mod 37)\"",
+   "connection": "ABCABC is the closure's diagonal concatenation a = b at w = 3, where alpha = 1000 = 1 mod 37 and (alpha + 1)a = 2a. The closure's diagonal condition there is (3*1 + 2)ABC = 5*ABC = 0 mod 37, with d_diag = gcd(5, 37) = 1. So 3*ABCABC = ABC mod 37 exactly when 37 | ABC: 28 of the 1000 blocks, namely 0, 37, ..., 999. Across widths, 3*alpha + 2 is 5, 32, 6, never 0 mod 37.",
+   "direction": "refines",
+   "check_code": "from math import gcd\nlem=all((1001*x)%37==(2*x)%37 for x in range(1000))\nd=[x for x in range(1000) if (3*(1000*x+x)-x)%37==0]\nprint(lem, len(d), d==list(range(0,1000,37)), gcd(5,37), [(3*pow(10,w,37)+2)%37 for w in range(3)]); assert lem and d==list(range(0,1000,37))"
+  },
+  {
+   "file": "math/theorems/theorem_134_mirror_concatenation_gf37.py",
+   "quoted_statement": "theorem_134_mirror_concatenation_gf37.py:9: \"Concatenation: 246 || 642 = 246 \u00d7 1000 + 642 = 246642.\" Table lines 57-61: \"246 || 642 = 246642 0 ... 264 || 462 = 264462 23 ... 426 || 624 = 426624 14\" (with the reversed pairs giving 0, 23, 14 again)",
+   "connection": "T134's concatenations are the closure's weight alpha = 10^3 = 1. A 3-digit a||b is a + b mod 37, so a||b = b||a mod 37, which is why T134's residues come in equal pairs 0,0 / 23,23 / 14,14. None of T134's six pairs is a closure solution: at alpha = 1 the closure needs b = 24a, and all six fail.",
+   "direction": "explains",
+   "check_code": "p=[(246,642),(642,246),(264,462),(462,264),(426,624),(624,426)]\nv=[(1000*a+b)%37 for a,b in p]; s=[(a+b)%37 for a,b in p]\nprint(v, s, [(b-24*a)%37==0 for a,b in p]); assert v==s==[0,0,23,23,14,14]"
+  },
+  {
+   "file": "math/theorems/pasted_nilpotent_111_mod_999_audit_2026_12_08.py",
+   "quoted_statement": "pasted_nilpotent_111_mod_999_audit_2026_12_08.py:21: \"R is x -> 10x mod 999 (10 x abc = bca + 999a)\"; line 30: \"R = (10, 10)\" under Z/999 = Z/27 x Z/37",
+   "connection": "R = x10 has order 3 on both CRT parts (ord_27(10) = ord_37(10) = 3). The closure feels the width only on the 37 part. S(27, 10^w) is the same set for every w (m_eff = 27/9 = 3, and 10 = 1 mod 3). S(37, 10^w) takes 3 values. S(999, 10^w) takes 3 values and projects to S(27) x S(37, 10^w).",
+   "direction": "contrasts",
+   "check_code": "from sympy import n_order\nG=lambda m,al: frozenset(((3*t)%m,((1-3*al)*t)%m) for t in range(m))\nS999=[G(999,pow(10,w,999)) for w in range(6)]\ncrt=all(frozenset((a%27,b%27) for a,b in S999[w])==G(27,pow(10,w,27)) and frozenset((a%37,b%37) for a,b in S999[w])==G(37,pow(10,w,37)) for w in range(6))\nprint(n_order(10,27), n_order(10,37), len({G(27,pow(10,w,27)) for w in range(6)}), len({G(37,pow(10,w,37)) for w in range(6)}), len(set(S999)), crt)\nassert n_order(10,27)==3 and len({G(27,pow(10,w,27)) for w in range(6)})==1 and len(set(S999))==3 and crt"
+  },
+  {
+   "file": "math/theorems/cycle_symmetry_maps.py",
+   "quoted_statement": "cycle_symmetry_maps.py:149-150: \"# Cycle-level: C_{3^{-1}} = outlier\" / \"assert C[pow(3, -1, 37)] == (21, 25, 28)\"",
+   "connection": "Because N = 3^-1 a = 25a mod 37, every closure concatenation with a in IC, at any of the three weights, lies in C_{3^-1} = {21, 25, 28}, and the residues fill that whole cycle. The paste's 136 and 1024 (a = 1) are both 25 mod 37.",
+   "direction": "explains",
+   "check_code": "S=lambda m,al: frozenset((a,b) for a in range(m) for b in range(m) if (3*(al*a+b)-a)%m==0)\nN={(al*a+b)%37 for al in (1,10,26) for a,b in S(37,al) if a in (1,10,26)}\nprint(sorted(N), pow(3,-1,37), 136%37, 1024%37); assert N=={21,25,28}"
+  },
+  {
+   "file": "math/theorems/theorem_129_digit_rotation_orbit.py",
+   "quoted_statement": "theorem_129_digit_rotation_orbit.py:11: \"Back-to-front rotation: move the last digit to the front.\"; line 25: \"24 \u00d726 \u2261 32 (mod 37) \u2192 246 \u2192 624 (digit rotation step)\"",
+   "connection": "T129's back-to-front rotation c||ab = 100c + ab is a concatenation at weight 10^2 = 26 (w = 2). It equals 26*abc mod 37 for all 900 three-digit blocks, which is why 246 -> 624 -> 462 traces 24 -> 32 -> 18 under the 137-map.",
+   "direction": "reinforces",
+   "check_code": "ok=all((100*(x%10)+x//10-26*x)%37==0 for x in range(100,1000))\nprint(ok, [246%37,624%37,462%37], (26*24)%37, (26*32)%37); assert ok and [246%37,624%37,462%37]==[24,32,18]"
+  },
+  {
+   "file": "math/theorems/theorem_271_collatz_map_gf37.py",
+   "quoted_statement": "line 6: \"Its inverse is C\u207b\u00b9(y) = (y\u22121)/3 = (y\u22121)\u00d725 mod 37 (since 3\u207b\u00b9\u226125 mod 37).\"; line 13: \"18 \u2208 SEED is the unique fixed point of C.\"; line 64: \"a=4: fixed=12\u2208SA_ST_A\"",
+   "connection": "At m = 37, base 10, the closure step T_b(a) = 3(alpha a + b) with b = 25 = 3^-1 is exactly the maps of T271. Width w = 0 mod 3 (alpha = 1): T_25(a) = 3a + 75 = 3a + 1 = C(a), the Collatz map. Its one fixed point 18 is the closure pair (18, 25) (rule b = 24a: 24 x 18 = 432 = 25 mod 37), written out as 3 x 18025 = 54075 = 18 mod 37. Width w = 2 mod 3 (alpha = 26): T_25(a) = 4a + 1, which is T271's a = 4 row, fixed point 12, pair (12, 25) (rule b = -a), and 3 x 1225 = 3675 = 12 mod 37. Width w = 1 mod 3 (alpha = 10): T_25(a) = 30a + 1, fixed point 14, pair (14, 25) (rule b = 15a), and 3 x 140025 = 420075 = 14 mod 37. T271's inverse C^-1 uses the same 3^-1 = 25 as the closure.",
+   "direction": "reinforces (T271's Collatz map 3x+1 and its a = 4 row are members of the closure's affine step family at b = 3^-1; their fixed points are closure pairs)",
+   "check_code": "# scratch c2_t271.py\nP=37; C=lambda x:(3*x+1)%P; T=lambda al,b:(lambda a:(3*(al*a+b))%P)\nassert pow(3,-1,P)==25 and all(T(1,25)(x)==C(x) for x in range(P))\nassert [x for x in range(P) if C(x)==x]==[18] and 24*18%P==25 and 3*18025==54075 and 54075%P==18\nassert all(T(26,25)(x)==(4*x+1)%P for x in range(P)) and [x for x in range(P) if (4*x+1)%P==x]==[12] and 3675%P==12\nassert all(T(10,25)(x)==(30*x+1)%P for x in range(P)) and [x for x in range(P) if (30*x+1)%P==x]==[14] and 15*14%P==25 and 420075%P==14\nassert all(((C(x)-1)*25)%P==x for x in range(P))"
+  },
+  {
+   "file": "math/theorems/affine_fixed_point_gf37.py",
+   "quoted_statement": "line 13: \"x* = \u2212b\u00b7(a\u22121)\u207b\u00b9 mod 37 \u2014 1332 such maps.\"; lines 20-21: \"The primality of 37 is the mechanism: composite moduli can have gcd(a\u22121,p)>1, producing multiple fixed points or no solution unpredictably.\"; line 31: \"f(n) =  3n + 1  (a=3\u2208ST, b=1\u2208IC) \u2192 x* = 18 \u2208 SEED_ORBIT\"",
+   "connection": "T_b(a) = 3 alpha a + 3b is an affine map with slope c = 3 alpha. At m = 37 in base 10 the slopes are 3, 30, 4, none equal to 1, so each of the 111 maps T_b falls in T75's unique-fixed-point class. That fixed point is the single a paired with b in S(37, alpha); T75's 3n + 1 fixed point 18 is the pair (18, 25) at alpha = 1. On composite m the count is not unpredictable: for every affine map, #Fix(x -> cx + d mod m) = gcd(c - 1, m) when that gcd divides d, and 0 otherwise. For T_b this is d_b = gcd(3 alpha - 1, m) fixed points when d_b | b, else none (gcd(d_b, 3) = 1 turns d_b | 3b into d_b | b).",
+   "direction": "refines (T75's 'multiple fixed points or no solution unpredictably' on composite moduli is exactly gcd(c-1, m) or 0; for the closure step that is d_b or 0)",
+   "check_code": "# scratch c1_t75.py\nfor m in range(1,61):\n  for c in range(m):\n    g=gcd(c-1,m)\n    for d in range(m): assert sum(1 for x in range(m) if (c*x+d-x)%m==0)==(g if d%g==0 else 0)\nfor m in range(1,61):\n  for al in range(m):\n    db=gcd(3*al-1,m)\n    for b in range(m): assert sum(1 for a in range(m) if (3*(al*a+b)-a)%m==0)==(db if b%db==0 else 0)\nassert sorted({3*a%37 for a in (1,10,26)})==[3,4,30]\nassert [sum(1 for a in range(37) if (3*(al*a+b)-a)%37==0) for al in (1,10,26) for b in range(37)]==[1]*111\nassert (3*(18+25)-18)%37==0"
+  },
+  {
+   "file": "math/theorems/affine_causal_processes_gf37.py",
+   "quoted_statement": "line 77: \"Define \u2338(a, b) = (a \u00b7 10^k + b) mod 37, where k = 1 if b \u2208 {0,...,9}, k = 2 if b \u2208 {10,...,36}.\"; line 80: \"100 \u2261 26 mod 37 (long branch: k=2 \u2192 coefficient IS the 137-map scalar)\"; line 85: \"over GF(37) is an open computation.\"",
+   "connection": "T76's concatenation operator \u2338 is alpha a + b with the closure's two weights: alpha = 10 (w = 1) on the short branch and alpha = 26 (w = 2) on the long branch. The closure 3 \u2338(a, b) = a mod 37 has exactly 37 solutions on Z37 x {0..36}, one for each b, because 3 alpha - 1 = 29 and 3 are invertible mod 37. For b <= 9 they lie on the line b = 15a: (0,0) (3,8) (5,1) (8,9) (10,2) (15,3) (20,4) (25,5) (30,6) (35,7). For b >= 10 they lie on the line b = -a. Every one checks as a literal concatenation N = a 10^w + b with 3N = a mod 37 (for example 51 -> 153).",
+   "direction": "refines (the closure gives the exact 3-step fixed set of T76's \u2338; T76's open three-party scan with \u2338-type local ops stays open, which is a hand-off)",
+   "check_code": "# scratch c5_t76.py\ndef pi_op(a,b,p=37):\n  k=1 if b<=9 else 2\n  return (a*pow(10,k,p)+b)%p\nsol=[(a,b) for a in range(37) for b in range(37) if (3*pi_op(a,b)-a)%37==0]\nassert len(sol)==37 and sorted(b for _,b in sol)==list(range(37))\nassert all((b-15*a)%37==0 for a,b in sol if b<=9) and all((b+a)%37==0 for a,b in sol if b>=10)\nassert all((3*(a*10**(1 if b<=9 else 2)+b))%37==a for a,b in sol)"
+  },
+  {
+   "file": "math/theorems/theorem_371_12321_rotation_reversal_d5.py",
+   "quoted_statement": "lines 54-58: \"needs 3 | length, because ord_37(10) = 3.  Five is not a multiple of three, 10^5 == 26 (not 1), and the rotation law acquires a correction term: R(N) == 26 N - 16 e   (mod 37),    e = the last digit.\"",
+   "connection": "T371's affine rotation law is a concatenation with the closure's weights. Rotating the last digit e to the front gives the concatenation e | q with q = N // 10, so R(N) = 10^4 e + q = alpha e + q with alpha = 10^4 = 10 mod 37 (the w = 1 mod 3 weight). Since 10^-1 = 26 (the w = 2 mod 3 weight), q = 26(N - e), and 10e + 26(N - e) = 26N - 16e. A 3-digit rotation is pure multiplication by 26 because 10^3 = 1 (the w = 0 weight). The closure's width period L_eff = ord_37(10) = 3 and T371's '3 | length' are the same period of alpha = 10^w mod 37 = 1, 10, 26.",
+   "direction": "reinforces (same concatenation weights alpha = 10^w mod 37 with period 3; T371's correction term is the w = 1 weight together with 10^-1 = 26)",
+   "check_code": "# scratch c7_t371.py\nassert [pow(10,w,37) for w in range(6)]==[1,10,26,1,10,26] and pow(10,-1,37)==26\nfor N in range(10000,100000):\n  e,q=N%10,N//10; R=e*10**4+q\n  assert R%37==(10*e+q)%37==(10*e+26*(N-e))%37==(26*N-16*e)%37\nfor N in range(100,1000): assert ((N%10)*100+N//10)%37==(26*N)%37"
+  },
+  {
+   "file": "math/theorems/fixed_line_3cycle_gf37.py",
+   "quoted_statement": "lines 50-51: \"This is one linear equation on b \u2208 GF(37)\u00b3 \u2192 exactly p\u00b2 = 37\u00b2 = 1369 vectors b give a fixed line.\"",
+   "connection": "The closure's S(m, alpha) is the solution set of one linear congruence (3 alpha - 1) a + 3 b = 0 on (Z/m)^2. One equation c1 x + c2 y = 0 on (Z/m)^2 has m gcd(c1, c2, m) solutions, and gcd(3 alpha - 1, 3) = 1, so |S| = m for every m and alpha. At m = 37 it is a line of 37 points through 0 in F37^2, direction (3, 1 - 3 alpha): the two-unknown case of T79's count p^(n-1) for one nonzero equation (n = 3 there, 1369).",
+   "direction": "reinforces (same solution-count law for one linear congruence; weaker than the others because it is the general linear-algebra count, not a shared map)",
+   "check_code": "# scratch c9_t79.py\nfor m in range(1,41):\n  for c1 in range(m):\n    for c2 in range(m): assert sum(1 for x in range(m) for y in range(m) if (c1*x+c2*y)%m==0)==m*gcd(gcd(c1,c2),m)\nassert all(gcd(gcd(3*al-1,3),m)==1 for m in range(1,200) for al in range(m))\n# T79 form s t x + u t y + u v z = 0 over GF(37)^3, 5 random nonzero (s,t,u,v): 1369 each\nfor al in (1,10,26): line={(a,b) for a in range(37) for b in range(37) if ((3*al-1)*a+3*b)%37==0}; assert len(line)==37 and line=={((3*t)%37,((1-3*al)*t)%37) for t in range(37)}"
+  }
+ ],
+ "not_confirmed": [
+  {
+   "file": "math/theorems/theorem_346_collatz_137_proper_subgroup_gf37.py",
+   "connection": "All 111 base-10 closure steps at m = 37 (T_b for alpha in {1, 10, 26} and every b) have linear part 3 alpha in {3, 30, 4}, and all three are quadratic residues. Together they generate exactly T346's group <C, mu>, of order 666. So every T_b preserves chi(x - y). Each T_b has cycle type 1 + 18 + 18, because ord_37(3) = ord_37(30) = ord_37(4) = 18 and, by T346's conjugation about the fixed point, T_b is conjugate to a -> 3 alpha a. At m = 37 the audit's period statement (a multiple of d_b / gcd(d_b, b) = 1) says nothing; this gives the full cycle type.",
+   "direction": "refines (at m = 37 the closure's step group is T346's proper half of AGL(1,37); T346's conjugation gives the full cycle type of every T_b)",
+   "rerun": "FAIL NameError name 'QR' is not defined"
+  },
+  {
+   "file": "math/theorems/pasted_affine_2x_plus_1_map_audit_2026_12_07.py",
+   "connection": "The 2x + 1 count and the closure count are one law: #Fix(x -> cx + d mod n) = gcd(c - 1, n) when gcd(c - 1, n) | d, else 0. For f_n^m, c = 2^m and d = 2^m - 1, so the gcd always divides d and the count is gcd(2^m - 1, n). For T_b, c = 3 alpha and d = 3b with gcd(3 alpha - 1, m) = d_b prime to 3, so the count is d_b if d_b | b, else 0. The conjugacy carries over too: f_n is conjugate to y -> 2y by tau(x) = x + 1, and when d_b | b, translating by a fixed point a0 conjugates T_b to a -> 3 alpha a.",
+   "direction": "explains (both fixed-point counts are the affine gcd law; both maps are translates of a pure multiplication)",
+   "rerun": "FAIL NameError name 'nfix' is not defined"
+  },
+  {
+   "file": "math/theorems/theorem_228_affine_doubling_topology.py",
+   "connection": "T228's split holds for the closure step with the prime 3 in place of 2, and the translation 3b does not change it. For gcd(alpha, m) = 1 and m = 3^k q with 3 not dividing q, T_b on Z/m has exactly q states on cycles, m - q transient states, and maximum depth k, for every b. Worked moduli in base 10: m = 9, 27, 81 have 1 cyclic state with depth 2, 3, 4; m = 21 has 7 cyclic states, 14 transient, depth 1. For m = 2784 at w = 1 the slope 30 also kills the 2-part (alpha = 10 is not a unit there). That leaves 29 cyclic states, 2755 transient, depth 5. On those 29 states slope 30 = 1 mod 29, so T_b is translation by 3b: all 29 are fixed when 29 | b (d_b = 29), and they form one 29-cycle otherwise. That is the audit's d_b statement placed inside T228's cyclic/transient picture.",
+   "direction": "refines (extends T228's gcd-driven cyclic/transient split from doubling to the closure's affine tripling step; the audit's worked moduli are all divisible by 3, so T_b is never a permutation on them)",
+   "rerun": "FAIL NameError name 'v' is not defined"
+  },
+  {
+   "file": "records/HANDOFF_UNIFIED_2026_12_02.md",
+   "connection": "The closure invariants are torsion counts: d_a = |(Z/m)[3]|, d_b = |(Z/m)[3 alpha - 1]| (the fixed points of T_0) and d_diag = |(Z/m)[3 alpha + 2]|. Under the CRT splitting Z/2784 = Z/3 x Z/29 x Z/32, HANDOFF's product law gives d_a = 3 x 1 x 1, d_b = 1 x 29 x 1 = 29 and d_diag = 1 x 1 x 32 = 32 at w = 1. The same holds for m = 21 = 3 x 7 and m = 6 = 2 x 3 at every width. Each CRT factor contributes to at most one of the three, which is why they are pairwise coprime and d_a d_b d_diag | m. The solution set S(m, alpha) is itself the CRT product of the S(n, alpha mod n) over the factors (2784 = 3 x 29 x 32 pairs).",
+   "direction": "explains (the CRT splitting of the closure's counts for 2784, 21 and 6 is HANDOFF 14.2's product law for torsion in a product of cyclic groups)",
+   "rerun": "FAIL NameError name 'tors' is not defined"
+  },
+  {
+   "file": "math/theorems/theorem_338_sg_137_generate_agl_gf37.py",
+   "connection": "The base-10 closure steps at m = 37 generate only the 666-element half of AGL(1,37). No width gives slope 2, since 3 x 10^w mod 37 is always 3, 30 or 4. So the Sophie Germain map sigma(x) = 2x + 1, whose slope 2 is a non-residue, is not in the closure's step group. Adding sigma to the closure steps gives all 1332 = T338's <sigma, mu>.",
+   "direction": "contrasts (T338's Sophie/137 pair fills AGL(1,37); the closure's steps fill only the quadratic-residue half, the T346 side)",
+   "rerun": "FAIL NameError name 'generate' is not defined"
+  },
+  {
+   "file": "math/theorems/pasted_nilpotent_111_mod_999_audit_2026_12_08.py",
+   "connection": "On Z/999 the closure's weight matters only modulo the image of T. S(999, a1) = S(999, a2) exactly when a1 - a2 is in T(Z/999) = {111k : k = 0..8}. That set equals Fix(R) (the 9 repdigit blocks) and equals ker(x9). So the 999 weights give exactly 111 solution sets, each class a coset of im T. The base-10 weights 10^w mod 999 are 10, 100, 1, which are R, R^2, R^3 of the 111-map file. No two of them differ by a multiple of 111, so the three widths give three different sets, and the width period is 3 = ord(R).",
+   "direction": "explains",
+   "rerun": "FAIL SyntaxError invalid decimal literal (<string>, line 6)"
+  },
+  {
+   "file": "math/theorems/pasted_nilpotent_111_mod_999_audit_2026_12_08.py",
+   "connection": "The linear part of the closure step T_b(a) = 3(alpha a + b) on Z/27 is T's Z/27 factor (x3) times the unit alpha. Every base weight B^w with 3 not dividing B is a unit mod 27. So for every b, T_b has exactly one fixed point a* (d_b = 1), and the number of a reaching it in 0, 1, 2, 3 steps is 1, 2, 6, 18. The step count of a equals the T-depth of a - a*. This is the Z/27 factor of the 111-map census: 1, 110, 222, 666 = 1, 3*37 - 1, 6*37, 18*37. Also, the closure's admissible first coordinates on Z/999 (d_a = 3) are exactly ker T^2, the T-depth <= 2 points: 1 + 110 + 222 = 333.",
+   "direction": "explains",
+   "rerun": "FAIL SyntaxError invalid decimal literal (<string>, line 6)"
+  },
+  {
+   "file": "math/theorems/theorem_432_carry_map_digital_root_rings_gf37.py",
+   "connection": "Mod 81 the nine base-10 weights 10^w fill exactly the kernel 1 + 9Z/81 named in T432 (64), since ord_81(10) = 9. The closure sees only alpha mod 81/gcd(81, 9) = 9, and all nine weights are 1 mod 9, so S(81, 10^w) is one set at every width: width period 1, while the decimal period is 9. More generally, S(81, alpha) depends only on alpha mod 9, the digital-root class of the weight, which gives 9 distinct sets. T432's nilradical (3) of index 4 gives the dynamics: for every unit weight and every b, T_b reaches its single fixed point within 4 steps, with census 1, 2, 6, 18, 54.",
+   "direction": "explains",
+   "rerun": "FAIL SyntaxError invalid decimal literal (<string>, line 6)"
+  },
+  {
+   "file": "math/theorems/theorem_229_m9_terminal_singularity.py",
+   "connection": "For every weight alpha, the closure's mod-9 set S(9, alpha) is exactly the graph of T229's triadic collapse, {(3b mod 9, b)}: a = M_3(b). So the grid a = 0 -> b in {0,3,6}, a = 3 -> b in {1,4,7}, a = 6 -> b in {2,5,8} is M_3's fiber table read backwards (in T229's convention 0 is written 9). M_3^2 = M_9 is the closure dynamics mod 9: for every alpha and b, T_b^2 is constant, so T_b collapses Z/9 onto its single fixed point in 2 steps.",
+   "direction": "reinforces",
+   "rerun": "FAIL SyntaxError invalid decimal literal (<string>, line 6)"
+  },
+  {
+   "file": "math/theorems/automorphic_orbit_ntt_audit.py",
+   "connection": "The closure's admissible a mod 9 are exactly the nilpotent ideal (3) = {0, 3, 6}. The three b-columns for a = 0, 3, 6 are this audit's kernel {0,3,6}, its fiber over 1 mod 3 {1,4,7}, and its fiber over 2 mod 3 {2,5,8}, i.e. the three cosets of (3). This holds at every weight, because 3 alpha a is 0 mod 9 once a is in the index-2 nilpotent ideal.",
+   "direction": "reinforces",
+   "rerun": "FAIL SyntaxError illegal target for annotation (<string>, line 6)"
+  },
+  {
+   "file": "math/theorems/cipher_123_1234.py",
+   "connection": "Take a real base-10 concatenation N = a||b (a, b >= 1, b < 10^w, w = 1, 2, 3) that satisfies the closure mod 9, 3N = a. Then dr(a) is in the trinity kernel {3,6,9}, and dr(3N) = dr(a). b falls in the trinity kernel exactly when dr(a) = 9, and in the doubling orbit {1,2,4,5,7,8} exactly when dr(a) is 3 or 6. The closure sorts its two coordinates by this file's partition.",
+   "direction": "refines",
+   "rerun": "FAIL SyntaxError invalid decimal literal (<string>, line 6)"
+  },
+  {
+   "file": "records/HANDOFF_UNIFIED_2026_12_02.md",
+   "connection": "In base 10 the closure mod 9 is 3(a + b) = a, because a||b = a + b mod 9 (the handoff's proof). The closure's mod-9 statement is stronger: S(9, B^w) is the same set (the graph of x3) in every base B. That includes the 83 pairs (B, w) with B <= 20, w <= 6 where B^w is not 1 mod 9 (e.g. base 2, w = 1, alpha = 2), which the 'powers of 10 are 1 mod 9' argument does not cover. The weight drops out because 3 alpha a = 0 mod 9 on the ideal (3).",
+   "direction": "refines",
+   "rerun": "FAIL SyntaxError invalid syntax (<string>, line 6)"
+  },
+  {
+   "file": "records/HANDOFF_UNIFIED_2026_12_02.md",
+   "connection": "Gluing with the handoff's idempotents gives the closure on Z/999: S(999, 10^w) = 703\u00b7S(27, 10^w) + 297\u00b7S(37, 10^w), coordinate by coordinate, 27 x 37 = 999 pairs. The Z/27 factor is one set at every width (10 = 1 mod 3 = m/gcd(m,9) for m = 27). The Z/37 factor takes the three pairing rules (alpha = 10, 26, 1). So all of the closure's width dependence on the 999 lattice lies in the 37 coordinate.",
+   "direction": "reinforces",
+   "rerun": "FAIL SyntaxError invalid decimal literal (<string>, line 6)"
+  },
+  {
+   "file": "math/theorems/period_999_2997.py",
+   "connection": "The closure's width period is L(m) = ord of 10 modulo m/gcd(m, 9), the decimal period of 1/(m/gcd(m,9)), not of 1/m. Against T383's numbers: m = 27, decimal period 3, width period 1; m = 729, 81 against 9; m = 999, 3 against 3 (equal, since ord_27(10) = ord_37(10) = 3); m = 999^2, 2997 against 333 = 2997/9. Removing the 9 from the modulus drops two 3-adic levels: T383's 3-component 27 becomes 3 (999^2), and the 37-component 37 is unchanged.",
+   "direction": "contrasts",
+   "rerun": "FAIL SyntaxError invalid decimal literal (<string>, line 6)"
+  },
+  {
+   "file": "math/theorems/pasted_affine_2x_plus_1_map_audit_2026_12_07.py",
+   "connection": "Both files count fixed points of an affine map x -> lam x + c on Z/n with one law: gcd(lam - 1, n) fixed points when that gcd divides c, and none otherwise. f_n^m is lam = 2^m, c = 2^m - 1, where the gcd always divides c, giving gcd(2^m - 1, n). The closure step T_b is lam = 3 alpha, c = 3b. Since gcd(d_b, 3) = 1, this gives d_b fixed points when d_b divides b, exactly the closure's statement. Contrast at n = 9: f_9 is a permutation (2 is a unit), but every T_b has image of at most 3 points and is constant after 2 steps (3 alpha is nilpotent).",
+   "direction": "reinforces",
+   "rerun": "FAIL SyntaxError invalid decimal literal (<string>, line 6)"
+  },
+  {
+   "file": "math/lemmas/abcabc_mod37_orbit.py",
+   "connection": "The closure's diagonal a = b at width w is the self-concatenation a||a = (alpha + 1) a. At w = 3 that is the lemma's ABCABC = 1001\u00b7ABC. The diagonal invariant is 3 alpha + 2 = 3(alpha + 1) - 1 = 3\u00b71001 - 1 = 3002. By the lemma's 1001 = 2 (mod 37), which also holds mod 999, this is 3\u00b72 - 1 = 5 mod 37 and mod 999. So d_diag = 1 on Z/37, Z/27 and Z/999, and 3\u00b7abcabc = abc (mod 37) holds only for abc = 0 mod 37 (and mod 999 only for abc = 0).",
+   "direction": "explains",
+   "rerun": "FAIL SyntaxError invalid decimal literal (<string>, line 6)"
+  }
+ ]
+}

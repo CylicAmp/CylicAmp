@@ -1998,4 +1998,5 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   (197, 199, 227, 229) also works but fails 9 | t; first seam configuration M = 2664, t = 666 (1997, 1999, 3329, 3331). Open: the nine-digit rotation behind 9 | t.
 - **Concatenation closure 3(alpha a + b) = a (mod m)** (pasted, 2026-12-10; `math/theorems/pasted_concatenation_closure_3alpha_audit_2026_12_10.py`, null-control beside it): every statement right (all m <= 60, all alpha; all examples);
   seven displays dropped in the copy, each recovered from the paste's own examples and asserted; both "9 does not divide m" clauses are redundant. New tool `tools/paste_gaps.py` (tests `tests/test_paste_gaps.py`) lists dropped formulas in a paste.
+- **Closure connections** (2026-12-10; `math/theorems/closure_connections_2026_12_10.py`): 28 connections to existing files confirmed by rerun (16 more proposed, not confirmed); never collapses on the owner's moduli in base 10. The re-check of the day's other "nothing in the repo" statements (Erdos-Straus, 64-state blocks) is still to do -- that search stopped on the weekly usage limit.
 
