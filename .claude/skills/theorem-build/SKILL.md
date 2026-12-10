@@ -76,3 +76,8 @@ neighbours in one process (`pytest tests/test_power_tower.py tests/<new>.py`).
 A test must also not need git history: CI checks out a single commit (shallow), so `git log -M`, `git rev-list --count A..B` and any branch other than HEAD are
 absent there. `tests/test_repo_missing_check.py::test_rename_map_...` asserted a rename found through `git log --all -M` and failed in CI #764 (2026-12-09) while
 passing locally; it now skips when `git rev-parse --is-shallow-repository` is true. Check with `git clone --depth 1 file://$PWD /tmp/shallow` and run the new test there.
+
+A test that uses a tool loads it by file path (`importlib.util.spec_from_file_location`, as tests/test_repo_missing_check.py does), never `sys.path.insert` plus
+`import tool_name`: tests/test_requirements_cover_imports.py reads a bare import as an undeclared library and fails (tests/test_check_sha256sums.py, 2026-12-10).
+That commit (b87dd42) was pushed with the failure because the run was piped into `tail -1` -- the pipe returned tail's exit code 0. Never pipe the run in the
+commit chain; send its output to a file and read the file after (`pytest ... > out.txt 2>&1 && tail -1 out.txt && git commit ...`).
