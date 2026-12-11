@@ -1385,3 +1385,14 @@ File: `math/theorems/pasted_concatenation_closure_3alpha_audit_2026_12_10.py`, `
 File: `lean/CylicAmp/EGORIdentities.lean`, `math/theorems/pasted_farm105_lean_identities_audit_2026_12_10.py`.
 **Follow-up, 2026-12-11: the owner's acceptance script.** Kept as given (`records/farm105_verify_as_given_2026_12_11.sh`). It pins SHA-256 5077ceb4..., the other tool's file, which never arrived, so as given it stops at "source digest mismatch". The same script with only the expected= line pinned to the file built here (`lean/CylicAmp/farm105_verify.sh`, after adding the nine #print axioms lines the checklist asks for): static PASS, Lean exit 0, six evidence files verified, designed exit 3; the nine axiom reports were inspected -- standard axioms only, none for the Gaussian theorems. Evidence: `records/farm105_evidence_2026_12_11/`. Missing: the 5077ceb4... file itself, if that exact file is to be checked.
 
+
+## 2026-12-11 — a CSV of the triangle with its three corners kept (n = 1..36), "match this to my rule 30 work"
+
+**Owner's words:** "match this to my rule 30 work".
+
+**As relayed:** (kept as given in `records/pasted_triangle_corner_complex_as_given_2026_12_11.csv`) 702 rows n, d, corner width, vertices, edges, faces, missing vertices / edges / faces, components, holes, euler.
+
+**Process:** read the rows as a triangle of side n cut into n^2 small triangles with the three corner triangles of side w = n - d kept; rebuilt every row (pieces and holes by rank over GF(2)); found the closed forms; laid Rule 30 from one live cell over the small triangles (row t has 2t + 1 of each) and located the corners, edges and hole in the pattern.
+
+**Checks:** right: all 702 rows rebuilt exactly. Closed forms: nothing missing iff 3w >= 2n; one piece with one hole iff n/2 <= w <= (2n - 1)/3, the hole an inverted triangle of side k = 2n - 3w (k^2 faces); three pieces iff 2w < n (F = 3w^2). Rule 30 match: the small triangles are Rule 30's light-cone cells (a cell's three parents are the faces just above it); the three corners are forward light cones -- the seed's (top) and the two edge cells' at row n - w (left and right, the regions of T241 and T243); the missing middle is where the center column runs (T235, T239, T374 -- the open problems, still open); both edges all 1s and the right depth-1 diagonal alternating (T241). At n = 36, d = 18: four regions of 324 cells, live 187 (top), 185 (left), 171 (right), 169 (middle). The n = 2 vertices are the 64-state triangle of 2026-12-10. Forced: 703 = 19 x 37, 1998 = 54 x 37, 1296 = 36^2 at n = 36; 666 vertices at n = 35; 702 = 666 + 36 rows. Null-control: 10 mutants, all killed (one turns Rule 30 into Rule 90). Framework run: `records/gf37_audit_triangle_corner_complex_2026_12_11.txt`.
+File: `math/theorems/pasted_triangle_corner_complex_rule30_audit_2026_12_11.py`, `..._nullcontrol_2026_12_11.py`.
