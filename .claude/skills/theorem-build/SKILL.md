@@ -86,3 +86,7 @@ A commit that adds any `.py` file runs `tests/test_requirements_cover_imports.py
 `conftest.py`) anywhere outside its skip list and does not read `conftest.py` `collect_ignore`, so a kept script named `test_*.py` (a review harness,
 a pasted file) is read as a test and its imports must be declared. Name kept scripts anything else (`run_*.py`). Example: the 2026-12-10 security review
 harness was committed with `test_*.py` names and a `collect_ignore_glob` conftest; Tests #784 failed on `jose` and `uvicorn` (renamed to `run_*.py`).
+
+Before pushing an audit that reads other files, run it in a fresh shallow clone of the commit (`git clone --depth 1 file://$PWD /tmp/x -b <branch>`):
+`git add <folder>` silently skips files a `.gitignore` rule matches. The FARM 105 evidence folder lost its four `.log` files to the repository's `*.log`
+rule; the audit passed here and failed in Tests #792 (2026-12-11). Add such files with `git add -f` and check `git check-ignore -v <file>`.
