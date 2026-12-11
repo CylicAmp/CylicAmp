@@ -1,0 +1,1074 @@
+{
+  "census": [
+    {
+      "a": 1,
+      "b": 1,
+      "code": 118,
+      "delta": -693,
+      "j": 159,
+      "mirror": 811,
+      "permanent": 451,
+      "signature": [
+        7,
+        34
+      ],
+      "word": 118
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "code": 128,
+      "delta": -693,
+      "j": 164,
+      "mirror": 821,
+      "permanent": 461,
+      "signature": [
+        17,
+        7
+      ],
+      "word": 128
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "code": 138,
+      "delta": -693,
+      "j": 169,
+      "mirror": 831,
+      "permanent": 471,
+      "signature": [
+        27,
+        17
+      ],
+      "word": 138
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "code": 148,
+      "delta": -693,
+      "j": 174,
+      "mirror": 841,
+      "permanent": 481,
+      "signature": [
+        0,
+        27
+      ],
+      "word": 148
+    },
+    {
+      "a": 1,
+      "b": 5,
+      "code": 158,
+      "delta": -693,
+      "j": 179,
+      "mirror": 851,
+      "permanent": 491,
+      "signature": [
+        10,
+        0
+      ],
+      "word": 158
+    },
+    {
+      "a": 1,
+      "b": 6,
+      "code": 168,
+      "delta": -693,
+      "j": 184,
+      "mirror": 861,
+      "permanent": 501,
+      "signature": [
+        20,
+        10
+      ],
+      "word": 168
+    },
+    {
+      "a": 1,
+      "b": 7,
+      "code": 178,
+      "delta": -693,
+      "j": 189,
+      "mirror": 871,
+      "permanent": 511,
+      "signature": [
+        30,
+        20
+      ],
+      "word": 178
+    },
+    {
+      "a": 1,
+      "b": 8,
+      "code": 188,
+      "delta": -693,
+      "j": 194,
+      "mirror": 881,
+      "permanent": 521,
+      "signature": [
+        3,
+        30
+      ],
+      "word": 188
+    },
+    {
+      "a": 1,
+      "b": 9,
+      "code": 198,
+      "delta": -693,
+      "j": 199,
+      "mirror": 891,
+      "permanent": 531,
+      "signature": [
+        13,
+        3
+      ],
+      "word": 198
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "code": 217,
+      "delta": -495,
+      "j": 42,
+      "mirror": 712,
+      "permanent": 217,
+      "signature": [
+        32,
+        9
+      ],
+      "word": 217
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "code": 227,
+      "delta": -495,
+      "j": 47,
+      "mirror": 722,
+      "permanent": 227,
+      "signature": [
+        5,
+        19
+      ],
+      "word": 227
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "code": 237,
+      "delta": -495,
+      "j": 52,
+      "mirror": 732,
+      "permanent": 237,
+      "signature": [
+        15,
+        29
+      ],
+      "word": 237
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "code": 247,
+      "delta": -495,
+      "j": 57,
+      "mirror": 742,
+      "permanent": 247,
+      "signature": [
+        25,
+        2
+      ],
+      "word": 247
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "code": 257,
+      "delta": -495,
+      "j": 62,
+      "mirror": 752,
+      "permanent": 257,
+      "signature": [
+        35,
+        12
+      ],
+      "word": 257
+    },
+    {
+      "a": 2,
+      "b": 6,
+      "code": 267,
+      "delta": -495,
+      "j": 67,
+      "mirror": 762,
+      "permanent": 267,
+      "signature": [
+        8,
+        22
+      ],
+      "word": 267
+    },
+    {
+      "a": 2,
+      "b": 7,
+      "code": 277,
+      "delta": -495,
+      "j": 72,
+      "mirror": 772,
+      "permanent": 277,
+      "signature": [
+        18,
+        32
+      ],
+      "word": 277
+    },
+    {
+      "a": 2,
+      "b": 8,
+      "code": 287,
+      "delta": -495,
+      "j": 77,
+      "mirror": 782,
+      "permanent": 287,
+      "signature": [
+        28,
+        5
+      ],
+      "word": 287
+    },
+    {
+      "a": 2,
+      "b": 9,
+      "code": 297,
+      "delta": -495,
+      "j": 82,
+      "mirror": 792,
+      "permanent": 297,
+      "signature": [
+        1,
+        15
+      ],
+      "word": 297
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "code": 316,
+      "delta": -297,
+      "j": 258,
+      "mirror": 613,
+      "permanent": 649,
+      "signature": [
+        20,
+        21
+      ],
+      "word": 316
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "code": 326,
+      "delta": -297,
+      "j": 263,
+      "mirror": 623,
+      "permanent": 659,
+      "signature": [
+        30,
+        31
+      ],
+      "word": 326
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "code": 3,
+      "delta": -297,
+      "j": 268,
+      "mirror": 633,
+      "permanent": 669,
+      "signature": [
+        3,
+        4
+      ],
+      "word": 336
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "code": 13,
+      "delta": -297,
+      "j": 273,
+      "mirror": 643,
+      "permanent": 679,
+      "signature": [
+        13,
+        14
+      ],
+      "word": 346
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "code": 23,
+      "delta": -297,
+      "j": 278,
+      "mirror": 653,
+      "permanent": 689,
+      "signature": [
+        23,
+        24
+      ],
+      "word": 356
+    },
+    {
+      "a": 3,
+      "b": 6,
+      "code": 33,
+      "delta": -297,
+      "j": 283,
+      "mirror": 663,
+      "permanent": 699,
+      "signature": [
+        33,
+        34
+      ],
+      "word": 366
+    },
+    {
+      "a": 3,
+      "b": 7,
+      "code": 43,
+      "delta": -297,
+      "j": 288,
+      "mirror": 673,
+      "permanent": 709,
+      "signature": [
+        6,
+        7
+      ],
+      "word": 376
+    },
+    {
+      "a": 3,
+      "b": 8,
+      "code": 53,
+      "delta": -297,
+      "j": 293,
+      "mirror": 683,
+      "permanent": 719,
+      "signature": [
+        16,
+        17
+      ],
+      "word": 386
+    },
+    {
+      "a": 3,
+      "b": 9,
+      "code": 63,
+      "delta": -297,
+      "j": 298,
+      "mirror": 693,
+      "permanent": 729,
+      "signature": [
+        26,
+        27
+      ],
+      "word": 396
+    },
+    {
+      "a": 4,
+      "b": 1,
+      "code": 82,
+      "delta": -99,
+      "j": 141,
+      "mirror": 514,
+      "permanent": 415,
+      "signature": [
+        8,
+        33
+      ],
+      "word": 415
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "code": 92,
+      "delta": -99,
+      "j": 146,
+      "mirror": 524,
+      "permanent": 425,
+      "signature": [
+        18,
+        6
+      ],
+      "word": 425
+    },
+    {
+      "a": 4,
+      "b": 3,
+      "code": 102,
+      "delta": -99,
+      "j": 151,
+      "mirror": 534,
+      "permanent": 435,
+      "signature": [
+        28,
+        16
+      ],
+      "word": 435
+    },
+    {
+      "a": 4,
+      "b": 4,
+      "code": 112,
+      "delta": -99,
+      "j": 156,
+      "mirror": 544,
+      "permanent": 445,
+      "signature": [
+        1,
+        26
+      ],
+      "word": 445
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "code": 122,
+      "delta": -99,
+      "j": 161,
+      "mirror": 554,
+      "permanent": 455,
+      "signature": [
+        11,
+        36
+      ],
+      "word": 455
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "code": 132,
+      "delta": -99,
+      "j": 166,
+      "mirror": 564,
+      "permanent": 465,
+      "signature": [
+        21,
+        9
+      ],
+      "word": 465
+    },
+    {
+      "a": 4,
+      "b": 7,
+      "code": 142,
+      "delta": -99,
+      "j": 171,
+      "mirror": 574,
+      "permanent": 475,
+      "signature": [
+        31,
+        19
+      ],
+      "word": 475
+    },
+    {
+      "a": 4,
+      "b": 8,
+      "code": 152,
+      "delta": -99,
+      "j": 176,
+      "mirror": 584,
+      "permanent": 485,
+      "signature": [
+        4,
+        29
+      ],
+      "word": 485
+    },
+    {
+      "a": 4,
+      "b": 9,
+      "code": 162,
+      "delta": -99,
+      "j": 181,
+      "mirror": 594,
+      "permanent": 495,
+      "signature": [
+        14,
+        2
+      ],
+      "word": 495
+    },
+    {
+      "a": 5,
+      "b": 1,
+      "code": 181,
+      "delta": 99,
+      "j": 24,
+      "mirror": 415,
+      "permanent": 181,
+      "signature": [
+        33,
+        8
+      ],
+      "word": 514
+    },
+    {
+      "a": 5,
+      "b": 2,
+      "code": 191,
+      "delta": 99,
+      "j": 29,
+      "mirror": 425,
+      "permanent": 191,
+      "signature": [
+        6,
+        18
+      ],
+      "word": 524
+    },
+    {
+      "a": 5,
+      "b": 3,
+      "code": 201,
+      "delta": 99,
+      "j": 34,
+      "mirror": 435,
+      "permanent": 201,
+      "signature": [
+        16,
+        28
+      ],
+      "word": 534
+    },
+    {
+      "a": 5,
+      "b": 4,
+      "code": 211,
+      "delta": 99,
+      "j": 39,
+      "mirror": 445,
+      "permanent": 211,
+      "signature": [
+        26,
+        1
+      ],
+      "word": 544
+    },
+    {
+      "a": 5,
+      "b": 5,
+      "code": 221,
+      "delta": 99,
+      "j": 44,
+      "mirror": 455,
+      "permanent": 221,
+      "signature": [
+        36,
+        11
+      ],
+      "word": 554
+    },
+    {
+      "a": 5,
+      "b": 6,
+      "code": 231,
+      "delta": 99,
+      "j": 49,
+      "mirror": 465,
+      "permanent": 231,
+      "signature": [
+        9,
+        21
+      ],
+      "word": 564
+    },
+    {
+      "a": 5,
+      "b": 7,
+      "code": 241,
+      "delta": 99,
+      "j": 54,
+      "mirror": 475,
+      "permanent": 241,
+      "signature": [
+        19,
+        31
+      ],
+      "word": 574
+    },
+    {
+      "a": 5,
+      "b": 8,
+      "code": 251,
+      "delta": 99,
+      "j": 59,
+      "mirror": 485,
+      "permanent": 251,
+      "signature": [
+        29,
+        4
+      ],
+      "word": 584
+    },
+    {
+      "a": 5,
+      "b": 9,
+      "code": 261,
+      "delta": 99,
+      "j": 64,
+      "mirror": 495,
+      "permanent": 261,
+      "signature": [
+        2,
+        14
+      ],
+      "word": 594
+    },
+    {
+      "a": 6,
+      "b": 1,
+      "code": 280,
+      "delta": 297,
+      "j": 240,
+      "mirror": 316,
+      "permanent": 613,
+      "signature": [
+        21,
+        20
+      ],
+      "word": 613
+    },
+    {
+      "a": 6,
+      "b": 2,
+      "code": 290,
+      "delta": 297,
+      "j": 245,
+      "mirror": 326,
+      "permanent": 623,
+      "signature": [
+        31,
+        30
+      ],
+      "word": 623
+    },
+    {
+      "a": 6,
+      "b": 3,
+      "code": 300,
+      "delta": 297,
+      "j": 250,
+      "mirror": 336,
+      "permanent": 633,
+      "signature": [
+        4,
+        3
+      ],
+      "word": 633
+    },
+    {
+      "a": 6,
+      "b": 4,
+      "code": 310,
+      "delta": 297,
+      "j": 255,
+      "mirror": 346,
+      "permanent": 643,
+      "signature": [
+        14,
+        13
+      ],
+      "word": 643
+    },
+    {
+      "a": 6,
+      "b": 5,
+      "code": 320,
+      "delta": 297,
+      "j": 260,
+      "mirror": 356,
+      "permanent": 653,
+      "signature": [
+        24,
+        23
+      ],
+      "word": 653
+    },
+    {
+      "a": 6,
+      "b": 6,
+      "code": 330,
+      "delta": 297,
+      "j": 265,
+      "mirror": 366,
+      "permanent": 663,
+      "signature": [
+        34,
+        33
+      ],
+      "word": 663
+    },
+    {
+      "a": 6,
+      "b": 7,
+      "code": 7,
+      "delta": 297,
+      "j": 270,
+      "mirror": 376,
+      "permanent": 673,
+      "signature": [
+        7,
+        6
+      ],
+      "word": 673
+    },
+    {
+      "a": 6,
+      "b": 8,
+      "code": 17,
+      "delta": 297,
+      "j": 275,
+      "mirror": 386,
+      "permanent": 683,
+      "signature": [
+        17,
+        16
+      ],
+      "word": 683
+    },
+    {
+      "a": 6,
+      "b": 9,
+      "code": 27,
+      "delta": 297,
+      "j": 280,
+      "mirror": 396,
+      "permanent": 693,
+      "signature": [
+        27,
+        26
+      ],
+      "word": 693
+    },
+    {
+      "a": 7,
+      "b": 1,
+      "code": 46,
+      "delta": 495,
+      "j": 123,
+      "mirror": 217,
+      "permanent": 379,
+      "signature": [
+        9,
+        32
+      ],
+      "word": 712
+    },
+    {
+      "a": 7,
+      "b": 2,
+      "code": 56,
+      "delta": 495,
+      "j": 128,
+      "mirror": 227,
+      "permanent": 389,
+      "signature": [
+        19,
+        5
+      ],
+      "word": 722
+    },
+    {
+      "a": 7,
+      "b": 3,
+      "code": 66,
+      "delta": 495,
+      "j": 133,
+      "mirror": 237,
+      "permanent": 399,
+      "signature": [
+        29,
+        15
+      ],
+      "word": 732
+    },
+    {
+      "a": 7,
+      "b": 4,
+      "code": 76,
+      "delta": 495,
+      "j": 138,
+      "mirror": 247,
+      "permanent": 409,
+      "signature": [
+        2,
+        25
+      ],
+      "word": 742
+    },
+    {
+      "a": 7,
+      "b": 5,
+      "code": 86,
+      "delta": 495,
+      "j": 143,
+      "mirror": 257,
+      "permanent": 419,
+      "signature": [
+        12,
+        35
+      ],
+      "word": 752
+    },
+    {
+      "a": 7,
+      "b": 6,
+      "code": 96,
+      "delta": 495,
+      "j": 148,
+      "mirror": 267,
+      "permanent": 429,
+      "signature": [
+        22,
+        8
+      ],
+      "word": 762
+    },
+    {
+      "a": 7,
+      "b": 7,
+      "code": 106,
+      "delta": 495,
+      "j": 153,
+      "mirror": 277,
+      "permanent": 439,
+      "signature": [
+        32,
+        18
+      ],
+      "word": 772
+    },
+    {
+      "a": 7,
+      "b": 8,
+      "code": 116,
+      "delta": 495,
+      "j": 158,
+      "mirror": 287,
+      "permanent": 449,
+      "signature": [
+        5,
+        28
+      ],
+      "word": 782
+    },
+    {
+      "a": 7,
+      "b": 9,
+      "code": 126,
+      "delta": 495,
+      "j": 163,
+      "mirror": 297,
+      "permanent": 459,
+      "signature": [
+        15,
+        1
+      ],
+      "word": 792
+    },
+    {
+      "a": 8,
+      "b": 1,
+      "code": 145,
+      "delta": 693,
+      "j": 6,
+      "mirror": 118,
+      "permanent": 145,
+      "signature": [
+        34,
+        7
+      ],
+      "word": 811
+    },
+    {
+      "a": 8,
+      "b": 2,
+      "code": 155,
+      "delta": 693,
+      "j": 11,
+      "mirror": 128,
+      "permanent": 155,
+      "signature": [
+        7,
+        17
+      ],
+      "word": 821
+    },
+    {
+      "a": 8,
+      "b": 3,
+      "code": 165,
+      "delta": 693,
+      "j": 16,
+      "mirror": 138,
+      "permanent": 165,
+      "signature": [
+        17,
+        27
+      ],
+      "word": 831
+    },
+    {
+      "a": 8,
+      "b": 4,
+      "code": 175,
+      "delta": 693,
+      "j": 21,
+      "mirror": 148,
+      "permanent": 175,
+      "signature": [
+        27,
+        0
+      ],
+      "word": 841
+    },
+    {
+      "a": 8,
+      "b": 5,
+      "code": 185,
+      "delta": 693,
+      "j": 26,
+      "mirror": 158,
+      "permanent": 185,
+      "signature": [
+        0,
+        10
+      ],
+      "word": 851
+    },
+    {
+      "a": 8,
+      "b": 6,
+      "code": 195,
+      "delta": 693,
+      "j": 31,
+      "mirror": 168,
+      "permanent": 195,
+      "signature": [
+        10,
+        20
+      ],
+      "word": 861
+    },
+    {
+      "a": 8,
+      "b": 7,
+      "code": 205,
+      "delta": 693,
+      "j": 36,
+      "mirror": 178,
+      "permanent": 205,
+      "signature": [
+        20,
+        30
+      ],
+      "word": 871
+    },
+    {
+      "a": 8,
+      "b": 8,
+      "code": 215,
+      "delta": 693,
+      "j": 41,
+      "mirror": 188,
+      "permanent": 215,
+      "signature": [
+        30,
+        3
+      ],
+      "word": 881
+    },
+    {
+      "a": 8,
+      "b": 9,
+      "code": 225,
+      "delta": 693,
+      "j": 46,
+      "mirror": 198,
+      "permanent": 225,
+      "signature": [
+        3,
+        13
+      ],
+      "word": 891
+    }
+  ],
+  "distinct_codes": 72,
+  "distinct_signatures": 72,
+  "examples": [
+    {
+      "a": 1,
+      "b": 7,
+      "code": 178,
+      "delta": -693,
+      "j": 189,
+      "mirror": 871,
+      "permanent": 511,
+      "signature": [
+        30,
+        20
+      ],
+      "word": 178
+    },
+    {
+      "a": 4,
+      "b": 8,
+      "code": 152,
+      "delta": -99,
+      "j": 176,
+      "mirror": 584,
+      "permanent": 485,
+      "signature": [
+        4,
+        29
+      ],
+      "word": 485
+    },
+    {
+      "a": 5,
+      "b": 8,
+      "code": 251,
+      "delta": 99,
+      "j": 59,
+      "mirror": 485,
+      "permanent": 251,
+      "signature": [
+        29,
+        4
+      ],
+      "word": 584
+    },
+    {
+      "a": 8,
+      "b": 7,
+      "code": 205,
+      "delta": 693,
+      "j": 36,
+      "mirror": 178,
+      "permanent": 205,
+      "signature": [
+        20,
+        30
+      ],
+      "word": 871
+    }
+  ],
+  "matrix_checks": 333,
+  "transition_checks": 216
+}
