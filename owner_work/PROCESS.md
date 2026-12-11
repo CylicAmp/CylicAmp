@@ -1423,3 +1423,12 @@ Files: `math/theorems/rule30_center_column_past36_2026_12_11.py`, `ai-safety/res
 
 **Checks:** right: every line. Recovered from the archive what the copy dropped: the row operations are R3 + R1 (+70) and R3 + R2 (+132). 133 -> 139 -> 145 -> 151 gives roots 7 -> 4 -> 1 -> 7. The 18 maps are x -> u x + t on Z/9 (u a unit, t in {0, 3, 6}); non-abelian with centre of order 3, so S3 x C3; orbits {a, 9 - a} x {3, 6, 9} (6) and {a, 9 - a} x {1, 2, 4, 5, 7, 8} (12), four of each. Added from the owner's permanent work (owner_egor_permanent_determinant_mod9_2026_11_28.py): for A_j the permanent equals the determinant by 9 exactly when j = 8 (mod 9). Null-control: 9 mutants, all killed. Framework run: `records/gf37_audit_farm124_2026_12_11.txt`.
 File: `math/theorems/pasted_farm124_permanent_lift_audit_2026_12_11.py`, `..._nullcontrol_2026_12_11.py`.
+
+## 2026-12-11 — "run the eigenvalues of the A_j matrices"
+
+**Owner's words:** "run the eigenvalues of the A_j matrices" (A_j = [[1,2,3],[2,5,4],[3 - j, 1 - 11j, 6 + 15j]], FARM 124).
+
+**Process:** characteristic polynomial from trace, principal minors and determinant; the two values of L where every A_j agrees; the discriminant as a polynomial in j; the rational-root test; eigenvalues for j = 0..332 and far out (j = -1,000,000 .. 1,000,000).
+
+**Checks:** p_j(L) = L^3 - (12 + 15j) L^2 + (24 + 137j) L + 13 (minors 1, -3 + 18j, 26 + 119j add to 24 + 137j). p_j(0) = 13 and p_j(137/15) = -23392/3375 for every j, so every A_j has three real eigenvalues: one negative, one between 0 and 137/15, one above 137/15 (product -13). Discriminant 4223025 j^4 - 1873472 j^3 - 265446 j^2 + 75384 j + 45549, never zero (4223025 = (15 x 137)^2), so the three are distinct. No rational eigenvalue for integer j (the polynomial is irreducible). As j grows: about -13/(137 j), -> 137/15, about 15j + 43/15. Table j = 0..332 with permanent and determinant: `records/farm124_eigenvalues_A_j_2026_12_11.csv`. Null-control: 8 mutants, all killed. Framework run: `records/gf37_audit_farm124_eigenvalues_2026_12_11.txt`.
+File: `math/theorems/farm124_eigenvalues_A_j_2026_12_11.py`.

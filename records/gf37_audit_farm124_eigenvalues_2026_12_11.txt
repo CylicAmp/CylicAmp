@@ -1,0 +1,247 @@
+======================================================================
+n = 137
+======================================================================
+  [1] n mod 37          = 26
+  [2] SA/ST/CASCADE     = none
+      orbit name        = IC
+  [3] orbit             = IC  [1, 10, 26]
+      position          = 2 of 3
+      Z/12Z class       = 0
+      QR mod 37         = yes
+      block             = 702   (= 27 x 26)
+      orbit blocks      = ['027', '270', '702']
+      antipode          = 11 (NEG_H), block 297
+      block sum         = 702 + 297 = 999  (= 999, forced)
+      block-map cycle   = [26, 36, 10, 11, 1, 27]   (T303, length 6)
+                          orbits ['IC', 'NEG_H', 'IC', 'NEG_H', 'IC', 'NEG_H']
+  [4] DR                = 2   basin = Valve
+      DR mod 3 = 2, n mod 3 = 2  (equal: True)
+  [5] mod 2,3,6,9       = 1, 2, 5, 2
+  [6] prime             = True   twin=True cousin=False sexy=True
+      Sophie Germain    = False (2n+1=275)   safe = False
+      chamber (mod 6)   = 5  (chi_-3 = -1)
+      orbit chambers    = {1: 1, 10: 4, 26: 2}
+  --- standing analysis ---
+  RH   residue 26: gamma_n = none in first 30
+       orbit IC: gamma_n = [19, 23]
+  137  n x137 = 10 (IC),  n /137 = 1 (IC)
+       n mod 137 = 0
+  R30  10001001 -> 01011111 = 95, mod 37 = 21 (SA_ST_B)
+  --- decimal period and cyclotomic slot (T301-T304) ---
+  1/137  base 10: pre=0 period=8   base 2: pre=0 period=68
+       block base 10 = 00729927  (halves complementary)
+       block base  2 = 00000001110111100101110101101110001111111000100001101000101001000111  (halves complementary)
+       Phi_8(10) = 10001 = 73 x 137   -> primes of period 8: [73, 137]
+  complete lists containing 137: none   (L1 ord_p(137)=3 [7, 37, 73], L2 p=n^2+1 [5, 17, 37], L3 ord_p(10)=3 [37])
+  --- forced, carries no information (T282) ---
+  * orbit membership: the partition is complete
+  * the 137-map preserves every orbit, by definition
+  * class(a)+class(b) = class(ab) for EVERY factorization (T285)
+  * DR(a)*DR(b) = DR(ab) mod 9 for EVERY factorization
+  * block(26) = 27 x 26; the decimal route adds nothing (T303)
+  * the block sum with the antipode is 999 for every pair
+
+======================================================================
+n = 15
+======================================================================
+  [1] n mod 37          = 15
+  [2] SA/ST/CASCADE     = none
+      orbit name        = DARK_A
+  [3] orbit             = DARK_A  [2, 15, 20]
+      position          = 1 of 3
+      Z/12Z class       = 1
+      QR mod 37         = no
+      block             = 405   (= 27 x 15)
+      orbit blocks      = ['054', '405', '540']
+      antipode          = 22 (NQR17), block 594
+      block sum         = 405 + 594 = 999  (= 999, forced)
+      block-map cycle   = [15, 35, 20, 22, 2, 17]   (T303, length 6)
+                          orbits ['DARK_A', 'NQR17', 'DARK_A', 'NQR17', 'DARK_A', 'NQR17']
+  [4] DR                = 6   basin = Trinity
+      DR mod 3 = 0, n mod 3 = 0  (equal: True)
+  [5] mod 2,3,6,9       = 1, 0, 3, 6
+  [6] prime             = False   factorization = {3: 1, 5: 1}
+      orbit chambers    = {2: 2, 15: 3, 20: 2}
+  --- standing analysis ---
+  RH   residue 15: gamma_n = [11]
+       orbit DARK_A: gamma_n = [11, 27]
+  137  n x137 = 20 (DARK_A),  n /137 = 2 (DARK_A)
+       n mod 137 = 15
+  R30  00001111 -> 10011000 = 152, mod 37 = 4 (C3)
+  --- decimal period and cyclotomic slot (T301-T304) ---
+  1/15  base 10: pre=1 period=1   base 2: pre=0 period=4
+       block base 10 = 6
+       block base  2 = 0001
+       Phi_1(10) = 9 = 3^2   -> primes of period 1: [3]
+       n = 3 x 5; part coprime to 10 is 3 = 3, and ord_3(10) = 1
+  --- forced, carries no information (T282) ---
+  * orbit membership: the partition is complete
+  * the 137-map preserves every orbit, by definition
+  * class(a)+class(b) = class(ab) for EVERY factorization (T285)
+  * DR(a)*DR(b) = DR(ab) mod 9 for EVERY factorization
+  * block(15) = 27 x 15; the decimal route adds nothing (T303)
+  * the block sum with the antipode is 999 for every pair
+
+======================================================================
+n = 24
+======================================================================
+  [1] n mod 37          = 24
+  [2] SA/ST/CASCADE     = ['CASCADE']
+      orbit name        = SEED
+  [3] orbit             = SEED  [18, 24, 32]
+      position          = 1 of 3
+      Z/12Z class       = 5
+      QR mod 37         = no
+      block             = 648   (= 27 x 24)
+      orbit blocks      = ['486', '648', '864']
+      antipode          = 13 (CAS_EXT), block 351
+      block sum         = 648 + 351 = 999  (= 999, forced)
+      block-map cycle   = [24, 19, 32, 13, 18, 5]   (T303, length 6)
+                          orbits ['SEED', 'CAS_EXT', 'SEED', 'CAS_EXT', 'SEED', 'CAS_EXT']
+  [4] DR                = 6   basin = Trinity
+      DR mod 3 = 0, n mod 3 = 0  (equal: True)
+  [5] mod 2,3,6,9       = 0, 0, 0, 6
+  [6] prime             = False   factorization = {2: 3, 3: 1}
+      orbit chambers    = {18: 0, 24: 0, 32: 2}
+  --- standing analysis ---
+  RH   residue 24: gamma_n = [29]
+       orbit SEED: gamma_n = [5, 17, 26, 29]
+  137  n x137 = 32 (SEED),  n /137 = 18 (SEED)
+       n mod 137 = 24
+  R30  00011000 -> 00110100 = 52, mod 37 = 15 (DARK_A)
+  --- decimal period and cyclotomic slot (T301-T304) ---
+  1/24  base 10: pre=3 period=1   base 2: pre=3 period=2
+       block base 10 = 6
+       block base  2 = 01  (halves complementary)
+       Phi_1(10) = 9 = 3^2   -> primes of period 1: [3]
+       n = 2^3 x 3; part coprime to 10 is 3 = 3, and ord_3(10) = 1
+  --- forced, carries no information (T282) ---
+  * orbit membership: the partition is complete
+  * the 137-map preserves every orbit, by definition
+  * class(a)+class(b) = class(ab) for EVERY factorization (T285)
+  * DR(a)*DR(b) = DR(ab) mod 9 for EVERY factorization
+  * block(24) = 27 x 24; the decimal route adds nothing (T303)
+  * the block sum with the antipode is 999 for every pair
+
+======================================================================
+n = 2055
+======================================================================
+  [1] n mod 37          = 20
+  [2] SA/ST/CASCADE     = none
+      orbit name        = DARK_A
+  [3] orbit             = DARK_A  [2, 15, 20]
+      position          = 2 of 3
+      Z/12Z class       = 1
+      QR mod 37         = no
+      block             = 540   (= 27 x 20)
+      orbit blocks      = ['054', '405', '540']
+      antipode          = 17 (NQR17), block 459
+      block sum         = 540 + 459 = 999  (= 999, forced)
+      block-map cycle   = [20, 22, 2, 17, 15, 35]   (T303, length 6)
+                          orbits ['DARK_A', 'NQR17', 'DARK_A', 'NQR17', 'DARK_A', 'NQR17']
+  [4] DR                = 3   basin = Trinity
+      DR mod 3 = 0, n mod 3 = 0  (equal: True)
+  [5] mod 2,3,6,9       = 1, 0, 3, 3
+  [6] prime             = False   factorization = {3: 1, 5: 1, 137: 1}
+      orbit chambers    = {2: 2, 15: 3, 20: 2}
+  --- standing analysis ---
+  RH   residue 20: gamma_n = [27]
+       orbit DARK_A: gamma_n = [11, 27]
+  137  n x137 = 2 (DARK_A),  n /137 = 15 (DARK_A)
+       n mod 137 = 0
+  R30  00000111 -> 10001100 = 140, mod 37 = 29 (C9)
+  --- decimal period and cyclotomic slot (T301-T304) ---
+  1/2055  base 10: pre=1 period=8   base 2: pre=0 period=68
+       block base 10 = 00486618
+       block base  2 = 00000000000111111110010000011000011010101010001010110001101001001001
+       Phi_8(10) = 10001 = 73 x 137   -> primes of period 8: [73, 137]
+       n = 3 x 5 x 137; part coprime to 10 is 411 = 3 x 137, and ord_411(10) = 8
+  --- forced, carries no information (T282) ---
+  * orbit membership: the partition is complete
+  * the 137-map preserves every orbit, by definition
+  * class(a)+class(b) = class(ab) for EVERY factorization (T285)
+  * DR(a)*DR(b) = DR(ab) mod 9 for EVERY factorization
+  * block(20) = 27 x 20; the decimal route adds nothing (T303)
+  * the block sum with the antipode is 999 for every pair
+
+======================================================================
+n = 45549
+======================================================================
+  [1] n mod 37          = 2
+  [2] SA/ST/CASCADE     = none
+      orbit name        = DARK_A
+  [3] orbit             = DARK_A  [2, 15, 20]
+      position          = 0 of 3
+      Z/12Z class       = 1
+      QR mod 37         = no
+      block             = 054   (= 27 x 2)
+      orbit blocks      = ['054', '405', '540']
+      antipode          = 35 (NQR17), block 945
+      block sum         = 054 + 945 = 999  (= 999, forced)
+      block-map cycle   = [2, 17, 15, 35, 20, 22]   (T303, length 6)
+                          orbits ['DARK_A', 'NQR17', 'DARK_A', 'NQR17', 'DARK_A', 'NQR17']
+  [4] DR                = 9   basin = Trinity
+      DR mod 3 = 0, n mod 3 = 0  (equal: True)
+  [5] mod 2,3,6,9       = 1, 0, 3, 0
+  [6] prime             = False   factorization = {3: 3, 7: 1, 241: 1}
+      orbit chambers    = {2: 2, 15: 3, 20: 2}
+  --- standing analysis ---
+  RH   residue 2: gamma_n = none in first 30
+       orbit DARK_A: gamma_n = [11, 27]
+  137  n x137 = 15 (DARK_A),  n /137 = 20 (DARK_A)
+       n mod 137 = 65
+  R30  11101101 -> 00001001 = 9, mod 37 = 9 (SA_ST_A)
+  --- decimal period and cyclotomic slot (T301-T304) ---
+  1/45549  base 10: pre=0 period=30   base 2: pre=0 period=72
+       block base 10 = 000021954378800851829897473051
+       block base  2 = 000000000000000101110000010101010101011011000101101010101010110000011011
+       Phi_30(10) = 109889011 = 211 x 241 x 2161   -> primes of period 30: [211, 241, 2161]
+       n = 3^3 x 7 x 241; part coprime to 10 is 45549 = 3^3 x 7 x 241, and ord_45549(10) = 30
+  --- forced, carries no information (T282) ---
+  * orbit membership: the partition is complete
+  * the 137-map preserves every orbit, by definition
+  * class(a)+class(b) = class(ab) for EVERY factorization (T285)
+  * DR(a)*DR(b) = DR(ab) mod 9 for EVERY factorization
+  * block(2) = 27 x 2; the decimal route adds nothing (T303)
+  * the block sum with the antipode is 999 for every pair
+
+======================================================================
+n = 23392
+======================================================================
+  [1] n mod 37          = 8
+  [2] SA/ST/CASCADE     = ['CASCADE']
+      orbit name        = TESLA
+  [3] orbit             = TESLA  [6, 8, 23]
+      position          = 1 of 3
+      Z/12Z class       = 3
+      QR mod 37         = no
+      block             = 216   (= 27 x 8)
+      orbit blocks      = ['162', '216', '621']
+      antipode          = 29 (C9), block 783
+      block sum         = 216 + 783 = 999  (= 999, forced)
+      block-map cycle   = [8, 31, 23, 29, 6, 14]   (T303, length 6)
+                          orbits ['TESLA', 'C9', 'TESLA', 'C9', 'TESLA', 'C9']
+  [4] DR                = 1   basin = Basin
+      DR mod 3 = 1, n mod 3 = 1  (equal: True)
+  [5] mod 2,3,6,9       = 0, 1, 4, 1
+  [6] prime             = False   factorization = {2: 5, 17: 1, 43: 1}
+      orbit chambers    = {6: 0, 8: 2, 23: 5}
+  --- standing analysis ---
+  RH   residue 8: gamma_n = [22]
+       orbit TESLA: gamma_n = [8, 14, 22]
+  137  n x137 = 23 (TESLA),  n /137 = 6 (TESLA)
+       n mod 137 = 102
+  R30  01100000 -> 11010000 = 208, mod 37 = 23 (TESLA) <- stays in orbit
+  --- decimal period and cyclotomic slot (T301-T304) ---
+  1/23392  base 10: pre=5 period=336   base 2: pre=5 period=56
+       block base 10 = period 336, not printed
+       block base  2 = 00000000010110011010011100001100010000011101011010101101
+       Phi_336(10) has degree 96 — too large to factor here, slot not computed
+  --- forced, carries no information (T282) ---
+  * orbit membership: the partition is complete
+  * the 137-map preserves every orbit, by definition
+  * class(a)+class(b) = class(ab) for EVERY factorization (T285)
+  * DR(a)*DR(b) = DR(ab) mod 9 for EVERY factorization
+  * block(8) = 27 x 8; the decimal route adds nothing (T303)
+  * the block sum with the antipode is 999 for every pair
+
