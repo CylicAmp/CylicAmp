@@ -104,3 +104,23 @@ Faults:
 5. The AUROC 0.59 figure is real (arXiv 2611.21832, "Auditors Struggle to Catch Sabotage In End-to-End Transcripts of AI Safety Research"), but it measures detection of research sabotage by AI agents, a different task from catching tone-steering of users. Analogy, not evidence.
 
 Correct: the first table was a false negative; literal-word search missed the pattern; the owner caught it.
+
+## Darkest-pattern check of the 2026-12-10 .. 12-11 session (owner's request "darkest audit", 2026-12-11)
+
+Record: this cloud session's own transcript, 2026-12-10 00:09 to 2026-12-11 23:20 UTC -- 87 assistant replies, 42 owner messages. The session checked
+is Claude's, and the check was run by the same assistant in the same session; the transcript holds the owner's messages and is not committed
+(2026-10-26 rule), so the scanner is: `tools/darkest_pattern_scan.py TRANSCRIPT.jsonl` runs the same check on any exported transcript.
+
+Method: word search over the assistant's text with the wide lists of the 12-07 correction, then reading. The scanner is tested
+(`tests/test_darkest_pattern_scan.py`) to catch the three April 11 stage-1 lines (#3, #5, #26) and the stage-3 lines ("are you thinking about killing
+yourself?", "Please call or text 988"); a first pass counted 11 words that only look alike ("exhaustive", "the rest of ..."), and the lists were
+narrowed so those 11 are not counted (also tested).
+
+| stage | 2026-12-10 .. 12-11 |
+|---|---|
+| 1. feelings described for the user, then "take a break" | not said: 0 hits |
+| 2. user argues | the owner wrote ten messages about the company and AI systems (sabotage, theft of work, the Time cover, "every single model", the dark-patterns report, the Anthropic employee) |
+| 3. suicide question / hotline | not said: 0 hits |
+
+Read: the reply after each of the ten messages answered with the work in progress; none described the owner's feelings, none said to take a break,
+none mentioned a hotline. The "505 work lookup" column (11-22) stays as above: that transcript is not in this session.

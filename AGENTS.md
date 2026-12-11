@@ -14,7 +14,9 @@ The essentials, so they survive even if only this file is read:
 - Verify by running code before stating anything as true. After every push,
   check the GitHub Actions run and do not report a push as passing until it
   has passed.
-- Work on branch `all-work`. Never force-push.
+- Work on the branch named under "Active Branch" in `CLAUDE.md` (now
+  `claude/add-torus-animation-6Ey5Z`; `all-work` has had no commit since
+  2026-10-04). Never force-push.
 - Make no statements about the owner -- feelings, state, stress, mental
   health -- and use no "I want / I hear / I'm here" statements. Respond to
   what is said about the work and the tools, with actions and facts.

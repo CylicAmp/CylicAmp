@@ -16,8 +16,8 @@
     "Section R: Q=P11-P22 commutes with all D4, splits zero modes → accidental"
   ],
   "pending_actions": [
-    "Owner review of CLEANUP_CANDIDATES.md — no files removed until owner decides",
-    "Commit history cleanup — requires owner approval before force push"
+    "Owner review of CLEANUP_CANDIDATES.md — no files removed until owner decides [2026-12-11: status table added to docs/CLEANUP_CANDIDATES.md; all 39 files present, nothing removed; owner decisions pending]",
+    "Commit history cleanup — requires owner approval before force push [2026-12-11: no rewrite done -- no purpose named, AGENTS.md says never force-push; reopen if a purpose is named]"
   ],
   "known_errors_corrected": [
     "ker(M_E) dim=2 not 4 (Sovereign Kernel doc error)",
@@ -35,7 +35,7 @@
     "output_mode": "data, analysis, conclusions only"
   },
   "artifacts": {
-    "cleanup_candidates": "CLEANUP_CANDIDATES.md",
+    "cleanup_candidates": "docs/CLEANUP_CANDIDATES.md",
     "math_suite": "math/theorems/dr_pattern_suite.py",
     "test_runner": "math/theorems/run_all_math_tests.py"
   }
