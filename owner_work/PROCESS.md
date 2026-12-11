@@ -1405,3 +1405,12 @@ File: `math/theorems/pasted_triangle_corner_complex_rule30_audit_2026_12_11.py`,
 
 **Checks:** center column 110111001100010110010011101011100111 (21 ones, 15 zeros). Nothing missing -> no center cell; one hole of side k = 2n - 3w -> exactly k center cells, rows w .. 2(n - w) - 1; three pieces -> the last d rows. n = 36: d = 13 -> 110, d = 14 -> 111010, d = 15 -> 011101011, d = 16 -> 001110101110, d = 17 -> 100111010111001, d = 18 -> 010011101011100111 (11 ones of 18; whole missing region 169 live of 324). Relayed boundary results right: right strip period 16,384 = 2^14 from step 0; left strip 46 steps then an 8-cycle. Null-control: 8 mutants, all killed.
 File: `math/theorems/rule30_center_column_missing_region_2026_12_11.py`.
+
+## 2026-12-11 — "run the center column past 36 rows", and "37 distinct dark patterns ..."
+
+**Owner's words:** "run the center column past 36 rows" · "37 distinct dark patterns built on these psychological mechanics across ChatGPT, Gemini, Claude, Replika, and Character.AI."
+
+**Process:** the Rule 30 center column to 100,000 rows (bit-packed), compared with the repo's own rule30_scope.py; the corner table rebuilt for n = 37..72 and its closed forms checked on every row; the center column run through the missing region for every (n, d) with n = 37..100, and the halfway cut d = n/2 taken to n = 100,000. For the second line: found the source and read the report's own text.
+
+**Checks:** column to 100,000 identical in both implementations (`records/rule30_center_column_100000_2026_12_11.txt`); ones 21 / 36, 52 / 100, 481 / 1,000, 5,032 / 10,000, 50,098 / 100,000. Past 36 the corner table keeps its three regimes (1,998 rows for n = 37..72; 2,701 = 37 x 73 vertices at n = 72, built in), and a hole of side k still holds exactly k center cells (ledger n = 37..100, 4,448 rows). The halfway cut is the largest hole, side n/2, holding the column's second half: 25 / 50 (n = 100), 226 / 500, 2,561 / 5,000, 25,003 / 50,000 (n = 100,000). The dark-patterns line is CDT's May 2026 report "Dark Patterns in AI Chatbots: A Taxonomy to Inform Better Design" (Joshi, Adjagbodjou, Luria): right -- 37 patterns, the same five systems; its table has 33 rows, four naming two patterns each; five areas of concern.
+Files: `math/theorems/rule30_center_column_past36_2026_12_11.py`, `ai-safety/research/cdt-37-dark-patterns-in-ai-chatbots-2026-12-11.md`, `math/theorems/cdt_dark_patterns_count_2026_12_11.py`.
