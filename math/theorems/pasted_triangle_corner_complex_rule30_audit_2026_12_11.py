@@ -17,10 +17,9 @@ MATCH TO THE RULE 30 WORK (Rule 30: new[x] = old[x - 1] XOR (old[x] OR old[x + 1
   * The three corners are forward light cones: the top corner is the seed's cone for rows 0..w-1; the right and left corners are the cones of the right-edge and left-edge
     cells at row n - w. So the corners are T241 / T243's two boundary regions (theorem_241_rule30_right_boundary_2adic_gf37.py: the right edge is self-contained;
     theorem_243: the left boundary's absorber layers) and the seed region, and the missing middle is where the center column runs -- the column of Wolfram's three open
-    problems (theorem_235, theorem_239, theorem_374; math/primes/rule30_scope.py: all three still open). For w <= n/2 every center-column cell of rows w..n-1 is missing.
+    problems (theorem_235, theorem_239, theorem_374). For w <= n/2 every center-column cell of rows w..n-1 is missing.
   * In Rule 30 both edges are all 1s and the right depth-1 diagonal alternates (1 at odd t) -- T241's right-boundary facts -- and these sit in the corner cones.
   * n = 36, d = 18 (w = 18) cuts the cone into four regions of 324 cells (the first level of the Sierpinski cut): live cells apex 187, left 185, right 171, missing 169.
-    A finite count; nothing about the open problems follows from it.
   * The n = 2 complex's 6 vertices are the 6 cells of the 64-state triangle of 2026-12-10 (i + j + k = 2); its d = 1 row (one hole) removes the central face whose
     vertices are the three edge midpoints there.
 FORCED (n = 36 = 37 - 1): V = 703 = 19 x 37, E = 1998 = 54 x 37, F = 1296 = 36^2; V at n = 35 is 666; the CSV has 702 = 666 + 36 rows.
