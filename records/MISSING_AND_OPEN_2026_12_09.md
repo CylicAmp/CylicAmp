@@ -36,6 +36,8 @@ From 2026-12-05 to 2026-12-09:
 
 - FARM 094 (2026-12-10): the "nine-digit rotation" and why it synchronizes exactly when 9 | t (an earlier FARM; FARM 071-093 are not in the repository). Blocks checking the synchronization condition itself; everything built on it is checked.
 
+- The sentence of the Anthropic mathematician that the owner says practically quotes the owner (message of 2026-12-11; records/alpoge_december_list_2026_12_11.md). Not in the message, not found on the web. Blocks putting it beside the owner's lines.
+
 Older (still open):
 - The hands-and-feet series; the 12-phalanx count (Lemma 5); how the 4 x 3 hand register gives 432. The text of Lemmas 2 and 4; the page "Egor Algorithm -- Logic, Rules, and Tests".
 - Where 75 and 48 in the 42 <-> 24 stack come from; the t983 matrix (permanent 256, determinant 48). The 4,812 orbit and 401; the Gaussian-bridge map (259 states); F_C and F_E; the n with phi(n) = 9792; the 8-station cycle.
