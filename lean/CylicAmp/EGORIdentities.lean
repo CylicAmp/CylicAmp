@@ -71,3 +71,13 @@ theorem gaussian_product :
   decide
 
 end EGOR
+
+#print axioms EGOR.shell_increment
+#print axioms EGOR.shell_sum
+#print axioms EGOR.shell_radius_seven
+#print axioms EGOR.tangent_step
+#print axioms EGOR.telescope_partial
+#print axioms EGOR.telescope_total
+#print axioms EGOR.gaussian_intermediate
+#print axioms EGOR.gaussian_second_step
+#print axioms EGOR.gaussian_product

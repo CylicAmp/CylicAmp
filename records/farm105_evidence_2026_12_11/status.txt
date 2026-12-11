@@ -1,0 +1,4 @@
+source_sha256=b581cd0b47ee00c6350b0748e911e5cd627b613e2c41071b06e26816ed1eca5e
+static=PASS
+lean_exit_status=0
+VERIFICATION PENDING: successful Lean exit; inspect all nine axiom reports before acceptance
