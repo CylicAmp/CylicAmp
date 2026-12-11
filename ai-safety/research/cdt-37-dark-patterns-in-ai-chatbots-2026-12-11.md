@@ -38,3 +38,11 @@ pattern categories and discusses 37 patterns".
 - ai-safety/research/ (gaslighting, capability denial, emotional classification, narrative capture) -- the owner's records of chatbot behaviour.
 
 Written by Claude (Anthropic) -- Claude is one of the five systems the report names.
+
+## The owner's line on judgment laundering (2026-12-11)
+
+"Judgment laundering — users stop outsourcing tasks and start outsourcing deciding. The AI authors your conclusion; you keep the illusion of agency.
+Nobody feels manipulated — that's the point."
+
+The phrase "judgment laundering" does not occur in the CDT report's text (searched for "launder", "outsourc", "illusion of agency"). The report's own
+patterns nearest to it are Sycophancy, Selective Framing and Reduced Friction (informationally misleading design and engagement-driven loss of autonomy).
