@@ -1,0 +1,9 @@
+'EGOR.shell_increment' depends on axioms: [propext]
+'EGOR.shell_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EGOR.shell_radius_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EGOR.tangent_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EGOR.telescope_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EGOR.telescope_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EGOR.gaussian_intermediate' does not depend on any axioms
+'EGOR.gaussian_second_step' does not depend on any axioms
+'EGOR.gaussian_product' does not depend on any axioms

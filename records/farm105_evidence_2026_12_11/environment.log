@@ -1,0 +1,15 @@
+working_directory=/home/user/CylicAmp/lean
+$ lean --version
+Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)
+exit_status=0
+$ lake --version
+Lake version 5.0.0-410fab7 (Lean version 4.14.0)
+exit_status=0
+$ git rev-parse HEAD
+39ba2549eb7efb2d6c5cc97d7e9c88580d9b00c8
+exit_status=0
+$ git status --short
+ M CylicAmp/EGORIdentities.lean
+?? CylicAmp/farm105_verify.sh
+?? ../records/farm105_verify_as_given_2026_12_11.sh
+exit_status=0

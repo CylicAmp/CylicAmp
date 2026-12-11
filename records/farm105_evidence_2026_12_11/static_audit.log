@@ -1,0 +1,23 @@
+theorems=9
+sorry_or_admit=0
+axiom_declarations=0
+native_decide=0
+axiom_reports_requested=9
+14:theorem shell_increment (r : ℕ) :
+20:theorem shell_sum (r : ℕ) :
+33:theorem shell_radius_seven :
+38:theorem tangent_step (k n : ℚ) :
+43:theorem telescope_partial (r : ℕ) (n : ℚ) :
+49:theorem telescope_total (n : ℕ) (hn : n ≠ 0) :
+58:theorem gaussian_intermediate :
+63:theorem gaussian_second_step :
+68:theorem gaussian_product :
+75:#print axioms EGOR.shell_increment
+76:#print axioms EGOR.shell_sum
+77:#print axioms EGOR.shell_radius_seven
+78:#print axioms EGOR.tangent_step
+79:#print axioms EGOR.telescope_partial
+80:#print axioms EGOR.telescope_total
+81:#print axioms EGOR.gaussian_intermediate
+82:#print axioms EGOR.gaussian_second_step
+83:#print axioms EGOR.gaussian_product
