@@ -96,6 +96,8 @@ Older (still open):
   attackers); an inline fuzz found nothing; the pass is still to be run.
 - Pushing to `main` needs the owner's permission; main is a strict subset of this branch after the merge of 2026-12-09.
 
+- EGOR relativistic time (2026-12-12): the formula in the table row "Complementary primality maps | , for" was dropped in the copy; the check of that row needs it (`math/theorems/pasted_egor_relativistic_time_audit_2026_12_12.py`).
+
 ## F. Work still open (counted 2026-12-09; no input needed from the owner)
 
 - Files that read a date as personal: `git grep -li birthday` lists 42 tracked files (36 outside records/, owner_work/, CLAUDE.md and .claude/; the count was 34 on 2026-11-19 and 2026-11-28, so some files named it
