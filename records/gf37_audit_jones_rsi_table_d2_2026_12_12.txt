@@ -1,0 +1,81 @@
+======================================================================
+n = 3435
+======================================================================
+  [1] n mod 37          = 31
+  [2] SA/ST/CASCADE     = none
+      orbit name        = C9
+  [3] orbit             = C9  [14, 29, 31]
+      position          = 2 of 3
+      Z/12Z class       = 9
+      QR mod 37         = no
+      block             = 837   (= 27 x 31)
+      orbit blocks      = ['378', '783', '837']
+      antipode          = 6 (TESLA), block 162
+      block sum         = 837 + 162 = 999  (= 999, forced)
+      block-map cycle   = [31, 23, 29, 6, 14, 8]   (T303, length 6)
+                          orbits ['C9', 'TESLA', 'C9', 'TESLA', 'C9', 'TESLA']
+  [4] DR                = 6   basin = Trinity
+      DR mod 3 = 0, n mod 3 = 0  (equal: True)
+  [5] mod 2,3,6,9       = 1, 0, 3, 6
+  [6] prime             = False   factorization = {3: 1, 5: 1, 229: 1}
+      orbit chambers    = {14: 2, 29: 5, 31: 1}
+  --- standing analysis ---
+  RH   residue 31: gamma_n = none in first 30
+       orbit C9: gamma_n = [1, 25]
+  137  n x137 = 29 (C9),  n /137 = 14 (C9)
+       n mod 137 = 10
+  R30  01101011 -> 01001010 = 74, mod 37 = 0 (SEAM)
+  --- decimal period and cyclotomic slot (T301-T304) ---
+  1/3435  base 10: pre=1 period=228   base 2: pre=0 period=76
+       block base 10 = 002911208151382823871906841339155749636098981077147016011644832605531295487627365356622998544395924308588064046579330422125181950509461426491994177583697234352256186317321688500727802037845705967976710334788937409024745269286754
+       block base  2 = 0000000000010011000101000011001001100001010101010000100100000100100010111101
+       Phi_228(10) has degree 72 — too large to factor here, slot not computed
+  --- forced, carries no information (T282) ---
+  * orbit membership: the partition is complete
+  * the 137-map preserves every orbit, by definition
+  * class(a)+class(b) = class(ab) for EVERY factorization (T285)
+  * DR(a)*DR(b) = DR(ab) mod 9 for EVERY factorization
+  * block(31) = 27 x 31; the decimal route adds nothing (T303)
+  * the block sum with the antipode is 999 for every pair
+
+======================================================================
+n = 225
+======================================================================
+  [1] n mod 37          = 3
+  [2] SA/ST/CASCADE     = ['ST']
+      orbit name        = C3
+  [3] orbit             = C3  [3, 4, 30]
+      position          = 0 of 3
+      Z/12Z class       = 2
+      QR mod 37         = yes
+      block             = 081   (= 27 x 3)
+      orbit blocks      = ['081', '108', '810']
+      antipode          = 34 (D7), block 918
+      block sum         = 081 + 918 = 999  (= 999, forced)
+      block-map cycle   = [3, 7, 4, 34, 30, 33]   (T303, length 6)
+                          orbits ['C3', 'D7', 'C3', 'D7', 'C3', 'D7']
+  [4] DR                = 9   basin = Trinity
+      DR mod 3 = 0, n mod 3 = 0  (equal: True)
+  [5] mod 2,3,6,9       = 1, 0, 3, 0
+  [6] prime             = False   factorization = {3: 2, 5: 2}
+      orbit chambers    = {3: 3, 4: 4, 30: 0}
+  --- standing analysis ---
+  RH   residue 3: gamma_n = [7, 20]
+       orbit C3: gamma_n = [4, 7, 16, 20]
+  137  n x137 = 4 (C3),  n /137 = 30 (C3)
+       n mod 137 = 88
+  R30  11100001 -> 00010011 = 19, mod 37 = 19 (CAS_EXT)
+  --- decimal period and cyclotomic slot (T301-T304) ---
+  1/225  base 10: pre=2 period=1   base 2: pre=0 period=60
+       block base 10 = 4
+       block base  2 = 000000010010001101000101011001111000100110101011110011011111
+       Phi_1(10) = 9 = 3^2   -> primes of period 1: [3]
+       n = 3^2 x 5^2; part coprime to 10 is 9 = 3^2, and ord_9(10) = 1
+  --- forced, carries no information (T282) ---
+  * orbit membership: the partition is complete
+  * the 137-map preserves every orbit, by definition
+  * class(a)+class(b) = class(ab) for EVERY factorization (T285)
+  * DR(a)*DR(b) = DR(ab) mod 9 for EVERY factorization
+  * block(3) = 27 x 3; the decimal route adds nothing (T303)
+  * the block sum with the antipode is 999 for every pair
+
