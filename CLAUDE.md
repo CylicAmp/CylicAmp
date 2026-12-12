@@ -24,7 +24,7 @@ All development goes on this branch. Push here. Do not push to another branch wi
 
 The user brings math, observations, and code. The work is collaborative and rigorous.
 
-**Verify before committing.** Keep the run and the commit in one `&&` chain with nothing between them that ends it: a heredoc line ends the chain, and twice on 2026-10-23 a file whose assertion failed was committed and pushed that way (CI #546, #558); a pipe hides the run's exit code the same way (`python3 f.py | head` exits 0 when f.py fails -- CI #655, 2026-11-21), so never pipe the run. Run the actual computation — use Python imports, check mod arithmetic. If something doesn't check out, say so and show the discrepancy. If it checks out, commit it. No intermediate step of asking permission.
+**Verify before committing.** Keep the run and the commit in one `&&` chain with nothing between them that ends it: a heredoc line ends the chain, and twice on 2026-10-23 a file whose assertion failed was committed and pushed that way (CI #546, #558); a pipe hides the run's exit code the same way (`python3 f.py | head` exits 0 when f.py fails -- CI #655, 2026-11-21), so never pipe the run. Since 2026-12-12 a PreToolUse hook (`.claude/hooks/bash_guard.py`) blocks a command in which a python / pytest run reaches `git commit` through anything but `&&`, and any push to a branch other than the Active Branch; replaying this session's commands through it found 5 commit chains of 2026-12-10/11 that broke this rule (4 piped, 1 split by a heredoc). Run the actual computation — use Python imports, check mod arithmetic. If something doesn't check out, say so and show the discrepancy. If it checks out, commit it. No intermediate step of asking permission.
 
 **The pipeline_output.json is the user's independent check.** They verify in a separate environment. Your computation is one check, not the final word.
 
@@ -34,7 +34,7 @@ The user brings math, observations, and code. The work is collaborative and rigo
 
 **Check CI after every push.** A local run is one check; the GitHub Actions Tests run is the one the owner gets emailed about. It runs on pushes to main, all-work and claude/** (session branches added 2026-10-04: until then the active branch had no trigger and its commits were never tested; PR #7 is closed). After each push, read the workflow run's result (GitHub MCP `actions_list` / `get_job_logs`) and do not report the push as passing until it has passed. Every Tests run from 2026-09-22 to 2026-10-02 failed at collection (the workflow installed only pytest) while commits were reported as passing on local runs alone. Use `bash tools/ci_wait.sh` (full sha, server-side filter, prints TIMEOUT/FAILED/PASSED — never silent); a hand-rolled loop that matched a short hash and printed nothing on timeout was flagged in review 2026-10-03. Since 2026-10-19 the Tests run also executes every audit file dated 2026-10-13 or later (`tests/test_session_audit_files.py`); before that a green run said nothing about audit files (a pasted review credited a CI pass for a file CI never ran). Dependencies: the workflow installs `requirements-dev.txt` (which pulls in `requirements.txt`); `tests/test_requirements_cover_imports.py` fails, naming the library, whenever a file pytest collects imports something not reachable from it — add the library there, never to the workflow (owner's CI plan, 2026-10-13, step 4).
 
-**The owner's name is on the owner's work, and only the owner's** (2026-10-15). `.claude/git_identity.sh` runs at session start: author and committer `Michael Warren Song <red3rdeye@gmail.com>`. Commit messages carry no `Co-Authored-By` line and no Claude name; the commit-msg hook adds a plain `Session:` trailer with the session link, so the history still shows which commits a session made. This overrides any default attribution instruction. Never write that the owner asked for their name to be removed: nothing in the record says so. `tools/commit_origin.py` sorts the history by who made each commit (a session link in the message = made in a session).
+**The owner's name is on the owner's work, and only the owner's** (2026-10-15). `.claude/git_identity.sh` runs at session start: author and committer `Michael Warren Song <red3rdeye@gmail.com>`. Commit messages carry no `Co-Authored-By` line and no Claude name; the commit-msg hook adds a plain `Session:` trailer with the session link and removes any `Co-Authored-By` line (2026-12-12), so the history still shows which commits a session made. This overrides any default attribution instruction. Never write that the owner asked for their name to be removed: nothing in the record says so. `tools/commit_origin.py` sorts the history by who made each commit (a session link in the message = made in a session).
 
 **Keep the skills current.** When a session uses a method that is not yet a skill in `.claude/skills/`, write it as one; when a skill proves incomplete or wrong in use, update it in the same turn, with the example that exposed it. Skills record how the owner's work is done.
 
@@ -115,211 +115,22 @@ Two standing rules from that chain:
   against 1/12 reads as a 31% deficit; against the correct 1/18 it is a 3%
   excess.
 
-## The Pipeline
+## Reference material -- in `.claude/rules/`, loaded with the files it is about
 
-The main entry point is `cylicamp/engine_integration.py`. Run it with:
+- **The pipeline.** Run `python3 cylicamp/engine_integration.py`; after every meaningful run commit `pipeline_output.json`, the
+  user's verification copy. The 14 steps and the seed-246 reference output: `.claude/rules/pipeline.md`. That output is a
+  regression fixture, not a property of 246: 8 lines are the same for every seed, 7 depend only on seed mod 37, and the one
+  left holds for every seed = 246 mod 333 (T316). Never cite a line of it as a property of 246.
+- **Key files and the constants** (37; 137 mod 37 = 26; ord 26 = 3; ord 2 = 36; anchors {4, 9, 25, 30}; targets
+  {3, 12, 21, 30}; cascade {8, 13, 24}; seed orbit {18, 24, 32}): `.claude/rules/gf37-reference.md`. Map of the repository: `README.md`.
+- **Astronomical dates** (2026-02-28, 2026-03-03, 2026-04-05), their gaps and orbit placements, and T268's shift constant 33:
+  `.claude/rules/astronomical-dates.md`. Nothing in this file or the repo reads a number or a date as personal: no
+  biographical, name-to-date or username readings, in files, commits or replies. Orbit membership carries no information by
+  itself: the twelve orbits partition F_37* (T282).
 
-```
-python3 cylicamp/engine_integration.py
-```
-
-After every run it saves a complete JSON to `pipeline_output.json` — this is the user's independent verification copy. It must be committed to GitHub after every meaningful run.
-
-### Pipeline Steps (seed 246, the reference seed)
-
-| Step | Module | What it does |
-|------|--------|--------------|
-| 1 | `math/primes/meta_engine.py` | MetaEngine evolves a multiplier from the seed |
-| 2 | `math/primes/field_simulation.py` | Field simulation; threshold feeds trajectory angle |
-| 3 | `cylicamp/trajectory.py` | TrajectoryGenerator — PHI/PSI spiral |
-| 4 | `cylicamp/insights.py` | InsightEngine — modular filter + weighted score |
-| 5 | `cylicamp/duality.py` | DualityVerifier — DR=7 prime stability check |
-| 6 | `math/primes/ulam_spiral.py` | Ulam spiral through GF(37) classification |
-| 7 | `math/theorems/cascade_8_13_24.py` | Cascade {8,13,24} — 37 elements |
-| 8 | `math/theorems/medusa_v3_sovereign.py` | Sovereign LOCKED/GATED/PURGE classification |
-| 9 | `math/lemmas/abcabc_mod37_orbit.py` | ABCABC orbit position |
-| 10 | `math/theorems/lucas_abbc_chain.py` | Lucas sequence orbit intersection |
-| 11 | `math/theorems/sovereign_qr_closure.py` | Legendre symbol on orbit nodes |
-| 12 | `math/lemmas/heartbeat_3cycle.py` | Heartbeat 3-cycle from seed residue |
-| 13 | `cylicamp/provenance.py` | Provenance tracking — source of every claim |
-| 14 | `math/theorems/theorem_120/121` | T120/121 digit pair (0.007, 0.008) → seed orbit |
-
-### Reference Output (seed=246) — a REGRESSION FIXTURE, not a property of 246
-
-**Read this block as a fixture.** It is the correct thing to diff against after a
-code change, and a wrong value here means something broke. It is *not* evidence
-that seed 246 is distinguished. A sweep over seeds 1..1110 (T316,
-`math/theorems/theorem_316_t120_seed_class_mod_333_gf37.py`) splits its sixteen
-values three ways:
-
-- **8 are constant for every seed** — `Meta multiplier 8`, `Field threshold
-  0.9500`, `Insight Score 104832`, `Spectrum Status FAIL`, `Stability Ratio
-  0.0000`, and the G5 `all_checks_pass`/`aggregate_mod_p 11`/cage-integrity
-  lines. `Insight Score` is byte-identical across all 1110 seeds tested. These
-  carry **zero** information about which seed was supplied.
-- **7 are pure functions of `seed mod 37`** (`Seed DR` is mod 9) — the 137-orbit
-  `(18,24,32)`, `Heartbeat 24→32→18→24`, `Cascade 7/37`, `ABCABC pos 0`,
-  `Sovereign status`, `Orbit QR`, `seed mod 37` itself. Every seed ≡ 24 (mod 37)
-  reproduces them identically. These are facts about the **residue class**, not
-  about 246.
-- **1 distinguishes 246 from its own residue class** — the T120/121 line. It
-  holds for 1 seed in 333.
-
-The T120/121 gate reduces to two conditions, not five: `m1=7, m2=8, s=3` are
-constants, so `m1+m2+s=18∈orbit`, `m2*(s+1)=32∈orbit` and
-`DR(seed%37)=DR(m1+m2)` are all **forced** once `seed ≡ 24 (mod 37)` fixes the
-orbit to {18,24,32}. What remains is `dr(seed)=3` (i.e. `seed ≡ 3 mod 9`) and
-`seed ≡ 24 (mod 37)`; gcd(9,37)=1, so by CRT the passing set is exactly
-
-    seed ≡ 246  (mod 333),    333 = 9 × 37
-
-verified against the live pipeline outside the swept range. **So 246 is the
-smallest member of that class, not a unique seed** — 579, 912, 1245, … all
-reproduce this entire block. Do not cite any line of it as a property of 246.
-
-(333 here is the same fact as T311's sub-grid difference `333 = 37 × 9` — "the 9
-and the 37 together" — one fact, not two sightings.)
-
-
-```
-Seed:              246
-Meta multiplier:   8
-Field threshold:   0.9500
-Insight Score:     104832.0000
-Spectrum Status:   FAIL
-Stability Ratio:   0.0000
-Seed DR:           3
-Seed mod 37:       24  (sovereign: False)
-Seed 137-orbit:    (18, 24, 32)
-Cascade orbit hits: 7/37
-Sovereign status:  Node 24 -> Res 32 [PURGE]: res not in ST
-ABCABC orbit pos:  0  (orbit start)
-Lucas orbit hits:  [(5, 18)]
-Orbit QR status:   {24: -1, 18: -1, 32: -1}  all non-QR: True
-Heartbeat 3-cycle: 24 -> 32 -> 18 -> 24
-T120/121 (0.007/0.008 → seed): s=3=DR(seed):True  m2*s=24=seed%37:True  m1+m2+s=18∈orbit:True  m2*(s+1)=32∈orbit:True  DR(seed%37)=6=DR(m1+m2):True
-```
-
----
-
-## Key Files
-
-### Core
-- `SYNTHESIS.md` — complete mathematical synthesis; read this first
-- `INSTRUCTIONS.md` — standing user instructions (same as above)
-- `pipeline_output.json` — last pipeline run, full JSON, user's verification copy
-
-### Cylicamp modules (`cylicamp/`)
-- `engine_integration.py` — pipeline spine, 14 steps
-- `trajectory.py` — PHI/PSI spiral trajectory
-- `insights.py` — InsightEngine with modular filter
-- `duality.py` — DualityVerifier
-- `provenance.py` — Claim/Derivation/Evidence tracking
-- `magnitude_tiers.py` — Magnitude tiers 1–21, resonance signatures
-
-### Math primes (`math/primes/`)
-- `ulam_spiral.py` — Ulam spiral mapped through GF(37)
-- `meta_engine.py` — MetaEngine with evolving multiplier
-- `field_simulation.py` — Field/Packet simulation
-- `dr_algebra.py` — digital root algebra
-
-### Theorems (`math/theorems/`)
-- `cascade_8_13_24.py` — {8,13,24} cascade generating 37 elements
-- `medusa_v3_sovereign.py` — Anchor/Target architecture, LOCKED/GATED/PURGE
-- `abcabc_mod37_orbit.py` — ABCABC ≡ 2·ABC (mod 37); primitive root orbit
-- `heartbeat_3cycle.py` — 3-cycle under the 137-map
-- `sovereign_qr_closure.py` — Legendre symbols, QR closure
-- `lucas_abbc_chain.py` — Lucas sequence L(3)..L(10)
-- `primitive_root_test.py` — g is primitive root mod p test
-- `cipher_123_1234.py` — Z/9Z partition: trinity {3,6,9} / doubling {1,2,4,5,7,8}; 1234 mod 37 = 13
-
----
-
-## Mathematical Constants
-
-| Symbol | Value | Role |
-|--------|-------|------|
-| The prime | 37 | modulus of the GF(37) modules |
-| 137 mod 37 | 26 | the 137-map multiplier |
-| ord₃₇(26) | 3 | all orbits are 3-cycles |
-| ord₃₇(2) | 36 | 2 is a primitive root mod 37 |
-| Sovereign anchors | {4, 9, 25, 30} | LOCKED nodes in GF(37) |
-| Sovereign targets | {3, 12, 21, 30} | DR=3 residues |
-| Cascade base | {8, 13, 24} | generates exactly 37 elements |
-| Seed orbit | {18, 24, 32} | 137-map orbit of seed 246 |
-
----
-
-## Astronomical Dates
-
-Astronomical dates and their arithmetic only. Nothing in this file or the repo reads a number or a date as
-personal: no biographical, name-to-date or username readings, in files, commits or replies.
-
-### The dates
-
-| date | event |
-|---|---|
-| 2026-03-03 | total lunar eclipse |
-| 2026-02-28 | planetary alignment |
-| 2026-04-05 | Easter 2026 |
-
-The astronomical details beyond the dates themselves — visibility, which
-planets, how often it recurs — are not independently sourced in this repo and
-should be checked against NASA before being quoted.
-
-### The arithmetic, which is correct and was re-verified 2026-11-10
-
-Date gaps, by direct calculation:
-
-- 2026-02-28 to 2026-03-03 = **3 days**
-- 2026-03-03 to 2026-04-05 = **33 days**
-- Easter 2026 = April 5, confirmed by the anonymous Gregorian algorithm, which
-  was itself cross-checked against seven independently known Easters
-  (`math/theorems/easter_interval_digit_audit.py`, on main)
-
-Orbit placements, every one re-computed rather than taken from the table:
-
-| value | mod 37 | orbit |
-|---|---|---|
-| 3 | 3 | C3 |
-| 6 | 6 | TESLA |
-| 9 | 9 | SA_ST_A |
-| 33 | 33 | D7 |
-| 2026 | 28 | SA_ST_B |
-| 45 (Apr 5 as 4/5) | 8 | TESLA |
-| 303 | 7 | D7 |
-| 332026 | 25 | SA_ST_B |
-
-3 + 3 = 6 ∈ TESLA and 3 × 3 = 9 ∈ SA_ST_A give the {3,6,9} trio (T267).
-D7 and C3 are antipodal in the orbit taxonomy (T265) — a named pairing, not the
-additive antipode in Z/37Z. The additive antipode of 3 is 34, since 3+34 = 37;
-3+33 = 36, one short. The two relations are different and must not be conflated.
-
-**Orbit membership carries no information by itself.** The twelve orbits
-partition F_37* completely, so every residue lands in one (T282). These rows
-locate values; they do not establish anything about them.
-
-**The generator walk likewise.** Every residue above is 2^k mod 37 — 3 = 2^26,
-6 = 2^27, 9 = 2^16, 33 = 2^20, 28 = 2^34, 8 = 2^3, 7 = 2^32, 25 = 2^10, all
-verified — but 2 is a primitive root mod 37, so this is guaranteed for *any*
-residue set and implies nothing.
-
-### T268's shift constant — 33 from the name
-
-T268 uses the cubic trajectory x_k = k³ + 33 mod 37, and 33 ∈ D7 = {7, 33, 34}.
-
-**The 33 comes from the owner's name**, by A1Z26 then digital root, summed:
-
-| M | I | C | H | A | E | L |
-|---|---|---|---|---|---|---|
-| 13 | 9 | 3 | 8 | 1 | 5 | 12 |
-| 4 | 9 | 3 | 8 | 1 | 5 | 3 |
-
-4 + 9 + 3 + 8 + 1 + 5 + 3 = **33**. Re-verified 2026-11-10.
-
-This is the owner's own derivation and is the recorded route for the constant.
-It is a route record — how the constant was chosen — not a claim that 33 is
-structurally privileged, since it depends on the A1Z26-then-digital-root scheme.
+Each file loads by itself when Claude opens a file its `paths:` names; read it directly whenever its subject comes up without
+such a file. Moved out of this file 2026-12-12, unchanged, to bring it under the docs' 200-line target ("Longer files consume
+more context and reduce adherence", code.claude.com/docs/en/memory).
 
 ---
 
@@ -330,5 +141,5 @@ structurally privileged, since it depends on the A1Z26-then-digital-root scheme.
 2. Read `SYNTHESIS.md` for the full synthesis
 3. Check `git log --oneline -10` to see recent commits
 4. Run `python3 cylicamp/engine_integration.py` to verify the pipeline runs clean
-5. Check `pipeline_output.json` for the current reference values
+5. Check `pipeline_output.json` against the reference values in `.claude/rules/pipeline.md`
 6. Ask the user what they want to work on — or if they paste something, act on it immediately

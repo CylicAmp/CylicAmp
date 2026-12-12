@@ -17,6 +17,10 @@ cat > "$HOOK" <<'HOOKEOF'
 # Installed by .claude/git_identity.sh: tag commits made in a Claude session.
 id="${CLAUDE_CODE_REMOTE_SESSION_ID#cse_}"
 if [ -n "$id" ]; then url="https://claude.ai/code/session_$id"; else url="local:${CLAUDE_CODE_SESSION_ID:-unknown}"; fi
+# CLAUDE.md (2026-10-15): commit messages carry no Co-Authored-By line. A sentence in CLAUDE.md is context, not
+# enforcement (code.claude.com/docs/en/memory), so the hook removes the line; added 2026-12-12.
+grep -v -i '^co-authored-by:' "$1" > "$1.tmp" || true
+mv "$1.tmp" "$1"
 grep -q '^Session:' "$1" || printf '\nSession: %s\n' "$url" >> "$1"
 HOOKEOF
 chmod +x "$HOOK"

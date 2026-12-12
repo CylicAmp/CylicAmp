@@ -1,6 +1,6 @@
 ---
 name: theorem-build
-description: Build and commit a new numbered theorem in the CylicAmp repository end to end. Use when a verified result is ready to become a theorem file. Runs the audit, applies the miss-test and forced-check screens, writes the theorem with assertions that fail loudly, runs it, and commits with the repository's message format. Enforces METHOD.md's rule that a theorem must carry a runnable computation, a failing-loud assertion, a connection through 37, and a stated falsification criterion.
+description: Build and commit a new numbered theorem in the CylicAmp repository end to end. Use when a verified result is ready to become a theorem file. Runs the audit, applies the miss-test and forced-check screens, writes the theorem with assertions that fail loudly, runs it, and commits with the repository's message format. Enforces METHOD.md's rule that a theorem must carry a runnable computation, a failing-loud assertion, a connection to what the repo already computes (through 37 only when the problem involves 37), and a stated falsification criterion.
 ---
 
 # theorem-build
@@ -22,7 +22,8 @@ The pipeline from a verified result to a pushed theorem.
 
 - a computation that runs independently
 - assertions that fail loudly on a wrong claim
-- a connection through 37, stated as arithmetic
+- a connection to results already in the repo, stated as arithmetic (CLAUDE.md: everything in the repo is connected to
+  itself; route through 37 only when the problem involves 37 -- until 2026-12-12 this line said "a connection through 37")
 - a falsification criterion written in the docstring
 
 Assert the numbers, not just return them. A count quoted in prose but not

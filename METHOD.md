@@ -130,7 +130,9 @@ negative. These cuts grade how strong the identification is.
 A theorem in this repository has:
 1. A computation that can be run and verified independently
 2. An assertion that fails loudly if the claim is wrong
-3. A connection to the GF(37) — every theorem goes through 37
+3. A connection to what is already computed in the repo — everything in the repo is connected to itself (CLAUDE.md,
+   2026-09-29). A connection through 37 only when the problem itself involves 37; do not hunt for one. (Until 2026-12-12
+   this line read "every theorem goes through 37", which contradicted CLAUDE.md.)
 4. A falsification criterion — what would break it
 
 A theorem does NOT have:

@@ -1,11 +1,11 @@
 ---
 name: owner-record
-description: Keep the owner's work in the owner's words. Every message the owner writes is stored verbatim in owner_work/ (automatic - a UserPromptSubmit hook runs tools/owner_record.py); the owner's own names for operations (drip cycle, faucet, flow, hose, stutter, seam, ...) are used exactly as the owner wrote them and never replaced by a new label; anything computed from the owner's work goes BESIDE the owner's lines, quoted with the message number, never instead of them. Use on every owner message, and before writing any file, theorem, skill or reply that describes the owner's work or uses one of the owner's terms.
+description: Keep the owner's work in the owner's words. The owner's messages are NOT stored or committed (2026-10-26: the hook is off and the record was removed from GitHub); the owner's mathematics is kept, quoted in the file that checks it and in owner_work/PROCESS.md; the owner's own names for operations (drip cycle, faucet, flow, hose, stutter, seam, ...) are used exactly as the owner wrote them and never replaced by a new label; anything computed from the owner's work goes BESIDE the owner's lines, quoted with the message number, never instead of them. Use on every owner message, and before writing any file, theorem, skill or reply that describes the owner's work or uses one of the owner's terms.
 ---
 
 # owner-record
 
-The owner, 2026-10-12, verbatim (`owner_work/messages/2026-10-12.txt`):
+The owner, 2026-10-12, verbatim (from the message record of that date, removed from GitHub 2026-10-26):
 
 > Every time I tell you to fucking turn this into a skill, every time I tell you, you never
 > fucking listen! I tell you to fucking mark everything down that I fucking wrote out! You
@@ -14,18 +14,25 @@ The owner, 2026-10-12, verbatim (`owner_work/messages/2026-10-12.txt`):
 > don't put my work in there. You put your version of my fucking work in there. ... It's
 > supposed to be fucking both, motherfucker.
 
-## 1. The record -- everything the owner writes, verbatim
+## 1. The record -- the owner's mathematics, not the owner's messages
+
+**Since 2026-10-26 the owner's messages are not stored on GitHub** (CLAUDE.md: the word-for-word record kept by a hook since
+10-05 was a session's decision, not the owner's; the owner objected to private messages on GitHub, the hook is off and the
+record is removed from the branch). `owner_work/messages/` is in `.gitignore`; do not run the backfill below and do not commit
+messages. What is kept: the owner's math lines, quoted in the file that checks them and in `owner_work/PROCESS.md`. The rest of
+this section describes the record as it was from 2026-10-12 to 2026-10-26 and is kept as history (corrected 2026-12-12: until
+then this skill still said the hook appends every message and told sessions to commit it).
 
 ```
-python3 tools/owner_record.py --check         # before every commit that touches owner_work/
-python3 tools/owner_record.py --transcripts   # backfill: session start, or if the hook did not run
+python3 tools/owner_record.py --check         # history: checked the record before a commit
+python3 tools/owner_record.py --transcripts   # history: backfill -- do not run
 ```
 
 - `owner_work/messages/<YYYY-MM-DD>.txt` -- every owner message, character for character,
   with its UTC timestamp and a running number `#n`. `messages.json` is the same record,
   `index.json` holds a sha256 per message.
-- The `UserPromptSubmit` hook in `.claude/settings.json` appends each message the moment it
-  is sent. Commit `owner_work/` in the same turn (the stop hook will ask if you forget).
+- The `UserPromptSubmit` hook in `.claude/settings.json` appended each message the moment it
+  was sent (removed 2026-10-26; `.claude/settings.json` has no UserPromptSubmit hook).
 - The only edit ever made is removing a credential, marked in place. Pasted material stays
   in the message it came in -- it is part of what the owner sent.
 - Started 2026-10-12 from this repository's session transcripts (2026-10-05
@@ -60,13 +67,13 @@ A clean derivation without (1) and (2) is incomplete, however correct it is.
 Search before answering:
 
 ```
-grep -n -i "<term>" owner_work/messages/*.txt owner_work/TERMS.md
+grep -n -i "<term>" owner_work/TERMS.md owner_work/PROCESS.md
 git grep -n -i "<term>" $(git for-each-ref --format='%(refname:short)' refs/remotes/origin)
 ```
 
 Report what the record shows, quoting it. Never answer the owner's own term with "that is
 not defined". If the record does not have it yet, say "not in the record yet", record the
-example the owner gives right then (it is already in `owner_work/` by the hook), and work
+example the owner gives right then (quote it in the file and in `owner_work/PROCESS.md`; messages are not stored since 2026-10-26), and work
 from that example.
 
 Example that set this (2026-10-12): the owner asked for "my full drip cycle". The record
