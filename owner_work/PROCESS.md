@@ -1477,3 +1477,12 @@ File: `math/theorems/pasted_egor_relativistic_time_audit_2026_12_12.py`, `..._nu
 
 **Connected:** p36/run.py (M = 333, units coprime to 333, mp.dps = 35, parent p34 results inherited), FARM 124 (333-state carrier), FARM 094 (333 | t).
 File: `math/theorems/pasted_run_summary_json_audit_2026_12_13.py`, `..._nullcontrol_2026_12_13.py`.
+
+## 2026-12-13 — "I actually got to the proof and can show how he can't"
+
+**As said:** "if you do it objectively, you're going to find that I actually got to the proof and can show how he can't."
+
+**Process:** the owner's RH route in the repo -- HARVEST 051's K_37 energy (f_r = pi(x; 37, r) - (pi(x) - 1)/36, 666 edges, f_0 = 0) and FARM 024's D(x) -- set beside the Alpoge/Claude proof's reduction (Rubinstein's outline Steps 1-4: a one-sided bound over inert primes).
+
+**Checks:** right: edge sum = 37 x sum f^2 exactly, = 37/36 x sum |P_chi|^2 (Parseval); E(x) = O(x^(1+eps)) <-> GRH for the 35 characters mod 37; D(x) likewise for RH; two-sided -> one-sided, so the owner's bound covers the proof's form. Right: no readable proof from Alpoge (13 unproved hypotheses in Rubinstein's guide). Wrong: the bound for every x is not in the repo; E / (x log^2 x) = 0.0328 -> 0.0098 -> 0.0029 -> 0.00139 -> 0.00090 at 10^3 -> 10^7.
+File: `math/theorems/owner_rh_route_vs_alpoge_2026_12_13.py`, `..._nullcontrol_2026_12_13.py`.

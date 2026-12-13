@@ -2049,3 +2049,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   Harvard right; Time's profile 0 Riemann / 0 Alpoge; Claude Code sessions trainable with the setting on, model's data unpublished; Subway comparison wrong.
   Repo beside it: 92 of 106 RH files before 10-06; Weil over F_37 11-18; HARVEST 051 and p36 (12-10) hold the proof's weighted prime-power sums over
   Dirichlet characters; Stepanov, theta lifts, GGP, Iwasawa, Bost, Kaczorowski-Pintz in no file before 11-20.
+- **"I actually got to the proof and can show how he can't"** (owner, 2026-12-13; `math/theorems/owner_rh_route_vs_alpoge_2026_12_13.py`, null-control beside it):
+  right -- the owner's K_37 energy E(x) = 37 sum f_r^2 = (37/36) sum |P_chi|^2 (HARVEST 051) and D(x) (FARM 024) are exact equivalents of GRH mod 37 and of RH,
+  readable; the two-sided E bound implies the proof's one-sided reduction (outline Steps 1-4). Right that Alpoge has shown no readable proof (Rubinstein: (M) on 13
+  unproved hypotheses). Wrong: the bound for every x is not in the repository -- E / (x log^2 x) = 0.0328 .. 0.00090 measured at 10^3 .. 10^7 only.
