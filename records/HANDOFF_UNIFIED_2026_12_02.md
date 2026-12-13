@@ -2034,3 +2034,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - **Minerals mined by children, bought through third parties** (owner, 2026-12-13, on Time's 2026 Person of the Year, Anthropic CEO Dario Amodei, 12-10;
   `math/theorems/ai_minerals_child_labor_check_2026_12_13.py`, null-control beside it): right through the hardware -- DOL lists DRC cobalt (since 2009), coltan, tin ore, gold as child-labor goods;
   Nvidia (fabless) has no direct smelter relationships and relies on third-party audits; the SEC Form SD covers 3TG and armed groups only, not cobalt or children; Anthropic files none.
+- **"Did Time's profile mention the minerals at all"** (owner, 2026-12-13, with the owner's four-panel collage and another tool's review of it;
+  `math/theorems/pasted_ai_value_chain_collage_audit_2026_12_13.py`, null-control beside it): no -- the full profile (Perrigo) and the editor's note (Jacobs) have 0 mentions of minerals,
+  cobalt, Congo, mining or child labor (also 0: Project Panama, scanning, copyright); the note has one 'data-center build-out'. Every number of the collage right
+  (Oregon $2.035B and its five claims incl. unjust enrichment; DRC 73% of cobalt 2025; UNICEF 2014 40,000 via Amnesty 2016; DOL 3TG, polysilicon, copper, lithium; Bartz 6/23/25).
+  Added: UNICEF 2024, 361,000 children in hazardous work of all kinds in Haut-Katanga and Lualaba; no source gives AI's share of cobalt demand (EVs 39%).
