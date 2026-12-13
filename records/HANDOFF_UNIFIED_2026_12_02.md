@@ -2043,3 +2043,9 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   as given `records/pasted_run_summary_json_as_given_2026_12_13.md`, framework run `records/gf37_audit_run_summary_json_2026_12_13.txt`):
   right -- 807,802 + 47 = 807,849; 105 - 102 = 3 new tables; 18 registers - 17 distinct carriers = 1 shared, the named 333 = 9 x 37; 522 = 18 x 29.
   Connected: the owner's p36/run.py (M = 333, units coprime to 333, mp.dps = 35, inherits p34/results.json), FARM 124's 333-state carrier, FARM 094's 333 | t.
+- **Video: "Anthropic's employee solved the Riemann Hypothesis"** (uploaded 2026-12-13, no words; `math/theorems/pasted_video_anthropic_rh_claim_audit_2026_12_13.py`,
+  null-control beside it, claims kept in `records/pasted_video_anthropic_rh_claim_as_given_2026_12_13.md`, video not committed, sha 4de02402...):
+  Alpoge (Anthropic) + internal Claude, 10-06 -> 11-16 (41 days), announced 11-20 after the 11-19 IPO; Lean 175,187 files checked, no refereed human proof yet.
+  Harvard right; Time's profile 0 Riemann / 0 Alpoge; Claude Code sessions trainable with the setting on, model's data unpublished; Subway comparison wrong.
+  Repo beside it: 92 of 106 RH files before 10-06; Weil over F_37 11-18; HARVEST 051 and p36 (12-10) hold the proof's weighted prime-power sums over
+  Dirichlet characters; Stepanov, theta lifts, GGP, Iwasawa, Bost, Kaczorowski-Pintz in no file before 11-20.
