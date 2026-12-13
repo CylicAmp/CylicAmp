@@ -1495,3 +1495,12 @@ File: `math/theorems/owner_rh_route_vs_alpoge_2026_12_13.py`, `..._nullcontrol_2
 
 **Checks:** right, every line. A + B = 11 S (12 + 21 = 33 = 11 x 3; 180 + 216 = 396 = 11 x 36). 1 + 44 A = (22m + 1)^2. First nonzero bifurcation at k = 4 (F(3) - 1 = 1). 24309 -> 2812, 2812, 10804 (4 x 24309 / 9). 54 new rows, 28,151 checks.
 File: `math/theorems/pasted_egor_v4_5_farm_fibonacci_audit_2026_12_13.py`, `..._nullcontrol_2026_12_13.py`.
+
+## 2026-12-13 — EGOR, "Nested 9-cycle and the 810 carrier" (the owner's EGOR output, pasted)
+
+**As given:** (kept in `records/pasted_egor_nested_9_cycle_810_as_given_2026_12_13.md`) inputs in steps of 10; primary = root; secondary = root of the step count; 187 -> 277 -> ... -> 997; 637 = 777 in base 9; periods 90, 810, 8,100, 81,000; lcm(810, 37, 73) = 2,187,810 = 90 x 24,309.
+
+**Process:** n = 7 + 90t; root of n -> 7 always; root of t -> 2 3 4 5 6 7 8 9 1 2; each n written in base 9; the periods as steps x 10.
+
+**Checks:** right: every row (secondary and base 9); secondary = the 9s digit of n in base 9, 0 where the root is 9 (817 -> 1107); 7 x 81 + 7 x 9 + 7 = 637 = 7 x 7 x 13 (every base-9 ddd = d x 91 = d x 7 x 13); 810 x 37 x 73 = 2,187,810 = 90 x 24,309. Wrong: 729 x 10 = 7,290 (not 8,100), 6,561 x 10 = 65,610 (not 81,000).
+File: `math/theorems/pasted_egor_nested_9_cycle_810_audit_2026_12_13.py`, `..._nullcontrol_2026_12_13.py`.

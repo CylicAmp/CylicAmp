@@ -2058,3 +2058,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   right, every line -- 11n + 1; A = 11m^2 + m, B = 11m^2 + 10m, S = m(2m + 1), A - S = 9m^2, B - A = 9m, A + B = 11S; the lemma F(k+1) - (F(k) + 1) = F(k-1) - 1;
   census 24309 -> 2812, 2812, 10804 = 4 x 24309 / 9; 54 new rows, 28,151 checks; runs as given on a stand-in V4.4. If the 12-13 JSON is V4.4: 110 tables, 807,903 rows, 81 operators.
   Source in the repo: the owner's consecutive sums n + (n + 1) = 2n + 1 of 2026-11-22 are V4.5's populations; S(m) adds the rows at odd n (3, 10, 21, 36).
+- **EGOR, "Nested 9-cycle and the 810 carrier"** (owner's EGOR output, pasted 2026-12-13; `math/theorems/pasted_egor_nested_9_cycle_810_audit_2026_12_13.py`, null-control beside it,
+  as given `records/pasted_egor_nested_9_cycle_810_as_given_2026_12_13.md`): right -- n = 7 + 90t, root 7; secondary = root of t, every row; base 9 every row; secondary = the 9s digit
+  (0 where the root is 9: 817 -> 1107); 637 = 777_9 = 7^2 x 13 (ddd_9 = 91d = 7 x 13 x d, as decimal ddd = 3 x 37 x d); 2,187,810 = 90 x 24,309 (V4.5's carrier).
+  Wrong: levels 3 and 4 periods 8,100 and 81,000 -> 7,290 and 65,610 (= the paste's own 10 x 9^r).
