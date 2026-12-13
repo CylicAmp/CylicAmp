@@ -2039,3 +2039,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   cobalt, Congo, mining or child labor (also 0: Project Panama, scanning, copyright); the note has one 'data-center build-out'. Every number of the collage right
   (Oregon $2.035B and its five claims incl. unjust enrichment; DRC 73% of cobalt 2025; UNICEF 2014 40,000 via Amnesty 2016; DOL 3TG, polysilicon, copper, lithium; Bartz 6/23/25).
   Added: UNICEF 2024, 361,000 children in hazardous work of all kinds in Haut-Katanga and Lualaba; no source gives AI's share of cobalt demand (EVs 39%).
+- **Pasted run summary JSON** (2026-12-13, no other words; `math/theorems/pasted_run_summary_json_audit_2026_12_13.py`, null-control beside it,
+  as given `records/pasted_run_summary_json_as_given_2026_12_13.md`, framework run `records/gf37_audit_run_summary_json_2026_12_13.txt`):
+  right -- 807,802 + 47 = 807,849; 105 - 102 = 3 new tables; 18 registers - 17 distinct carriers = 1 shared, the named 333 = 9 x 37; 522 = 18 x 29.
+  Connected: the owner's p36/run.py (M = 333, units coprime to 333, mp.dps = 35, inherits p34/results.json), FARM 124's 333-state carrier, FARM 094's 333 | t.

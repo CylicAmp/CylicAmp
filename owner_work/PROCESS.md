@@ -1468,3 +1468,12 @@ File: `math/theorems/pasted_jones_rsi_table_d2_audit_2026_12_12.py`, `..._nullco
 
 **Checks:** right: every row of the register to its last printed digit. The clock line is L_B x the surface-to-surface time (7.700856 us; the centre time gives 7.737168). Spread 16.637776791570 is right from the unrounded times (16.63777679156959). Schwarzschild: first order (r_s / c) ln(AU / R_sun) = 52.907529833 us, exact (r_s / c) ln((AU - r_s) / (R_sun - r_s)) = 52.907571456 us, difference 41.623 ps (with r_s unrounded, 2953.2500761 m, both rise 1.36 ps and the difference stays 41.623). P = 2 eps L / c / (2L / c) = eps and Q = 1 - eps exactly, so P is the synchronization parameter itself. 153,476 years = 3 R_sun^2 / (l c) with l = 1 mm (Julian years); the plain random walk R^2 / (l c) gives 51,159. The 2026 distances match the published January 3 and July 6 values. Repo tie: AU / c = 499.00478 s is in `speed_of_light_gf37.py`. The row "Complementary primality maps" lost its formula in the copy, so it was not checked. Null-control: 10 mutants, all killed. Framework run: `records/gf37_audit_egor_relativistic_time_2026_12_12.txt`.
 File: `math/theorems/pasted_egor_relativistic_time_audit_2026_12_12.py`, `..._nullcontrol_2026_12_12.py`.
+
+## 2026-12-13 — run summary JSON (pasted, no other words)
+
+**As given:** (kept in `records/pasted_run_summary_json_as_given_2026_12_13.md`) checks 522, tables 102 inherited -> 105, records 807,802 inherited + 47 new = 807,849, 77 operators, 18 registers, 17 distinct carriers, 15 coprime, shared carrier 333, parent SHA-256 db8bc0c1..., precisions 35 and 55, mpmath 1.3.0.
+
+**Checks:** right: 807,802 + 47 = 807,849. 105 - 102 = 3 new tables. 18 - 17 = 1 repeated carrier, the named 333 = 9 x 37. 522 = 18 x 29.
+
+**Connected:** p36/run.py (M = 333, units coprime to 333, mp.dps = 35, parent p34 results inherited), FARM 124 (333-state carrier), FARM 094 (333 | t).
+File: `math/theorems/pasted_run_summary_json_audit_2026_12_13.py`, `..._nullcontrol_2026_12_13.py`.
