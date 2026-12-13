@@ -1504,3 +1504,12 @@ File: `math/theorems/pasted_egor_v4_5_farm_fibonacci_audit_2026_12_13.py`, `..._
 
 **Checks:** right: every row (secondary and base 9); secondary = the 9s digit of n in base 9, 0 where the root is 9 (817 -> 1107); 7 x 81 + 7 x 9 + 7 = 637 = 7 x 7 x 13 (every base-9 ddd = d x 91 = d x 7 x 13); 810 x 37 x 73 = 2,187,810 = 90 x 24,309. Wrong: 729 x 10 = 7,290 (not 8,100), 6,561 x 10 = 65,610 (not 81,000).
 File: `math/theorems/pasted_egor_nested_9_cycle_810_audit_2026_12_13.py`, `..._nullcontrol_2026_12_13.py`.
+
+## 2026-12-13 — "run the tertiary level through EGOR with 7,290"
+
+**As said:** "run the tertiary level through EGOR with 7,290"
+
+**Process:** the secondary-7 run 637 -> 1447 -> 2257 -> ... (n = 637 + 810u); tertiary = root of u; each n in base 9; the period as 9 steps of 810; the whole step-10 stream read by its last three base-9 digits; lcm with 37 and 73; the nine register values of one cycle through the repo's EGOR engine (in n - 1, normal n, out n + 1).
+
+**Checks:** right: tertiary 0 1 2 3 4 5 6 7 8 9 1 2 (u = 0 -> 11); period 7,290 = 9 x 810 = 10 x 729 = 11000 in base 9; tertiary = 81s digit of n - 777_9 (0 for 9: 7927 - 637 = 11000_9); 777 comes back at 7927 = 11777_9 and 15217; 7290 x 2701 = 19,690,290 = 810 x 24,309; engine: 9 / 27 / 27 / 27, roots 6 7 8.
+File: `math/theorems/egor_tertiary_level_7290_2026_12_13.py`, `..._nullcontrol_2026_12_13.py`.

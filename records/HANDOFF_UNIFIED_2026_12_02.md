@@ -2062,3 +2062,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   as given `records/pasted_egor_nested_9_cycle_810_as_given_2026_12_13.md`): right -- n = 7 + 90t, root 7; secondary = root of t, every row; base 9 every row; secondary = the 9s digit
   (0 where the root is 9: 817 -> 1107); 637 = 777_9 = 7^2 x 13 (ddd_9 = 91d = 7 x 13 x d, as decimal ddd = 3 x 37 x d); 2,187,810 = 90 x 24,309 (V4.5's carrier).
   Wrong: levels 3 and 4 periods 8,100 and 81,000 -> 7,290 and 65,610 (= the paste's own 10 x 9^r).
+- **Tertiary level through EGOR with 7,290** (owner's request, 2026-12-13; `math/theorems/egor_tertiary_level_7290_2026_12_13.py`, null-control beside it):
+  T(n) = root of (n - 637) / 810 on n = 637 + 810u (the secondary-7 run, from 637 = 777_9): 0 1 2 ... 9 1 2; period 7,290 = 11000_9; T = 81s digit of n - 777_9,
+  as S = 9s digit of n - 7; whole step-10 stream: 729 base-9 states once per 7,290 = lcm(10, 729); 777 at 637, 7927, 15217; lcm(7290, 37, 73) = 19,690,290 = 810 x 24,309;
+  repo EGOR engine on one cycle: 9 processed, 27 comparisons, population 27, edges 27, surfaces' roots 6 7 8.
