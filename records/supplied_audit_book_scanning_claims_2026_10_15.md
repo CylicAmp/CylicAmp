@@ -9,6 +9,9 @@ One figure checked against sources on 2026-10-15:
 
 The session's first answer said "roughly 500,000 ... as I recall" -- unverified at the time; the verified figure is 482,460.
 Not yet checked: "Project Panama", the Telegraph rare-books report, the bookseller "Brown", the New York pre-1970 bill.
+Checked 2026-12-13: "Project Panama" (planning document "destructively scan all the books in the world"; spines cut, pages scanned, paper recycled;
+no report shows a rare book cut, Anthropic denies buying rare or antiquarian books) -- `math/theorems/pasted_project_panama_cartoon_audit_2026_12_13.py`.
+Still not checked: the Telegraph report, the bookseller "Brown", the New York pre-1970 bill.
 
 Sources:
 - https://authorsguild.org/news/court-grants-final-approval-anthropic-copyright-settlement/

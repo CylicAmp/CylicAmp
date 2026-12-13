@@ -2025,3 +2025,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   the article's 19 checkable claims are right against the docs (one wording: load order). CLAUDE.md 334 -> 145 lines (reference blocks moved unchanged to `.claude/rules/`);
   PreToolUse guard `.claude/hooks/bash_guard.py` (run chained to commit by && only; push only to the Active Branch; replay found 12 real breaks, 0 false); commit-msg hook drops Co-Authored-By;
   INSTRUCTIONS.md, METHOD.md, theorem-build and owner-record skills no longer contradict CLAUDE.md. Tests: test_memory_setup, test_bash_guard, test_git_identity_hook.
+- **Project Panama cartoon** (owner's image, 2026-12-13; `math/theorems/pasted_project_panama_cartoon_audit_2026_12_13.py`, null-control beside it, image kept as given):
+  the caption against the reporting -- destroy-to-scan every book: right (planning document); "shredding": spines cut, paper recycled; "rare books": no report shows one cut, Anthropic denies;
+  the "just part of the strategy" quote: no one said it. Numbers: $50B data centers vs $1.5M disclosed education money, 33,333 to 1. The image names no one; the owner was asked who is meant.
