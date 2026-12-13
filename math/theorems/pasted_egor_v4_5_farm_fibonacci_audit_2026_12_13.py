@@ -23,8 +23,11 @@ RIGHT, every line (recomputed below without the script, then the script itself r
   * run as given on a stand-in V4.4 (two tables, 177 rows): finishes, parent rows verified, integrity ok, zip tested.
 CONNECTED: the run summary JSON of 2026-12-13 (pasted_run_summary_json_audit_2026_12_13.py) gives 105 tables, 807,849 records and 77 operators. If that JSON is
   V4.4 -- the paste does not say which version it is -- this script produces 110 tables, 807,903 rows and 81 operators.
-NOT IN THE PASTE: the owner's source text "Fibonacci-Consecutive Path Bifurcation & Population Invariants" (to check that the code's definitions are the
-  owner's, line by line) and the V4.4 database.
+THE OWNER'S SOURCE IN THE REPO: the consecutive sums of 2026-11-22 (owner_work/PROCESS.md; pasted_consecutive_sums_99_rows_audit_2026_11_22.py):
+  1 + 2 = 3 -> 2 + 3 = 5 -> ... -> 99 + 100 = 199, each row 2n + 1, roots 3 5 7 9 2 4 6 8 1. V4.5's "population" of the pair n || n + 1 is that row:
+  12 -> 3, 23 -> 5, ..., 89 -> 17. V4.5's S(m) = 1 + 2 + ... + 2m is the sum of those rows at odd n: 3 -> 3 + 7 = 10 -> 10 + 11 = 21 -> 21 + 15 = 36.
+  The pair is 11n + 1 because the second digit is the first plus 1 (10n + n + 1); the digit sum is the row because it adds the same two numbers.
+  The V4.4 database is not in the repository; the script was run on a stand-in parent.
 
 FALSIFICATION: any assertion failing.
 """
@@ -52,6 +55,14 @@ def cat(a, b):
 prog = [cat(n, n + 1) for n in range(1, 9)]
 assert prog == [12, 23, 34, 45, 56, 67, 78, 89] and all(p == 11 * n + 1 for n, p in enumerate(prog, 1))
 assert all(sum(map(int, str(p))) == 2 * n + 1 and dr(p) == dr(2 * n + 1) for n, p in enumerate(prog, 1))
+
+# the owner's 11-22 rows n + (n + 1) = 2n + 1 are V4.5's populations; S(m) adds the rows at odd n
+src = (ROOT / "math" / "theorems" / "pasted_consecutive_sums_99_rows_audit_2026_11_22.py").read_text()
+assert "S(n) = n + (n+1) = 2n + 1" in src
+ROWS = {n: n + (n + 1) for n in range(1, 100)}
+assert [sum(map(int, str(p))) for p in prog] == [ROWS[n] for n in range(1, 9)] == [3, 5, 7, 9, 11, 13, 15, 17]
+assert [sum(ROWS[2 * j - 1] for j in range(1, m + 1)) for m in range(1, 5)] == [3, 10, 21, 36]
+assert [dr(ROWS[n]) for n in range(1, 10)] == [3, 5, 7, 9, 2, 4, 6, 8, 1]
 
 # accumulation (the owner's pairs) and the polynomial extension
 A = lambda m: 11 * m * m + m
