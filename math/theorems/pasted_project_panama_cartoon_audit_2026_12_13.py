@@ -17,10 +17,16 @@ CLAIMS = [
     ("'shredding'", "wrong word, same end",
      "spines cut off by a hydraulic cutter, pages scanned, the paper sent to recycling to be pulped (ADN vendor document; Euronews); "
      "BGR: not shredded after use, cut up as part of scanning"),
-    ("'rare books'", "not shown",
-     'Anthropic (via Fortune, quoted by BGR): it is not buying "rare or antiquarian books" to scan and destroy. BGR says documents '
-     'tell a different story, but its only document is the memo\'s scope "not just rare or expensive books" -- every book; '
-     "no report shows a rare book actually cut. Sellers named: Better World Books, World of Books (used-book retailers)."),
+    ("'rare books'", "right",
+     "corrected 2026-12-13 after the owner's check (the first version said 'not shown', from the 2024 Project Panama record only): "
+     "booksellers report rare, old and obscure books bought in bulk at a sharply higher rate through 2026 -- one seller from at most "
+     "20 books a week to hundreds in April (404 Media via Futurism, 2026-07-25), German dealer orders every night from early May and "
+     "a Singapore firm (2077AI) asking a Dutch dealer for about 3,000 titles (NL Times, 2026-06-25), London rare bookshops (City AM, "
+     "2026-07-29), Australian sellers (The Next Web, 2026-08-03), 'tens of millions' destroyed by one dealer's estimate and no sign of "
+     "it stopping (ADN, 2026-08-28). Intermediaries: ISBNdb buys 1,000 to 1 million books per order for AI labs, buyers anonymous "
+     "under NDA; Zoom Books (says it resells intact). 404 Media tracked one large order to an Amazon warehouse in Las Vegas whose staff "
+     "said they cut off bindings and scan. Which company placed most orders is not public; Anthropic: 'None of our data acquisition "
+     "programs buy and destroy rare or antiquarian books' and it never bought from Zoom Books."),
     ("a named person said it is 'just part of the strategy' / wants 'everything thru the shredder'", "wrong",
      "no such quote from anyone in the Washington Post, BGR or Euronews reporting; it is the cartoon's wording. The nearest real "
      "words are the planning document's, above."),
@@ -40,10 +46,12 @@ lo, hi, days = 500_000, 2_000_000, 182                          # vendor proposa
 per_day = (lo // days, hi // days)
 assert per_day == (2747, 10989)
 
+BEFORE, AFTER = 20, 200                                         # one seller: at most 20 a week -> 'hundreds' (at least 200)
+assert AFTER // BEFORE == 10                                    # at least 10 times as many
 WORKS, PAID = 482_460, 1_500_000_000                            # settlement works list (2026-10-15 record) and total
 assert round(PAID / WORKS) == 3109                              # about $3,100 a work ("about $3,000")
 
-assert [v for _, v, _ in CLAIMS] == ["right", "wrong word, same end", "not shown", "wrong",
+assert [v for _, v, _ in CLAIMS] == ["right", "wrong word, same end", "right", "wrong",
                                      "fair use for bought books; not for pirated ones"]
 
 SOURCES = [
