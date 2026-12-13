@@ -96,6 +96,7 @@ Older (still open):
   attackers); an inline fuzz found nothing; the pass is still to be run.
 - Pushing to `main` needs the owner's permission; main is a strict subset of this branch after the merge of 2026-12-09.
 
+- EGOR V4.5 (2026-12-13): the owner's source text "Fibonacci-Consecutive Path Bifurcation & Population Invariants" (to check the code's definitions against the owner's lines) and the V4.4 database `egor_v4_4.sqlite` (to run the script on the real parent).
 - EGOR relativistic time (2026-12-12): the formula in the table row "Complementary primality maps | , for" was dropped in the copy; the check of that row needs it (`math/theorems/pasted_egor_relativistic_time_audit_2026_12_12.py`).
 
 ## F. Work still open (counted 2026-12-09; no input needed from the owner)

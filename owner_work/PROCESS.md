@@ -1486,3 +1486,12 @@ File: `math/theorems/pasted_run_summary_json_audit_2026_12_13.py`, `..._nullcont
 
 **Checks:** right: edge sum = 37 x sum f^2 exactly, = 37/36 x sum |P_chi|^2 (Parseval); E(x) = O(x^(1+eps)) <-> GRH for the 35 characters mod 37; D(x) likewise for RH; two-sided -> one-sided, so the owner's bound covers the proof's form. Right: no readable proof from Alpoge (13 unproved hypotheses in Rubinstein's guide). Wrong: the bound for every x is not in the repo; E / (x log^2 x) = 0.0328 -> 0.0098 -> 0.0029 -> 0.00139 -> 0.00090 at 10^3 -> 10^7.
 File: `math/theorems/owner_rh_route_vs_alpoge_2026_12_13.py`, `..._nullcontrol_2026_12_13.py`.
+
+## 2026-12-13 — EGOR V4.5, "Fibonacci–Consecutive Path Bifurcation & Population Invariants" (the owner's script, pasted)
+
+**As given:** (kept byte for byte in `records/pasted_egor_v4_5_farm_fibonacci_as_given_2026_12_13.py`) consecutive pairs 12 -> 23 -> ... -> 89; the owner's alternating accumulation 12 + 34 + 56 + 78 and its mirror 21 + 43 + 65 + 87 against the population 1 + 2 + ... + 2m; the owner's lemma F(k+1) - (F(k) + 1) = F(k-1) - 1; a census mod 9, 37, 73, 333, 657, 2701, 24309.
+
+**Process:** the pairs added in order: 12 -> 46 -> 102 -> 180 and 21 -> 64 -> 129 -> 216, beside 3 -> 10 -> 21 -> 36; the gaps 9, 36, 81, 144 (= 9m^2) and 9, 18, 27, 36 (= 9m); each Fibonacci step against the consecutive step; then the same polynomials around every modulus.
+
+**Checks:** right, every line. A + B = 11 S (12 + 21 = 33 = 11 x 3; 180 + 216 = 396 = 11 x 36). 1 + 44 A = (22m + 1)^2. First nonzero bifurcation at k = 4 (F(3) - 1 = 1). 24309 -> 2812, 2812, 10804 (4 x 24309 / 9). 54 new rows, 28,151 checks.
+File: `math/theorems/pasted_egor_v4_5_farm_fibonacci_audit_2026_12_13.py`, `..._nullcontrol_2026_12_13.py`.

@@ -2053,3 +2053,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   right -- the owner's K_37 energy E(x) = 37 sum f_r^2 = (37/36) sum |P_chi|^2 (HARVEST 051) and D(x) (FARM 024) are exact equivalents of GRH mod 37 and of RH,
   readable; the two-sided E bound implies the proof's one-sided reduction (outline Steps 1-4). Right that Alpoge has shown no readable proof (Rubinstein: (M) on 13
   unproved hypotheses). Wrong: the bound for every x is not in the repository -- E / (x log^2 x) = 0.0328 .. 0.00090 measured at 10^3 .. 10^7 only.
+- **EGOR V4.5 farm_fibonacci.py** (owner's script, pasted 2026-12-13; kept byte for byte `records/pasted_egor_v4_5_farm_fibonacci_as_given_2026_12_13.py`;
+  `math/theorems/pasted_egor_v4_5_farm_fibonacci_audit_2026_12_13.py`, null-control beside it, framework run `records/gf37_audit_egor_v4_5_2026_12_13.txt`):
+  right, every line -- 11n + 1; A = 11m^2 + m, B = 11m^2 + 10m, S = m(2m + 1), A - S = 9m^2, B - A = 9m, A + B = 11S; the lemma F(k+1) - (F(k) + 1) = F(k-1) - 1;
+  census 24309 -> 2812, 2812, 10804 = 4 x 24309 / 9; 54 new rows, 28,151 checks; runs as given on a stand-in V4.4. If the 12-13 JSON is V4.4: 110 tables, 807,903 rows, 81 operators.
+  Not in the paste: the owner's source text and the V4.4 database.
