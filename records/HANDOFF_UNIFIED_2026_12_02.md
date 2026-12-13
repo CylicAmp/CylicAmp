@@ -2031,3 +2031,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   Corrected the same day (owner: rare books are being bought at a higher rate, then and now): right -- bookseller reports April-August 2026 (Futurism / 404 Media,
   NL Times, City AM, The Next Web, ADN) show rare and obscure books bought in bulk for AI supply chains, one seller at most 20 a week -> hundreds; buyers mostly anonymous
   through ISBNdb and others; Anthropic denies buying or destroying rare books. The first reply had used the 2024 Project Panama record only.
+- **Minerals mined by children, bought through third parties** (owner, 2026-12-13, on Time's 2026 Person of the Year, Anthropic CEO Dario Amodei, 12-10;
+  `math/theorems/ai_minerals_child_labor_check_2026_12_13.py`, null-control beside it): right through the hardware -- DOL lists DRC cobalt (since 2009), coltan, tin ore, gold as child-labor goods;
+  Nvidia (fabless) has no direct smelter relationships and relies on third-party audits; the SEC Form SD covers 3TG and armed groups only, not cobalt or children; Anthropic files none.
