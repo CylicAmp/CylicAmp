@@ -85,3 +85,10 @@ survivor shows a property the audit never checked. Two survivors from one audit
   every state anyway. Fix: compare the whole relation -- for every reachable state and action, the same next state and the same answer.
 
 Counts agreeing is a weak check; agreement on every transition is the strong one.
+
+## Never under python -O
+
+`python -O` (or PYTHONOPTIMIZE) strips every `assert`, so an audit file and its null-control both pass without checking anything:
+`assert 1 + 1 == 3` exits 0 under -O (2026-12-14, `math/theorems/pasted_egor_release_design_audit_2026_12_14.py`). The CI harness
+`tests/test_session_audit_files.py` raises at import under -O and runs each file with PYTHONOPTIMIZE removed. A gate that must
+survive -O is an explicit raise (`require()`), never an `assert`.

@@ -110,3 +110,4 @@ Older (still open):
 - The six-agent adversarial pass over `tools/ultimate_algorithms.py` (see E).
 
 - EGOR V7.3 (2026-12-14): `EGOR_statistics_v7_2.zip` and `farm_mirror.py` -- needed only to re-run the inherited count (279 tables, 1,241,599 rows, 360 objects) on the database itself; every other number of the paste is re-run.
+- EGOR release design (2026-12-14): the V6.7 database and the V6.8 migration script (to check inherited data, check IDs and counts, exports), and the harness of the "12/12 passed" run (the eight tests the paste did not re-run).

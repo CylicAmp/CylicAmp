@@ -2105,3 +2105,9 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   198,000,002; it is 197,999,802 and 7/9 of it is 153,999,846), "coincidence for this seed" (Var = (lambda_perp / N)|x_perp|^2 is general: A1 = R1, 1^T A = MR 1^T), and
   "not the general case" for Lemma 45 (two-line count). Blanks 36 and 72 are the fractions 22,860,950/9 and 371,007,518/9 (whole only when B leaves 1 by 3).
   653 Sophie Germain, 563 = 2 x 281 + 1 safe. L26 of V7.3 is the all-ones direction (lambda_par) of this Gram matrix.
+- **EGOR release design (V6.7 -> V6.8), another tool's re-run** (pasted 2026-12-14; `math/theorems/pasted_egor_release_design_audit_2026_12_14.py`, null-control beside it):
+  all five behaviours right (the paste says "four", its table has five): WAL commit leaves the main file's SHA-256 unchanged; a main-file copy has 0 rows of 1;
+  backup-API snapshot 1 row, live 2; os.link publication one winner in 300 races of 2 and 100 of 8 (os.replace: all 8 "win"); assert gone under -O, require() stops it.
+  Found in the repo: every audit file checks by assert and passes vacuously under -O -> tests/test_session_audit_files.py now raises under -O and strips
+  PYTHONOPTIMIZE (null-control skill: "Never under python -O"). egor_engine.py uses the rollback journal (plain copy complete); kernel/sovereign_kernel_v3.py uses WAL.
+  V7.3's "-O", hard-link and pinned-digest lines are the same design; V7.3's numbers were re-run without -O. Not here: V6.7 database, V6.8 script, the 12/12 harness.

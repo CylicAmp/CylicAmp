@@ -6,6 +6,7 @@ a CI pass for an audit file that CI never executed). Each file is run as a scrip
 Files are found by name: a date 2026_10_13 .. 2026_10_31 or 2026_11/2026_12 before the extension, in math/theorems and math/lemmas,
 plus the check_*.py scripts next to the dashboards.
 """
+import os
 import pathlib
 import re
 import subprocess
@@ -14,6 +15,10 @@ import sys
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# python -O (or PYTHONOPTIMIZE) removes every assert, and every audit file checks by assert: under it each file would pass without
+# checking anything (shown 2026-12-14, pasted_egor_release_design_audit_2026_12_14.py). An explicit raise, not an assert, so it survives -O.
+if sys.flags.optimize:
+    raise RuntimeError("tests are running under python -O: every assert in the audit files would be skipped")
 DATED = re.compile(r"_2026_(10_(1[3-9]|2\d|3[01])|1[12]_\d\d)")
 
 
@@ -26,7 +31,8 @@ def audit_files():
 
 
 def run_file(path, timeout=300):
-    r = subprocess.run([sys.executable, str(path)], capture_output=True, text=True, timeout=timeout, cwd=ROOT)
+    env = {k: v for k, v in os.environ.items() if k != "PYTHONOPTIMIZE"}      # each file runs with its asserts on
+    r = subprocess.run([sys.executable, str(path)], capture_output=True, text=True, timeout=timeout, cwd=ROOT, env=env)
     return r.returncode, (r.stderr.strip().splitlines() or [""])[-1]
 
 
