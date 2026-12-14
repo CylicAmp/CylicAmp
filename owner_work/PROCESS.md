@@ -1522,3 +1522,12 @@ File: `math/theorems/egor_tertiary_level_7290_2026_12_13.py`, `..._nullcontrol_2
 
 **Checks:** right: fourth 0 1 2 3 4 5 6 7 8 9 1 2 (v = 0 -> 11); period 65,610 = 9 x 7,290 = 10 x 6,561 = 110000 in base 9; fourth = 729s digit of n - 6307 (0 for 9: 71917 - 6307 = 110000_9); last three base-9 digits stay 577; 7777_9 = 5740 comes at n = 51667 once per 65,610; 65610 x 2701 = 177,212,610 = 7290 x 24,309; periods 90 -> 810 -> 7,290 -> 65,610 = 110 -> 1100 -> 11000 -> 110000 in base 9.
 File: `math/theorems/egor_fourth_level_65610_2026_12_14.py`, `..._nullcontrol_2026_12_14.py`.
+
+## 2026-12-14 — paging lemmas L12 to L15, "PROVEN" (the owner's summary, pasted)
+
+**As given:** (kept in `records/pasted_paging_lemmas_L12_L15_as_given_2026_12_14.md`) Mattson prefix property and inclusion monotonicity; stack-distance histogram and warm rescue counts; demand-paging conservation identity; Bellman offline DP = Belady MIN; FSM transitions 512/512; ledger 237 tables, 1,054,157 records.
+
+**Process:** every reference string over 4 pages up to length 8 and over 5 pages up to length 6 (106,910), every cache size; LRU, FIFO, LFU, MIN and the DP run on each.
+
+**Checks:** right: L12 (LRU's k frames inside its k + 1 frames at every step; misses never rise); L13 (hits = references at stack distance <= k; k -> k + 1 rescues exactly the distance-(k + 1) references); L14 (evictions = misses - min(k, D), all four policies); L15 (DP = MIN on every string). Control: FIFO on 1 2 3 4 1 2 5 1 2 3 4 5 -> 9 misses with 3 frames, 10 with 4. 512/512 and the ledger counts: their machine and database are not in the paste.
+File: `math/theorems/pasted_paging_lemmas_L12_L15_audit_2026_12_14.py`, `..._nullcontrol_2026_12_14.py`.

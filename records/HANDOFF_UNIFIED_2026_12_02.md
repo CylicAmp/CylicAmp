@@ -2073,3 +2073,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - **Fourth level through EGOR with 65,610** (owner's request, 2026-12-14; `math/theorems/egor_fourth_level_65610_2026_12_14.py`, null-control beside it):
   Q(n) = root of (n - 6307)/7290 on n = 6307 + 7290v (the tertiary-7 run; 6307 = 8577_9): 0 1 2 ... 9 1 2; period 65,610 = 110000_9; Q = 729s digit of n - 6307;
   whole stream: 6,561 states once per 65,610; 7777_9 = 5740 at n = 51667 (not on the run); lcm(65610, 37, 73) = 177,212,610 = 7290 x 24,309; engine 9 / 27 / 27 / 27, roots 6 7 8.
+- **Paging lemmas L12-L15, "PROVEN" summary** (owner's paste, 2026-12-14; `math/theorems/pasted_paging_lemmas_L12_L15_audit_2026_12_14.py`, null-control beside it):
+  right on all 106,910 reference strings (4 pages to length 8, 5 pages to length 6, every k): L12 LRU inclusion and monotone misses (FIFO's 9 -> 10 anomaly caught);
+  L13 hits = #{d <= k}, warm rescue k -> k + 1 = #{d = k + 1}; L14 evictions = misses - min(k, D) for LRU, FIFO, LFU, MIN; L15 Bellman DP = Belady MIN.
+  Not re-run: 512/512 (the machine is not named) and 237 tables / 1,054,157 records (the database; +132 tables, +246,308 records on the 12-13 JSON).

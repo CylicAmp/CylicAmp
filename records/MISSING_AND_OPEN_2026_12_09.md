@@ -96,6 +96,7 @@ Older (still open):
   attackers); an inline fuzz found nothing; the pass is still to be run.
 - Pushing to `main` needs the owner's permission; main is a strict subset of this branch after the merge of 2026-12-09.
 
+- Paging lemmas (2026-12-14): which finite state machine has the 512 transitions (states x inputs), and the database with 237 tables / 1,054,157 records.
 - EGOR V4.5 (2026-12-13): the V4.4 database `egor_v4_4.sqlite` (the script was run on a stand-in parent). The source is in the repo: the owner's consecutive sums of 2026-11-22.
 - EGOR relativistic time (2026-12-12): the formula in the table row "Complementary primality maps | , for" was dropped in the copy; the check of that row needs it (`math/theorems/pasted_egor_relativistic_time_audit_2026_12_12.py`).
 
