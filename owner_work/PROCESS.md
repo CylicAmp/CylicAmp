@@ -1590,3 +1590,20 @@ inherited object and typed row, manifest, publish; run the probes on the V6.8 de
 NULL all apart; two identical rows kept apart by rowid). Migration: 18 objects and 701 typed rows inherited exactly; 13 probes all handled.
 The V4.5 code catches the deleted row and the modified rule and passes 8 of the damaged children (types, -O, manifest, CSV, parent, duplicate,
 rowid, EGOR triggers). File: `math/theorems/egor_v6_8_migration_through_egor_2026_12_14.py`, `..._nullcontrol_2026_12_14.py`.
+
+## 2026-12-14 — FARM 091, contraction falsification and aligned block criterion (computed in FARM, the owner's tool)
+
+**As given:** kept word for word in `records/pasted_farm091_block_criterion_as_given_2026_12_14.md`. a3 by its valuation rule and by cube convolution
+of mu at N = 9^8 = 43,046,721; S = -913, V = 48,103,850,629,684, W = 0.025959701313070887, up 62.64786686060219% from level 7; the nine-child split of V;
+the aligned block theorem (RH iff D_R = O(9^(eps R))), its two directions, the correlation identity, max E_r/N^2 = 0.04832006445585794 at r = 7.
+
+**Process:** a3(p^k) = 1 -1 0 for k = 0 1 2 (mod 3), so sum a3(n) n^-s = zeta(3s)/zeta(s); build a3 two ways -> compare all 43,046,721 -> prefix sums
+S3 -> V = sum S3^2 -> W = V/N^2 at each 9^R -> split V over the nine children -> block sums T at each scale r -> E_r = L sum T^2 -> check the
+decomposition of every prefix into base-9 blocks for R = 1..5 -> check each step of the proof.
+
+**Checks:** right: every number -- the two constructions agree, 350 cubes, S, V, W, the rise (exact 62.6478668606021910...%), the three child terms
+(sum = V), max E_r at r = 7, and W falls six times (R = 1..7) then rises at R = 8, so monotone W is wrong at R = 8. The theorem is right both ways;
+each block (r, j) is used by exactly (8 - j mod 9) L prefixes; the n = N term is E_R/N, sharper than the paste's E_R. Added: nonzero density
+0.7307663 against zeta(3)/zeta(2) = 0.7307630; max |S3| = 2,880; sum_j T^2 < N at every scale at this N (largest 0.938 N, r = 6); the counting is the
+Rademacher-Menshov dyadic chaining in base 9. Null-control: 8 mutants, all killed. Framework run: `records/gf37_audit_farm091_2026_12_14.txt`.
+File: `math/theorems/pasted_farm091_block_criterion_audit_2026_12_14.py`, `..._nullcontrol_2026_12_14.py`.

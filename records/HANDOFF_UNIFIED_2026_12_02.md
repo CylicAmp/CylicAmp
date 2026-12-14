@@ -2121,3 +2121,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - 2026-12-14 GenAI.works graphic ("Anthropic's CEO admits nobody knows how AI models actually work"): text and sources in
   `records/pasted_genai_works_interpretability_claim_as_given_2026_12_14.md` (image not stored: a face). Quote traced to the
   April 2025 essay "The Urgency of Interpretability"; no BBC interview with the headline's wording found.
+- 2026-12-14 FARM 091 (contraction falsification, aligned block criterion; the owner's tool): every number right at N = 9^8 -- a3 two ways agree on
+  43,046,721 coefficients, S = -913, V = 48,103,850,629,684, W rises 62.64786686060219% from level 7 (W falls R = 1..7, rises at 8), children
+  105,392,899,408,103 - 86,065,403,912,368 + 28,776,355,133,949 = V, max E_r/N^2 = 0.04832006445585794 at r = 7. Block theorem right both ways (use
+  count (8 - j mod 9) L enumerated for R = 1..5). a3 has Dirichlet series zeta(3s)/zeta(s). `math/theorems/pasted_farm091_block_criterion_audit_2026_12_14.py`.
