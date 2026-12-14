@@ -2093,3 +2093,9 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   V7.3 on 199 109 197 107: pair sums 22 x digit sum, six orders 222 x digit sum, split roots 3|1, 3|1, 8|6, 8|6. 107 safe (53 -> 107). 199 = L(11).
   Fixed: twin_midpoint_dr_axis.py (T71) docstring had (5,7) under midpoint root 3 and (17,19) under root 6 (they are 6 and 9).
   Image "Absolute shtuka" kept with its claims: the Scholze-on-Alpöge line has no reliable source found (one search); Scholze's 2023 "What does Spec Z look like?" is real.
+- **"Your research direction" map** (image from another tool, sent 2026-12-14 with no text; `math/theorems/pasted_research_direction_map_audit_2026_12_14.py`, null-control beside it):
+  the 9 dashed lines checked, top box read as F_37 (the repo's field). Proved: field -> modular cycles (12 orbits of 3, T118), -> prime patterns (Dirichlet; below 10^6 the
+  orbits hold 6,493 to 6,584 of 78,497), -> mirror (6 negation pairs, none self-dual), -> spectral (36 characters, Parseval exact); over F_37 RH is Weil's theorem (all 1,332
+  elliptic curves inside |#E - 38| <= 12.17, max 12). Modular -> L: K_37 identity exact (re-checked at 10^5), bound open = GRH mod 37. Primes -> zeta: explicit formula
+  (proved); twins open (8,169 vs Hardy-Littlewood 8,248). Mirror -> zeta: xi(s) = xi(1 - s) and the parity a = chi(-1) of every L mod 37 (proved; 6 even + 6 odd orbit
+  characters = the 6 negation pairs); digit mirror open (base 10). Spectral -> zeta open (Hilbert-Polya). F_37 -> Spec Z is the step of the "Absolute shtuka" image.
