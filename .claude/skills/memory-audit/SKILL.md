@@ -21,6 +21,10 @@ Worked example: 2026-12-12, the pasted article "Claude Second Brain 2.0"
 5. Search every instruction file (INSTRUCTIONS.md, AGENTS.md, METHOD.md, .claude/skills/*/SKILL.md, .claude/rules/) for each rule
    CLAUDE.md states and fix the file that disagrees, quoting and dating the superseded line. On 2026-12-12 four disagreed.
 
+6. The start page and the index are current: `records/session_status/NEXT_SESSION.md` has a section for the last day of work, and
+   `INDEX.md` (`python3 tools/build_index.py`) lists the newest files. On 2026-12-14 the start page was 5 days behind and INDEX.md lacked
+   all 67 files of 12-10 .. 12-14 (post "the fix was already on github", `records/pasted_claude_knowledge_vault_post_claims_2026_12_14.md`).
+
 ## After changing the guard
 
 ```

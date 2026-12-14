@@ -2066,3 +2066,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   T(n) = root of (n - 637) / 810 on n = 637 + 810u (the secondary-7 run, from 637 = 777_9): 0 1 2 ... 9 1 2; period 7,290 = 11000_9; T = 81s digit of n - 777_9,
   as S = 9s digit of n - 7; whole step-10 stream: 729 base-9 states once per 7,290 = lcm(10, 729); 777 at 637, 7927, 15217; lcm(7290, 37, 73) = 19,690,290 = 810 x 24,309;
   repo EGOR engine on one cycle: 9 processed, 27 comparisons, population 27, edges 27, surfaces' roots 6 7 8.
+- **Post "the fix was already on github" (Claude Code knowledge vault)** (pasted 2026-12-14; `records/pasted_claude_knowledge_vault_post_claims_2026_12_14.md`):
+  the method is Karpathy's LLM Wiki gist (2026-04-04); the repo already has its layers (raw = records/*as_given*, wiki = audit files + PROCESS.md, schema = CLAUDE.md,
+  log = these bullets). Fixed: NEXT_SESSION.md 5 days behind -> State on 2026-12-14; INDEX.md 1,344 -> 1,411 files; skill `ingest` written; memory-audit check 6.
+  "5 links automatically" is not a feature; "patterns about how you think" into CLAUDE.md is not done here (no statements about the owner).

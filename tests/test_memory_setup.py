@@ -72,3 +72,13 @@ def test_no_file_contradicts_claude_md():
     assert "Every message the owner writes is stored verbatim" not in orc
     assert "appends each message the moment it\n  is sent. Commit `owner_work/`" not in orc
     assert "owner_work/messages/" in (ROOT / ".gitignore").read_text(encoding="utf-8")
+
+
+def test_ingest_skill_and_start_page_2026_12_14():
+    sk = (ROOT / ".claude" / "skills" / "ingest" / "SKILL.md").read_text(encoding="utf-8")
+    assert sk.startswith("---\nname: ingest\n")
+    for step in ("**Raw.**", "**Re-run.**", "**Search before \"missing\".**", "**Connect.**", "**Frameworks.**", "**Log.**", "**Index.**", "**Commit.**"):
+        assert step in sk, step
+    nxt = (ROOT / "records" / "session_status" / "NEXT_SESSION.md").read_text(encoding="utf-8")
+    assert nxt.index("## State on 2026-12-14") < nxt.index("## State on 2026-12-09")
+    assert "6. The start page and the index are current" in (ROOT / ".claude" / "skills" / "memory-audit" / "SKILL.md").read_text(encoding="utf-8")

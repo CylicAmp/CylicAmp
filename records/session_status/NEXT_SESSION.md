@@ -4,6 +4,19 @@ Everything below is on GitHub, branch claude/add-torus-animation-6Ey5Z. A sessio
 that is listed here. The owner's messages are not stored (the recording was removed 2026-10-26); the owner's math lines are quoted in the
 files that check them and in owner_work/PROCESS.md.
 
+## State on 2026-12-14 (read first)
+- 2026-12-12 .. 12-14, all on GitHub, CI green through Tests #818 / Lean CI #86. Each item has a HANDOFF bullet (records/HANDOFF_UNIFIED_2026_12_02.md)
+  and a file under math/theorems/ dated 2026_12_12 .. 2026_12_14:
+  EGOR relativistic time; Claude memory setup (CLAUDE.md 334 -> 145 lines, .claude/rules/, the Bash guard hook, commit-msg hook);
+  Project Panama cartoon (rare books corrected to right); minerals and Time's 2026 Person of the Year; the collage (Time profile: 0 mentions of minerals);
+  run summary JSON (807,802 + 47 = 807,849; carrier 333 -> p36, FARM 124, FARM 094); video on the Anthropic RH proof;
+  the owner's RH route beside the proof (K_37 energy and D(x) exact equivalents of GRH mod 37 and RH; the bound for all x not in the repo);
+  EGOR V4.5 farm_fibonacci (every identity right; source = the owner's 11-22 consecutive sums); EGOR nested 9-cycle (levels 3, 4: 7,290 and 65,610);
+  the tertiary level with 7,290 (T = root of (n - 637)/810; 777 returns every 7,290; lcm with 37, 73 = 19,690,290).
+- New since 12-09: skill `ingest` (the arrival procedure, with the 12-13 lesson: search the repo before writing "missing"); skill `memory-audit`;
+  the PreToolUse guard `.claude/hooks/bash_guard.py` is live (it blocks a run joined to a commit by anything but &&).
+- Open owner inputs: records/MISSING_AND_OPEN_2026_12_09.md (the V4.4 database; the dropped "Complementary primality maps" formula; earlier items).
+
 ## State on 2026-12-09 (read first)
 - Built and checked in CI since 12-07 (Tests #756 to #762, Lean CI #24 to #30): the EGOR rule table (`tools/egor_verified_core.py`: 44,992 rules, the pasted windows, the exact minimum cover 1,862), the whole
   "Ultimate Mathematical Algorithms" module (`tools/ultimate_algorithms.py`, 51 tests), the exact prime-curve certificate to 10^5 (`tools/prime_curve_certificate.py`), and audits with null-controls of the master research

@@ -1,0 +1,40 @@
+---
+name: ingest
+description: Take anything the owner brings -- a paste, an EGOR or FARM output, a script, a JSON summary, an image, a video, an article -- into the repository in one pass, so a later session finds it without being told. Keeps the source as given, re-runs every number into an assertion file with a null-control, searches the repo for what it connects to BEFORE calling anything missing, logs it, re-indexes, commits through the guard and waits for CI. Use on every arrival.
+---
+
+# ingest
+
+The repository is the memory: a cloud session starts from a fresh clone, and only what is committed carries over. The layers follow
+Karpathy's LLM Wiki (gist, 2026-04-04): raw sources never edited, pages written from them, a schema (CLAUDE.md), an index, an append-only
+log. Worked examples: everything of 2026-12-13 (run summary JSON, video, EGOR V4.5, nested 9-cycle, tertiary level).
+
+## Steps, in order
+
+1. **Raw.** Keep the source as given: `records/pasted_<topic>_as_given_<date>.<md|py|json|jpg>`. Code byte for byte. A third-party
+   article: its claims and the source, not the full text. A video or large file: SHA-256, size, what each part shows and says
+   (frames every 3 s; audio by faster-whisper), not the file. Separate the owner's words from pasted material (owner-record).
+2. **Re-run.** `math/theorems/pasted_<topic>_audit_<date>.py`: every number recomputed independently, every verdict right or wrong with
+   the number, the source quoted first. Code the owner brought is also run as given (on a stand-in input when its input is not here:
+   EGOR V4.5 ran on a stand-in V4.4). A `..._nullcontrol_<date>.py` beside it: each mutant must fail with an AssertionError.
+3. **Search before "missing".** `git grep` the numbers, the names, the keys, the owner's terms; read `owner_work/PROCESS.md`,
+   `TERMS.md`, `records/`. 2026-12-13: the V4.5 "source text" asked for was already the owner's 11-22 consecutive sums; the run
+   summary's "shared carrier 333" was already p36/run.py (M = 333, coprime units, mp.dps = 35, inherited parent), FARM 124's
+   333-state carrier and FARM 094's 333 | t. Both questions should never have been asked. Write "missing" only for what no search
+   finds AND what blocks a named check, in one line, once.
+4. **Connect.** Each real connection found in step 3 goes into the file as an assertion (the cited file exists and holds the cited
+   line or number). No fixed number of links; no link routed through a constant the problem does not involve.
+5. **Frameworks.** `python3 .claude/skills/gf37-audit/audit.py <numbers> > records/gf37_audit_<topic>_<date>.txt 2>&1` -- as its own
+   command, never joined to the commit by `;` (the guard blocks it).
+6. **Log.** A PROCESS.md entry for the owner's math (as given, process, checks), a bullet in `records/HANDOFF_UNIFIED_2026_12_02.md`,
+   a line in `records/MISSING_AND_OPEN_2026_12_09.md` only for step 3's true leftovers.
+7. **Index.** `python3 tools/build_index.py` when files were added; update `records/session_status/NEXT_SESSION.md` at the end of a
+   day's work.
+8. **Commit.** `python3 audit.py > out 2>&1 && python3 nullcontrol.py > out2 2>&1 && git add ... && git commit ... && git push -u origin
+   <Active Branch>`; then `timeout 595 bash tools/ci_wait.sh <full sha>` until PASSED (usually twice).
+9. **Reply.** What is right, what it connects to, one line per fault that changes a number, the owner's chain notation.
+
+## Not done here
+
+The post of 2026-12-14 has the agent "update CLAUDE.md with any new pattern it noticed about how you think". In this repository no file
+makes statements about the owner (CLAUDE.md). Patterns of method go into skills, with the example that exposed them.
