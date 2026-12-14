@@ -2086,3 +2086,10 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   In the repo already: eighteen_ways_to_nine.py (owner 09-30, ten ordered pairs to 9 = L27's ten); digit-protocols 11(a+b) / 9|a-b| = L25 at 10;
   digit-chain repunits = L26's factor; theorem_110 and permutation_dr_99 (permutation sums and roots); #358's flip 198; grid 124/365/798.
   Ledger since the paging summary: +42 tables, +187,442 rows. The 279 / 1,241,599 inherited count is on the V7.2 database, not in the repo.
+- **199 and 109 twin primes through EGOR** (owner's request, 2026-12-14; `math/theorems/egor_twin_primes_199_109_2026_12_14.py`, null-control beside it):
+  engine: plant 109 199 -> 108 110 198 200 -> 107 111 197 201 (6 processed, 18 comparisons, population 10, edges 18: 8 new, 10 repeat); plant 108 198 -> the two
+  pairs exactly (a twin pair is in / out of its midpoint, roots 8 9 1). Levels: rows t = 0 1 2 of 17 + 90t | 19 + 90t are twin pairs; row 3 is 287 = 7 x 41 | 289 = 17^2;
+  +810: (827, 829) twin, 917 and 1007 composite. Baseline < 10^6: 8,169 pairs, 52 chains of >= 3 at step 90, longest 4 (from 11); length <= 4 proved by 7.
+  V7.3 on 199 109 197 107: pair sums 22 x digit sum, six orders 222 x digit sum, split roots 3|1, 3|1, 8|6, 8|6. 107 safe (53 -> 107). 199 = L(11).
+  Fixed: twin_midpoint_dr_axis.py (T71) docstring had (5,7) under midpoint root 3 and (17,19) under root 6 (they are 6 and 9).
+  Image "Absolute shtuka" kept with its claims: the Scholze-on-Alpöge line has no reliable source found (one search); Scholze's 2023 "What does Spec Z look like?" is real.

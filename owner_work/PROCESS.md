@@ -1555,3 +1555,24 @@ triples). Typo in the paste: "22214" for 222 × 14. 199 and 109 are both prime, 
 pairs; the mirror pair (3, 6) of `dr_369_closure_mirror_audit.py`; ab + ba = 11(a + b) and |ab − ba| = 9|a − b| (digit-protocols) are L25 at 10;
 11, 111, 1111 (digit-chain) are L26's (10^k − 1) ÷ 9; #358's "each flip adds 198" = 99 × 2; the grid 124/365/798, row 365 → 14.
 File: `math/theorems/pasted_egor_v7_3_mirror_pair_rsl_audit_2026_12_14.py`, `..._nullcontrol_2026_12_14.py`.
+
+## 2026-12-14 — "run the 199 and 109 twin primes through EGOR"
+
+**As said:** "run the 199 and 109 twin primes through EGOR" (sent with an image, "Absolute shtuka", kept in `records/pasted_absolute_shtuka_image_as_given_2026_12_14.md`)
+
+**Cleaned:**
+
+    365 → 36 35 63 65 | 53 56 → 199 | 109
+    107 109        197 199        (twin pairs; midpoints 108 → 9, 198 → 18 → 9)
+    EGOR: 109 → 108 → 107        199 → 198 → 197        (in, in)
+          108 → 107 108 109      198 → 197 198 199      (in, normal, out)
+    17 → 107 → 197 → 287 = 7 × 41        19 → 109 → 199 → 289 = 17 × 17        (+90 each)
+
+**Process:** take the two halves of the 365 split (V7.3); plant them in EGOR and run; plant the midpoints and run; place the pairs on the
+EGOR levels (steps of 90 and 810, base 9); run them back through V7.3; count how often twin pairs line up 90 apart before reading anything into it.
+
+**Checks:** right: 107, 109, 197, 199 prime; EGOR reaches each lower twin as in(in(top)); one round from the midpoint gives the pair exactly
+(roots 8 → 9 → 1). (17, 19), (107, 109), (197, 199) are the rows t = 0, 1, 2 of 17 + 90t and 19 + 90t; row 3 is 287 = 7 × 41, 289 = 17 × 17.
+Baseline below 1,000,000: 8,169 twin pairs, 52 chains of 3 or more 90 apart, longest 4 (first at 11 → 101 → 191 → 281); no chain can be
+longer than 4 (90 leaves 6 by 7, five pairs hit every class by 7). 107 is a safe prime (53 → 107). 199 = L(11) = 76 + 123.
+File: `math/theorems/egor_twin_primes_199_109_2026_12_14.py`, `..._nullcontrol_2026_12_14.py`.
