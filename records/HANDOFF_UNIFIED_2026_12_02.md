@@ -2111,3 +2111,10 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   Found in the repo: every audit file checks by assert and passes vacuously under -O -> tests/test_session_audit_files.py now raises under -O and strips
   PYTHONOPTIMIZE (null-control skill: "Never under python -O"). egor_engine.py uses the rollback journal (plain copy complete); kernel/sovereign_kernel_v3.py uses WAL.
   V7.3's "-O", hard-link and pinned-digest lines are the same design; V7.3's numbers were re-run without -O. Not here: V6.7 database, V6.8 script, the 12/12 harness.
+- **V6.8 migration through EGOR** (owner's request, 2026-12-14; `tools/egor_release.py`, `math/theorems/egor_v6_8_migration_through_egor_2026_12_14.py`, null-control beside it):
+  the release design built (freeze by backup API + pinned SHA-256, typed rows with rowid or key, every schema object, manifest anchored outside, hard-link publish,
+  require() gates) and run on an EGOR engine parent (plant 1, run 100, WAL): main-file copy 0 seeds, snapshot 101, live on to 111; 18 objects + 701 typed rows
+  inherited; new table v68_twin_runs; second publish refused, target unchanged. Lemma 18 right (250 races); Lemma 19 right (5 storage classes apart, rowid keeps
+  duplicates apart; INTEGER columns store 1.0 as 1). Probes 13 of 13 handled; the owner's V4.5 code under the same probes catches 2 (deleted row, modified rule),
+  passes 8 (types, -O, manifest, replaced CSV, parent identity, duplicate rows, rowid renumbering, dropped EGOR trigger), errors on WITHOUT ROWID, and fails a
+  correct child against a live parent. The V6.8 script and V6.7 database themselves are still not in the repo.

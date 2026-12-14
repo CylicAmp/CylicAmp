@@ -1576,3 +1576,17 @@ EGOR levels (steps of 90 and 810, base 9); run them back through V7.3; count how
 Baseline below 1,000,000: 8,169 twin pairs, 52 chains of 3 or more 90 apart, longest 4 (first at 11 → 101 → 191 → 281); no chain can be
 longer than 4 (90 leaves 6 by 7, five pairs hit every class by 7). 107 is a safe prime (53 → 107). 199 = L(11) = 76 + 123.
 File: `math/theorems/egor_twin_primes_199_109_2026_12_14.py`, `..._nullcontrol_2026_12_14.py`.
+
+## 2026-12-14 — "run the V6.8 migration through EGOR"
+
+**As said:** "run the V6.8 migration through EGOR", with the owner's summary: Lemma 18 (atomic hard-link publication: single publisher wins,
+target preserved), Lemma 19 (typed SQLite storage injectivity: tau(1) != tau(1.0) and _rowid_ disambiguation), probe suite 12 passed, 0 failed.
+
+**Process:** build the V6.8 release design (the V6.8 script is not in the repo; the design is the one the owner's two pastes give) as
+`tools/egor_release.py`; make a V6.7 stand-in with the repo's EGOR engine (plant 1, run 100, WAL mode); freeze, pin, migrate, verify every
+inherited object and typed row, manifest, publish; run the probes on the V6.8 design and on the owner's V4.5 migration code side by side.
+
+**Checks:** right: Lemma 18 (250 races, one winner each, target unchanged on a later publish); Lemma 19 (integer 1, real 1.0, text '1', blob,
+NULL all apart; two identical rows kept apart by rowid). Migration: 18 objects and 701 typed rows inherited exactly; 13 probes all handled.
+The V4.5 code catches the deleted row and the modified rule and passes 8 of the damaged children (types, -O, manifest, CSV, parent, duplicate,
+rowid, EGOR triggers). File: `math/theorems/egor_v6_8_migration_through_egor_2026_12_14.py`, `..._nullcontrol_2026_12_14.py`.
