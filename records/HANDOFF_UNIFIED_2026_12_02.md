@@ -2118,3 +2118,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   duplicates apart; INTEGER columns store 1.0 as 1). Probes 13 of 13 handled; the owner's V4.5 code under the same probes catches 2 (deleted row, modified rule),
   passes 8 (types, -O, manifest, replaced CSV, parent identity, duplicate rows, rowid renumbering, dropped EGOR trigger), errors on WITHOUT ROWID, and fails a
   correct child against a live parent. The V6.8 script and V6.7 database themselves are still not in the repo.
+- 2026-12-14 GenAI.works graphic ("Anthropic's CEO admits nobody knows how AI models actually work"): text and sources in
+  `records/pasted_genai_works_interpretability_claim_as_given_2026_12_14.md` (image not stored: a face). Quote traced to the
+  April 2025 essay "The Urgency of Interpretability"; no BBC interview with the headline's wording found.
