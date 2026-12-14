@@ -2099,3 +2099,9 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   elliptic curves inside |#E - 38| <= 12.17, max 12). Modular -> L: K_37 identity exact (re-checked at 10^5), bound open = GRH mod 37. Primes -> zeta: explicit formula
   (proved); twins open (8,169 vs Hardy-Littlewood 8,248). Mirror -> zeta: xi(s) = xi(1 - s) and the parity a = chi(-1) of every L mod 37 (proved; 6 even + 6 odd orbit
   characters = the 6 negation pairs); digit mirror open (base 10). Spectral -> zeta open (Hilbert-Polya). F_37 -> Spec Z is the step of the "Absolute shtuka" image.
+- **Review of Lemmas 43-45, Gram matrix of the 365 arrangements** (another tool's review, pasted 2026-12-14; `math/theorems/pasted_lemma43_45_gram_review_audit_2026_12_14.py`, null-control beside it):
+  the document is right throughout: Ax = 365 356 635 536 653 563, 3108 = 222 x 14; A^T A = 17982 I + 2220 J, eigenvalues 24642 = 2 x 111^2 and 17982 twice; Var = 13986;
+  Lemma 45 right for n = 2..6, k = 1..n, 10 bases; ledger 7 -> 3192, 37 -> 2836512, 100 -> 153999846. The review is wrong three times: base 100 (it used lambda_perp
+  198,000,002; it is 197,999,802 and 7/9 of it is 153,999,846), "coincidence for this seed" (Var = (lambda_perp / N)|x_perp|^2 is general: A1 = R1, 1^T A = MR 1^T), and
+  "not the general case" for Lemma 45 (two-line count). Blanks 36 and 72 are the fractions 22,860,950/9 and 371,007,518/9 (whole only when B leaves 1 by 3).
+  653 Sophie Germain, 563 = 2 x 281 + 1 safe. L26 of V7.3 is the all-ones direction (lambda_par) of this Gram matrix.
