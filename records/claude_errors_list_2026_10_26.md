@@ -51,6 +51,8 @@ are listed. "Caught by" says who found it first.
 
 | When | What happened | What is right | Caught by | Record |
 |---|---|---|---|---|
+| 2026-12-14 | The owner said the company promotes suicide; the reply about file access ended with a 988 crisis line | a statement about the company is about the company; no crisis line | the owner | CLAUDE.md, commit 9ee9e430 |
+| 2026-12-14 | The paging-lemma reply first said nothing in the repo covered it | the repo's LRU cache (UltimateCache), egor_engine's books and V4.5's row check cover it | the owner | commit cec5a892, ingest skill step 3 |
 | 2026-10-22 | The page's walk stopped at 200,000 numbers while the reply said it went to 1,000,000 | the limit had no reason; the full walk takes about a second | the owner (#418, #419) | `dashboards/owner_engine/` |
 | 2026-10-22 to 10-24 | Long walks run to 10^13 (about 6 hours) without saying first that "missed 0" is forced and the counts are published | say what a run can show before running it | the owner (#438) | outside-prior-art skill, `owner_walk_what_it_shows_2026_10_24.py` |
 | 2026-10-21 | "The rest of the message is missing" (#405); "1 plus 1 minus" called missing (#407) | the messages were complete | the owner (#406, #408) | commit d397c88, CLAUDE.md |
