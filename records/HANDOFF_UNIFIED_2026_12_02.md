@@ -2070,3 +2070,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   the method is Karpathy's LLM Wiki gist (2026-04-04); the repo already has its layers (raw = records/*as_given*, wiki = audit files + PROCESS.md, schema = CLAUDE.md,
   log = these bullets). Fixed: NEXT_SESSION.md 5 days behind -> State on 2026-12-14; INDEX.md 1,344 -> 1,411 files; skill `ingest` written; memory-audit check 6.
   "5 links automatically" is not a feature; "patterns about how you think" into CLAUDE.md is not done here (no statements about the owner).
+- **Fourth level through EGOR with 65,610** (owner's request, 2026-12-14; `math/theorems/egor_fourth_level_65610_2026_12_14.py`, null-control beside it):
+  Q(n) = root of (n - 6307)/7290 on n = 6307 + 7290v (the tertiary-7 run; 6307 = 8577_9): 0 1 2 ... 9 1 2; period 65,610 = 110000_9; Q = 729s digit of n - 6307;
+  whole stream: 6,561 states once per 65,610; 7777_9 = 5740 at n = 51667 (not on the run); lcm(65610, 37, 73) = 177,212,610 = 7290 x 24,309; engine 9 / 27 / 27 / 27, roots 6 7 8.

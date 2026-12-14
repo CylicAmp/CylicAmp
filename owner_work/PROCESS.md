@@ -1513,3 +1513,12 @@ File: `math/theorems/pasted_egor_nested_9_cycle_810_audit_2026_12_13.py`, `..._n
 
 **Checks:** right: tertiary 0 1 2 3 4 5 6 7 8 9 1 2 (u = 0 -> 11); period 7,290 = 9 x 810 = 10 x 729 = 11000 in base 9; tertiary = 81s digit of n - 777_9 (0 for 9: 7927 - 637 = 11000_9); 777 comes back at 7927 = 11777_9 and 15217; 7290 x 2701 = 19,690,290 = 810 x 24,309; engine: 9 / 27 / 27 / 27, roots 6 7 8.
 File: `math/theorems/egor_tertiary_level_7290_2026_12_13.py`, `..._nullcontrol_2026_12_13.py`.
+
+## 2026-12-14 — "run the fourth level through EGOR with 65,610"
+
+**As said:** "run the fourth level through EGOR with 65,610"
+
+**Process:** the tertiary-7 run 6307 -> 13597 -> 20887 -> ... (n = 6307 + 7290v); fourth = root of v; each n in base 9; the period as 9 steps of 7,290; the whole step-10 stream by its last four base-9 digits; lcm with 37 and 73; one cycle through the repo's EGOR engine.
+
+**Checks:** right: fourth 0 1 2 3 4 5 6 7 8 9 1 2 (v = 0 -> 11); period 65,610 = 9 x 7,290 = 10 x 6,561 = 110000 in base 9; fourth = 729s digit of n - 6307 (0 for 9: 71917 - 6307 = 110000_9); last three base-9 digits stay 577; 7777_9 = 5740 comes at n = 51667 once per 65,610; 65610 x 2701 = 177,212,610 = 7290 x 24,309; periods 90 -> 810 -> 7,290 -> 65,610 = 110 -> 1100 -> 11000 -> 110000 in base 9.
+File: `math/theorems/egor_fourth_level_65610_2026_12_14.py`, `..._nullcontrol_2026_12_14.py`.
