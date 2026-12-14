@@ -1530,4 +1530,5 @@ File: `math/theorems/egor_fourth_level_65610_2026_12_14.py`, `..._nullcontrol_20
 **Process:** every reference string over 4 pages up to length 8 and over 5 pages up to length 6 (106,910), every cache size; LRU, FIFO, LFU, MIN and the DP run on each.
 
 **Checks:** right: L12 (LRU's k frames inside its k + 1 frames at every step; misses never rise); L13 (hits = references at stack distance <= k; k -> k + 1 rescues exactly the distance-(k + 1) references); L14 (evictions = misses - min(k, D), all four policies); L15 (DP = MIN on every string). Control: FIFO on 1 2 3 4 1 2 5 1 2 3 4 5 -> 9 misses with 3 frames, 10 with 4. 512/512 and the ledger counts: their machine and database are not in the paste.
+**Connected:** the repo's LRU cache (tools/ultimate_algorithms.py, UltimateCache) passes L12, L13, L14 as a demand pager; egor_engine.py's repeat / new / boundary books are L14's in = kept + out; V4.5's inherited-row check is the ledger-preserved check.
 File: `math/theorems/pasted_paging_lemmas_L12_L15_audit_2026_12_14.py`, `..._nullcontrol_2026_12_14.py`.

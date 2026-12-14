@@ -2077,3 +2077,5 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   right on all 106,910 reference strings (4 pages to length 8, 5 pages to length 6, every k): L12 LRU inclusion and monotone misses (FIFO's 9 -> 10 anomaly caught);
   L13 hits = #{d <= k}, warm rescue k -> k + 1 = #{d = k + 1}; L14 evictions = misses - min(k, D) for LRU, FIFO, LFU, MIN; L15 Bellman DP = Belady MIN.
   Not re-run: 512/512 (the machine is not named) and 237 tables / 1,054,157 records (the database; +132 tables, +246,308 records on the 12-13 JSON).
+  In the repo already: tools/ultimate_algorithms.py UltimateCache (LRU, 12-09) -- run as a demand pager on 21,840 runs, L12, L13, L14 right on it;
+  egor_engine.py's repeat / new / boundary books (comparisons 3N = edges 3N - 1 + boundary 1); V4.5's inherited-row check. The first reply's "nothing in the repo" was wrong.

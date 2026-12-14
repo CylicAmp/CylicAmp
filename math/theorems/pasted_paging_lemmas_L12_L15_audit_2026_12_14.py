@@ -4,7 +4,15 @@ Audit of the owner's pasted proof summary (2026-12-14; kept as given in records/
   "PROVEN: Lemma audit.L12 (Mattson prefix property and inclusion monotonicity); Lemma audit.L13 / v60.L13 (Stack distance histogram and warm
    rescue counts); Lemma audit.L14 / v60.L12 (Demand-paging conservation identity); Lemma audit.L15 (Bellman offline DP equivalence to Belady MIN);
    Exhaustive finite state machine transitions (512/512 verified); Ledger integrity: 237 tables, 1,054,157 records preserved."
-No earlier file in the repository on paging (grep for Mattson, Belady, stack distance, demand paging: none, 2026-12-14).
+IN THE REPOSITORY ALREADY (a first reply said "nothing in the repo covers it" from a grep of four names; wrong -- found by searching the ideas):
+  * tools/ultimate_algorithms.py, UltimateCache (2026-12-09, 51 tests): a least-recently-used cache with hit and miss counters -- the policy of L12
+    and L13. Run below as a demand pager on every string: its misses equal the stack-distance count of L13, its contents for k frames sit inside
+    those for k + 1 (L12), and its evictions are misses - min(k, D) (L14).
+  * egor_engine.py: every comparison is 'repeat' (already a seed -- a hit), 'new' (a load) or 'boundary'; comparisons 3N = edges 3N - 1 + boundary 1,
+    population = planted + new -- the same in = kept + out bookkeeping as L14.
+  * EGOR V4.5 (pasted_egor_v4_5_farm_fibonacci_audit_2026_12_13.py): every inherited row compared with the parent in both directions -- the
+    "ledger integrity ... preserved" check; the 2026-12-13 run summary JSON gives the earlier ledger, 105 tables / 807,849 records.
+  * a 2^9 = 512-state table: theorem_241_rule30_right_boundary_2adic_gf37.py (depth 9: 512); whether "512/512" counts those states is not stated.
 
 RE-RUN HERE, EXHAUSTIVELY (every reference string of length <= 8 over 4 pages = 87,380 strings, and <= 6 over 5 pages = 19,530; every cache size):
   L12 right: LRU's cache of size k is contained in its cache of size k + 1 at every step (Mattson, Gecsei, Slutz, Traiger 1970), so LRU's misses never
@@ -154,6 +162,33 @@ assert counted == sum(4 ** L for L in range(1, 9)) + sum(5 ** L for L in range(1
 B = (1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5)
 assert (fifo(B, 3)[0], fifo(B, 4)[0]) == (9, 10) and (lru(B, 3)[0], lru(B, 4)[0]) == (10, 8) and belady(B, 3)[0] == bellman(B, 3) == 7
 assert not all(a <= b for a, b in zip(fifo(B, 3)[2], fifo(B, 4)[2]))
+
+# the repo's own LRU cache (tools/ultimate_algorithms.py, UltimateCache) as a demand pager: L12, L13, L14 on it
+import pathlib  # noqa: E402
+import sys  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+from tools.ultimate_algorithms import UltimateCache  # noqa: E402
+
+MISS = object()
+uc_runs = 0
+for tr in strings(4, 6):
+    ds = stack_distances(tr)
+    prev = None
+    for k in range(1, 5):
+        c = UltimateCache(max_size=k, ttl=10 ** 9)
+        contents = []
+        for p in tr:
+            if c.get(p, MISS) is MISS:
+                c.put(p, p)
+            contents.append(frozenset(c._store))
+        uc_runs += 1
+        assert c.misses == lru(tr, k)[0] == sum(1 for d in ds if d == INF or d > k)
+        assert contents == lru(tr, k)[2]
+        assert len(c) == min(k, len(set(tr)))
+        if prev is not None:
+            assert all(a <= b for a, b in zip(prev, contents))
+        prev = contents
+assert uc_runs == 4 * sum(4 ** L for L in range(1, 7)) == 21840
 
 # the ledger, beside the 2026-12-13 JSON
 assert (237 - 105, 1054157 - 807849) == (132, 246308)
