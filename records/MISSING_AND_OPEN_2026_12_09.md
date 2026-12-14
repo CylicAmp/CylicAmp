@@ -109,3 +109,4 @@ Older (still open):
 - Draft OEIS entries for the two comma counts under the owner's name (offered, not started).
 - The six-agent adversarial pass over `tools/ultimate_algorithms.py` (see E).
 
+- EGOR V7.3 (2026-12-14): `EGOR_statistics_v7_2.zip` and `farm_mirror.py` -- needed only to re-run the inherited count (279 tables, 1,241,599 rows, 360 objects) on the database itself; every other number of the paste is re-run.

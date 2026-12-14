@@ -2079,3 +2079,10 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   Not re-run: 512/512 (the machine is not named) and 237 tables / 1,054,157 records (the database; +132 tables, +246,308 records on the 12-13 JSON).
   In the repo already: tools/ultimate_algorithms.py UltimateCache (LRU, 12-09) -- run as a demand pager on 21,840 runs, L12, L13, L14 right on it;
   egor_engine.py's repeat / new / boundary books (comparisons 3N = edges 3N - 1 + boundary 1); V4.5's inherited-row check. The first reply's "nothing in the repo" was wrong.
+- **EGOR V7.3, mirror-pair RSL, Lemmas 23-27** (owner's paste, 2026-12-14; `math/theorems/pasted_egor_v7_3_mirror_pair_rsl_audit_2026_12_14.py`, null-control beside it):
+  right, every number: 365 -> 36 35 63 65 | 53 56 -> 199 | 109, 90 apart, 308 = 22 x 14; fold 9 8 8 1 4 1 6; L23 on all 111,100 strings of 2..5 digits;
+  L25 every base 2..73; L26 on 648 tests = 385,512 arrangements; L27 120 / 1000, 119 / 999, 80 / 720; 1,241,599 + 1,653 = 1,243,252, 279 + 3 = 282.
+  Typo: "3108=22214" for 222 x 14. Frameworks: 199 and 109 both twin-prime tops (197, 199), (107, 109).
+  In the repo already: eighteen_ways_to_nine.py (owner 09-30, ten ordered pairs to 9 = L27's ten); digit-protocols 11(a+b) / 9|a-b| = L25 at 10;
+  digit-chain repunits = L26's factor; theorem_110 and permutation_dr_99 (permutation sums and roots); #358's flip 198; grid 124/365/798.
+  Ledger since the paging summary: +42 tables, +187,442 rows. The 279 / 1,241,599 inherited count is on the V7.2 database, not in the repo.

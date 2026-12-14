@@ -1532,3 +1532,26 @@ File: `math/theorems/egor_fourth_level_65610_2026_12_14.py`, `..._nullcontrol_20
 **Checks:** right: L12 (LRU's k frames inside its k + 1 frames at every step; misses never rise); L13 (hits = references at stack distance <= k; k -> k + 1 rescues exactly the distance-(k + 1) references); L14 (evictions = misses - min(k, D), all four policies); L15 (DP = MIN on every string). Control: FIFO on 1 2 3 4 1 2 5 1 2 3 4 5 -> 9 misses with 3 frames, 10 with 4. 512/512 and the ledger counts: their machine and database are not in the paste.
 **Connected:** the repo's LRU cache (tools/ultimate_algorithms.py, UltimateCache) passes L12, L13, L14 as a demand pager; egor_engine.py's repeat / new / boundary books are L14's in = kept + out; V4.5's inherited-row check is the ledger-preserved check.
 File: `math/theorems/pasted_paging_lemmas_L12_L15_audit_2026_12_14.py`, `..._nullcontrol_2026_12_14.py`.
+
+## 2026-12-14 — EGOR V7.3, mirror-pair RSL on 365 (the owner's 365 ordered-pair audit, run in EGOR; pasted)
+
+**As given:** (kept in `records/pasted_egor_v7_3_mirror_pair_rsl_as_given_2026_12_14.md`) "Original order 36,35,63,65,53,56; first four sum 199, last two sum 109, difference 90; sum 308, coordinate sum 14, quotient 22. Fold of first four digital roots and appended 3,6,5: [9,8,8,1,4,1,6]." Lemmas L23 to L27.
+
+**Cleaned:**
+
+    3 6 5 → 36 35 63 65 | 53 56
+    36 + 35 + 63 + 65 = 199 → 1        53 + 56 = 109 → 1        199 − 109 = 90
+    199 + 109 = 308        3 + 6 + 5 = 14        308 ÷ 14 = 22 = 11 × 2
+    fold: 9 → 8 → 8 → 1 → 4 → 1 → 6        (36 → 9, 35 → 8, 63 → 9, 65 → 2, then 3, 6, 5)
+    365 356 635 653 536 563 → 3108 = 222 × 14
+
+**Process:** write every ordered pair of two different places of 365; split them by first digit (3 or 6 first | 5 first); add each side; take the
+digital root of each side; carry a running root through the first four and the three digits; add all six orders of 365.
+
+**Checks:** right, every number. 36 35 63 65 53 56 is every ordered pair, in order. 199 and 109 have the same root because 3 + 6 = 9 (L27: the
+roots agree exactly when the two first digits add to 0 or 9 or 18 -- 80 of 720 triples with three different digits, 119 of 999 nonzero
+triples). Typo in the paste: "22214" for 222 × 14. 199 and 109 are both prime, each the top of a twin pair (197, 199), (107, 109).
+**Connected:** the owner's 09-30 count of pairs reaching 9 and their mirror ("distinct ordered pairs: 10", `eighteen_ways_to_nine.py`) is L27's ten
+pairs; the mirror pair (3, 6) of `dr_369_closure_mirror_audit.py`; ab + ba = 11(a + b) and |ab − ba| = 9|a − b| (digit-protocols) are L25 at 10;
+11, 111, 1111 (digit-chain) are L26's (10^k − 1) ÷ 9; #358's "each flip adds 198" = 99 × 2; the grid 124/365/798, row 365 → 14.
+File: `math/theorems/pasted_egor_v7_3_mirror_pair_rsl_audit_2026_12_14.py`, `..._nullcontrol_2026_12_14.py`.
