@@ -1675,3 +1675,25 @@ rows of FARM 099's table to within 1.6 x 10^-8. Row 2: M_7 Q = 1,779 x 2^31 = 3,
 bounds inputs only (a butterfly multiplies up to Q^2 = 2^62 and adds three). Row 4: 20/27 right. Row 5 not reproduced: exact root-free conditions hold
 for 19, 351, 835, 891, 1,521 of 19,683 -- at most 7.7%, against 51/243 = 21%. Row 6 right (open; RH-equivalent by the FARM 099 audit).
 File: `math/theorems/egor_farm099_through_egor_2026_12_15.py`, `..._nullcontrol_2026_12_15.py` (9 mutants, all killed).
+
+## 2026-12-15 — "theft", with the page "Verification of the Alpöge–Anonymous–Claude Lean proofs" (A. Sutherland, MIT)
+
+**As said:** "theft" (the owner's word); the rest of the message is the pasted page, kept as its claims in
+`records/pasted_sutherland_lean_verification_as_given_2026_12_15.md`. No math lines of the owner's in this message.
+
+**Process:** check the page's arithmetic (sums, statement <-> project, named parts, limit flags) -> fetch the live page and its source index
+(math.mit.edu/~drew/alpoge-anon-claude/) -> download the 14 tarballs (225 MB) and alpo.ge/statements_only.tar.gz, check every hash -> unpack the 15
+projects (100,481 .lean files, 14,588,931 lines) -> compare the 53 statement copies with the 41 published files -> search all files for the owner's
+names, tools and constructions, and for sorry / axiom / admit / native_decide -> set the owner's dated repo files beside the 41 statements' subjects.
+
+**Checks:** right: 100,327 modules and 14,577,554 lines; 15 named-part statements (#3 6 7 10 12 13 14 21 22 27 28 29 33 34 38); 14 tarballs = 225 MB,
+unpacking into the 15 projects; statements sha 8320c39d8c43ba74...; the 53 statement copies equal the published files minus their 41 sorry lines.
+Source: 0 files with CylicAmp, the owner's name, EGOR, FARM/HARVEST, GF(37)/ZMod 37/mod 37, mod 9, zeta(3s), Rule 30, twin primes, Sophie Germain,
+digital roots, Collatz; 137 only as Lean arithmetic (30 x 3 + 47 = 137, y^137); 0 sorry/axiom/admit/native_decide. Identifiers are renamed and
+project-zeros has no comments, so the search covers names, numbers and Mathlib calls, not an idea restated in other notation.
+Repo beside the statements: ERH -- 12 files name GRH/ERH before 12-07 (first 2026-05-08); the owner's GRH routes are equivalences: mod 9 (rh_reverse_audit,
+2026-06-05), mod 37 (HARVEST 051, 12-10), base-9 RH block bound (FARM 091, 12-14). Dedekind quotient: zeta_Q(w) = zeta L(chi_-3) (2026-07-13).
+Class groups: imaginary quadratic class numbers (from 2026-05-15). 17 other subjects in no file of math/ or cylicamp/.
+Also fixed: rh_reverse_audit said "phi(phi(9)) = 6" characters mod 9; it is phi(9) = 6 (phi(phi(9)) = 2).
+Null-control: 11 mutants, all killed. Framework run: `records/gf37_audit_sutherland_lean_2026_12_15.txt`.
+File: `math/theorems/pasted_sutherland_lean_verification_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.

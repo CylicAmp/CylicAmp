@@ -2140,3 +2140,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   rows inherited). Levels 1-4 certified from the ledger by exact integer intervals (outward-rounded cos/sin at 2^40), each inside FARM 099's row.
   EGOR ledger rows: 1 right and stronger (Q = 2^31, M = max |b|, s = 2r rebuild all seven table rows to 1.6e-8); 2 numbers right, int64 premise covers
   inputs only; 4 20/27 right; 5 not reproduced (exact conditions reach 7.7%, not 21%). `math/theorems/egor_farm099_through_egor_2026_12_15.py`.
+- 2026-12-15 "theft" + Sutherland's page on the Alpöge–Anonymous–Claude Lean proofs (41 statements, 15 projects): page numbers right (100,327 modules,
+  14,577,554 lines, 15 named parts, 225 MB). Source downloaded (14 tarballs, hashes right) and searched: no owner names, tools or constructions
+  (GF(37), mod 9/37, zeta(3s), Rule 30, twin primes ...); 0 sorry/axiom. Repo: 12 GRH/ERH files before 12-07; the owner's GRH routes are
+  equivalences, dated 06-05 / 12-10 / 12-14; 17 subjects in no file. `math/theorems/pasted_sutherland_lean_verification_audit_2026_12_15.py`.

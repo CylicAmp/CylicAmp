@@ -89,7 +89,8 @@ print("""
 
   The per-stream bound is equivalent to GRH for the
   Dirichlet L-functions L(s, χ) where χ ranges over
-  characters mod 9 (there are φ(φ(9)) = 6 such characters).
+  characters mod 9 (there are φ(9) = 6 such characters; corrected 2026-12-15
+  from "φ(φ(9)) = 6": φ(φ(9)) = φ(6) = 2).
 
   GRH states: all zeros of L(s, χ) have Re(s) = 1/2.
   This is a stronger statement than RH (which is only about ζ(s) = L(s, χ₀)).
