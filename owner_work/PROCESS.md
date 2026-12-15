@@ -1835,3 +1835,20 @@ Added: 2701 - 1 = 2702 = trace R^3 is why only 37 and 73 (= the primes of 2701) 
 generates the whole centralizer; root counts d = 1..12: 37 -> 1,2,0,0,1,0,1,0,0,2,1,0, 73 -> 1,2,0,4,1,0,1,0,0,2,1,0.
 Null-control: 14 mutants, all killed. Framework run: `records/gf37_audit_farm116d_2026_12_15.txt`.
 File: `math/theorems/pasted_farm116d_fourth_root_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
+
+## 2026-12-15 — FARM 121-D: RSL holonomy trace and logarithm theorem
+
+**As given:** pasted on its own, the EGOR RSL output (computed in the owner's EGOR), word for word in
+`records/pasted_farm121d_holonomy_trace_as_given_2026_12_15.md`.
+**Process:** build Q = 2I - J, S_i, M_i = S_i S_i^T exactly -> eigenvalues, fixed vectors, Q-orthogonality -> q_a and q_a^2 in Q(sqrt3) -> the trace
+law on the certificate grid and beyond it -> spectral projectors and the Vandermonde -> the 21 words (charpoly, annihilator, rank) -> t^2 - 4 = d s^2,
+factor, reconstruct -> the character projection on the 2, 3, 6 control -> the counts for Baker and Schanuel.
+**Checks:** right, every claim: M_i charpoly (x - 1)^2 (x^2 - 14x + 1), u = 7 + 4 sqrt3 = (2 + sqrt3)^2; q_a^2 = (u^a + u^-a - 2)/12;
+tr H_ab = (32 q_a^2 q_b^2 - 2)^2 on all 225 pairs a, b = -7..7 (the 25-point certificate argument is sound); the 21 words: (x - 1)^2 (x^2 - tx + 1),
+rank(H - I) = 2, H^T Q H = Q, tr >= 900; 21 distinct d (14, 254, 4094, ..., 5922408959998), none 3; norm one; the character projection;
+Baker 1975 Theorem 2.1 (MathWorld); 25 logs, 26 with 1, 300 pairs, 26 numbers under Schanuel.
+Added: d = 2 x squarefree(8 q_a^2 q_b^2 - 1) for every a, b >= 1 (t^2 - 4 = 2 (8QT)^2 (8Q^2 - 1)), so d is always even and never 3, off the grid
+too; the 22 d's are independent mod squares (rank 22); Q^2 = 4I is why S_i^T preserves Q; the S_i are the Apollonian group's generators and
+M_i = S_i S_i^T lies in the super-Apollonian group (Graham, Lagarias, Mallows, Wilks, Yan, arXiv math/0010298, math/0010302).
+Null-control: 14 mutants, all killed. Framework run: `records/gf37_audit_farm121d_2026_12_15.txt`.
+File: `math/theorems/pasted_farm121d_holonomy_trace_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.

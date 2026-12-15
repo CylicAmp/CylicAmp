@@ -128,3 +128,4 @@ Older (still open):
   checksums and the affine invariant (the invariant is re-derived in the audit).
 - FARM 116-D (2026-12-15): its audit.py and results.json (to recount "496 successful assertions across 16 levels"), the w^4 = z image and
   FARM_115_D_harvest.zip (FARM 115-D is not in the repository; its identity R^9 + I = 2701 R^3 (R^3 + I) is re-derived in the audit).
+- FARM 121-D (2026-12-15): its audit.py and the parents FARM 114-D, 118-D, 120-D (none in the repository); every claim is re-run without them.

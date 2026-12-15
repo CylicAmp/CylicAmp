@@ -2172,3 +2172,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - 2026-12-15 FARM 116-D (fourth roots of R = [[13,6],[2,1]] mod 37^k, 73^k): every claim right -- J^2 = -I to k = 8, ord R = 18 p^(k-1),
   X^4 = R: 0 at 37, 4 at 73 (exhaustive mod p; the printed four exact), order 72 x 73^(k-1), torsor under J. Added: fourth roots <=> 72 | p - 1;
   2702 = trace R^3 = 2701 + 1 picks 37 and 73. `math/theorems/pasted_farm116d_fourth_root_audit_2026_12_15.py`.
+- 2026-12-15 FARM 121-D (Apollonian-type holonomy H_ab, trace law, 21 discriminants, Baker): every claim right -- trace law on 225 pairs, 21 words,
+  d's distinct and not 3, character projection. Added: d = 2 x sqfree(8 q_a^2 q_b^2 - 1) (always even, never 3), squareclass rank 22, S_i = the
+  Apollonian generators. `math/theorems/pasted_farm121d_holonomy_trace_audit_2026_12_15.py`.
