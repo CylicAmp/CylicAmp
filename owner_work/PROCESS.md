@@ -1658,3 +1658,20 @@ depends on the root. Added: the gate is RH-equivalent, proved here (twisted Pars
 V <= (sum b^2 + N T^2)/2; FARM 091); 19 of 19,683 nine-cell energies are root-free. Missing for Lemma 78's radius: Q, s, M and the radix-3 code.
 Null-control: 9 mutants, all killed. Framework run: `records/gf37_audit_farm099_2026_12_15.txt`.
 File: `math/theorems/pasted_farm099_certified_fourier_diamond_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
+
+## 2026-12-15 — "run FARM 099 through EGOR", with EGOR's six-row ledger for FARM 099
+
+**As said:** "run FARM 099 through EGOR", with EGOR's evidence ledger (kept as given in `records/pasted_egor_farm099_ledger_as_given_2026_12_15.md`):
+1 exact parameter formulas, 2 integer overflow absence, 3 Lemma 78's bound, 4 mutation reproduction, 5 the 51 survivors and c_1 = 0, 6 the open RH bound.
+
+**Process:** EGOR walk 1 .. 9^4 -> release 1 (farm091) -> read b = 2 s3 - T from the published ledger -> cos and sin of pi k / 6561 in outward-rounded
+intervals at 2^40 -> |B_j|^2 and L_N/N^2 as exact rational intervals, levels 1-4 -> release 2 on top of release 1 (farm099_levels, farm099_freq) ->
+check each ledger row; for row 1, rebuild FARM 099's table from Q = 2^31, M = max |b_n|, D and E with s = 2r.
+
+**Checks:** right: levels 1-4 certified from the ledger, each under 10^-12 wide and inside FARM 099's interval (0.162004289453, 0.024849602151,
+0.069500706624, 0.030077400411); the level-3 rebound certified again; release 2 inherits 19 objects and 52,482 typed rows. Row 1 right: D = 30 48 66 84
+102 126 144, E = 315 891 1755 2907 4347 6375 8439 (s = 2r), E_7 + D_7 = 8,583, and with Q = 2^31, M = 3 7 33 54 257 658 1,779 they rebuild all seven
+rows of FARM 099's table to within 1.6 x 10^-8. Row 2: M_7 Q = 1,779 x 2^31 = 3,820,373,409,792 = 3.82e12, Q/1000 = 2,147,483 -- right; the premise
+bounds inputs only (a butterfly multiplies up to Q^2 = 2^62 and adds three). Row 4: 20/27 right. Row 5 not reproduced: exact root-free conditions hold
+for 19, 351, 835, 891, 1,521 of 19,683 -- at most 7.7%, against 51/243 = 21%. Row 6 right (open; RH-equivalent by the FARM 099 audit).
+File: `math/theorems/egor_farm099_through_egor_2026_12_15.py`, `..._nullcontrol_2026_12_15.py` (9 mutants, all killed).
