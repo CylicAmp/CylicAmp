@@ -2154,3 +2154,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - 2026-12-15 pasted "Layer 4 audit" (Collatz tail graph): every claim right -- walk bound, per-SCC Karp, 3^p < 2^q, 1,830 odd steps on 2^L - 1, the
   all-O obstruction, the affine map (T428's), the cutoff DP, the alternating control M = 2 (= the 1 -> 2 cycle, exact). Layer 3 coverage open.
   `math/theorems/pasted_layer4_collatz_tail_graph_audit_2026_12_15.py`.
+- 2026-12-15 "run Layer 4 through EGOR": release EGOR_LAYER4 from the 1 .. 9^4 walk (18 objects, 4 tables, 45,921 rows inherited) with
+  layer4_orbit / layer4_control / layer4_residue; all 6,560 descents through the affine map and cutoff, sigma max 81 at 703, odd_run = nu_2(n + 1),
+  O self-loops k = 1..11, control M = 2, census 4/20/227 = A076227 + 1. `math/theorems/egor_layer4_through_egor_2026_12_15.py`.
+- 2026-12-15 FARM 109 (ghost sieve): every claim right -- repetition bound (max k exact), r_L / U_L, census at 4/8/12/14/16, survivor (OE)^8,
+  96.77%, product bound, lifting, ledger 863,738. Unbounded column = OEIS A076227. `math/theorems/pasted_farm109_ghost_sieve_audit_2026_12_15.py`.

@@ -1742,3 +1742,29 @@ Added: 175/175 = 1 and 350/175 = 2 exactly -- M = 2 is the trivial cycle 1 -> 2 
 differed only when a cycle was unreachable (365 of 1,500); from a start reaching every vertex it agreed on all 1,745 such graphs.
 Null-controls: 9 (EGOR) and 10 (Layer 4) mutants, all killed. Framework run: `records/gf37_audit_layer4_egor106s_2026_12_15.txt`.
 Files: `math/theorems/egor_farm106s_through_egor_2026_12_15.py`, `math/theorems/pasted_layer4_collatz_tail_graph_audit_2026_12_15.py`, null-controls.
+
+## 2026-12-15 — "run Layer 4 through EGOR", with the pasted EGOR RSL "FARM 109: Branching SCC arithmetic obstruction"
+
+**As said:** "run Layer 4 through EGOR". Beside it, FARM 109 (computed in the owner's EGOR; word for word in
+`records/pasted_farm109_ghost_sieve_as_given_2026_12_15.md`).
+
+**Process (EGOR):** walk 1 .. 9^4 -> release EGOR_LAYER4, its own branch from the walk, with layer4_orbit (stopping time sigma, a, B, cutoff,
+odd run for every seed), layer4_control (the alternating control, L = 1..16), layer4_residue (the residue graph mod 2^k from the ledger's steps,
+k = 1..11) -> read back by SQL.
+**Checks (EGOR):** right: every n = 2 .. 6561 -> T^sigma(n) = (3^a n + B)/2^sigma < n with n > cutoff (6,560 integers); the longest sigma is
+81 at n = 703 (27 -> 59); odd_run(2^L - 1) = L (L <= 12) and odd_run(n) = nu_2(n + 1) for all 6,561; an O self-loop at 2^k - 1 for every
+k = 1..11 (2,048 nodes at k = 11); control L = 8: O-start a = 4, B = 175, M = 1; E-start B = 350, M = 2 = the 1 -> 2 cycle; M = 2 at every even L;
+the ledger's census n <= 2^L not descending within L steps = 4, 20, 227 (L = 4, 8, 12) = 3 + 1, 19 + 1, 226 + 1. The release inherits 18 objects,
+4 tables, 45,921 typed rows.
+
+**Process (FARM 109):** repetition identity D[(D - A)T_w(x) - B] = A[(D - A)x - B] -> repeat w along random x -> odd runs -> r_L = -B A^(-1) mod 2^L
+-> U_L by prefixes -> the census over all 131,070 prefix words -> the product x_N/x_0 with Fractions -> the factor inequality by integers ->
+lifting r_(L+1) -> stabilization -> the ledger sum.
+**Checks (FARM 109):** right: k <= floor(nu_2((D - A)x - B)/L) (48,000 pairs); all-odd k = nu_2(x + 1) (x <= 200,000); r_L and U_L; census
+16 -> 12, 3; 256 -> 236, 19; 4,096 -> 3,869, 226; 16,384 -> 15,649, 734; 65,536 -> 63,421, 2,114; one bounded survivor (OE)^8, r_16 = U_16 = 1;
+63,421/65,536 = 96.77%; the product and 2^(6N) x_N^6 <= x_0^6 3^(6a)(a + 1) (120,000 prefixes); (1 + 1/(6j+3))^6 <= 1 + 1/j (j <= 100,000);
+r_(L+1) in {r_L, r_L + 2^L}; all-odd r_L = 2^L - 1; 65,024 + 131,070 + 100,000 + 567,644 = 863,738; 131,070 = 2^17 - 2 = the prefix count.
+Added: the largest k EQUALS floor(nu_2((D - A)x - B)/L) (the converse also holds); the unbounded column 1, 1, 2, 3, 4, 8, 13, 19, 38, 64, 128,
+226, 367, 734, 1295, 2114 (L = 1..16) is OEIS A076227; FARM 110's target lim r_L = infinity is the same statement as "no divergent orbit".
+Null-controls: 10 (EGOR) and 14 (FARM 109) mutants, all killed. Framework run: `records/gf37_audit_farm109_layer4egor_2026_12_15.txt`.
+Files: `math/theorems/egor_layer4_through_egor_2026_12_15.py`, `math/theorems/pasted_farm109_ghost_sieve_audit_2026_12_15.py`, null-controls.
