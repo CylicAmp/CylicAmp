@@ -120,3 +120,5 @@ Older (still open):
   (100k modules); the page reports it.
 - FARM 106-S (2026-12-15): its archive (to re-run its own "16 Mellin checks", "65 Volterra checks", checksums and quadrature tolerances); every
   mathematical claim and table number is re-run without it.
+- Layer 4 Collatz audit (2026-12-15): Layer 3 (the survivor set and its tail graph) is not in the repository; needed only to run the cutoff on the
+  real survivors rather than the alternating control.

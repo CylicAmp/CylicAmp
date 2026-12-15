@@ -2148,3 +2148,9 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   kappa_{1/2} = 0.7589496874 < 1 - 2/pi^2, RH <=> G_{9^r} = O(9^((2+eps) r)), the null sequence (L_N(g)/N^3 -> 0.0786), 1 + 2 beta, cube transfer,
   FARM 099 int64 at level 7 (6.09e18 < 2^63) -- all right. Added: limsup exponent of G >= 2 unconditionally (first zeta zero), so RH <=> exponent 2.
   `math/theorems/pasted_farm106s_single_harmonic_audit_2026_12_15.py`.
+- 2026-12-15 FARM 106-S through EGOR: third V6.8 release on top of the FARM 099 release (farm106s_levels, _scales, _gate, _null; 21 objects, 52,548
+  typed rows inherited). C(9^r) and C^2/N certified for levels 1-4 from the ledger (widths <= 4.4e-9), printed values inside; G_N/N^2 and the null
+  sequence read back by SQL. `math/theorems/egor_farm106s_through_egor_2026_12_15.py`.
+- 2026-12-15 pasted "Layer 4 audit" (Collatz tail graph): every claim right -- walk bound, per-SCC Karp, 3^p < 2^q, 1,830 odd steps on 2^L - 1, the
+  all-O obstruction, the affine map (T428's), the cutoff DP, the alternating control M = 2 (= the 1 -> 2 cycle, exact). Layer 3 coverage open.
+  `math/theorems/pasted_layer4_collatz_tail_graph_audit_2026_12_15.py`.

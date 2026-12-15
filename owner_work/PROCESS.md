@@ -1718,3 +1718,27 @@ sequence C_g(9^r) = 0, V_g/N^3 -> 0.0393, L_N(g)/N^3 -> 0.0786; exponent 1 + 2 b
 Added: at the known zero 1/2 + 14.1347i the obstruction gives limsup exponent >= 2 without any hypothesis, so RH <=> the exponent of G is exactly 2.
 Null-control: 13 mutants, all killed. Framework run: `records/gf37_audit_farm106s_2026_12_15.txt`.
 File: `math/theorems/pasted_farm106s_single_harmonic_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
+
+## 2026-12-15 — "run FARM 106-S through EGOR", with the pasted "Layer 4 audit" (Collatz tail graph)
+
+**As said:** "run FARM 106-S through EGOR". Beside it, a pasted text "Layer 4 audit: graph theorem PROVEN; global coverage OPEN" (not the owner's
+words; kept in `records/pasted_layer4_collatz_tail_graph_as_given_2026_12_15.md`).
+
+**Process (EGOR):** walk 1 .. 9^4 -> release 1 (farm091) -> release 2 (farm099, levels 1-4 certified) -> release 3 on top of release 2 with
+farm106s_levels (C(9^r), C^2/N as exact rational intervals from outward-rounded sines at 2^40), farm106s_scales (C(m), m <= 6,560),
+farm106s_gate (G_N), farm106s_null (the null sequence) -> read back by SQL.
+**Checks (EGOR):** right: C(9) in [-1.58634268574, -1.58634268573], C(81), C(729), C(6561) likewise (widths 6.4e-12 .. 4.4e-9), each containing FARM
+106-S's printed C and C^2/N; G_N/N^2 = 13.415373, 1.886882, 0.935064, 0.428740 from the published scales; the null sequence antisymmetric at 9, 81,
+729, 6561 (SQL self-join, 0 violations), C_g = 0; C(N)^2 <= sin^2(pi/2N) |B_1|^2 from FARM 099's published j = 1 row. Release 3 inherits 21 objects,
+7 tables, 52,548 typed rows. Levels 5-7 need a(n) past 9^4; they are right by the sieve in the FARM 106-S audit.
+
+**Process (Layer 4):** brute-force maximum cycle mean vs Karp per SCC vs Karp on the whole graph -> walk DP for the bound lambda* n + |V| - 1 ->
+3^p < 2^q against log 2/log 3 -> T^j(2^L - 1) for L = 1..60 -> the residue 2^k - 1 -> the affine map on random x -> the cutoff by all paths vs the DP
+-> the alternating control.
+**Checks (Layer 4):** right: the walk bound; per-SCC Karp = brute force (1,500 graphs); 3^p < 2^q <=> p/q < 0.63093; 1,830 odd-step checks
+(1 + ... + 60); the all-O obstruction (an O self-loop at 2^k - 1 mod 2^k for every k <= 20); T^L(x) = (3^a x + B)/2^L (T428's recurrence, m = 3);
+the cutoff and the DP; the control lambda* = 1/2, L = 8, a = 4, B = 175 and 350, 2^8 - 3^4 = 175, M = 2.
+Added: 175/175 = 1 and 350/175 = 2 exactly -- M = 2 is the trivial cycle 1 -> 2 -> 1, so it cannot be lowered. Whole-graph Karp from one start
+differed only when a cycle was unreachable (365 of 1,500); from a start reaching every vertex it agreed on all 1,745 such graphs.
+Null-controls: 9 (EGOR) and 10 (Layer 4) mutants, all killed. Framework run: `records/gf37_audit_layer4_egor106s_2026_12_15.txt`.
+Files: `math/theorems/egor_farm106s_through_egor_2026_12_15.py`, `math/theorems/pasted_layer4_collatz_tail_graph_audit_2026_12_15.py`, null-controls.
