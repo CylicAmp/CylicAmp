@@ -1896,3 +1896,19 @@ and dangling-cite exits 1 by design: 49 of 275 cited T-numbers have no file (was
 present except owner_work/messages/ (gitignored on purpose).
 Found and fixed: audit-chain named neither null-control nor outside-prior-art; both added (steps 2 and 3).
 Null-control: 10 mutants. File: `math/theorems/egor_skills_through_egor_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
+
+## 2026-12-15 — FARM 132-D: braid crossing cocycle, linking number mod 4 through SL_2(Z/8)
+
+**As given:** pasted on its own, the EGOR RSL output (computed in the owner's EGOR), word for word in
+`records/pasted_farm132d_braid_linking_mod8_as_given_2026_12_15.md`.
+**Process:** B_3 -> SL_2(Z) by sigma_1 -> [[1,1],[0,1]], sigma_2 -> [[1,0],[-1,1]] -> carry (matrix mod 8, permutation, crossing counts mod 8)
+-> 384 states -> linking number of a singleton strand = half its crossings -> a formula in a, c on the 128 states fixing strand 2 -> the pair
+sigma_1, sigma_1 sigma_1^-L sigma_2^L shows 8 | N is needed -> entries bounded by Fibonacci -> kernel <Z^2>, writhe 12.
+**Checks:** right: 384 states, 1,536 edges, one (permutation, counts mod 8) per matrix; 192 two-component; the formula on all 128; the
+conjugations; the replay N = 1..256; max entry = F_(L+1) exactly for L = 0..12; rho(Z) = -I, e(Z^2) = 12, 2,688 kernel words to length 8
+all trivial; W = [[-41,-15],[-30,-11]] -> mod 8 [[7,1],[2,5]] -> lk = -1 = 3 mod 4, and from a braid word for W directly.
+Faults: the order step "2^(3k-2)(1 - 1/2^2) x 2" = 192 at k = 3, not 384 (right: 2^(3k)(3/4) = 384); typo (F_2, F_1) for (F_1, F_0) in the
+Fibonacci induction (as labelled it ends at F_(L+2)); (rho mod N, e) fixes the braid, not the word: sigma_1 sigma_2 sigma_1 and
+sigma_2 sigma_1 sigma_2.
+Null-control: 17 mutants. Framework run: `records/gf37_audit_farm132d_2026_12_15.txt`.
+File: `math/theorems/pasted_farm132d_braid_linking_mod8_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.

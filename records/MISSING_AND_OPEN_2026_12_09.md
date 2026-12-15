@@ -131,3 +131,4 @@ Older (still open):
 - FARM 121-D (2026-12-15): its audit.py and the parents FARM 114-D, 118-D, 120-D (none in the repository); every claim is re-run without them.
 - FARM 128-D (2026-12-15): its audit.py, for the counts 91,908 exact checks, 216 configurations, 36/36 comparisons, 3/3 SHA-256 (asked once);
   every formula and the four measured scores are re-run without it.
+- FARM 132-D (2026-12-15): its audit.py, for the count 14,437 assertions; every lemma and the matrix W are re-run without it.

@@ -2189,3 +2189,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   (adjusted Brier score) with batches as members; eq. (6) = known correlation. `math/theorems/pasted_farm128d_cross_batch_brier_audit_2026_12_15.py`.
 - 2026-12-15 skills through EGOR (EGOR_SKILLS): 30 skills, 30 documented commands across 14 skills run clean; dangling-cite: 49 of 275 cited
   T-numbers have no file. audit-chain now names null-control and outside-prior-art. `math/theorems/egor_skills_through_egor_2026_12_15.py`.
+- 2026-12-15 FARM 132-D (B_3 -> SL_2(Z/8), linking number mod 4): every result right -- 384 states / 1,536 edges, formula on all 128 label-2
+  states, modulus replay N = 1..256, Fibonacci bound sharp to L = 12, kernel <Z^2>, W gives lk 3 mod 4. Faults: order step evaluates to 192;
+  typo (F_2, F_1) for (F_1, F_0); (rho, e) fixes the braid, not the word. `math/theorems/pasted_farm132d_braid_linking_mod8_audit_2026_12_15.py`.
