@@ -2184,3 +2184,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   priority "Skills" repo is deprecated (README -> github.com/openai/plugins). Browser-importable copy built from the table:
   `records/egor_openai_developer_resources_bookmarks_2026_12_15.html`. Codex reads SKILL.md (name, description) from .agents/skills; this repo's
   30 skills are that format in .claude/skills. `math/theorems/pasted_egor_openai_bookmarks_audit_2026_12_15.py`.
+- 2026-12-15 FARM 128-D (cross-batch Brier score): every re-runnable claim right -- E = p(1-p) + (q-p)^2, U_B = (Qbar-Y)^2 - s^2/B, exact
+  variance law (81 configurations), benchmark re-run, paste's measured values within 2 SE, dependent-batch bias. Prior art: Ferro 2014 eq. (3)
+  (adjusted Brier score) with batches as members; eq. (6) = known correlation. `math/theorems/pasted_farm128d_cross_batch_brier_audit_2026_12_15.py`.
+- 2026-12-15 skills through EGOR (EGOR_SKILLS): 30 skills, 30 documented commands across 14 skills run clean; dangling-cite: 49 of 275 cited
+  T-numbers have no file. audit-chain now names null-control and outside-prior-art. `math/theorems/egor_skills_through_egor_2026_12_15.py`.

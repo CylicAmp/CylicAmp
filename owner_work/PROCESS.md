@@ -1867,3 +1867,32 @@ FARM 116-D's R = [[13,6],[2,1]]: trace 14, det 1 -> x^2 - 14x + 1, the nontrivia
 37 -> 18 -> 666, 73 -> 18 -> 1314 = 18 p^(k-1).
 Null-control: 17 mutants. Framework run: `records/gf37_audit_farm121d_egor_2026_12_15.txt`.
 File: `math/theorems/egor_farm121d_through_egor_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
+
+## 2026-12-15 — FARM 128-D: correlation-free ensemble scoring
+
+**As given:** pasted with "run the skills through EGOR", the EGOR RSL output (computed in the owner's EGOR), word for word in
+`records/pasted_farm128d_cross_batch_brier_as_given_2026_12_15.md`; the copy lost the inline symbols (p, q, v, B, Y, the duplicate bias).
+**Process:** two independent batches -> cross score (Q_1 - Y)(Q_2 - Y) -> its expectation -> B batches, all pairs averaged -> the identity
+(Qbar - Y)^2 - s^2/B -> the exact variance in three parts -> benchmark at p = q = 1/2, B = 4, M = 64, four correlations -> dependent batches:
+bias = mean covariance, duplicate control.
+**Checks:** right, every one re-runnable: E = q^2 - 2pq + p = p(1 - p) + (q - p)^2; U_B identity (sympy, B = 2..7); E U_B = R and
+Var U_B = p(1 - p)(1 - 2q)^2 + 4vR/B + 2v^2/(B(B - 1)) exact on 81 configurations (members perfectly correlated, independent, mixed);
+benchmark re-run (seed 128): mean within 4 SE of 1/4 at rho = 0, .1, .5, 1; the paste's measured 0.250183, 0.250044, 0.248970, 0.249837 ->
+z = 1.85, 0.16, -1.76, -0.19 (100,000 cases per comparison = 3,600,000/36); duplicate bias 2v/(B(B - 1)), = v at B = 2.
+Added: the mean is correlation-free, the spread is not: SD of U_4 = 0.0313 -> 0.0852 -> 0.1855 -> 0.2700 as rho = 0 -> .1 -> .5 -> 1.
+Prior art: U_B is Ferro's adjusted Brier score (Q. J. R. Meteorol. Soc. 140, 2014, eq. 3; from Ferro 2007, Ferro et al. 2008) with the
+batches as members; eq. (6) is the known-correlation score (FARM 127-D's setting), checked exactly for m = 2..5.
+Not re-run: 91,908 / 216 / 36/36 / 3/3 are audit.py's counts (not sent).
+Null-control: 14 mutants. Framework run: `records/gf37_audit_farm128d_2026_12_15.txt`.
+File: `math/theorems/pasted_farm128d_cross_batch_brier_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
+
+## 2026-12-15 — the skills through EGOR
+
+**As given:** "run the skills through EGOR".
+**Process:** walk 1 -> 6561 -> EGOR_SKILLS: the 30 SKILL.md files (name, description, hash), their references to each other, the paths
+they name, every runnable command they document (run), and the skills as run on FARM 128-D -> read back by SQL.
+**Checks:** right: 30 skills, name = folder; 34+ references, all to skills that exist; 30 documented commands across 14 skills run, exit 0,
+and dangling-cite exits 1 by design: 49 of 275 cited T-numbers have no file (was 46 of 248 on 2026-09-22; skill updated); every named path
+present except owner_work/messages/ (gitignored on purpose).
+Found and fixed: audit-chain named neither null-control nor outside-prior-art; both added (steps 2 and 3).
+Null-control: 10 mutants. File: `math/theorems/egor_skills_through_egor_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.

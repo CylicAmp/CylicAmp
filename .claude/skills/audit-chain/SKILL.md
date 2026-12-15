@@ -40,8 +40,8 @@ conclusion follows without needing to be announced.
 
 ```
 Find
-  -> Check prior art      prior-art
-  -> Reproduce            audit-supplied      (if it came from elsewhere)
+  -> Check prior art      prior-art, outside-prior-art
+  -> Reproduce            audit-supplied, null-control   (if it came from elsewhere)
   -> Test mechanism       forced-check, tier-test
   -> Classify dynamics    finite-dynamics     (if a map is involved)
   -> Test baseline/null   miss-test, audit-supplied
@@ -59,12 +59,19 @@ orbit quotient exists in at least five of them (T118, T138, T200, T285,
 T339); the 37/74 split and negation duality exist in
 `orbit_negation_duality_gf37` before T331 and T332; Pisano 76 exists in
 T141 before T344. Rediscovery is not a failure — **link the existing result
-and state precisely what, if anything, is new beyond it.**
+and state precisely what, if anything, is new beyond it.** Then
+`outside-prior-art` (OEIS, the literature): the repo search cannot find what
+was never in the repo. 2026-12-15: FARM 128-D's cross-batch score is Ferro's
+adjusted Brier score (Q. J. R. Meteorol. Soc. 2014, eq. 3) with batches as
+members -- found only outside. Until that day this chain named neither
+`outside-prior-art` nor `null-control`, though both run on every arrival
+(`math/theorems/egor_skills_through_egor_2026_12_15.py`, skill_refs).
 
 **3. Reproduce** — `audit-supplied`. For anything arriving from elsewhere,
 recompute every number independently before commenting on the
 interpretation. Say plainly when they all match; that earns the corrections
-that follow.
+that follow. Then `null-control`: break each check on purpose and confirm the
+broken copy fails -- a check a do-nothing version also passes proves nothing.
 
 **4. Test mechanism** — `forced-check` then `tier-test`. Forced or
 contingent, and then: re-run it at other primes and in other bases. A tier

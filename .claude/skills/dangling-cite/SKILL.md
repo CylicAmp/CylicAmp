@@ -27,6 +27,18 @@ Run across the consolidated corpus, 2026-09-22:
 Worst offenders: theorem_237_universal_scope_81_149.py (8 dangling),
 ratio_177_133_identity.py (6), twin_gap_dr_chain.py (6).
 
+Re-run 2026-12-15 (all skills run through EGOR, `math/theorems/egor_skills_through_egor_2026_12_15.py`):
+
+    numbered theorem files present : 296  (range 58-435)
+    distinct T-numbers cited       : 275
+    cited with no file             : 49   (18% of citations)
+
+    isolated : 71 73 76 77 79 81 82 83 84
+    block    : 382-421   (unchanged)
+
+Three new isolated numbers (71, 76, 77) since 2026-09-22; the same three worst offenders. The script exits 1 whenever
+any citation dangles -- that is its signal, not a crash.
+
 These were never written, not lost. `git log --all --diff-filter=A` over all
 eleven branch histories returns ZERO additions for any of those paths.
 
