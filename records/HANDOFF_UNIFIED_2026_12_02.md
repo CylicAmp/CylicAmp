@@ -2192,3 +2192,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - 2026-12-15 FARM 132-D (B_3 -> SL_2(Z/8), linking number mod 4): every result right -- 384 states / 1,536 edges, formula on all 128 label-2
   states, modulus replay N = 1..256, Fibonacci bound sharp to L = 12, kernel <Z^2>, W gives lk 3 mod 4. Faults: order step evaluates to 192;
   typo (F_2, F_1) for (F_1, F_0); (rho, e) fixes the braid, not the word. `math/theorems/pasted_farm132d_braid_linking_mod8_audit_2026_12_15.py`.
+- 2026-12-15 FARM 132-D through EGOR (walk -> EGOR_FARM132D, six tables, checked (18, 4, 45921)): every lemma read back by SQL -- right.
+  Added: lk mod 4 is 16/16/16/16 per singleton; writhe mod 4 = the abelianization of SL_2(Z/8) (commutator subgroup 96), writhe mod 8 not
+  fixed (Z^2, e = 12). `math/theorems/egor_farm132d_through_egor_2026_12_15.py`.

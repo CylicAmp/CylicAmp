@@ -1912,3 +1912,16 @@ Fibonacci induction (as labelled it ends at F_(L+2)); (rho mod N, e) fixes the b
 sigma_2 sigma_1 sigma_2.
 Null-control: 17 mutants. Framework run: `records/gf37_audit_farm132d_2026_12_15.txt`.
 File: `math/theorems/pasted_farm132d_braid_linking_mod8_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
+
+## 2026-12-15 — FARM 132-D through EGOR
+
+**As given:** "run FARM 132-D through EGOR" (FARM 132-D itself: `records/pasted_farm132d_braid_linking_mod8_as_given_2026_12_15.md`).
+**Process:** walk 1 -> 6561 -> EGOR_FARM132D with the 384 states, 1,536 edges, the modulus replay, the Fibonacci rows, the kernel counts and W
+-> every check read back by SQL from the published release.
+**Checks:** right: checked (18, 4, 45921); 384 distinct matrices, det 1; 4 edges out and 4 in at every state; each edge = matrix times
+generator mod 8; 64 states per singleton; the lk formula on all 128 label-2 states in one SQL expression; conjugation on the other 128;
+224 of 256 moduli separate = exactly 8 not dividing N; max entry = F_(L+1) on 13 rows; 2,688 kernel words trivial; W -> lk 3.
+Added: lk mod 4 -> 16, 16, 16, 16 over 0, 1, 2, 3 for each singleton; writhe mod 4 is fixed by rho mod 8, writhe mod 8 is not
+(Z^2: rho = I, e = 12); commutator subgroup of SL_2(Z/8) -> 96 -> 384/96 = 4 -> the writhe mod 4 is the abelianization.
+Null-control: 16 mutants. Framework run: `records/gf37_audit_farm132d_egor_2026_12_15.txt`.
+File: `math/theorems/egor_farm132d_through_egor_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
