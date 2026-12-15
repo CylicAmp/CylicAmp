@@ -1607,3 +1607,18 @@ each block (r, j) is used by exactly (8 - j mod 9) L prefixes; the n = N term is
 0.7307663 against zeta(3)/zeta(2) = 0.7307630; max |S3| = 2,880; sum_j T^2 < N at every scale at this N (largest 0.938 N, r = 6); the counting is the
 Rademacher-Menshov dyadic chaining in base 9. Null-control: 8 mutants, all killed. Framework run: `records/gf37_audit_farm091_2026_12_14.txt`.
 File: `math/theorems/pasted_farm091_block_criterion_audit_2026_12_14.py`, `..._nullcontrol_2026_12_14.py`.
+
+## 2026-12-15 — "run FARM 091 through EGOR"
+
+**As said:** "run FARM 091 through EGOR".
+
+**Process:** plant 1 in the repo's EGOR engine (in n - 1, normal n, out n + 1) -> run 9^4 - 1 = 6,560 -> the seeds are 1 .. 6,561 in order, each n + 1
+born of n by out -> a3 of each seed, S3 summed along the out-chain -> freeze the engine (WAL, backup API), pin SHA-256 -> V6.8 migration adds table
+farm091(n, a3, s3) -> manifest, package, publish -> FARM 091's numbers recomputed by SQL on the published file.
+
+**Checks:** right: population 6,561, comparisons 19,680, edges 19,679 (6,560 new by out, 13,119 repeats), boundary 1; 18 objects and 45,921 typed rows
+inherited unchanged; second publish refused; a changed S3 in the CSV refused; an UPDATE of a seed stopped by EGOR's trigger. From the ledger:
+S3(9^R) = -1 -5 -7 -24, V = 14 619 43,301 1,794,964 (the same as the 9^8 run), W falls at each level to 9^4; children of 9^4: 1,003,394 - 768,490
++ 1,560,060 = 1,794,964; largest E_r/N^2 at 9^4 is the top scale (576/6561 = 0.0878), at 9^8 it is r = 7; every prefix rebuilt from its base-9
+blocks equals the ledger's S3. The aligned blocks are EGOR's nested levels at step 1 (level-r digit of n = number of scale-r blocks).
+File: `math/theorems/egor_farm091_through_egor_2026_12_15.py`, `..._nullcontrol_2026_12_15.py` (7 mutants, all killed).

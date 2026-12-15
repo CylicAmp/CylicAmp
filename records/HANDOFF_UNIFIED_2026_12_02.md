@@ -2125,3 +2125,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   43,046,721 coefficients, S = -913, V = 48,103,850,629,684, W rises 62.64786686060219% from level 7 (W falls R = 1..7, rises at 8), children
   105,392,899,408,103 - 86,065,403,912,368 + 28,776,355,133,949 = V, max E_r/N^2 = 0.04832006445585794 at r = 7. Block theorem right both ways (use
   count (8 - j mod 9) L enumerated for R = 1..5). a3 has Dirichlet series zeta(3s)/zeta(s). `math/theorems/pasted_farm091_block_criterion_audit_2026_12_14.py`.
+- 2026-12-15 FARM 091 through EGOR: engine walk 1 .. 9^4 (population 6,561, comparisons 19,680, edges 19,679, boundary 1; seed order = prefix order,
+  S3 steps by a3 along every out-edge), FARM 091 released as table farm091 through tools/egor_release.py (18 objects, 45,921 typed rows inherited;
+  farm091.csv sha256 9fb0f0d4...); S3, V, children recomputed by SQL on the published file match the 9^8 numpy run.
+  `math/theorems/egor_farm091_through_egor_2026_12_15.py`.
