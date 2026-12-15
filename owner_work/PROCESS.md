@@ -1852,3 +1852,18 @@ too; the 22 d's are independent mod squares (rank 22); Q^2 = 4I is why S_i^T pre
 M_i = S_i S_i^T lies in the super-Apollonian group (Graham, Lagarias, Mallows, Wilks, Yan, arXiv math/0010298, math/0010302).
 Null-control: 14 mutants, all killed. Framework run: `records/gf37_audit_farm121d_2026_12_15.txt`.
 File: `math/theorems/pasted_farm121d_holonomy_trace_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
+
+## 2026-12-15 — FARM 121-D through EGOR
+
+**As given:** "run FARM 121-D through EGOR" (FARM 121-D itself: `records/pasted_farm121d_holonomy_trace_as_given_2026_12_15.md`).
+**Process:** EGOR walk 1 -> 6561 -> freeze, pin, migrate six tables (generators, trace, words, dgrid, logs, order) -> manifest, package, publish
+once -> read every check back by SQL from the published release, rebuilding each matrix from the stored entries.
+**Checks:** right, every one: checked (18, 4, 45921) = the walk's objects and rows; Q^2 = 4I, S_i^2 = I, S_i^T Q S_i = Q, M_i = S_i S_i^T from the
+ledger; tr H_ab rebuilt from the stored M_i = (32 q_a^2 q_b^2 - 2)^2 on all 225 pairs; tr = 4 on the 29 pairs with a = 0 or b = 0; the 21 words
+d s^2 = t^2 - 4 with the paste's 21 d (14, 254, ..., 5922408959998), all even, none 3; 25 logs -> 300 pairs by self-join.
+Added: 55 distinct d on 1 <= b <= a <= 10 (F_2-rank 56 with d = 3) -- the paste does not claim distinctness off its grid; the formula alone does
+not force it: Q = 1, 29, 869 -> 8Q^2 - 1 = 7, 7 x 31^2, 7 x 929^2 -> d = 14 all three (Pell family), and 29, 869 are not q_a q_b.
+FARM 116-D's R = [[13,6],[2,1]]: trace 14, det 1 -> x^2 - 14x + 1, the nontrivial factor of chi(M_i) -> ord M_1 = ord M_2 = ord R mod p^k:
+37 -> 18 -> 666, 73 -> 18 -> 1314 = 18 p^(k-1).
+Null-control: 17 mutants. Framework run: `records/gf37_audit_farm121d_egor_2026_12_15.txt`.
+File: `math/theorems/egor_farm121d_through_egor_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.

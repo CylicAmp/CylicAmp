@@ -2175,3 +2175,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - 2026-12-15 FARM 121-D (Apollonian-type holonomy H_ab, trace law, 21 discriminants, Baker): every claim right -- trace law on 225 pairs, 21 words,
   d's distinct and not 3, character projection. Added: d = 2 x sqfree(8 q_a^2 q_b^2 - 1) (always even, never 3), squareclass rank 22, S_i = the
   Apollonian generators. `math/theorems/pasted_farm121d_holonomy_trace_audit_2026_12_15.py`.
+- 2026-12-15 FARM 121-D through EGOR (walk -> EGOR_FARM121D, six tables, checked (18, 4, 45921)): trace law rebuilt from the stored M_i on 225
+  pairs, 21 words and d's, 300 log pairs by self-join -- right. Added: 55 distinct d to a = 10 (rank 56); Q = 1, 29, 869 all give d = 14 (Pell),
+  so distinctness rests on the q-products; ord M_i = ord R (FARM 116-D) = 18 p^(k-1). `math/theorems/egor_farm121d_through_egor_2026_12_15.py`.
+- 2026-12-15 screenshot of a post on hidden tracking code in Claude Code: claims checked against sources, all right except the count 147
+  (only in a Machine Heart reprint, not in Thereallo's post). `records/pasted_anthropic_claude_code_tracking_post_as_given_2026_12_15.md`.
