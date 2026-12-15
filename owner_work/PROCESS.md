@@ -1786,3 +1786,23 @@ Added: the finite class is one word at every L = 2..16, the first L letters of O
 The zip's SHA-256 8c4930e0...0f08 is kept as given (the zip did not come with the message).
 Null-control: 13 mutants, all killed. Framework run: `records/gf37_audit_farm109_replay_egor_2026_12_15.txt`.
 Files: `math/theorems/egor_farm109_through_egor_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
+
+## 2026-12-15 — "run FARM 110 through EGOR"
+
+**As said:** "run FARM 110 through EGOR". FARM 110 is in the repository as the seed at the end of FARM 109 (its "Next RSL seed": residue lifting
++ repetition rigidity + growth restriction, target lim r_L = infinity on every nonperiodic, nonconvergent branch); no FARM 110 output came with
+the message, so the seed was run.
+
+**Process:** walk 1 .. 9^4 -> EGOR_LAYER4 -> EGOR_FARM109 -> EGOR_FARM110 with farm110_levels (the residue tree to L = 24, non-ghost classes only,
+each constraint applied to every class), farm110_records (stopping-time records to 2,000,000), farm110_periodic (504 eventually periodic
+survivor branches u w^oo) -> read back by SQL.
+**Checks:** right: unbounded classes L = 1..24 = A076227 (286,581 at 24); finite classes 1 at every L = 2..24 (the class of 1); the three
+constraints remove 0 classes at every level; growth alone keeps 3,254 words at L = 16 (2,114 survive the residue sieve) and 452,432 at L = 24
+(286,581); m(L) = smallest n >= 2 not descending in L steps: 3 -> 7 -> 27 -> 703 -> 10087 -> 35655 -> 270271 -> 362343 -> 381727 -> 626331 ->
+1027431 -> 1126015 (L up to 223), = OEIS A060412 with stopping times A060413 (1, 4, 7, 59, 81, 105, 135, 164, 165, 173, 176, 183, 224).
+Proven: r_L never decreases along a branch; every non-ghost branch except (OE)^oo escapes <=> m(L) -> infinity <=> Collatz; every eventually
+periodic survivor branch escapes, r_n >= (2^n + p)/q with x = p/q < 0 its 2-adic point (504 branches, n <= 64).
+So: the three constraints hold on every finite branch and cut nothing; the target is the conjecture itself (over all non-ghost branches) or no
+divergence (over nonperiodic ones); inside the survivor tree only aperiodic branches are left.
+Null-control: 12 mutants, all killed. Framework run: `records/gf37_audit_farm110_seed_egor_2026_12_15.txt`.
+File: `math/theorems/egor_farm110_seed_through_egor_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.

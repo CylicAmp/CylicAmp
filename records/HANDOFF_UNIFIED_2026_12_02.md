@@ -2162,3 +2162,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - 2026-12-15 "run FARM 109 through EGOR": walk -> EGOR_LAYER4 -> EGOR_FARM109 (21 objects, 7 tables, 52,525 rows inherited) with farm109_repetition
   / words / factor / prefix. The archive's two counts reproduced from its definitions: 65,024 = 256 x 254 (65,018 + 6 fixed, the 1 -> 2 cycle words)
   and 567,644 (x0 = 2..10,000, max 165 at 6171); ledger 863,738 from the published tables. `math/theorems/egor_farm109_through_egor_2026_12_15.py`.
+- 2026-12-15 "run FARM 110 through EGOR" (the seed in FARM 109; no FARM 110 output came): walk -> EGOR_LAYER4 -> EGOR_FARM109 -> EGOR_FARM110
+  (25 objects, 11 tables, 358,618 rows inherited). Residue tree to L = 24 = A076227 + one finite class; the three constraints cut 0 classes;
+  m(L) = A060412 records to L = 223; target over all non-ghost branches <=> Collatz; every eventually periodic survivor branch escapes (proven,
+  504 checked). `math/theorems/egor_farm110_seed_through_egor_2026_12_15.py`.
