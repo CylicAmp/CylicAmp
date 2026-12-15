@@ -126,3 +126,5 @@ Older (still open):
 - FARM 109 (2026-12-15): the ledger's 65,024 and 567,644 are now reproduced from the archive's definitions (egor_farm109_through_egor_2026_12_15.py);
   open only the zip itself (FARM_109_harvest.zip, 5,117 bytes), to recompute its SHA-256 8c4930e0...0f08; "FARM 108", which FARM 109 cites for its
   checksums and the affine invariant (the invariant is re-derived in the audit).
+- FARM 116-D (2026-12-15): its audit.py and results.json (to recount "496 successful assertions across 16 levels"), the w^4 = z image and
+  FARM_115_D_harvest.zip (FARM 115-D is not in the repository; its identity R^9 + I = 2701 R^3 (R^3 + I) is re-derived in the audit).

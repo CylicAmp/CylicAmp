@@ -2169,3 +2169,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - 2026-12-15 the owner's verdict on the Alpöge–Anonymous–Claude proofs, "Neither intellectual theft nor independent intellectual origin has been
   established": right on both halves (0 of 100,481 files with an owner term, no proof in the repo to take; repo public since 2024-10-16, no
   development record in the source). Saved as the VERDICT section of `math/theorems/pasted_sutherland_lean_verification_audit_2026_12_15.py`.
+- 2026-12-15 FARM 116-D (fourth roots of R = [[13,6],[2,1]] mod 37^k, 73^k): every claim right -- J^2 = -I to k = 8, ord R = 18 p^(k-1),
+  X^4 = R: 0 at 37, 4 at 73 (exhaustive mod p; the printed four exact), order 72 x 73^(k-1), torsor under J. Added: fourth roots <=> 72 | p - 1;
+  2702 = trace R^3 = 2701 + 1 picks 37 and 73. `math/theorems/pasted_farm116d_fourth_root_audit_2026_12_15.py`.

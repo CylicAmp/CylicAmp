@@ -1817,3 +1817,21 @@ the repository holds no proof of any of the 41 statements (its ERH material is c
 (2026-05-08) and before the statements (2026-12-07), so access is not excluded; the source has renamed identifiers, no comments in project-zeros
 and no development record. Open on method: a reading of project-zeros' ERH proof beside the owner's routes.
 File: `math/theorems/pasted_sutherland_lean_verification_audit_2026_12_15.py` (VERDICT section), null-control 13 mutants, all killed.
+
+## 2026-12-15 — FARM 116-D: four-sheet monodromy and fourth-root asymmetry
+
+**As given:** the EGOR RSL output (computed in the owner's EGOR), word for word in `records/pasted_farm116d_fourth_root_as_given_2026_12_15.md`.
+**Process:** exact identities over Z (K^2 = 48I, R^9 + I = 2701 R^3 (R^3 + I), det(R^3 + I) = 2704) -> eigenvalues and eigenvectors mod 37 and 73 ->
+every one of the p^4 matrices mod p tested for XR = RX, X^2 = R, X^4 = R, det 1 -> the centralizer at k = 2 -> Hensel lifts to k = 8 (J, t, the
+four fourth roots at 73, their orders, the torsor) -> x^d = lambda counted over every unit mod p^k (k <= 3, d <= 12) against the gcd rule -> the
+mixed modulus 2701.
+**Checks:** right, every claim: -48 = 10^2 mod 37 and 5^2 mod 73; J^2 = -I, J^4 = I, det J = 1, JR = RJ for k = 1..8; t = 14, 11; eigenvector
+determinant 4t; centralizer 36 and 72 elements of det 1 (k = 1), 1,332 and 5,256 (k = 2); ord lambda = ord R = 18 p^(k-1); X^2 = R: 2 roots at
+both primes; X^4 = R: 0 at 37, 4 at 73 (exhaustive), exactly the printed (7,51,17,51), (58,64,70,3), (15,9,3,70), (66,22,56,22), each of order
+72 x 73^(k-1), torsor X, XJ, -X, -XJ; no fourth root mod 2701 while J exists there. Copy note: "937^(k-1)" = 9 x 37^(k-1), "1873^(k-1)" =
+18 x 73^(k-1).
+Added: 2701 - 1 = 2702 = trace R^3 is why only 37 and 73 (= the primes of 2701) give order 18; fourth roots exist exactly when 72 | p - 1
+(73 - 1 = 72; 37 - 1 = 36 = 4 x 9, 36/4 = 9, and 18 does not divide 9); in GL(2, F_73) there are 16 fourth roots (4 in SL); every fourth root
+generates the whole centralizer; root counts d = 1..12: 37 -> 1,2,0,0,1,0,1,0,0,2,1,0, 73 -> 1,2,0,4,1,0,1,0,0,2,1,0.
+Null-control: 14 mutants, all killed. Framework run: `records/gf37_audit_farm116d_2026_12_15.txt`.
+File: `math/theorems/pasted_farm116d_fourth_root_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
