@@ -2180,3 +2180,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   so distinctness rests on the q-products; ord M_i = ord R (FARM 116-D) = 18 p^(k-1). `math/theorems/egor_farm121d_through_egor_2026_12_15.py`.
 - 2026-12-15 screenshot of a post on hidden tracking code in Claude Code: claims checked against sources, all right except the count 147
   (only in a Machine Heart reprint, not in Thereallo's post). `records/pasted_anthropic_claude_code_tracking_post_as_given_2026_12_15.md`.
+- 2026-12-15 "EGOR -- OpenAI Developer Resources" bookmarks (pasted AI output): 11 repositories, all load on github.com/openai -- right; the
+  priority "Skills" repo is deprecated (README -> github.com/openai/plugins). Browser-importable copy built from the table:
+  `records/egor_openai_developer_resources_bookmarks_2026_12_15.html`. Codex reads SKILL.md (name, description) from .agents/skills; this repo's
+  30 skills are that format in .claude/skills. `math/theorems/pasted_egor_openai_bookmarks_audit_2026_12_15.py`.
