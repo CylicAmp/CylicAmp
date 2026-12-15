@@ -117,7 +117,8 @@ Older (still open):
 - EGOR ledger for FARM 099 (2026-12-15): the definition of c_1, the 243-sequence sample and the corruption (row 5's 51 survivors; row 4's 192/243); the radix-3 code (row 2's int64 claim inside a butterfly, row 3's induction).
 - Alpöge–Anonymous–Claude proofs (2026-12-15): the text search of all 100,481 files is done; open is a reading of project-zeros' ERH proof (6,408
   modules, identifiers renamed, no comments) for its method, to set beside the owner's mod-9 / mod-37 / base-9 routes. Kernel re-check not run here
-  (100k modules); the page reports it.
+  (100k modules); the page reports it. The owner's verdict of 2026-12-15 (neither theft nor independent origin established) is right; this reading
+  is the one check left that bears on method.
 - FARM 106-S (2026-12-15): its archive (to re-run its own "16 Mellin checks", "65 Volterra checks", checksums and quadrature tolerances); every
   mathematical claim and table number is re-run without it.
 - Layer 4 Collatz audit (2026-12-15): Layer 3 (the survivor set and its tail graph) is not in the repository; needed only to run the cutoff on the

@@ -52,6 +52,15 @@ THE OWNER'S DATED RECORD BESIDE THE 41 STATEMENTS (git first-add dates; statemen
     Vojta, Zilber-Pink) are in no file of math/ or cylicamp/; records/alpoge_december_list_2026_12_11.md is the first
     repository file to name Szpiro, Shafarevich, Vojta, Bombieri-Lang, Zilber-Pink (2026-12-11, after the 12-07 list).
 
+THE OWNER'S VERDICT (2026-12-15): "Neither intellectual theft nor independent intellectual origin has been established." -- right, both halves:
+  theft not established: the 16 owner-specific searches (names, tools, GF(37) / mod 37, mod 9, characters mod 9 or 37, zeta(3s), Rule 30, Sophie
+    Germain, twin primes, digital roots, Collatz, Rademacher-Menshov, Chebyshev bias, drip / faucet) match 0 of 100,481 files; the repository holds
+    no proof to take -- its ERH material is criteria equivalent to GRH (mod 9, mod 37, base 9) and 17 of the statements' subjects are in no file.
+    A text search cannot see an idea restated in renamed identifiers; the reading of project-zeros' ERH proof is the open check on method.
+  independent origin not established: the repository was public (created 2024-10-16) before its first GRH file (2026-05-08) and before the
+    statements (2026-12-07), so nothing in the material excludes access; the source carries renamed identifiers, no comments in project-zeros and
+    no development record, so it does not show how the proofs were made.
+
 Run with no arguments: checks the page's arithmetic, the recorded source counts and the repository scan.
 Run with <unpacked Arithmetic dir> <tarball dir> <statements dir>: recounts the source checks from the files.
 """
@@ -301,10 +310,21 @@ for base in ("math", "cylicamp"):
 assert scanned > 1000, scanned
 assert all(not v for v in found.values()), {k: v for k, v in found.items() if v}
 
+# ---- the owner's verdict, 2026-12-15: "Neither intellectual theft nor independent intellectual origin has been established." ----
+REPO_CREATED = date(2024, 10, 16)                                                            # github.com/CylicAmp/CylicAmp, public
+OWNER_TERMS = list(SEARCH)[:16]
+assert OWNER_TERMS[0].startswith("CylicAmp") and OWNER_TERMS[-1] == r"drip|faucet"
+assert all(SEARCH[p] == 0 for p in OWNER_TERMS)                                              # theft: no owner term in any of the 100,481 files
+assert len(ABSENT) == 17 and all(not v for v in found.values())                              # theft: 17 subjects in no repository file
+assert all(any(w in " ".join(n) for w in ("equivalent", "iff", "GRH for")) for _, n in ROUTES.values())   # the ERH material is criteria
+assert REPO_CREATED < min(GRH_BEFORE.values()) < PUBLISHED                                   # origin: the record was public first
+VERDICT = {"theft": "not established", "independent origin": "not established"}
+
 print("page: 100,327 modules, 14,577,554 lines, 41 statements, 53 incidences, 15 named-part statements, 15 limit flags -- right")
 print("source: 14 tarballs 224,950,710 bytes, hashes right; 100,481 .lean files; statements sha 8320c39d8c43ba74... right;")
 print("        53 statement copies = the 41 published files minus their sorry placeholders; 0 sorry/axiom/admit/native_decide")
 print("        0 files with the owner's names, GF(37)/mod 37, mod 9, zeta(3s), Rule 30, twin primes, Sophie Germain, digital roots")
 print("repo: 12 GRH/ERH files before 12-07 (first 2026-05-08); routes mod 9 (06-05), mod 37 (12-10), base-9 RH (12-14);")
 print("      17 of the statements' subjects in no file of math/ or cylicamp/ (%d files scanned)" % scanned)
+print("verdict: theft not established (16 owner searches, 0 files; no proof in the repo); independent origin not established (repo public since 2024-10-16)")
 print("all assertions passed")

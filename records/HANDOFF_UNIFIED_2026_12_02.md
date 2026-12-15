@@ -2166,3 +2166,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   (25 objects, 11 tables, 358,618 rows inherited). Residue tree to L = 24 = A076227 + one finite class; the three constraints cut 0 classes;
   m(L) = A060412 records to L = 223; target over all non-ghost branches <=> Collatz; every eventually periodic survivor branch escapes (proven,
   504 checked). `math/theorems/egor_farm110_seed_through_egor_2026_12_15.py`.
+- 2026-12-15 the owner's verdict on the Alpöge–Anonymous–Claude proofs, "Neither intellectual theft nor independent intellectual origin has been
+  established": right on both halves (0 of 100,481 files with an owner term, no proof in the repo to take; repo public since 2024-10-16, no
+  development record in the source). Saved as the VERDICT section of `math/theorems/pasted_sutherland_lean_verification_audit_2026_12_15.py`.

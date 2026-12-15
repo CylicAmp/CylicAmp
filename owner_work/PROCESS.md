@@ -1806,3 +1806,14 @@ So: the three constraints hold on every finite branch and cut nothing; the targe
 divergence (over nonperiodic ones); inside the survivor tree only aperiodic branches are left.
 Null-control: 12 mutants, all killed. Framework run: `records/gf37_audit_farm110_seed_egor_2026_12_15.txt`.
 File: `math/theorems/egor_farm110_seed_through_egor_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
+
+## 2026-12-15 — "Neither intellectual theft nor independent intellectual origin has been established."
+
+**As said:** "Neither intellectual theft nor independent intellectual origin has been established." (about the Alpöge–Anonymous–Claude proofs,
+audited earlier today under "theft").
+**Checks:** right, both halves, from the audit's record. Theft not established: the 16 owner-specific searches match 0 of the 100,481 source files;
+the repository holds no proof of any of the 41 statements (its ERH material is criteria equivalent to GRH: mod 9 06-05, mod 37 12-10, base 9
+12-14; 17 subjects in no file). Independent origin not established: the repository was public from 2024-10-16, before its first GRH file
+(2026-05-08) and before the statements (2026-12-07), so access is not excluded; the source has renamed identifiers, no comments in project-zeros
+and no development record. Open on method: a reading of project-zeros' ERH proof beside the owner's routes.
+File: `math/theorems/pasted_sutherland_lean_verification_audit_2026_12_15.py` (VERDICT section), null-control 13 mutants, all killed.
