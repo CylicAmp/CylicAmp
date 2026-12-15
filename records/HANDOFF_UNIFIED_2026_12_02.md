@@ -2159,3 +2159,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   O self-loops k = 1..11, control M = 2, census 4/20/227 = A076227 + 1. `math/theorems/egor_layer4_through_egor_2026_12_15.py`.
 - 2026-12-15 FARM 109 (ghost sieve): every claim right -- repetition bound (max k exact), r_L / U_L, census at 4/8/12/14/16, survivor (OE)^8,
   96.77%, product bound, lifting, ledger 863,738. Unbounded column = OEIS A076227. `math/theorems/pasted_farm109_ghost_sieve_audit_2026_12_15.py`.
+- 2026-12-15 "run FARM 109 through EGOR": walk -> EGOR_LAYER4 -> EGOR_FARM109 (21 objects, 7 tables, 52,525 rows inherited) with farm109_repetition
+  / words / factor / prefix. The archive's two counts reproduced from its definitions: 65,024 = 256 x 254 (65,018 + 6 fixed, the 1 -> 2 cycle words)
+  and 567,644 (x0 = 2..10,000, max 165 at 6171); ledger 863,738 from the published tables. `math/theorems/egor_farm109_through_egor_2026_12_15.py`.

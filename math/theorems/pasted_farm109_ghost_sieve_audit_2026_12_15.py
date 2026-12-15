@@ -26,7 +26,7 @@ RESULTS -- every claim right:
   5. r_(L+1) in {r_L, r_L + 2^L} for every word, L <= 15; a branch realized by x has r_L = x once 2^L >= x (every x <= 5,000); the all-odd branch has
      r_L = 2^L - 1 -- right.
   6. Ledger: 65,024 + 131,070 + 100,000 + 567,644 = 863,738 -- right; 131,070 = 2^17 - 2 (point 3). 65,024 and 567,644 count the archive's own
-     test cases, which did not come with the message.
+     test cases; their definitions arrived later the same day and both are reproduced in egor_farm109_through_egor_2026_12_15.py.
   7. FARM 110's target -- every nonperiodic nonconvergent branch has r_L -> infinity -- is right as a target, and by point 5 it is the same statement
      as "no positive integer has a divergent orbit" (a branch is realized by a positive integer exactly when r_L stabilizes), the other half of
      Collatz beside "no nontrivial cycle"; it restates that half rather than reducing it.

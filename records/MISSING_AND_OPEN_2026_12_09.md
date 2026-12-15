@@ -122,6 +122,6 @@ Older (still open):
   mathematical claim and table number is re-run without it.
 - Layer 4 Collatz audit (2026-12-15): Layer 3 (the survivor set and its tail graph) is not in the repository; needed only to run the cutoff on the
   real survivors rather than the alternating control.
-- FARM 109 (2026-12-15): its archive, to recount the ledger's 65,024 repetition checks and 567,644 orbit-prefix checks as EGOR counted them (every
-  theorem and census row is re-run without it); "FARM 108", which FARM 109 cites for its checksums and the affine invariant (the invariant is
-  re-derived in the audit).
+- FARM 109 (2026-12-15): the ledger's 65,024 and 567,644 are now reproduced from the archive's definitions (egor_farm109_through_egor_2026_12_15.py);
+  open only the zip itself (FARM_109_harvest.zip, 5,117 bytes), to recompute its SHA-256 8c4930e0...0f08; "FARM 108", which FARM 109 cites for its
+  checksums and the affine invariant (the invariant is re-derived in the audit).

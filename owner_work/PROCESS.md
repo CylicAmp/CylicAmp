@@ -1768,3 +1768,21 @@ Added: the largest k EQUALS floor(nu_2((D - A)x - B)/L) (the converse also holds
 226, 367, 734, 1295, 2114 (L = 1..16) is OEIS A076227; FARM 110's target lim r_L = infinity is the same statement as "no divergent orbit".
 Null-controls: 10 (EGOR) and 14 (FARM 109) mutants, all killed. Framework run: `records/gf37_audit_farm109_layer4egor_2026_12_15.txt`.
 Files: `math/theorems/egor_layer4_through_egor_2026_12_15.py`, `math/theorems/pasted_farm109_ghost_sieve_audit_2026_12_15.py`, null-controls.
+
+## 2026-12-15 — "run FARM 109 through EGOR", with EGOR's replay of the FARM 109 archive
+
+**As said:** "run FARM 109 through EGOR". Beside it, EGOR's archive replay (computed in the owner's EGOR; word for word in
+`records/pasted_farm109_archive_replay_as_given_2026_12_15.md`).
+
+**Process:** walk 1 .. 9^4 -> EGOR_LAYER4 (as in the Layer 4 run) -> EGOR_FARM109 with farm109_repetition (every word of length 1..7 against
+x = 1..256, the archive's experiment), farm109_words (every word of length 1..16 with r_L, U_L, class), farm109_factor (j = 1..100,000),
+farm109_prefix (x0 = 2..10,000 to 1, the archive's experiment) -> read back by SQL and re-walked from the published rows.
+**Checks:** right: 256 x (2 + 4 + ... + 128) = 256 x 254 = 65,024; fixed 6 = OE, OEOE, OEOEOE at 1 and EO, EOEO, EOEOEO at 2 (the 1 -> 2 cycle),
+nonfixed 65,018, and on each of those the observed repetitions = floor(nu_2((D - A)x - B)/L) (longest k = 8: E at 256, O at 255);
+x0 = 2..10,000 -> 9,999 starts, 567,644 prefix checks, longest 165 at 6171, all reach 1 (none repeats, none reaches 512);
+2^(6N) x_N^6 <= x_0^6 3^(6a)(a + 1) on all 567,644, equal exactly on the 9,995 all-even prefixes (9,995 = 10,000 - 5 ones in binary);
+census, A076227 and lifting again from the published words; 65,018 + 6 + 131,070 + 100,000 + 567,644 = 863,738 from the four tables.
+Added: the finite class is one word at every L = 2..16, the first L letters of OEOE... (not only at even L), r = U = 1.
+The zip's SHA-256 8c4930e0...0f08 is kept as given (the zip did not come with the message).
+Null-control: 13 mutants, all killed. Framework run: `records/gf37_audit_farm109_replay_egor_2026_12_15.txt`.
+Files: `math/theorems/egor_farm109_through_egor_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
