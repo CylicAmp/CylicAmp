@@ -118,3 +118,5 @@ Older (still open):
 - Alpöge–Anonymous–Claude proofs (2026-12-15): the text search of all 100,481 files is done; open is a reading of project-zeros' ERH proof (6,408
   modules, identifiers renamed, no comments) for its method, to set beside the owner's mod-9 / mod-37 / base-9 routes. Kernel re-check not run here
   (100k modules); the page reports it.
+- FARM 106-S (2026-12-15): its archive (to re-run its own "16 Mellin checks", "65 Volterra checks", checksums and quadrature tolerances); every
+  mathematical claim and table number is re-run without it.

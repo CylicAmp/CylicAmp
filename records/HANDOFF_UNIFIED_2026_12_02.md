@@ -2144,3 +2144,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   14,577,554 lines, 15 named parts, 225 MB). Source downloaded (14 tarballs, hashes right) and searched: no owner names, tools or constructions
   (GF(37), mod 9/37, zeta(3s), Rule 30, twin primes ...); 0 sorry/axiom. Repo: 12 GRH/ERH files before 12-07; the owner's GRH routes are
   equivalences, dated 06-05 / 12-10 / 12-14; 17 subjects in no file. `math/theorems/pasted_sutherland_lean_verification_audit_2026_12_15.py`.
+- 2026-12-15 FARM 106-S (single harmonic C(X) = sum a(n) sin(pi n/X)): all 7 table rows right; RH <=> C = O(X^(1/2+eps)), the Riesz identity,
+  kappa_{1/2} = 0.7589496874 < 1 - 2/pi^2, RH <=> G_{9^r} = O(9^((2+eps) r)), the null sequence (L_N(g)/N^3 -> 0.0786), 1 + 2 beta, cube transfer,
+  FARM 099 int64 at level 7 (6.09e18 < 2^63) -- all right. Added: limsup exponent of G >= 2 unconditionally (first zeta zero), so RH <=> exponent 2.
+  `math/theorems/pasted_farm106s_single_harmonic_audit_2026_12_15.py`.

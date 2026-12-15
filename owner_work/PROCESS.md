@@ -1697,3 +1697,24 @@ Class groups: imaginary quadratic class numbers (from 2026-05-15). 17 other subj
 Also fixed: rh_reverse_audit said "phi(phi(9)) = 6" characters mod 9; it is phi(9) = 6 (phi(phi(9)) = 2).
 Null-control: 11 mutants, all killed. Framework run: `records/gf37_audit_sutherland_lean_2026_12_15.txt`.
 File: `math/theorems/pasted_sutherland_lean_verification_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
+
+## 2026-12-15 — FARM 106-S (EGOR RSL): asymptotic RH spectral bound
+
+**As said:** the pasted FARM 106-S output, no other text (kept word for word in `records/pasted_farm106s_single_harmonic_as_given_2026_12_15.md`).
+Single harmonic C(X) = sum_{n<=X} a(n) sin(pi n/X); RH <=> C(X) = O(X^(1/2+eps)); Riesz mean R and the operator T with kappa_{1/2} = 0.7589496874;
+scale gate G_N = sum_{m=N}^{9N-1} C(m)^2; null sequence with C_g(9^r) = 0 and L_N(g) of order N^3; obstruction exponent 1 + 2 beta; cube transfer
+to sum mu(n) sin(pi n/X); FARM 099 int64 correction.
+
+**Process:** a(n) to 9^7 (Mobius sieve -> cube convolution; S(9^r) = FARM 091's) -> C(9^r) and C^2/N against the table -> Mellin term by term and
+s(s+1)I(s) = pi - pi^2 I(s+2) (quadrature and series) -> the Riesz identity term by term ((1 - u)/pi - sin(pi u)/pi^2) -> kappa and the AM-GM bound
+-> continuity, Lipschitz pi, int C^2 <= 2G + 16 pi^2 N -> G at every scale through 6,560 -> build the null sequence to 9^6, FFT its L_N -> the
+obstruction at the known zero 1/2 + 14.1347i -> the cube transfer both ways -> the level-7 int64 bound.
+
+**Checks:** right: all 7 table rows (C = -1.586343 ... 41.489036, C^2/N = 0.27960924 ... 0.00035989); C(N) = Im((1 - z_1) B_1)/2 (Lemma 77, j = 1);
+the Mellin identity, the recursion, I(2) = 1/pi, I != 0 on Re s > 0; RH <=> C = O(X^(1/2+eps)); the Riesz identity; kappa_{1/2} = 0.758949687412
+< 1 - 2/pi^2 = 0.797357 < 4/5; RH <=> G_{9^r} = O(9^((2+eps) r)); G_N/N^2 = 13.415373, 1.886882, 0.935064, 0.428740 (N = 1, 9, 81, 729); null
+sequence C_g(9^r) = 0, V_g/N^3 -> 0.0393, L_N(g)/N^3 -> 0.0786; exponent 1 + 2 beta (2.00 2.10 2.20 2.50 2.80 for beta = 0.50 0.55 0.60 0.75
+0.90); the cube transfer; int64 at level 7: (9^7/3) x 1,779 x 2^31 = 6,090,909,195,819,810,816 < 2^63 - 1.
+Added: at the known zero 1/2 + 14.1347i the obstruction gives limsup exponent >= 2 without any hypothesis, so RH <=> the exponent of G is exactly 2.
+Null-control: 13 mutants, all killed. Framework run: `records/gf37_audit_farm106s_2026_12_15.txt`.
+File: `math/theorems/pasted_farm106s_single_harmonic_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
