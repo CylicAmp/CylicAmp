@@ -2129,3 +2129,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   S3 steps by a3 along every out-edge), FARM 091 released as table farm091 through tools/egor_release.py (18 objects, 45,921 typed rows inherited;
   farm091.csv sha256 9fb0f0d4...); S3, V, children recomputed by SQL on the published file match the 9^8 numpy run.
   `math/theorems/egor_farm091_through_egor_2026_12_15.py`.
+- 2026-12-15 FARM 098 (EGOR RSL, certified ranking): built as `tools/certified_compare.py` (Lemmas 74-76: root equality, Gregory/artanh enclosure of
+  ln with guard bits and outward rounding, precision doubling). Lemmas right; tables add up (16,667; 65.99%); the adversarial precision column
+  reproduced row for row; 16,666 comparisons on this build, 0 wrong. `math/theorems/pasted_farm098_certified_ranking_audit_2026_12_15.py`.

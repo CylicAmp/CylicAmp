@@ -1622,3 +1622,21 @@ S3(9^R) = -1 -5 -7 -24, V = 14 619 43,301 1,794,964 (the same as the 9^8 run), W
 + 1,560,060 = 1,794,964; largest E_r/N^2 at 9^4 is the top scale (576/6561 = 0.0878), at 9^8 it is r = 7; every prefix rebuilt from its base-9
 blocks equals the ledger's S3. The aligned blocks are EGOR's nested levels at step 1 (level-r digit of n = number of scale-r blocks).
 File: `math/theorems/egor_farm091_through_egor_2026_12_15.py`, `..._nullcontrol_2026_12_15.py` (7 mutants, all killed).
+
+## 2026-12-15 — FARM 098 (EGOR RSL), certified recursive ranking (computed in FARM / EGOR RSL, the owner's tools)
+
+**As given:** kept word for word in `records/pasted_farm098_certified_ranking_as_given_2026_12_15.md` (inline symbols dropped in the copy). Compare
+p^A and q^B without forming them: Lemma 74 exact equality by integer roots (g = gcd(A, B), u = A/g, v = B/g, p = t^v, q = t^u); Lemma 75 certified
+ln p by z = (p - 2^k)/(p + 2^k) < 1/3 and the artanh series, remainder <= 9 z^(2M+1) / (4(2M+1)); Lemma 76 double the precision until the intervals
+part; 16,667 tests, 0 wrong; adversarial 2^k +- 1 against 2^k.
+
+**Process:** build the comparator from the lemmas (`tools/certified_compare.py`: unit carrier -> equal base -> equal exponent -> exact root equality
+-> direct dominance -> certified interval) -> check each lemma against exact integers and mpmath -> run the paste's five test families on this build
+-> check the paste's tables and its adversarial column.
+
+**Checks:** right: Lemma 74 (proof, and 589,824 exact cases, 1,068 equal), Lemma 75 (z < 1/3; the 9/4 bound, also at z = 1/3 for ln 2), Lemma 76
+(terminates; at most 8,192 bits used); 16,667 and the pathway total; 65.99%; 694 bits = 209 digits; the adversarial column, every row (2^k +- 1 vs
+2^k from 32 bits: 16 -> 32 ... 4,096 -> 8,192). Added: 16,666 comparisons on this build, 0 wrong; the bits needed are the first of 32, 64, 128, ...
+above k (k = 24 -> 32), so "2k" holds for the rows shown, not as a rule. Missing for three checks: FARM 097's carriers and exponents. Null-control:
+9 mutants, all killed. Framework run: `records/gf37_audit_farm098_2026_12_15.txt`.
+File: `math/theorems/pasted_farm098_certified_ranking_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
