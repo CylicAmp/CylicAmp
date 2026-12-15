@@ -28,6 +28,8 @@ FOUND AND FIXED IN THE SAME TURN: audit-chain, the skill that orders all the oth
 FALSIFICATION: any assertion failing.
 """
 import hashlib
+import json
+import os
 import pathlib
 import re
 import shlex
@@ -36,6 +38,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -115,12 +118,26 @@ for name in FOLDERS:
             continue                                            # placeholders, writes, or inputs that are examples only
         CMDS.append((name, c))
 
-RUNS = []
-for name, c in CMDS:
+# The commands run in parallel. The null-control passes the clean run's outputs back in (EGOR_SKILLS_RUNS_IN) so each mutant re-tests the
+# assertions without re-running 30 commands; a normal run (and CI) always runs them.
+CACHE = json.loads(pathlib.Path(os.environ["EGOR_SKILLS_RUNS_IN"]).read_text()) if os.environ.get("EGOR_SKILLS_RUNS_IN") else {}
+
+
+def run_cmd(c):
+    if c in CACHE:
+        return tuple(CACHE[c])
     r = subprocess.run([sys.executable] + shlex.split(c)[1:], cwd=str(ROOT), capture_output=True, text=True, timeout=600)
-    out = r.stdout + r.stderr
-    RUNS.append((name, c, r.returncode, len(out.splitlines()), hashlib.sha256(out.encode()).hexdigest()))
-    if name == "dangling-cite":
+    return r.returncode, r.stdout + r.stderr
+
+
+with ThreadPoolExecutor(max_workers=6) as ex:
+    OUTS = list(ex.map(run_cmd, [c for _, c in CMDS]))
+if os.environ.get("EGOR_SKILLS_RUNS_OUT"):
+    pathlib.Path(os.environ["EGOR_SKILLS_RUNS_OUT"]).write_text(json.dumps({c: o for (_, c), o in zip(CMDS, OUTS)}))
+RUNS = []
+for (name, c), (rc, out) in zip(CMDS, OUTS):
+    RUNS.append((name, c, rc, len(out.splitlines()), hashlib.sha256(out.encode()).hexdigest()))
+    if name == "dangling-cite" and "--file" not in c:
         DANGLING = out
 
 F128 = [(1, "ingest", "kept word for word", "records/pasted_farm128d_cross_batch_brier_as_given_2026_12_15.md"),

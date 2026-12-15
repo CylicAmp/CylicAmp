@@ -39,6 +39,10 @@ log. Worked examples: everything of 2026-12-13 (run summary JSON, video, EGOR V4
    <Active Branch>`; then `bash tools/ci_wait.sh <full sha> 560` until PASSED (repeat on TIMEOUT). Pass the second argument: the script's
    default limit is 1200 s, longer than one tool call's 600 s, so `timeout 595 bash tools/ci_wait.sh <sha>` is killed before it prints and
    says nothing (2026-12-15: four silent rc=124 waits on 6a1771f2 while Tests #846 had already passed).
+   CI runs each dated audit file with a 300 s limit (`tests/test_session_audit_files.py`) and installs only `requirements-dev.txt`.
+   Tests #849 failed on both: a null-control whose ten mutants each re-ran 30 skill commands took 6 minutes (fixed: mutants reuse the
+   clean run's outputs and run four at a time, 56 s), and the k8s-scrape helper imports yaml, which CI did not have (pyyaml added to
+   requirements-dev.txt). Time the null-control locally and keep it well under 300 s; any script an audit file runs needs its imports there.
 9. **Reply.** What is right, what it connects to, one line per fault that changes a number, the owner's chain notation.
 
 ## Not done here
