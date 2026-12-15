@@ -2132,3 +2132,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - 2026-12-15 FARM 098 (EGOR RSL, certified ranking): built as `tools/certified_compare.py` (Lemmas 74-76: root equality, Gregory/artanh enclosure of
   ln with guard bits and outward rounding, precision doubling). Lemmas right; tables add up (16,667; 65.99%); the adversarial precision column
   reproduced row for row; 16,666 comparisons on this build, 0 wrong. `math/theorems/pasted_farm098_certified_ranking_audit_2026_12_15.py`.
+- 2026-12-15 FARM 099 (EGOR RSL, certified Fourier diamond): L_N/N^2 = (1/N^3) sum_{odd j <= sqrt N} |B_j|^2, b = 2S - T; all seven certified
+  intervals contain the recomputed values (0.1620042895 0.0248496022 0.0695007066 0.0300774004 0.0650980655 0.0369003638 0.0351529796); Lemmas 77
+  and 79 right; oracle rebuilt (19,710 agree; 20/27 = the root-sensitive count). The gate L_{9^r} = O(9^((2+eps) r)) proved RH-equivalent on top of
+  FARM 091. `math/theorems/pasted_farm099_certified_fourier_diamond_audit_2026_12_15.py`.

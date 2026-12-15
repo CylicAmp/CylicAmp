@@ -1640,3 +1640,21 @@ part; 16,667 tests, 0 wrong; adversarial 2^k +- 1 against 2^k.
 above k (k = 24 -> 32), so "2k" holds for the rows shown, not as a rule. Missing for three checks: FARM 097's carriers and exponents. Null-control:
 9 mutants, all killed. Framework run: `records/gf37_audit_farm098_2026_12_15.txt`.
 File: `math/theorems/pasted_farm098_certified_ranking_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
+
+## 2026-12-15 — FARM 099 (EGOR RSL), certified Fourier diamond (computed in FARM / EGOR RSL, the owner's tools)
+
+**As given:** kept word for word in `records/pasted_farm099_certified_fourier_diamond_as_given_2026_12_15.md` (inline symbols dropped in the copy).
+b_n = 2S(n) - T; B_j = sum b_n z_j^n at odd j; Lemma 77 (1 - z_j) B_j = 2 A_N(j/2N); L_N = (1/N) sum over odd j <= sqrt N of |B_j|^2; Lemma 78
+radix-3 fixed-point transform, radius E/Q; Lemma 79 rational enclosure with d = 2E(|r| + |t|) + E^2; certified L_N/N^2 for levels 1-7 with rebounds at
+3 and 5; the cos(pi/9) oracle (27/27, 19,683/19,683, 20/27, 192/243); the gate L_{9^r} = O(9^((2+eps) r)).
+
+**Process:** pin the definition by level 1 (N = 9 -> 0.1620043, inside the row) -> a3 to 9^7 -> b -> FFT of length 2N -> L_N/N^2 per level against
+each interval -> Lemma 77 at 60 digits -> Lemma 79 exactly on random cases -> rebuild the oracle (energies reduced mod 8x^3 - 6x - 1, x by rational
+bisection) -> count the root-free sequences -> prove the gate both ways on top of FARM 091.
+
+**Checks:** right: Lemma 77; all seven values inside their intervals (0.1620042895 ... 0.0351529796); rebounds 0.0248 -> 0.0695 and 0.0301 -> 0.0651,
+disjoint; Lemma 79; the cubic and cos(pi/9); 19,710 = 27 + 19,683; the oracle agrees on all 19,710; 20/27 is exactly the 20 sequences whose energy
+depends on the root. Added: the gate is RH-equivalent, proved here (twisted Parseval; sum b^2 <= 2L_N + 3N^2; level-to-level |T_(r+1) - T_r|;
+V <= (sum b^2 + N T^2)/2; FARM 091); 19 of 19,683 nine-cell energies are root-free. Missing for Lemma 78's radius: Q, s, M and the radix-3 code.
+Null-control: 9 mutants, all killed. Framework run: `records/gf37_audit_farm099_2026_12_15.txt`.
+File: `math/theorems/pasted_farm099_certified_fourier_diamond_audit_2026_12_15.py`, `..._nullcontrol_2026_12_15.py`.
