@@ -36,7 +36,9 @@ log. Worked examples: everything of 2026-12-13 (run summary JSON, video, EGOR V4
 7. **Index.** `python3 tools/build_index.py` when files were added; update `records/session_status/NEXT_SESSION.md` at the end of a
    day's work.
 8. **Commit.** `python3 audit.py > out 2>&1 && python3 nullcontrol.py > out2 2>&1 && git add ... && git commit ... && git push -u origin
-   <Active Branch>`; then `timeout 595 bash tools/ci_wait.sh <full sha>` until PASSED (usually twice).
+   <Active Branch>`; then `bash tools/ci_wait.sh <full sha> 560` until PASSED (repeat on TIMEOUT). Pass the second argument: the script's
+   default limit is 1200 s, longer than one tool call's 600 s, so `timeout 595 bash tools/ci_wait.sh <sha>` is killed before it prints and
+   says nothing (2026-12-15: four silent rc=124 waits on 6a1771f2 while Tests #846 had already passed).
 9. **Reply.** What is right, what it connects to, one line per fault that changes a number, the owner's chain notation.
 
 ## Not done here
