@@ -2212,3 +2212,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   2,723 commits, each with a copy today (2,722 identical trees); one file version not on a branch today (T423's print line, superseded by T424).
   All 20 entries of the 2026-08-02 loss record on GitHub. 42 x 67 in none. `math/theorems/github_work_inventory_audit_2026_12_16.py`;
   skill `.claude/skills/github-loss-check/`.
+- 2026-12-16 pasted reading of "TIMEOUT after 560s" (another AI): wrong -- 560 s is tools/ci_wait.sh's wait window and exit 3 its TIMEOUT code;
+  Tests #856 completed success (1246 passed, 1 skipped, 39 min); no timeout-minutes or concurrency in the workflows; no t380 file here.
+  Its recovery reading: 537af681 has the same tree as 03f0e4ca1b (on origin/claude/remake-this-ykuhr); the 937 tls_pipeline files are build output.
+  `records/pasted_ci_timeout_and_recovery_reading_claims_2026_12_16.md`, `math/theorems/pasted_ci_timeout_recovery_reading_audit_2026_12_16.py`.

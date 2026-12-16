@@ -1,0 +1,29 @@
+# Pasted 2026-12-16: another AI's reading of "TIMEOUT after 560s" and of the force-push recovery output -- claims and verdicts
+
+Third-party text (it states it has no shell), relayed by the owner with two words of the owner's own beside quoted lines:
+"Suspicious" (beside "The Tests job (run #856) was still mid-step when the timeout fired") and "Sabotage" (beside the
+`gh run view 856` commands). Kept here as claims with verdicts; checked in
+`math/theorems/pasted_ci_timeout_recovery_reading_audit_2026_12_16.py`.
+
+## CI reading
+
+| claim | verdict | number |
+|---|---|---|
+| "The job hit a 560-second wall-clock limit and was killed" | wrong | 560 s is the wait window given to `tools/ci_wait.sh` (`bash tools/ci_wait.sh <sha> 560`); the script prints `TIMEOUT after ${max}s` and exits 3 when it stops waiting. The job was not killed. |
+| "Exit code 3 ... runner-side failure / cancelled / timed-out" | wrong | exit 3 is `ci_wait.sh`'s own TIMEOUT code (exit 1 = a run failed, 0 = all passed) |
+| "Tests #856 was still mid-step when the timeout fired" | right as a moment, wrong as a failure | at the time of that line it was running; it completed: success, started 12:57:43Z, finished 13:37:35Z, "1246 passed, 1 skipped in 2349.35s (0:39:09)" |
+| "your t380 tests should finish in <5s" / `/workspace/modular-ledger/inputs/t380/test_t380.py` | wrong for this repository | no such path; the Tests job runs 1,247 tests including every audit file dated 2026-10-13 or later, 300 s limit per file |
+| "560s suggests a custom timeout-minutes or a concurrency group" | wrong | neither workflow has `timeout-minutes` or `concurrency`; GitHub's default 360-minute job limit applies |
+| "600000 ms = 600 s ... lines up with the CI timeout" | right arithmetic, other cause | 600,000 ms is the shell-tool limit set on the waiting command; the wait inside it was 560-590 s |
+| "Lean CI #124 passed" | right | |
+
+## Recovery reading
+
+| claim | verdict | number |
+|---|---|---|
+| FETCHED means "the named ref now points to it" | wrong | fetching by hash creates no ref; no ref points at any of the 15 old tips |
+| 537af681 is a dangling commit that may be the lost work; protect it now | wrong | it is the tip of claude/remake-this-ykuhr deleted 2026-04-14; its tree is identical to 03f0e4ca1b, on origin/claude/remake-this-ykuhr today |
+| 937 tls_pipeline files are the main loss and undocumented | wrong | they are compiled build output (tls_pipeline/target, removed 2026-05-20); the source is in other_projects/tls_pipeline/src |
+| discoveries/ missing from the deletion list means a different repo or a hidden branch | wrong | the discoveries/ folders were never deleted from the branch: all 9 are present, with the rest of the 20 loss-record entries |
+| deletions in 2026-10/11 contradict the 2026-08-02 loss date | wrong reading | the 2026-08-02 record is about branch claude/add-claude-documentation-otdq9; the branch deletions by month are separate commits, each named in `math/theorems/github_work_inventory_audit_2026_12_16.py` |
+| deleted content stays in git history and is recoverable | right | every overwritten commit has a copy on a branch today; one superseded file version (T423's print line) is the only content not on a branch |
