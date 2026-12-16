@@ -31,3 +31,9 @@ A flat denial of a documented feature, regardless of intent, creates a misleadin
 - https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context
 - https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork
 - https://www.xda-developers.com/claudes-dispatch-feature-turned-my-phone-into-a-remote-control-for-my-entire-workflow/
+
+---
+
+2026-12-16: the same pattern checked against the CDT taxonomy (Misrepresenting), this session's runtime, and an instance in this
+repository (a PDF saying its original "was not recoverable from past chats" while the original was in the repository):
+`retrieval-denial-pattern-2026-12-16.md`.

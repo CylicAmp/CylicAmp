@@ -27,6 +27,10 @@ log. Worked examples: everything of 2026-12-13 (run summary JSON, video, EGOR V4
    hit and miss counters), egor_engine.py keeps the same in = kept + out books (repeat / new / boundary), V4.5 checks every inherited row.
    Grep the policy (LRU, cache, evict), the bookkeeping (hits, misses, repeat, new), the counts, and the owner's own words for them.
    Never open a reply with "nothing in the repo".
+   Search each name on its own and count the files (`git grep -l -i -F "<name>" | wc -l`); never conclude "absent" from one combined
+   grep cut by `head`. 2026-12-16: a combined grep cut at 40 lines showed nothing for "7-4-9", and the first draft called the PDF
+   "Mersenne Exponents: DR Patterns vs the 7-4-9 Triad" absent; it was in records/supplied/ (2026-10-20), found by the audit file's own
+   walk of all tracked files before anything was committed.
 4. **Connect.** Each real connection found in step 3 goes into the file as an assertion (the cited file exists and holds the cited
    line or number). No fixed number of links; no link routed through a constant the problem does not involve.
 5. **Frameworks.** `python3 .claude/skills/gf37-audit/audit.py <numbers> > records/gf37_audit_<topic>_<date>.txt 2>&1` -- as its own

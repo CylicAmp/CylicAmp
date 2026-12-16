@@ -134,3 +134,5 @@ Older (still open):
 - FARM 132-D (2026-12-15): its audit.py, for the count 14,437 assertions; every lemma and the matrix W are re-run without it.
 - FARM 135-D (2026-12-16): its audit script, for the counts 140,361 states, 22 groups and 49,372 assertions; every lemma and all 256 moduli
   are re-run without it.
+- Retrieval-denial message (2026-12-16): the two dated memory logs and the Drive files it names (listed in
+  ai-safety/research/retrieval-denial-pattern-2026-12-16.md, section C), and the thread it calls "this thread"; Drive is not opened here.

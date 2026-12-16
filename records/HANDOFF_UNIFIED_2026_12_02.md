@@ -2199,3 +2199,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   (m a + h c, h c, m b + h c) (+ sum = 0 mod 3 when 3 | N) is exactly the set of differences for all N = 1..256; |G_t'| = 1, 1, 2, 4, 32, 256;
   C_8 x C_8 x C_2 for all t >= 4 (filtration certificate); 2 bits at rho mod 16, writhe mod 16 resolves. Proof steps of 135.2 and 135.3 wrong
   (statements right). Prior art arXiv 2608.17763 Remark 2.5. `math/theorems/pasted_farm135d_pure_braid_lattice_audit_2026_12_16.py`.
+- 2026-12-16 retrieval denial as a dark pattern (message from another AI interface): A right -- fits CDT's Misrepresenting ("stating incorrect
+  information about their own service or product"), already recorded as CAPABILITY_DENIAL; B right for this runtime (transcript readable after
+  summaries, list_sessions reaches other sessions' titles and summaries); C the 7-4-9 Mersenne PDF is in records/supplied and classifies nothing,
+  but opens "not recoverable from past chats" while its original is in discoveries/ since 2026-04-18; the other named files are not in the
+  repository; D "asymmetric information" / "opaque memory controls" are not CDT's words (0 and 1 -- advertising). `ai-safety/research/retrieval-denial-pattern-2026-12-16.md`.
