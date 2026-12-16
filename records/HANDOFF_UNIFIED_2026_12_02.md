@@ -2219,3 +2219,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - 2026-12-16 Tests #857-#861 failed on two of this session's own changes: the 31st skill made the bookmarks null-control's '31 skills'
   mutant survive (now '< 30'); the 42 x 67 absence scan named its skipped files one by one and caught a later record (now skips files dated
   from 2026-12-16 and files that name the audit). Rules added to the null-control and ingest skills.
+- 2026-12-16 audit report on EGOR Boundary-Core Duality / Lean Lemma 6 / 3-1-3 carrier sweep (pasted): every number right -- 8-cut
+  totals 2532, 1668, 864 = (a-b)(B-1)(B^2-4); 504,120 and 293,949; interval_cases needs Mathlib.Tactic.IntervalCases (v4.14.0);
+  the build_affine patch = T428's B, D = 128, 119 = 7 x 17. `math/theorems/pasted_egor_boundary_core_audit_report_audit_2026_12_16.py`.

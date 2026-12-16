@@ -1958,3 +1958,22 @@ with the request to find where it was done several months ago.
 sent-mail attachments (2026-05-19 permutation JSON, 2026-09-21 Kimi F37 zips). Drive not opened.
 Framework run: `records/gf37_audit_42x67_2026_12_16.txt` (42 -> 5 CAS_EXT, 67 -> 30 C3, 294 -> 35 NQR17, 2520 -> 4 C3, 2814 -> 2 DARK_A).
 File: `math/theorems/owner_42x67_long_multiplication_audit_2026_12_16.py`, `..._nullcontrol_2026_12_16.py`.
+
+## 2026-12-16 — audit report on EGOR Boundary-Core Duality, Lean Lemma 6 and the 7-digit 3-1-3 carrier sweep
+
+**As given:** pasted on its own, an AI's audit of EGOR material, word for word in
+`records/pasted_egor_boundary_core_audit_report_as_given_2026_12_16.md` (the EGOR text, the Lean file and the sweep script it audits
+were not in the message).
+**Process:** I. 2112 = 11 x (303 - 111), 1221 = 11 x 111 -> /33 -> 64, 37, 101, 27 -> cut each 4-digit string at its 3 gaps
+in all 8 ways and add the pieces -> 2532 and 1668 -> 864 = (2 - 1)(10 - 1)(100 - 4). II. 9 = 2 mod 7 -> 2^L = 3^(2L) ->
+3^6 = 1 mod 7 -> 2^L = 3^a mod 7 when 2L = a mod 6 -> L = 7, a = 2 -> 7 | 119. III. equal wing sums -> 50,412 x 10 = 504,120
+and 32,661 x 9 = 293,949 -> a = 2 -> pivot even -> build_affine on the accelerated map -> D = 128 -> 119 = 7 x 17.
+**Checks:** right, every number. 8 cuts: 2112 + 213 + 33 + 24 + 114 + 15 + 15 + 6 = 2532; 1221 + 123 + 33 + 15 + 222 + 24 + 24 + 6
+= 1668. Weights over the 8 masks: B^3 + B^2 + 2B + 4, 2B^2 + 2B + 4, 4B + 4, 8 -> first - second - third + fourth =
+B^3 - B^2 - 4B + 4 = (B - 1)(B^2 - 4), every base 2..40, every digit pair. 55,252 - 4,840 = 50,412. a = 2: 114,125 numbers,
+splits (2,0) 23,465, (0,2) 21,465, (1,1) 69,195. The patched build_affine gives T428's B on all 128 words of length 7; of the
+21 words with a = 2, 14 have B % 7 != 0, 7 have 7 | B, none 119 | B. interval_cases needs Mathlib.Tactic.IntervalCases at the
+repository's Mathlib v4.14.0 (not in the import closure of ZMod.Basic, 960 modules).
+Framework run: `records/gf37_audit_egor_boundary_core_2026_12_16.txt` (1221 -> 0 SEAM, 1221 = 3 x 11 x 37; 119 -> 8 TESLA;
+23 -> 23 TESLA, Sophie Germain 23 -> 47, chain 2 -> 5 -> 11 -> 23 -> 47).
+File: `math/theorems/pasted_egor_boundary_core_audit_report_audit_2026_12_16.py`, `..._nullcontrol_2026_12_16.py`.
