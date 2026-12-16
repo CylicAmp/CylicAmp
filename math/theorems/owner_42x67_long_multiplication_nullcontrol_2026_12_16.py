@@ -2,7 +2,7 @@
 """
 Null-control for owner_42x67_long_multiplication_audit_2026_12_16.py: one change per mutant (the second row without its place shift, 284
 for 294, a wrong carry, a wrong digit in the column sum, the reverse order, casting out nines and elevens, 61 for 67, the residue of 2814,
-a twin claim for 67, the search pattern without its trailing digit boundary, PROCESS.md taken out of the skip list, a wrong Rule 30 CSV
+a twin claim for 67, the search pattern without its trailing digit boundary, the MISSING log taken out of the skip list, the citation rule turned off, a wrong Rule 30 CSV
 row, a file count the scan cannot reach, 108 for 67 + 42); each copy must fail with an AssertionError; the unchanged file passes. The
 transcript check runs only where the transcript is (not in CI), so no mutant targets it.
 """
@@ -25,7 +25,8 @@ MUTANTS = [
     ("residue of 2814", "(2814, 2)]", "(2814, 3)]"),
     ("67 twin", '"twin=False cousin=True sexy=True"', '"twin=True cousin=True sexy=True"'),
     ("no trailing boundary", r'2520 ?\+ ?294)([^0-9]|$)"', r'2520 ?\+ ?294)()"'),
-    ("PROCESS.md scanned", '    "owner_work/PROCESS.md",\n', ""),
+    ("MISSING log scanned", '    "records/MISSING_AND_OPEN_2026_12_09.md",\n', ""),
+    ("citation rule off", 'CITES = "owner_42x67_long_multiplication_audit"', 'CITES = "no file names this"'),
     ("csv row", '"76,65,11,5413,2814,65,36"', '"76,65,11,5413,2814,65,37"'),
     ("file count", "assert scanned > 1000", "assert scanned > 5000"),
     ("67 + 42", '"67+42 = 109" in ladder', '"67+42 = 108" in ladder'),

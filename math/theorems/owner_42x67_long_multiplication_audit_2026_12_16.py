@@ -119,11 +119,25 @@ SKIP = {
     "records/MISSING_AND_OPEN_2026_12_09.md",
     "INDEX.md",
 }
+# files written on or after the day of the search (named with a date, as every audit and record file here is) record the
+# search itself; they are skipped by date, so a later file that mentions 42 x 67 cannot break this check (Tests #859-#861 failed
+# when the skip list named files one by one and a record written later quoted "42 x 67")
+DATED = re.compile(r"(20\d\d)[_-](\d\d)[_-](\d\d)")
+
+
+def from_search_day(path):
+    m = DATED.search(path)
+    return bool(m) and m.groups() >= ("2026", "12", "16")
+
+
+assert from_search_day("records/pasted_ci_timeout_and_recovery_reading_claims_2026_12_16.md")
+assert from_search_day("x/y_2027-01-05.md") and not from_search_day("records/rule30_center_column_missing_region_n37_100_2026_12_11.csv")
 files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
-mult_hits, hits_2814 = [], []
+CITES = "owner_42x67_long_multiplication_audit"
+mult_hits, hits_2814, cited = [], [], []
 scanned = 0
 for f in files:
-    if not f or f in SKIP:
+    if not f or f in SKIP or from_search_day(f):
         continue
     p = ROOT / f
     try:
@@ -135,12 +149,16 @@ for f in files:
     if b"\0" in raw[:4096]:
         continue
     t = raw.decode("utf-8", "replace")
+    if CITES in t:                       # a file that names this audit is a record of the search (logs, skills, INDEX.md)
+        cited.append(f)
+        continue
     scanned += 1
     if PAT.search(t):
         mult_hits.append(f)
     if P2814.search(t):
         hits_2814.append(f)
 assert scanned > 1000, scanned
+assert ".claude/skills/ingest/SKILL.md" in cited, cited
 assert mult_hits == [], mult_hits
 assert hits_2814 == ["records/rule30_center_column_missing_region_n37_100_2026_12_11.csv"], hits_2814
 csv = (ROOT / hits_2814[0]).read_text()

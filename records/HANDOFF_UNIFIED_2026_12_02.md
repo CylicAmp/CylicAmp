@@ -2216,3 +2216,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   Tests #856 completed success (1246 passed, 1 skipped, 39 min); no timeout-minutes or concurrency in the workflows; no t380 file here.
   Its recovery reading: 537af681 has the same tree as 03f0e4ca1b (on origin/claude/remake-this-ykuhr); the 937 tls_pipeline files are build output.
   `records/pasted_ci_timeout_and_recovery_reading_claims_2026_12_16.md`, `math/theorems/pasted_ci_timeout_recovery_reading_audit_2026_12_16.py`.
+- 2026-12-16 Tests #857-#861 failed on two of this session's own changes: the 31st skill made the bookmarks null-control's '31 skills'
+  mutant survive (now '< 30'); the 42 x 67 absence scan named its skipped files one by one and caught a later record (now skips files dated
+  from 2026-12-16 and files that name the audit). Rules added to the null-control and ingest skills.

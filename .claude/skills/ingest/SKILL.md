@@ -60,3 +60,10 @@ log. Worked examples: everything of 2026-12-13 (run summary JSON, video, EGOR V4
 
 The post of 2026-12-14 has the agent "update CLAUDE.md with any new pattern it noticed about how you think". In this repository no file
 makes statements about the owner (CLAUDE.md). Patterns of method go into skills, with the example that exposed them.
+
+**An absence scan over the whole repository** (2026-12-16, `owner_42x67_long_multiplication_audit_2026_12_16.py`): skip every file
+named with a date on or after the day of the search and every file that names the audit file itself, not a list of
+file names (this note was itself caught by the scan until the citation rule was added). With a name list, a record written later that
+quoted "42 x 67" made the scan fail (Tests #859-#861). Before each commit, run every audit file of the last three days, not only
+the ones the commit touches: a new file can break an older audit (a 31st skill broke the bookmarks null-control, Tests #857).
+
