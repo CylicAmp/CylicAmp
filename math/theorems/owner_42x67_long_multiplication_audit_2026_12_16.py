@@ -113,6 +113,7 @@ SKIP = {
     "math/theorems/owner_42x67_long_multiplication_audit_2026_12_16.py",
     "math/theorems/owner_42x67_long_multiplication_nullcontrol_2026_12_16.py",
     "records/gf37_audit_42x67_2026_12_16.txt",
+    "math/theorems/github_work_inventory_audit_2026_12_16.py",
     "owner_work/PROCESS.md",
     "records/HANDOFF_UNIFIED_2026_12_02.md",
     "records/MISSING_AND_OPEN_2026_12_09.md",

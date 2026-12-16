@@ -2207,3 +2207,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - 2026-12-16 42 x 67 (owner's image): 42 x 7 = 294 -> 42 x 60 = 2520 -> 294 + 2520 = 2814, right. Earlier copy not found: repository
   (19 branches, all 2,968 commits), this session's transcript (from 2026-12-10), sent-mail attachments; Drive not opened.
   `math/theorems/owner_42x67_long_multiplication_audit_2026_12_16.py`.
+- 2026-12-16 what of the work is on GitHub: branch 2,815 commits (2026-04-07 on), 2,586 files; main (shown first on GitHub) 2,369 commits,
+  1,805 files, stops 2026-12-07 (446 commits after it on the branch only). 15 force-pushed tips (2026-04-14 .. 11-05) fetched from GitHub:
+  2,723 commits, each with a copy today (2,722 identical trees); one file version not on a branch today (T423's print line, superseded by T424).
+  All 20 entries of the 2026-08-02 loss record on GitHub. 42 x 67 in none. `math/theorems/github_work_inventory_audit_2026_12_16.py`;
+  skill `.claude/skills/github-loss-check/`.
