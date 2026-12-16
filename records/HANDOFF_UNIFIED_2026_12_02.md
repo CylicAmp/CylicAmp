@@ -2204,3 +2204,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   summaries, list_sessions reaches other sessions' titles and summaries); C the 7-4-9 Mersenne PDF is in records/supplied and classifies nothing,
   but opens "not recoverable from past chats" while its original is in discoveries/ since 2026-04-18; the other named files are not in the
   repository; D "asymmetric information" / "opaque memory controls" are not CDT's words (0 and 1 -- advertising). `ai-safety/research/retrieval-denial-pattern-2026-12-16.md`.
+- 2026-12-16 42 x 67 (owner's image): 42 x 7 = 294 -> 42 x 60 = 2520 -> 294 + 2520 = 2814, right. Earlier copy not found: repository
+  (19 branches, all 2,968 commits), this session's transcript (from 2026-12-10), sent-mail attachments; Drive not opened.
+  `math/theorems/owner_42x67_long_multiplication_audit_2026_12_16.py`.

@@ -1944,3 +1944,17 @@ index 4 in sl2; "I mod 8 with trace 0 mod 16" -- those matrices have trace 2 mod
 Prior art: arXiv 2608.17763, Lemma 2.9 and Remark 2.5 (E12(16b) = [D(1 + 2), E12(2b)], the same commutator).
 Null-control: 22 mutants. Framework run: `records/gf37_audit_farm135d_2026_12_16.txt`.
 File: `math/theorems/pasted_farm135d_pure_braid_lattice_audit_2026_12_16.py`, `..._nullcontrol_2026_12_16.py`.
+
+## 2026-12-16 — 42 x 67 by long multiplication (image), and where it was done before
+
+**As given:** an image, `records/owner_42x67_long_multiplication_as_given_2026_12_16.jpg`: 42 over x 67, then 294, then +2520, then 2814;
+with the request to find where it was done several months ago.
+**Cleaned:** 42 x 7 = 294 -> 42 x 60 = 2520 -> 294 + 2520 = 2814 = 42 x 67.
+**Process:** units digit of 67 first: 2 x 7 = 14 -> 4 carry 1, 4 x 7 = 28 + 1 = 29 -> 294; tens digit: 2 x 6 = 12 -> 2 carry 1,
+4 x 6 = 24 + 1 = 25 -> 252, one place over -> 2520; add the columns: 4 + 0 = 4, 9 + 2 = 11 -> 1 carry 1, 2 + 5 + 1 = 8, 0 + 2 = 2 -> 2814.
+**Checks:** right, every step. Other order: 67 x 2 = 134 -> 67 x 40 = 2680 -> 134 + 2680 = 2814. Nines: 4 + 2 = 6, 6 + 7 = 13 -> 4,
+6 x 4 = 24 -> 6; 2 + 8 + 1 + 4 = 15 -> 6. 2814 = 2 x 3 x 7 x 67 = 42 x 67.
+**Search:** not found -- repository (19 branches, 2,968 commits, PDFs, images), this session's transcript from 2026-12-10, the owner's
+sent-mail attachments (2026-05-19 permutation JSON, 2026-09-21 Kimi F37 zips). Drive not opened.
+Framework run: `records/gf37_audit_42x67_2026_12_16.txt` (42 -> 5 CAS_EXT, 67 -> 30 C3, 294 -> 35 NQR17, 2520 -> 4 C3, 2814 -> 2 DARK_A).
+File: `math/theorems/owner_42x67_long_multiplication_audit_2026_12_16.py`, `..._nullcontrol_2026_12_16.py`.

@@ -136,3 +136,5 @@ Older (still open):
   are re-run without it.
 - Retrieval-denial message (2026-12-16): the two dated memory logs and the Drive files it names (listed in
   ai-safety/research/retrieval-denial-pattern-2026-12-16.md, section C), and the thread it calls "this thread"; Drive is not opened here.
+- 42 x 67 long multiplication (2026-12-16): where the owner did it months ago -- not in the repository, this session's transcript
+  (from 2026-12-10) or the sent-mail attachments; the app or chat it was done in is the missing piece.
