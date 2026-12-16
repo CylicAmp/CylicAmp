@@ -8,6 +8,7 @@ file passes.
 import pathlib
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 SRC = pathlib.Path(__file__).resolve().parent / "egor_layer4_through_egor_2026_12_15.py"
 RUN = SRC.read_text()
@@ -24,18 +25,22 @@ MUTANTS = [
     ("census sigma >= L", "(sigma IS NULL OR sigma > ?)", "(sigma IS NULL OR sigma >= ?)"),
     ("E self-loop", "(2 ** k - 1, 2 ** k - 1, 1) in edges", "(2 ** k - 1, 2 ** k - 1, 0) in edges"),
 ]
-survived = []
-for i, (label, old, new) in enumerate(MUTANTS):
-    assert RUN.count(old) == 1, label
+def one(i):
+    label, old, new = MUTANTS[i]
     f = SRC.parent / ("_nc_egorl4_m%d.py" % i)
     try:
         f.write_text(RUN.replace(old, new))
-        r = subprocess.run([sys.executable, str(f)], capture_output=True, text=True, timeout=600)
+        r = subprocess.run([sys.executable, str(f)], capture_output=True, text=True, timeout=280)
     finally:
         f.unlink()
-    if r.returncode == 0 or "AssertionError" not in r.stderr:
-        survived.append(label)
+    return label if (r.returncode == 0 or "AssertionError" not in r.stderr) else None
+
+
+for label, old, new in MUTANTS:
+    assert RUN.count(old) == 1, label
+with ThreadPoolExecutor(max_workers=4) as ex:                                           # four mutants at a time (CI allows 300 s per file;
+    survived = [x for x in ex.map(one, range(len(MUTANTS))) if x]                       # one at a time this took 252 s / 178 s in Tests #854)
 assert not survived, survived
-r = subprocess.run([sys.executable, str(SRC)], capture_output=True, text=True, timeout=600)
+r = subprocess.run([sys.executable, str(SRC)], capture_output=True, text=True, timeout=280)
 assert r.returncode == 0 and "all assertions passed" in r.stdout
 print("null-control: %d of %d mutants make the run fail; the unchanged file passes" % (len(MUTANTS), len(MUTANTS)))

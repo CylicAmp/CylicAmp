@@ -88,9 +88,13 @@ TR = pathlib.Path("/root/.claude/projects/-home-user-CylicAmp/98ad5857-685b-52cf
 DENIAL = re.compile(r"(can(no|')t|unable to|no way to|don'?t have) (access|retrieve|see|read|recall|remember)[^.]{0,80}(past|previous|prior|"
                     r"earlier|other) (conversation|session|chat|thread|transcript)s?|each (chat|session|conversation) (is|starts) (a )?fresh|"
                     r"no memory of (past|previous|earlier)", re.I)
-if TR.exists():
+try:
+    TR_TEXT = TR.read_text(errors="ignore")                                       # CI: absent or unreadable (PermissionError on /root)
+except OSError:
+    TR_TEXT = None
+if TR_TEXT is not None:
     n_blocks = n_deny = 0
-    for line in TR.read_text(errors="ignore").splitlines():
+    for line in TR_TEXT.splitlines():
         try:
             d = json.loads(line)
         except ValueError:

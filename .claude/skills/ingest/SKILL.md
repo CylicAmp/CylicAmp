@@ -47,6 +47,13 @@ log. Worked examples: everything of 2026-12-13 (run summary JSON, video, EGOR V4
    Tests #849 failed on both: a null-control whose ten mutants each re-ran 30 skill commands took 6 minutes (fixed: mutants reuse the
    clean run's outputs and run four at a time, 56 s), and the k8s-scrape helper imports yaml, which CI did not have (pyyaml added to
    requirements-dev.txt). Time the null-control locally and keep it well under 300 s; any script an audit file runs needs its imports there.
+   Tests #854 (2026-12-16) failed three more ways: (a) five EGOR null-controls of 12-15 ran their 9-17 mutants one at a time (~10 s each
+   locally); three hit 300 s in CI although they had passed before -- CI speed varies, so any null-control over ~60 s locally runs its
+   mutants four at a time (ThreadPoolExecutor; the EGOR files use private TemporaryDirectory, so parallel runs do not collide);
+   (b) an audit file that reads this machine's transcript under /root got PermissionError in CI from Path.exists() -- read local-only
+   paths inside try/except OSError and skip; (c) an appended see-also line in ai-safety/research/capability-denial-obstruction.md broke
+   tests/test_cleanup_candidates_status.py, which pins the blob of each of the 40 files of the 2026-07-08 deletion -- put
+   cross-references in the new file, never in a pinned one.
 9. **Reply.** What is right, what it connects to, one line per fault that changes a number, the owner's chain notation.
 
 ## Not done here

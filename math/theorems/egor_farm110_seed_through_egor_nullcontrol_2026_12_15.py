@@ -8,6 +8,7 @@ each copy must fail with an AssertionError; the unchanged file passes.
 import pathlib
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 SRC = pathlib.Path(__file__).resolve().parent / "egor_farm110_seed_through_egor_2026_12_15.py"
 RUN = SRC.read_text()
@@ -25,18 +26,22 @@ MUTANTS = [
     ("growth without (a + 1)", "if 3 ** (6 * (a + s)) * (a + s + 1) >= 2 ** (6 * L)]", "if 3 ** (6 * (a + s)) >= 2 ** (6 * L)]"),
     ("m to 222", "(1126015, 183, 223)]", "(1126015, 183, 222)]"),
 ]
-survived = []
-for i, (label, old, new) in enumerate(MUTANTS):
-    assert RUN.count(old) == 1, label
+def one(i):
+    label, old, new = MUTANTS[i]
     f = SRC.parent / ("_nc_egor110_m%d.py" % i)
     try:
         f.write_text(RUN.replace(old, new))
-        r = subprocess.run([sys.executable, str(f)], capture_output=True, text=True, timeout=600)
+        r = subprocess.run([sys.executable, str(f)], capture_output=True, text=True, timeout=280)
     finally:
         f.unlink()
-    if r.returncode == 0 or "AssertionError" not in r.stderr:
-        survived.append(label)
+    return label if (r.returncode == 0 or "AssertionError" not in r.stderr) else None
+
+
+for label, old, new in MUTANTS:
+    assert RUN.count(old) == 1, label
+with ThreadPoolExecutor(max_workers=4) as ex:                                           # four mutants at a time (CI allows 300 s per file;
+    survived = [x for x in ex.map(one, range(len(MUTANTS))) if x]                       # run one at a time this timed out in Tests #854)
 assert not survived, survived
-r = subprocess.run([sys.executable, str(SRC)], capture_output=True, text=True, timeout=600)
+r = subprocess.run([sys.executable, str(SRC)], capture_output=True, text=True, timeout=280)
 assert r.returncode == 0 and "all assertions passed" in r.stdout
 print("null-control: %d of %d mutants make the run fail; the unchanged file passes" % (len(MUTANTS), len(MUTANTS)))
