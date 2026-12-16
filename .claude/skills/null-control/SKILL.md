@@ -92,3 +92,11 @@ Counts agreeing is a weak check; agreement on every transition is the strong one
 `assert 1 + 1 == 3` exits 0 under -O (2026-12-14, `math/theorems/pasted_egor_release_design_audit_2026_12_14.py`). The CI harness
 `tests/test_session_audit_files.py` raises at import under -O and runs each file with PYTHONOPTIMIZE removed. A gate that must
 survive -O is an explicit raise (`require()`), never an `assert`.
+
+## A floor on a growing count: mutate it to "below", not "one more" (added 2026-12-16)
+
+When an audit asserts a floor on something the repository keeps adding to (`assert N_SKILLS >= 30`), the mutant must not be
+the next value up (`>= 31`): the day the count reaches it, the mutant passes and the null-control fails, though nothing in the
+audit changed. Tests #857 (2026-12-16) failed exactly so -- the 31st skill (`github-loss-check`) made the "31 skills" mutant of
+`math/theorems/pasted_egor_openai_bookmarks_nullcontrol_2026_12_15.py` survive. Mutate to the complement (`< 30`), which fails
+for every count the floor admits.

@@ -1,7 +1,7 @@
 # CLASS: AUDIT
 """
 Null-control for pasted_egor_openai_bookmarks_audit_2026_12_15.py: one change per mutant (12 links, a wrong repository path, Whisper as a
-priority, the deprecation pointing elsewhere, a changed table entry, a changed folder title, 31 skills, name = folder + "x", "Python" as a row
+priority, the deprecation pointing elsewhere, a changed table entry, a changed folder title, fewer than 30 skills, name = folder + "x", "Python" as a row
 name, an HTML doctype in place of the bookmark doctype); each copy must fail with an AssertionError; the unchanged file passes.
 """
 import pathlib
@@ -17,7 +17,7 @@ MUTANTS = [
     ("deprecation elsewhere", '"https://github.com/openai/plugins"}', '"https://github.com/openai/agents"}'),
     ("table entry changed", '("Tiktoken", "Token optimization")', '("Tiktoken", "Token counting")'),
     ("folder title", 'p.folder == "EGOR — OpenAI Developer Resources"', 'p.folder == "EGOR — OpenAI Resources"'),
-    ("31 skills", "assert N_SKILLS >= 30", "assert N_SKILLS >= 31"),
+    ("fewer than 30 skills", "assert N_SKILLS >= 30", "assert N_SKILLS < 30"),
     ("name = folder + x", 'v["name"] == k for k', 'v["name"] == k + "x" for k'),
     ("Python row name", '== ["OpenAI Python"]', '== ["Python"]'),
     ("HTML doctype", 'startswith("<!DOCTYPE NETSCAPE-Bookmark-file-1>")', 'startswith("<!DOCTYPE html>")'),
