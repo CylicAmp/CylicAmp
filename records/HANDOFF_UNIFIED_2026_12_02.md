@@ -2222,3 +2222,5 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - 2026-12-16 audit report on EGOR Boundary-Core Duality / Lean Lemma 6 / 3-1-3 carrier sweep (pasted): every number right -- 8-cut
   totals 2532, 1668, 864 = (a-b)(B-1)(B^2-4); 504,120 and 293,949; interval_cases needs Mathlib.Tactic.IntervalCases (v4.14.0);
   the build_affine patch = T428's B, D = 128, 119 = 7 x 17. `math/theorems/pasted_egor_boundary_core_audit_report_audit_2026_12_16.py`.
+- 2026-12-16 owner's 3.571428 / 7 chain: every line right; typo 0.5714428 for 0.571428 in the 73 line. 3.571428 = 25/7 x (1 - 1.6e-7),
+  0.571428 = 4/7 x (1 - 1e-6) exactly -> 1.96 + 0.0000003136..., 127.75 repeated. `math/theorems/owner_3_571428_division_chain_audit_2026_12_16.py`.

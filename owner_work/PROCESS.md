@@ -1977,3 +1977,28 @@ repository's Mathlib v4.14.0 (not in the import closure of ZMod.Basic, 960 modul
 Framework run: `records/gf37_audit_egor_boundary_core_2026_12_16.txt` (1221 -> 0 SEAM, 1221 = 3 x 11 x 37; 119 -> 8 TESLA;
 23 -> 23 TESLA, Sophie Germain 23 -> 47, chain 2 -> 5 -> 11 -> 23 -> 47).
 File: `math/theorems/pasted_egor_boundary_core_audit_report_audit_2026_12_16.py`, `..._nullcontrol_2026_12_16.py`.
+
+## 2026-12-16 — 6 x 4 = 6, 3.571428 / 7 = 0.510204, the 25/7 and 4/7 chain
+
+**As given:**
+"6×4=2+4=6 / 42×67=2814 / 3.571428÷7=0.510204=6+6=1+2=3 / 510+204=714=7+14=2+1=3 / 7÷3.571428=1.9600003136 /
+7×3.571428=24.999996 / 73×0.571428=41.714244 / 73÷0.5714428=127.7501277501 / 0.571428÷7=0.0816325714 / 730÷.5714428 / 5+7=12 /
+12+1=13 / 13+44=57"
+**Cleaned:**
+6 x 4 = 24 -> 2 + 4 = 6 (nines check of 42 x 67 = 2814)
+3.571428 / 7 = 0.510204 -> 5 + 1 + 0 = 6, 2 + 0 + 4 = 6 -> 6 + 6 = 12 -> 1 + 2 = 3
+510 + 204 = 714 -> 7 + 14 = 21 -> 2 + 1 = 3
+7 / 3.571428 = 1.9600003136... ; 7 x 3.571428 = 24.999996 ; 73 x 0.571428 = 41.714244 ; 73 / 0.571428 = 127.7501277501... ;
+0.571428 / 7 = 0.0816325714...
+730 / .5714428 -> 5 + 7 = 12 -> 12 + 1 = 13 -> 13 + 44 = 57
+**Process:** check 42 x 67 by nines -> divide 3.571428 by 7 -> add the digits in two halves -> add the halves as numbers
+(510 + 204) -> cut 714 as 7 | 14 -> both chains land on 3 -> divide and multiply 7 and 73 by 3.571428 and 0.571428 -> cut
+.5714428 into 5, 7, 1, 44 and add.
+**Checks:** right, every line. Typo: 0.5714428 for 0.571428 in the 73 line (127.7501277501 is 73 / 0.571428; 73 / 0.5714428 =
+127.7468...). 730 / .5714428 = 1277.468... as typed, 730 / 0.571428 = 1277.501277501... (no result written).
+Added: 3.571428 = 25/7 x (1 - 0.00000016) and 0.571428 = 4/7 x (1 - 0.000001) exactly, so 7 / 3.571428 = 1.96 + 0.0000003136 +
+... (3136 = 196 x 16 = 56 x 56), 7 x 3.571428 = 25 - 0.000004, and 73 / 0.571428 = 127.75 repeated every 6 places. Cutting and
+adding keeps the value mod 9, so 510 + 204 and 7 + 14 land on 3 like 510204's digit sum 12.
+Framework run: `records/gf37_audit_owner_3_571428_chain_2026_12_16.txt` (571428 = 4 x 142857 -> 0 SEAM; 714 -> 11 NEG_H;
+73 twin with 71).
+File: `math/theorems/owner_3_571428_division_chain_audit_2026_12_16.py`, `..._nullcontrol_2026_12_16.py`.
