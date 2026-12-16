@@ -132,3 +132,5 @@ Older (still open):
 - FARM 128-D (2026-12-15): its audit.py, for the counts 91,908 exact checks, 216 configurations, 36/36 comparisons, 3/3 SHA-256 (asked once);
   every formula and the four measured scores are re-run without it.
 - FARM 132-D (2026-12-15): its audit.py, for the count 14,437 assertions; every lemma and the matrix W are re-run without it.
+- FARM 135-D (2026-12-16): its audit script, for the counts 140,361 states, 22 groups and 49,372 assertions; every lemma and all 256 moduli
+  are re-run without it.

@@ -2195,3 +2195,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - 2026-12-15 FARM 132-D through EGOR (walk -> EGOR_FARM132D, six tables, checked (18, 4, 45921)): every lemma read back by SQL -- right.
   Added: lk mod 4 is 16/16/16/16 per singleton; writhe mod 4 = the abelianization of SL_2(Z/8) (commutator subgroup 96), writhe mod 8 not
   fixed (Z^2, e = 12). `math/theorems/egor_farm132d_through_egor_2026_12_15.py`.
+- 2026-12-16 FARM 135-D (pure braids P_3, linking lattice mod N, G_t^ab): every statement right -- e = 2 x sum of l; the lattice
+  (m a + h c, h c, m b + h c) (+ sum = 0 mod 3 when 3 | N) is exactly the set of differences for all N = 1..256; |G_t'| = 1, 1, 2, 4, 32, 256;
+  C_8 x C_8 x C_2 for all t >= 4 (filtration certificate); 2 bits at rho mod 16, writhe mod 16 resolves. Proof steps of 135.2 and 135.3 wrong
+  (statements right). Prior art arXiv 2608.17763 Remark 2.5. `math/theorems/pasted_farm135d_pure_braid_lattice_audit_2026_12_16.py`.
