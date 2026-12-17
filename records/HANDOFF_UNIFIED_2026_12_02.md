@@ -2224,3 +2224,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   the build_affine patch = T428's B, D = 128, 119 = 7 x 17. `math/theorems/pasted_egor_boundary_core_audit_report_audit_2026_12_16.py`.
 - 2026-12-16 owner's 3.571428 / 7 chain: every line right; typo 0.5714428 for 0.571428 in the 73 line. 3.571428 = 25/7 x (1 - 1.6e-7),
   0.571428 = 4/7 x (1 - 1e-6) exactly -> 1.96 + 0.0000003136..., 127.75 repeated. `math/theorems/owner_3_571428_division_chain_audit_2026_12_16.py`.
+- 2026-12-17 image of arXiv:2611.05051 page 29 crediting Claude Opus 5.5 (two highlights, plus the acknowledgements): right, word for
+  word in v1 and v2. The image's text differs from the paper in 7 places; one changes the mathematics -- its s(t) = t on [0, 1] makes
+  Phi the identity (paper: s = n within delta of n). The construction checked (holonomy unchanged by Phi, face matching).
+  `records/pasted_arxiv_2611_05051_page29_claims_2026_12_17.md`; image not stored (a person's face).
