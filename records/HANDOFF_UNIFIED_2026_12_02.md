@@ -2228,3 +2228,9 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   word in v1 and v2. The image's text differs from the paper in 7 places; one changes the mathematics -- its s(t) = t on [0, 1] makes
   Phi the identity (paper: s = n within delta of n). The construction checked (holonomy unchanged by Phi, face matching).
   `records/pasted_arxiv_2611_05051_page29_claims_2026_12_17.md`; image not stored (a person's face).
+- 2026-12-17 pasted "Full mathematical object: 14-panel three-color grid" (14 x 100 x 9, W/R/Y, from an image 1000280931.jpg
+  not supplied): every stated number right -- Y 1797, R 6554, W 4249 (12600 cells), centre column R 1150, Y 137, W 113, all 14
+  panel counts, the SHA-256 (letters in panel-row-column order, no separator), the mirror involution (all 1400 rows palindromes).
+  Measured: centre column all R from global row 252 on (rows 1..251 hold the 137 Y, 113 W, 1 R); 103 distinct rows; no rule
+  gives a row from the 1..11 rows above it (74 of 103 rows have two or more successors). Kept as given in
+  `records/pasted_14_panel_three_color_grid_as_given_2026_12_17.json`; `math/theorems/pasted_14_panel_grid_audit_2026_12_17.py`.

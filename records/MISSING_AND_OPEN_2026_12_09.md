@@ -140,3 +140,5 @@ Older (still open):
   (from 2026-12-10) or the sent-mail attachments; the app or chat it was done in is the missing piece.
 - EGOR Boundary-Core audit report (2026-12-16): the EGOR text it audits, the Lean file of lemma_6_t428_mod7_resonance (to compile
   it in lean/ with the import fix) and the sweep script with build_affine (to see where its D *= 2 sits).
+- 14-panel three-color grid (2026-12-17): the image 1000280931.jpg, to check the 12600 transcribed cells against it; every
+  number the document states is right for the rows as transcribed.
