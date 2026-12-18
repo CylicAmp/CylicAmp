@@ -286,7 +286,10 @@ assert has("math/theorems/ramsey_survey_audit.py", "Roth's theorem is a density 
 assert has("math/theorems/theorem_119_rabinowitsch_class_numbers_gf37.py", "imaginary quadratic")
 assert has("records/alpoge_december_list_2026_12_11.md", "Szpiro", "Vojta", "Zilber")
 
-# subjects of the other statements: in no file of math/ or cylicamp/ (this audit and its null-control excluded)
+# subjects of the other statements: in no file of math/ or cylicamp/ (this audit and its null-control excluded, and every file named
+# with a date after 2026-12-15, the day of this search: a later file that writes about the statements is not the owner's record
+# before them -- Tests #867 failed when the 2026-12-18 letter audit named the abc conjecture)
+AFTER_SEARCH = re.compile(r"_(\d{4})_(\d{2})_(\d{2})")
 ABSENT = {"abc": r"\babc[- ]conjecture|\babc inequality|AbcInequality", "Artin holomorphy": r"Artin.{0,20}holomorph|ArtinHolomorphy",
           "BMY": r"Bogomolov|Miyaoka", "Bombieri-Lang": r"Bombieri.?Lang", "Faltings": r"Faltings", "Ridout": r"Ridout",
           "Shafarevich": r"Shafarevich", "Subspace": r"[Ss]ubspace theorem|EffectiveSubspace",
@@ -301,6 +304,9 @@ for base in ("math", "cylicamp"):
         if p.suffix not in (".py", ".md", ".txt", ".json", ".lean", ".tex") or not p.is_file():
             continue
         if p.resolve() == SELF or "sutherland_lean_verification" in p.name:
+            continue
+        dm = AFTER_SEARCH.search(p.name)
+        if dm and date(*map(int, dm.groups())) > date(2026, 12, 15):
             continue
         t = p.read_text(errors="replace")
         scanned += 1

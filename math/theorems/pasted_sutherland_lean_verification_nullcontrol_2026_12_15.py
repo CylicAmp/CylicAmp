@@ -4,7 +4,7 @@ Null-control for pasted_sutherland_lean_verification_audit_2026_12_15.py: one ch
 the page's line total +1, "15 named parts" read as 14, statement #21 proved as .Statement, EffectiveRoth tagged to
 project-13, the statements hash prefix one digit off, one owner construction found once in the source, a GRH file dated
 after 12-07, a present word put in the absent list, phi(phi(9)) taken as 6, the mod-9 GRH route's wording changed, the repository created after
-12-07, and drip / faucet found once);
+12-07, drip / faucet found once, and files written after the search scanned);
 each copy must fail with an AssertionError; the unchanged file passes.
 """
 import pathlib
@@ -28,6 +28,8 @@ MUTANTS = [
     ("mod-9 route wording", '("equivalent to GRH", "φ(9) = 6")', '("equivalent to ERH", "φ(9) = 6")'),
     ("repo created after 12-07", "REPO_CREATED = date(2024, 10, 16)", "REPO_CREATED = date(2026, 12, 8)"),
     ("an owner term found", 'r"drip|faucet": 0,', 'r"drip|faucet": 1,'),
+    ("later files scanned", "if dm and date(*map(int, dm.groups())) > date(2026, 12, 15):",
+     "if dm and date(*map(int, dm.groups())) > date(2099, 1, 1):"),
 ]
 survived = []
 for i, (label, old, new) in enumerate(MUTANTS):

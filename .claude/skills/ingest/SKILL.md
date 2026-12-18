@@ -66,4 +66,8 @@ named with a date on or after the day of the search and every file that names th
 file names (this note was itself caught by the scan until the citation rule was added). With a name list, a record written later that
 quoted "42 x 67" made the scan fail (Tests #859-#861). Before each commit, run every audit file of the last three days, not only
 the ones the commit touches: a new file can break an older audit (a 31st skill broke the bookmarks null-control, Tests #857).
+Three days is not enough on its own: also run every audit file of any date that reads the repository (`rglob(`, `os.walk(ROOT`,
+`ls-files`, `git grep`). Tests #867 (2026-12-18) failed when the letter audit of 12-18 named the abc conjecture: the 2026-12-15 Lean audit
+scans math/ and cylicamp/ for the statements' subjects, had no date rule, and was outside the three-day run. It now skips files dated
+after 2026-12-15; every new absence scan gets the date rule when it is written, not after a failure.
 
