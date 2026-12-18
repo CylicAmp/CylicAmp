@@ -69,5 +69,7 @@ the ones the commit touches: a new file can break an older audit (a 31st skill b
 Three days is not enough on its own: also run every audit file of any date that reads the repository (`rglob(`, `os.walk(ROOT`,
 `ls-files`, `git grep`). Tests #867 (2026-12-18) failed when the letter audit of 12-18 named the abc conjecture: the 2026-12-15 Lean audit
 scans math/ and cylicamp/ for the statements' subjects, had no date rule, and was outside the three-day run. It now skips files dated
-after 2026-12-15; every new absence scan gets the date rule when it is written, not after a failure.
+after 2026-12-15; every new absence scan gets the date rule when it is written, not after a failure. Run those scanners one at a
+time, after the parallel batch: a null-control writes `_nc_*.py` copies into math/theorems while it runs, and a scanner reading the folder
+in parallel met one that vanished mid-read (the 11-28 handoff audit, FileNotFoundError on `_nc_farm135d_m2.py`, local run of 2026-12-18).
 
