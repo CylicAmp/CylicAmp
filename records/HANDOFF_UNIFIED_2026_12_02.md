@@ -2234,3 +2234,9 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   Measured: centre column all R from global row 252 on (rows 1..251 hold the 137 Y, 113 W, 1 R); 103 distinct rows; no rule
   gives a row from the 1..11 rows above it (74 of 103 rows have two or more successors). Kept as given in
   `records/pasted_14_panel_three_color_grid_as_given_2026_12_17.json`; `math/theorems/pasted_14_panel_grid_audit_2026_12_17.py`.
+- 2026-12-18 image of the letter "Condemn Alpöge and Anthropic's anti-scientific behavior" (Lozano-Robledo, UConn, 16 Dec), owner: "Just as
+  I predicted...": TL;DR in the image word for word the letter's. Its code claim checked on the 12 Dec source: renamed -- right, all 15
+  projects (97,855 of 97,855 proof files M + 5 digits; 1,099,063 of 1,139,199 declarations = 96.5%; 0 source files with a comment);
+  statements readable, wired by renamed theorems; 14,588,931 lines ("14.5M" truncated). Reason on record: Alpöge's own ("ensures
+  externalizability asap"). Extends the 12-15 verdict's second half. `records/pasted_condemn_alpoge_letter_claims_2026_12_18.md`,
+  `math/theorems/pasted_condemn_alpoge_letter_audit_2026_12_18.py` (re-scan with the unpacked source's path).

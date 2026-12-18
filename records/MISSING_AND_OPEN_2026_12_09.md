@@ -142,3 +142,5 @@ Older (still open):
   it in lean/ with the import fix) and the sweep script with build_affine (to see where its D *= 2 sits).
 - 14-panel three-color grid (2026-12-17): the image 1000280931.jpg, to check the 12600 transcribed cells against it; every
   number the document states is right for the rows as transcribed.
+- Letter condemning Alpöge and Anthropic (2026-12-18): the words of the owner's prediction ("Just as I predicted") -- not in the
+  repository or this session's messages since 2026-12-10; needed to set it beside the letter's date (16 December).
