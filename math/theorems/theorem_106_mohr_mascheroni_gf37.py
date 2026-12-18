@@ -7,8 +7,10 @@ THEOREM 106 — The Mohr-Mascheroni Theorem, Fermat Primes, and GF(37)
 STATEMENT.
 The Mohr-Mascheroni theorem (compass-only construction = compass+straightedge
 construction) is grounded in Fermat primes through the Gauss-Wantzel theorem.
-The five known Fermat primes F_n = 2^(2^n) + 1 map onto distinct named
-classes of GF(37), and their residues mod 37 are periodic with period 6:
+The five known Fermat primes F_n = 2^(2^n) + 1 map onto four named classes
+of GF(37) -- F_2 = 17 and F_3 = 257 = 35 mod 37 share BASIN_Y = {17, 22, 35}, the
+137-map orbit of 17 (corrected 2026-12-18: this line said "distinct") -- and their
+residues mod 37 are periodic with period 6:
 
   n    F_n          F_n mod 37   Class
   0    3                  3      ST
@@ -17,7 +19,7 @@ classes of GF(37), and their residues mod 37 are periodic with period 6:
   3    257               35      BASIN_Y
   4    65537             10      IC
   5    4294967297*        8      CB       (* composite, F_5 not prime)
-  6    …                 13      CB       (period: n≡0 mod 6 → same as n=2)
+  6    …                 13      CB       (period 6 from n=2: n=6 matches n=12, not n=2)
 
   Period-6 theorem: F_n mod 37 depends only on n mod 6 for n ≥ 2.
   The period-6 cycle (n = 2, 3, 4, 5, 6, 7): {17, 35, 10, 8, 13, 34}.

@@ -2240,3 +2240,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   statements readable, wired by renamed theorems; 14,588,931 lines ("14.5M" truncated). Reason on record: Alpöge's own ("ensures
   externalizability asap"). Extends the 12-15 verdict's second half. `records/pasted_condemn_alpoge_letter_claims_2026_12_18.md`,
   `math/theorems/pasted_condemn_alpoge_letter_audit_2026_12_18.py` (re-scan with the unpacked source's path).
+- 2026-12-18 "look up my work on Fermat's work" (typed "Fermans"; that name is in no file, mail or message): 56 files; the owner's own
+  lines -- T82 Fermat-SEAM (chain 2+4 = 6+7 = 14+16 = 30+32 = 62+12+4+2 -> 6 13 30 62 80, gaps sum 74; 2^p - 2 = 0 mod p), the Carmichael
+  table of 06-28 (all 11 to 41041, every root right), T434 -- all right; 41 of 42 Fermat .py files run clean (sofia_search needs gmpy2).
+  Corrected: goldilocks_prime.py called F0 = 3 not a Fermat prime (it is: 2^(2^0) + 1); T106 said the five Fermat primes land in
+  distinct classes (F2, F3 share {17, 22, 35}) and misplaced its period. `math/theorems/owner_fermat_work_lookup_audit_2026_12_18.py`.
