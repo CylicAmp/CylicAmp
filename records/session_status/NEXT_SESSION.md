@@ -12,6 +12,8 @@ files that check them and in owner_work/PROCESS.md.
 - 12-19: the EGOR V29 Physarum record was recovered by the owner and uploaded with EGOR RSL OPTIMA v0.1 and Skill Evolution v0.1; all three
   kept byte for byte in records/supplied/*_2026_12_19/ and re-run (pasted_egor_v29_recovery_audit_2026_12_19.py,
   pasted_egor_rsl_optima_skill_evolution_audit_2026_12_19.py). The slime-mold audit's cap line was corrected to |Q| > 2/3.
+  The V29 record and both RSL packages were then run through EGOR (egor_v29_through_egor_2026_12_19.py,
+  egor_rsl_packages_through_egor_2026_12_19.py). CI runs Python 3.11: run new numpy audit files under it too (ingest skill, step 8).
 - Open owner inputs: records/MISSING_AND_OPEN_2026_12_09.md -- newest: the five modules V29 imports (in the owner's egor_v29_project),
   a Claude API key for experiments/verbalized_sampler.py (environment variable only), the image 1000280931.jpg for the 14-panel grid.
 

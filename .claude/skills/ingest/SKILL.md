@@ -68,6 +68,12 @@ log. Worked examples: everything of 2026-12-13 (run summary JSON, video, EGOR V4
    paths inside try/except OSError and skip; (c) an appended see-also line in ai-safety/research/capability-denial-obstruction.md broke
    tests/test_cleanup_candidates_status.py, which pins the blob of each of the 40 files of the 2026-07-08 deletion -- put
    cross-references in the new file, never in a pinned one.
+   Tests #880/#881 (2026-12-19) failed on egor_v29_through_egor: it compared the Kirchhoff residual max|A p - b| of a numpy.linalg.solve
+   replay EXACTLY to the recorded one. That is round-off whose last bits depend on the numpy / BLAS build: round 27 is 2.22e-16 here
+   (Python 3.13, numpy 2.5.3) and 3.33e-16 on CI (Python 3.11, numpy 2.4.6 -- .github/workflows/tests.yml pins 3.11). Store a recorded
+   round-off value in its own column and check it exactly as stored; check the replay's within a tolerance. Before pushing a new audit
+   file that uses numpy floats, run it under CI's interpreter too: `uv venv -p /usr/bin/python3.11 $S/venv311` and
+   `uv pip install -p $S/venv311/bin/python numpy==<CI's version, from the job log>`, then `$S/venv311/bin/python -B <file>`.
 9. **Reply.** What is right, what it connects to, one line per fault that changes a number, the owner's chain notation.
 
 ## Not done here

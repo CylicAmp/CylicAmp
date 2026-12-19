@@ -7,7 +7,8 @@ pasted_egor_v29_recovery_audit_2026_12_19.py). The recovered V29 Physarum record
 1. THROUGH EGOR. The engine walk 1 .. 9^4 is frozen, pinned by SHA-256 and migrated into a release with six tables (inheriting the walk's
    18 objects and 45,921 typed rows), then manifest, package, publish once (a second publish is refused):
      v29_files(name, bytes, sha256, manifest_sha256)       the three recovered files; the .py beside OPTIMA's manifest entry
-     v29_events(round, family, task_index, grade, credit, probability, draw, residual, body, event_sha256, chain, recorded)
+     v29_events(round, family, task_index, grade, credit, probability, draw, residual, residual_recorded, body, event_sha256, chain,
+                recorded)                              residual = this replay's Kirchhoff residual, residual_recorded = the record's
                                                          rounds 1 .. 32 as recorded (event body, hash, running chain); rounds 33 .. 60
                                                          the rest of the run (recorded = 0, see 3)
      v29_choice(round, family, open, d_source, flux, p_code, p_reduced, p_all8)   every family every round: the V29 probability,
@@ -19,8 +20,9 @@ pasted_egor_v29_recovery_audit_2026_12_19.py). The recovered V29 Physarum record
 2. FROM THE LEDGER (read back by SQL from the published release), every one right:
    the three files hash to their SHA256SUMS; the .py is the file in the owner's egor_v29_project (OPTIMA's manifest);
    32 recorded rounds: 25 PROVED_KNOWN_METHOD + 5 REFUTED_WITH_WITNESS + 2 FINITE_VERIFIED; families 5 4 3 4 6 1 4 5;
-   every event body hashes to its event_sha256 and the chain folded from the table is b2fa69e7... ; every recorded probability and
-   residual (max 5.551115123125783e-16) comes back from the replay exactly; round-32 source-edge D = the record's conductances;
+   every event body hashes to its event_sha256 and the chain folded from the table is b2fa69e7... ; every recorded probability comes
+   back from the replay exactly; every recorded residual (max 5.551115123125783e-16) is stored exactly and the replay's residual is
+   within 1e-15 of it (see RESIDUAL below); round-32 source-edge D = the record's conductances;
    each family's two edges equal in every one of the 60 rounds; the 7 bridges carry no current (|Q| < 1e-15) and decay together;
    p_code = 0.82 D_i / sum D_open + 0.18/m in all 348 open family-rounds of 480 (to 1e-12);
    the normaliser over all eight families changes the chosen probability from round 16 on (spectral closed in round 15);
@@ -39,6 +41,11 @@ pasted_egor_v29_recovery_audit_2026_12_19.py). The recovered V29 Physarum record
    four remaining Frechet cases,
    falsifications 5 (8 != 5) and 7 (covariance -0.0052 != 0). Hierarchy L = 7 .. 10, wheel N = 24 .. 256, langton 11120 .. 100000
    and falsification 6 need igor_dual_reflection_v24, igor_wheel_zeom_v28, igor_langton_mask_v18 (in the owner's egor_v29_project).
+
+RESIDUAL. The flux residual max|A p - b| is the round-off of numpy.linalg.solve; its last bits depend on the numpy / BLAS build. Round 27
+   is 2.220446049250313e-16 in the record and under Python 3.13 + numpy 2.5.3, 3.3306690738754696e-16 under Python 3.11 + numpy 2.4.6 (the
+   CI runner): this file first compared them exactly and failed CI (Tests #880/#881, 2026-12-19). The record's value is now kept in its own
+   column and checked exactly; the replay's is checked against it within 1e-15 and below 1e-15 in all 60 rounds.
 
 FALSIFICATION: any assertion failing.
 """
@@ -206,11 +213,12 @@ while True:
         grade = e["grade"]
         body = {k: v for k, v in e.items() if k != "event_sha256"}
         chain = hashlib.sha256((chain + e["event_sha256"]).encode()).hexdigest()
-        EV.append((r + 1, ch, cur[ch], grade, CREDIT[grade], round(pr[ch], 8), x, res, canon(body), e["event_sha256"], chain, 1))
+        EV.append((r + 1, ch, cur[ch], grade, CREDIT[grade], round(pr[ch], 8), x, res, e["flux_residual"], canon(body), e["event_sha256"],
+                   chain, 1))
         WI.append((r + 1, ch, cur[ch], canon(e["witness"]), "record"))
     else:
         grade = GRADE_OF[ch]
-        EV.append((r + 1, ch, cur[ch], grade, CREDIT[grade], round(pr[ch], 8), x, res, None, None, None, 0))
+        EV.append((r + 1, ch, cur[ch], grade, CREDIT[grade], round(pr[ch], 8), x, res, None, None, None, None, 0))
         w = computed_witness(ch, cur[ch])
         WI.append((r + 1, ch, cur[ch], canon(w) if w is not None else None, "computed" if w is not None else "module"))
     fi = 2 * FAM.index(ch)
@@ -254,7 +262,8 @@ with tempfile.TemporaryDirectory() as TD:
     e.close()
     TB = [("v29_files", [("name", "TEXT PRIMARY KEY"), ("bytes", "INTEGER"), ("sha256", "TEXT"), ("manifest_sha256", "TEXT")], FILES),
           ("v29_events", [("round", "INTEGER PRIMARY KEY"), ("family", "TEXT"), ("task_index", "INTEGER"), ("grade", "TEXT"),
-                          ("credit", "TEXT"), ("probability", "REAL"), ("draw", "REAL"), ("residual", "REAL"), ("body", "TEXT"),
+                          ("credit", "TEXT"), ("probability", "REAL"), ("draw", "REAL"), ("residual", "REAL"), ("residual_recorded", "REAL"),
+                          ("body", "TEXT"),
                           ("event_sha256", "TEXT"), ("chain", "TEXT"), ("recorded", "INTEGER")], EV),
           ("v29_choice", [("round", "INTEGER"), ("family", "TEXT"), ("open", "INTEGER"), ("d_source", "REAL"), ("flux", "REAL"),
                           ("p_code", "REAL"), ("p_reduced", "REAL"), ("p_all8", "REAL")], CH),
@@ -290,17 +299,20 @@ with tempfile.TemporaryDirectory() as TD:
     assert q(db, "SELECT grade, count(*) FROM v29_events WHERE recorded = 1 GROUP BY grade ORDER BY grade") == [
         ("FINITE_VERIFIED", 2), ("PROVED_KNOWN_METHOD", 25), ("REFUTED_WITH_WITNESS", 5)]
     assert dict(q(db, "SELECT family, count(*) FROM v29_events WHERE recorded = 1 GROUP BY family")) == rec["selected_families"]
-    REC = q(db, "SELECT round, body, event_sha256, chain, probability, residual FROM v29_events WHERE recorded = 1 ORDER BY round")
+    REC = q(db, "SELECT round, body, event_sha256, chain, probability, residual, residual_recorded FROM v29_events WHERE recorded = 1 "
+                "ORDER BY round")
     assert len(REC) == 32
     fold = "0" * 64
-    for rnd, body, h, chn, p, res in REC:
+    for rnd, body, h, chn, p, res, res_rec in REC:
         assert hashlib.sha256(body.encode()).hexdigest() == h
         fold = hashlib.sha256((fold + h).encode()).hexdigest()
         assert fold == chn
         b = json.loads(body)
-        assert b["probability"] == p and b["flux_residual"] == res and b["round"] == rnd
+        assert b["probability"] == p and b["flux_residual"] == res_rec and abs(res - res_rec) < 1e-15 and b["round"] == rnd
     assert fold == rec["event_chain"] == "b2fa69e791ef5cafbb4687f481c11134910a07b3ab5b437407fc9f87201d838f"
-    assert q(db, "SELECT max(residual) FROM v29_events WHERE recorded = 1") == [(5.551115123125783e-16,)]
+    assert q(db, "SELECT max(residual_recorded) FROM v29_events WHERE recorded = 1") == [(5.551115123125783e-16,)]
+    assert q(db, "SELECT count(*), max(residual) < 1e-15 FROM v29_events") == [(60, 1)]          # the replay: round-off in every round
+    assert q(db, "SELECT count(*) FROM v29_events WHERE recorded = 0 AND residual_recorded IS NOT NULL") == [(0,)]
     assert dict(q(db, "SELECT u, d_after FROM v29_edges WHERE round = 32 AND v = 'sink'")) == rec["conductances"]
     assert q(db, "SELECT credit, count(*) FROM v29_events WHERE recorded = 1 GROUP BY credit ORDER BY credit") == [
         ("0.090", 2), ("0.110", 25), ("0.132", 5)]

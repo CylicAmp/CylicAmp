@@ -1,6 +1,6 @@
 # CLASS: AUDIT
 """
-Null-control for egor_v29_through_egor_2026_12_19.py: one change per mutant (decay 0.05, evidence on one edge, normaliser over all eight, rng key round+1, chain order swapped, langton graded as proof, bridge floor at 59, spectral closed in 14, all-eight from round 17, Fibonacci 27847, round9 stop at 344, cap at round 51, 16 computed witnesses, 347 open family-rounds, checksum file 252 bytes, inherited rows 45920, refuted credit 0.130); each copy must fail with an AssertionError; the unchanged file passes.
+Null-control for egor_v29_through_egor_2026_12_19.py: one change per mutant (decay 0.05, evidence on one edge, normaliser over all eight, rng key round+1, chain order swapped, langton graded as proof, bridge floor at 59, spectral closed in 14, all-eight from round 17, Fibonacci 27847, round9 stop at 344, cap at round 51, 16 computed witnesses, 347 open family-rounds, checksum file 252 bytes, inherited rows 45920, refuted credit 0.130, recorded max residual 4.44e-16, replay residual x10); each copy must fail with an AssertionError; the unchanged file passes.
 """
 import pathlib
 import subprocess
@@ -27,6 +27,9 @@ MUTANTS = [
     ('checksum file 252 bytes', '("SHA256SUMS.txt", 305)', '("SHA256SUMS.txt", 252)'),
     ('inherited rows 45920', 'assert checked == (18, 4, 45921), checked', 'assert checked == (18, 4, 45920), checked'),
     ('refuted credit 0.130', '"REFUTED_WITH_WITNESS": "0.132", "UNRESOLVED"', '"REFUTED_WITH_WITNESS": "0.130", "UNRESOLVED"'),
+    ('recorded max residual 4.44e-16', 'WHERE recorded = 1") == [(5.551115123125783e-16,)]', 'WHERE recorded = 1") == [(4.440892098500626e-16,)]'),
+    ('replay residual x10', 'res = float(np.max(np.abs(A @ np.asarray(p, dtype=np.float64) - b)))',
+     'res = 10 * float(np.max(np.abs(A @ np.asarray(p, dtype=np.float64) - b)))'),
 ]
 
 

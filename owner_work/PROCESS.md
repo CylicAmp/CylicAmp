@@ -2137,7 +2137,9 @@ and their `..._nullcontrol_2026_12_19.py`.
 **Process (EGOR):** walk 1 → 9^4 frozen and pinned → release EGOR_V29 with v29_files, v29_events, v29_choice, v29_edges, v29_witness,
 v29_cap (18 objects and 45,921 rows inherited) → published once → every result read back by SQL.
 **Checks:** right, from the ledger: the three files and their SHA256SUMS; 25 + 5 + 2 = 32; every event hash and the chain b2fa69e7…;
-probabilities and residuals exactly; round-32 D = the record; each family's two edges equal in all 60 rounds; bridges idle;
+probabilities exactly; recorded residuals stored exactly, the replay's residuals within 1e-15 of them (round 27: 2.22e-16 in the
+record, 3.33e-16 under CI's Python 3.11 + numpy 2.4.6 -- solver round-off; the exact comparison failed Tests #880/#881, fixed
+the same day); round-32 D = the record; each family's two edges equal in all 60 rounds; bridges idle;
 p = 0.82 D_i / Σ D_open + 0.18 / m in all 348 open family-rounds; the all-eight normaliser differs from round 16 → 32.
 The rest of the run, rounds 33 → 60, with the grades the code gives (no failure): hierarchy, evidence, fibonacci, evidence,
 falsification, wheel, falsification, wheel × 3, falsification, langton, hierarchy × 3, fibonacci, evidence × 2, langton, fibonacci × 3,
@@ -2146,7 +2148,8 @@ Bridges hit the floor 0.035 in round 60, the last round, the same round 60 as th
 Fibonacci cubic 3ab(a + b) for all 12 tasks: 360, 1560, 6552, 27846, 117810, 499290, 2114640, 8958384, 37947312, 160749030,
 680941170, 2884517370. Cap at |Q| = 2/3: 4 − D_n = 3 × (189/200)^n > 0 for n = 0 → 800; round9 stops at 3.999999991 from round 345;
 |Q| = 7/10 → 4 at round 50.
-Framework run: `records/gf37_audit_egor_v29_through_egor_2026_12_19.txt`. Null-control: 17 mutants.
+Framework run: `records/gf37_audit_egor_v29_through_egor_2026_12_19.txt`. Null-control: 19 mutants (two residual mutants added with
+the CI fix).
 File: `math/theorems/egor_v29_through_egor_2026_12_19.py`, `..._nullcontrol_2026_12_19.py`.
 
 ## 2026-12-19 — OPTIMA and Skill Evolution through EGOR

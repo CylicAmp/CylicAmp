@@ -2296,6 +2296,10 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   v29_cap; checked (18, 4, 45921)); every result read back by SQL, right. The rest of the run (rounds 33 .. 60, grades as coded, no
   failure) ends every family at its limit (60 tasks; 46 + 8 + 6 grades); the bridges reach the floor in round 60, the slime-mold audit's
   no-flow floor round. `math/theorems/egor_v29_through_egor_2026_12_19.py`.
+- 2026-12-19 CI fix: Tests #880/#881 failed on egor_v29_through_egor -- the replay's Kirchhoff residual was compared exactly to the
+  record's; at round 27 it is 2.220446049250313e-16 here and 3.3306690738754696e-16 under CI's Python 3.11 + numpy 2.4.6 (solver
+  round-off). The record's residual now has its own column, checked exactly; the replay's within 1e-15. Both interpreters pass;
+  null-control 19 of 19. Lesson in .claude/skills/ingest/SKILL.md step 8.
 - 2026-12-19 OPTIMA and Skill Evolution through EGOR: walk 1 .. 9^4 -> release EGOR_RSL (eleven tables, checked (18, 4, 45921)), every
   result read back by SQL, right: ledger = rebuilt = fresh run (head 10fa7b4e...), costs summed case by case, primitive_calls = cheapest
   correct mode, OPTIMA selections, promotions and input hashes, census 378/378, shells 64/64. The cost savings are set by the case
