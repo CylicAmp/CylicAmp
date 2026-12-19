@@ -179,3 +179,7 @@ Re-run of the scripts that were fixed (`--only`, same limit): `math/theorems/qed
 `experiments/predictive_agi.py` now imports `prime_engine` and stops at its interactive prompt (EOFError with stdin closed); `experiments/prime_server.py` now imports `prime_engine` and stops at `import uvicorn` (optional package).
 Clean after the fixes: 1,403 of 1,537 (91.28%). The 29 ImportError and 22 ModuleNotFoundError of the first run are not all repository faults: 25 are this sandbox's PIL, 3 a missing pandas, 8 the package path of `cylicamp/` run as files, 9 optional packages,
 the rest relative imports and two sibling modules; only the two `prime_engine` cases were the repository's, and they are fixed. `main.py` (`run(digit_set=(0, 1, 2))` against `run(d1, d2, d3, d4)`) waits for the owner's digits.
+
+Re-run 2026-12-19 (added by hand): all 54 scripts of the environment, optional-package, module and git-history groups were run with
+what each needed (installs, `python3 -m`, stand-in inputs, the JPL kernel); 53 run to the end, 1 needs a Claude API key.
+Six fixes made on the way. `records/script_rerun_2026_12_19.md`, checked by `math/theorems/script_rerun_audit_2026_12_19.py`.

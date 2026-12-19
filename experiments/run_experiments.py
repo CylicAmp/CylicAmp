@@ -9,7 +9,7 @@ import math
 
 from cylicamp.euler_totient import totient_product_formula, rsa_demo
 from cylicamp.chebyshev_bias import demonstrate as chebyshev_demo, _sieve, chi3
-from cylicamp.pipeline import print_pipeline, find_anchors, scan_range
+from cylicamp.pipeline_lattice_2026_07_13 import print_pipeline, find_anchors, scan_range
 from cylicamp.tribonacci_dr import CYCLE as TRIB_CYCLE, show_cycle_grid, show_triples
 from cylicamp.prime_visual import find_dr7_primes, grid_display
 from cylicamp.law_of_12 import demonstrate as law12_demo
@@ -251,7 +251,7 @@ def main():
     print("\n  --- Key numbers: 3, 9, 12, 37, 108, 419, 432 ---")
     key_nums = [3, 9, 12, 37, 108, 419, 432]
     for n in key_nums:
-        from cylicamp.pipeline import run_pipeline
+        from cylicamp.pipeline_lattice_2026_07_13 import run_pipeline
         r = run_pipeline(n)
         flags = []
         if r["trinity"]:     flags.append("trinity")

@@ -2255,3 +2255,10 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   box (27 up to units); every prime 1 mod 4 below 100 is a norm (two-square theorem); 37 = (6+i)(6-i) at rows 1+6i, 6+1i (G1 of
   gaussian_integers_gf37.py); both parts prime in 16 rows, Gaussian prime in 6 (a part must be 2). Kept as
   `records/pasted_gaussian_split_table_as_given_2026_12_19.csv`; `math/theorems/pasted_gaussian_split_table_audit_2026_12_19.py`.
+- 2026-12-19 the 54 scripts the 12-09 sweep left unrun (29 environment, 9 optional package, 14 module path, 2 git history) all run:
+  installed gmpy2, torch (CPU), skyfield, uvicorn, fastapi, anthropic, playwright, scikit-learn; JPL kernel de440s.bsp downloaded.
+  53 run to the end; experiments/verbalized_sampler.py stops at authentication (no Claude API key here). Fixes: euler_totient gets
+  totient_product_formula and rsa_demo back (branch lattice-digital-root, 07-13); the 07-13 pipeline and the owner's 04-14 G5 solver
+  restored under dated names for run_experiments.py and dashboard.py (the current pipeline.py and g5_solver.py untouched);
+  chart_angles_nodes usage line had the coordinate pairs swapped against its record; the sampler no longer sends temperature.
+  The two astronomy tools reproduce their records (sun exact, 201 years; chart within 5.4e-9 degrees). `records/script_rerun_2026_12_19.md`.

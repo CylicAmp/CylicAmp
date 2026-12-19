@@ -3,7 +3,7 @@ Chart angles, lunar node and apogee, and a DE440s cross-check of the planets, fo
 Adds a "derived" section to the JSON written by tools/horizons_ecliptic.py.
 
     python3 tools/chart_angles_nodes.py de440s.bsp records/chart_check_1987_09_27_nasa.json \
-        1987 9 27 23 42  37.209 -93.2923  37.2 -93.28333333
+        1987 9 27 23 42  37.2 -93.28333333333333  37.209 -93.2923
 
 Needs skyfield and the JPL kernel de440s.bsp (https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp).
 Not imported by any test and not collected by pytest, so nothing here is a CI dependency.

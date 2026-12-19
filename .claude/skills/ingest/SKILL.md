@@ -20,7 +20,10 @@ log. Worked examples: everything of 2026-12-13 (run summary JSON, video, EGOR V4
    A script that imports a library not installed here: install it (`pip install <name>`; `requirements-optional.txt` lists the known
    ones) and run it before reporting. "Needs X, which is not installed here" without trying the install leaves out that nothing was
    tried (2026-12-18: experiments/sofia_search.py was reported that way; on 12-19 one pip command installed gmpy2 2.3.2 and it ran
-   clean -- `math/theorems/sofia_search_run_audit_2026_12_19.py`).
+   clean -- `math/theorems/sofia_search_run_audit_2026_12_19.py`). The same for every other blocker that can be cleared here: a
+   package path (`python3 -m`), an argument or input (the script's own usage line, a stand-in), a data file (download it), a port
+   taken by another run (run it alone) -- the 54 scripts the 12-09 sweep left unrun all ran this way on 12-19
+   (`records/script_rerun_2026_12_19.md`).
 3. **Search before "missing".** `git grep` the numbers, the names, the keys, the owner's terms; read `owner_work/PROCESS.md`,
    `TERMS.md`, `records/`. 2026-12-13: the V4.5 "source text" asked for was already the owner's 11-22 consecutive sums; the run
    summary's "shared carrier 333" was already p36/run.py (M = 333, coprime units, mp.dps = 35, inherited parent), FARM 124's

@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 
 from cylicamp.trajectory import TrajectoryGenerator, PHI, PSI
-from cylicamp.g5_solver import run_g5, print_report
+from cylicamp.g5_solver_v14_2026_04_14 import run_g5, print_report
 
 
 def _spiral_plot(ax, trajectory):

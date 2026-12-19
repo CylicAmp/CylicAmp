@@ -6,3 +6,5 @@ skyfield         # tools/chart_angles_nodes.py, tools/sun_longitude_range.py (as
 playwright       # experiments/scrape_evidence.py
 anthropic        # experiments/verbalized_sampler.py
 uvicorn          # experiments/prime_server.py, kernel/sovereign_kernel_v3.py
+fastapi          # experiments/prime_server.py, kernel/sovereign_kernel_v3.py
+scikit-learn     # cylicamp/security_ml_framework.py

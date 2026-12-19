@@ -68,7 +68,8 @@ PROMPT:
     message = client.messages.create(
         model=model,
         max_tokens=4096,
-        temperature=temperature,
+        # temperature is not sent: API version 2026-10-21 (anthropic SDK 2.x) rejects it on every model, and
+        # claude-opus-4-8 samples only at the default 1.0 anyway. The argument stays in the signature for callers.
         messages=[{"role": "user", "content": sampler_prompt}],
     )
 
