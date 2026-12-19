@@ -2019,3 +2019,31 @@ distance from uniform 1/6, 5/18, 0.3460, 0.3705.
 Prior art: T428 (affine parity-word map), FARM 109 audit (A076227, s = 1). New: the 3n - 1 side and the 3-adic model.
 Null-control: 13 mutants. Framework run: `records/gf37_audit_egor_tao_pettis_2026_12_19.txt`.
 File: `math/theorems/pasted_egor_tao_pettis_audit_2026_12_19.py`, `..._nullcontrol_2026_12_19.py`.
+
+## 2026-12-19 — six tracks from 1 = 1, 37 = 10, 137 = 20 (decade lock, T_R / T_L, EGOR V7.6 branch, 999 / 10001, bricks, seven seeds)
+
+**As given:** a document pasted with no other words, in `records/pasted_decade_lock_six_tracks_as_given_2026_12_19.md`. Two display
+formulas came through blank (track 2 after "satisfies", track 5 after "closed form"); both re-derived below.
+**Cleaned notation:** T_R(n) = floor(n/10) + last digit: 1 → 1, 37 → 3 + 7 = 10, 137 → 13 + 7 = 20. T_L(n) = first digit + the rest:
+137 → 1 + 37 = 38. Streams: a seed's digits repeated, cut 1, 2, 3, … (tracks 2, 6: 137 → 1 | 37 | 137 | 1371 | 37137) or 2, 3, 4, …
+(tracks 1, 4, 5: 137 → 13 | 713 | 7137 | 13713; 197 → 19 | 719 | 7197). Branch: n − 1 = 2^a 3^b u, h = a + 2b, run n → (3n + 1)/4.
+Bricks 1, 2, 3, …, start at brick 1 + d, cut 2, 3, 4, …, each cut summed, digital roots stacked 3 by 3.
+**Process:** (1) x + y = 10 → 19 28 37 46 55 64 73 82 91 → T_R = 10, T_R(1xy) = 20 → factor 1xy → primes in each ladder kxy;
+(2) T_R and T_L on the 137 stream → gaps → residues mod 37 → 1671, 1971; (3) n − 1 = 2^a 3^b u → components for h = 4 (u = 1, 7, 137),
+h = 6, h = 7; (4) 999 = 27 × 37, 10001 = 73 × 137 → periods 3 and 8 → length-8 and length-7 chunks factored → length-4 vs length-2
+residues mod 137; (5) brick sums → 3 | every sum ⇔ 3 | d → 3 × 3 grids for d = 0, 3, 6, 9; (6) seven seeds cut 1..9 → primes → T_R.
+**Checks:** right, every number. Gaps 0 0 18 234 3420 23418 234234 = 9 × (0 0 2 26 380 2602 26026); residues 1 10 1 2 36 27 3.
+Re-derived: gap of 1371…371 = 234 repeated k times, and T_L = k + 1 mod 37 (1000 = 1 and 371 = 1 mod 37); for 1ab1 the gap is
+9 × (ab − 11), so 37 → 234, 67 → 504, 97 → 774, steps 270. Components 17 → 13 → 10, 113 → 85 → 64, 2193 → 1645 → 1234,
+65 → 49 → 37 → 28, 129 → 97 → 73 → 55; (3n + 1)/4 = 1 + 2^(a−2) 3^(b+1) u keeps h, so L(h) = 1 + floor(h/2); each step is two
+Collatz shortcut steps with parity 1, 0. 1233 = 9 × 137, 5678 = 2 × 17 × 167. 1/73 = 0.01369863…, 1/137 = 0.00729927…, digit
+sums 36. 41234123 = 7 × 19 × 31 × 73 × 137, 7137137 = 7 × 73 × 13967 (2, 3, 4 cut); 7137 = 13713 = 13 and 2341 = 12 mod 137.
+Bricks: S(m) = (m + 1)(m(m + 2) + 2d)/2; grids 333/666/999 (d = 0), 936/369/693 (d = 3), 639/963/396 (d = 6, the mirror of d = 3),
+d = 9 = d = 0. All 7 seeds: chunks, primes, T_R right; 3412 → 343 = 7^3, 856 → 91 = 7 × 13.
+Both xy and 1xy prime: 37/137, 73/173 inside the nine; over all two-digit xy 7 pairs: 13/113, 31/131, 37/137, 67/167, 73/173,
+79/179, 97/197 (167 and 197 of the triad are two of them).
+Connections: `digits_137_and_7.py` (00729927), `connection_7518.py` (10^4 + 1 = 73 × 137), `cipher_123_1234.py` (1234 mod 37 = 13,
+trinity {3, 6, 9}), T325 (rotation abc → cab: the d = 6 grid; d = 3 rotates the other way), today's EGOR Tao audit (the shortcut T).
+Frameworks: twins 19, 191, 617, 197, 2341; Sophie Germain 173 → 347, 191 → 383, 113 → 227, 1671671 → 3343343; safe 167, 13967.
+`records/gf37_audit_decade_lock_six_tracks_2026_12_19.txt`. Null-control: 18 mutants.
+File: `math/theorems/pasted_decade_lock_six_tracks_audit_2026_12_19.py`, `..._nullcontrol_2026_12_19.py`.
