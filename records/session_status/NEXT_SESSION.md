@@ -1,10 +1,21 @@
-# Where the work stands -- read this first in a new session (updated 2026-10-22)
+# Where the work stands -- read this first in a new session (updated 2026-12-19)
 
 Everything below is on GitHub, branch claude/add-torus-animation-6Ey5Z. A session ending loses nothing
 that is listed here. The owner's messages are not stored (the recording was removed 2026-10-26); the owner's math lines are quoted in the
 files that check them and in owner_work/PROCESS.md.
 
-## State on 2026-12-14 (read first)
+## State on 2026-12-19 (read first)
+- 2026-12-15 .. 12-19: every item has a HANDOFF bullet (records/HANDOFF_UNIFIED_2026_12_02.md, from line 2128) and an audit file under
+  math/theorems/ dated 2026_12_15 .. 2026_12_19 with a null-control. Chains of EGOR releases from the 1 .. 9^4 walk: FARM 091 -> 099 -> 106-S;
+  EGOR_LAYER4 -> FARM 109 -> FARM 110; FARM 121-D, 132-D; EGOR_SIX_TRACKS (12-19).
+- 12-19: all 54 scripts the 12-09 sweep left unrun now run (records/script_rerun_2026_12_19.md); sofia_search.py runs after pip install gmpy2.
+- 12-19: the EGOR V29 Physarum record was recovered by the owner and uploaded with EGOR RSL OPTIMA v0.1 and Skill Evolution v0.1; all three
+  kept byte for byte in records/supplied/*_2026_12_19/ and re-run (pasted_egor_v29_recovery_audit_2026_12_19.py,
+  pasted_egor_rsl_optima_skill_evolution_audit_2026_12_19.py). The slime-mold audit's cap line was corrected to |Q| > 2/3.
+- Open owner inputs: records/MISSING_AND_OPEN_2026_12_09.md -- newest: the five modules V29 imports (in the owner's egor_v29_project),
+  a Claude API key for experiments/verbalized_sampler.py (environment variable only), the image 1000280931.jpg for the 14-panel grid.
+
+## State on 2026-12-14
 - 2026-12-12 .. 12-14, all on GitHub, CI green through Tests #818 / Lean CI #86. Each item has a HANDOFF bullet (records/HANDOFF_UNIFIED_2026_12_02.md)
   and a file under math/theorems/ dated 2026_12_12 .. 2026_12_14:
   EGOR relativistic time; Claude memory setup (CLAUDE.md 334 -> 145 lines, .claude/rules/, the Bash guard hook, commit-msg hook);
