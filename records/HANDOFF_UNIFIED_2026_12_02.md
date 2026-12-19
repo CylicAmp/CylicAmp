@@ -2242,6 +2242,16 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   `math/theorems/pasted_condemn_alpoge_letter_audit_2026_12_18.py` (re-scan with the unpacked source's path).
 - 2026-12-18 "look up my work on Fermat's work" (typed "Fermans"; that name is in no file, mail or message): 56 files; the owner's own
   lines -- T82 Fermat-SEAM (chain 2+4 = 6+7 = 14+16 = 30+32 = 62+12+4+2 -> 6 13 30 62 80, gaps sum 74; 2^p - 2 = 0 mod p), the Carmichael
-  table of 06-28 (all 11 to 41041, every root right), T434 -- all right; 41 of 42 Fermat .py files run clean (sofia_search needs gmpy2).
+  table of 06-28 (all 11 to 41041, every root right), T434 -- all right; 41 of 42 Fermat .py files run clean (sofia_search needed gmpy2; no install was tried that day -- see 12-19).
   Corrected: goldilocks_prime.py called F0 = 3 not a Fermat prime (it is: 2^(2^0) + 1); T106 said the five Fermat primes land in
   distinct classes (F2, F3 share {17, 22, 35}) and misplaced its period. `math/theorems/owner_fermat_work_lookup_audit_2026_12_18.py`.
+- 2026-12-19 experiments/sofia_search.py run after `pip install gmpy2` (2.3.2, one command; the 12-18 reply said "not installed here"
+  without trying): Sophie Germain pairs p = k x 2^n - 1 in the class p = 26 mod 37 of the record prime (T69), k to 5,000,000 -- n = 500: 6,
+  n = 1000: 1, n = 2000 and 5000: 0; all 14 numbers re-tested prime with sympy. Baseline over every k (n = 500, 1000, 2000): 90, 34, 6
+  pairs; the 26 class holds exactly the same 7 (mean per class 130/35 = 3.71). Record line right: 388342 digits, Feb 2016, rank 1 on
+  the Prime Pages list. `math/theorems/sofia_search_run_audit_2026_12_19.py`.
+- 2026-12-19 pasted CSV, no words: 100 rows a + bi, a and b = 0..9, columns norm, gaussian_prime, gaussian retained/transfer,
+  component-prime retained/transfer. Every row right (regenerated character for character from the rules). 29 Gaussian primes in the
+  box (27 up to units); every prime 1 mod 4 below 100 is a norm (two-square theorem); 37 = (6+i)(6-i) at rows 1+6i, 6+1i (G1 of
+  gaussian_integers_gf37.py); both parts prime in 16 rows, Gaussian prime in 6 (a part must be 2). Kept as
+  `records/pasted_gaussian_split_table_as_given_2026_12_19.csv`; `math/theorems/pasted_gaussian_split_table_audit_2026_12_19.py`.

@@ -2,7 +2,8 @@
 """
 The owner, 2026-12-18: "look up my work on Fermans work". Read as Fermat: the name as typed is in no file of the repository, no mail
 and no message of this session (searched 2026-12-18); "Fermat" is in 56 files. Every Python file among them was run on 2026-12-18:
-41 of 42 run clean, the 42nd (experiments/sofia_search.py) needs gmpy2, which is not installed here.
+41 of 42 ran clean that day; the 42nd (experiments/sofia_search.py) needs gmpy2, and no install was tried. Installed 2026-12-19
+with one pip command (gmpy2 2.3.2), it runs clean: 7 pairs found (math/theorems/sofia_search_run_audit_2026_12_19.py).
 
 THE OWNER'S OWN LINES ON FERMAT (re-checked below, all right):
   1. THEOREM 82, 2026-07-29 (math/theorems/ghost_kervaire_chain_gf37.py), the owner's input "2+4 = 6+7 = 14+16 = 30+32 = 62+12+4+2":

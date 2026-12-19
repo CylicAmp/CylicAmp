@@ -1,0 +1,70 @@
+Sofia Germain Prime Search — GF(37) guided
+============================================================
+Target: p ≡ 26 = SCALAR_137 ∈ IC mod 37
+World record: 2618163402417 × 2^1290000 − 1  (~388k digits)
+
+
+n=500  2^n≡7 mod37  need k≡25 mod37
+  sieve built in 0.01s, pow2n built in 0.0001s
+  searching k in [3, 5000000]...
+
+  *** FOUND: k=167709, n=500, digits=156
+      p mod37=26 (IC), q mod37=16 (O2)
+      DR(p)=2, DR(q)=5
+
+  *** FOUND: k=1220100, n=500, digits=157
+      p mod37=26 (IC), q mod37=16 (O2)
+      DR(p)=5, DR(q)=2
+
+  *** FOUND: k=3212772, n=500, digits=158
+      p mod37=26 (IC), q mod37=16 (O2)
+      DR(p)=5, DR(q)=2
+
+  *** FOUND: k=3445095, n=500, digits=158
+      p mod37=26 (IC), q mod37=16 (O2)
+      DR(p)=2, DR(q)=5
+
+  *** FOUND: k=3599385, n=500, digits=158
+      p mod37=26 (IC), q mod37=16 (O2)
+      DR(p)=5, DR(q)=2
+
+  *** FOUND: k=4766550, n=500, digits=158
+      p mod37=26 (IC), q mod37=16 (O2)
+      DR(p)=5, DR(q)=2
+  Done: 135,135 k-values tested, 990 passed sieve, 6 found  (0.5s)
+
+n=1000  2^n≡12 mod37  need k≡30 mod37
+  sieve built in 0.01s, pow2n built in 0.0000s
+  searching k in [3, 5000000]...
+
+  *** FOUND: k=2506077, n=1000, digits=308
+      p mod37=26 (IC), q mod37=16 (O2)
+      DR(p)=8, DR(q)=8
+  Done: 135,135 k-values tested, 1,042 passed sieve, 1 found  (0.8s)
+
+n=2000  2^n≡33 mod37  need k≡21 mod37
+  sieve built in 0.01s, pow2n built in 0.0000s
+  searching k in [3, 5000000]...
+  Done: 135,135 k-values tested, 1,012 passed sieve, 0 found  (3.0s)
+
+n=5000  2^n≡7 mod37  need k≡25 mod37
+  sieve built in 0.01s, pow2n built in 0.0000s
+  searching k in [3, 5000000]...
+  116,733 tested, 868 passed sieve, 3888/s, 0 found  [k=4319146]
+  Done: 135,135 k-values tested, 996 passed sieve, 0 found  (34.4s)
+
+============================================================
+SUMMARY: 7 Sofia primes found
+Largest: k=2506077 × 2^1000 − 1  (308 digits)
+  p mod37=26 (IC)
+  q mod37=16 (O2)
+  DR(p)=8  DR(q)=8
+
+All found Sofia primes (p ≡ SCALAR_137 mod 37):
+  167709 × 2^500 − 1  (156 digits)  q≡16(O2)  DR=2/5
+  1220100 × 2^500 − 1  (157 digits)  q≡16(O2)  DR=5/2
+  3212772 × 2^500 − 1  (158 digits)  q≡16(O2)  DR=5/2
+  3445095 × 2^500 − 1  (158 digits)  q≡16(O2)  DR=2/5
+  3599385 × 2^500 − 1  (158 digits)  q≡16(O2)  DR=5/2
+  4766550 × 2^500 − 1  (158 digits)  q≡16(O2)  DR=5/2
+  2506077 × 2^1000 − 1  (308 digits)  q≡16(O2)  DR=8/8
