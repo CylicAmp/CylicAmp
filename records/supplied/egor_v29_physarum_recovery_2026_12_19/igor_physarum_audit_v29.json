@@ -1,0 +1,636 @@
+{
+  "checkpoint_hash": "f3c3ec9181f5240a6240ec29a960fe9e909b28d55cb6bf36a7666dc5e77062e0",
+  "conductances": {
+    "evidence": 1.0193792,
+    "falsification": 1.217623265,
+    "fibonacci": 0.88633049,
+    "hierarchy": 0.974261032,
+    "langton": 0.709270153,
+    "orbits": 1.129142928,
+    "spectral": 1.112002429,
+    "wheel": 1.007085931
+  },
+  "event_chain": "b2fa69e791ef5cafbb4687f481c11134910a07b3ab5b437407fc9f87201d838f",
+  "events": [
+    {
+      "claim": "block-swap/reflection orbits L=3",
+      "event_sha256": "acd4955dc6908f7cd9882023fce51525f1133b2ce00335b45aa31278a4ec6f5d",
+      "family": "hierarchy",
+      "flux_residual": 2.220446049250313e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.125,
+      "round": 1,
+      "scope": "exact finite orbit classification",
+      "task_index": 0,
+      "witness": {
+        "enumerated": 2,
+        "formula": 2
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "synthetic 36x36 rank gate t=0.0",
+      "event_sha256": "c704f0951908ec0335c00ddc728425e87013d5ed796c9c34a340109988fca60d",
+      "family": "spectral",
+      "flux_residual": 2.220446049250313e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.12359062,
+      "round": 2,
+      "scope": "synthetic family; does not establish properties of actual ZEOM operator",
+      "task_index": 0,
+      "witness": {
+        "numeric_rank": 33,
+        "precision_gate": "PASS",
+        "symbolic_rank": 33
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "polygon/outer diameter difference N=3",
+      "event_sha256": "7e50f04337f198d7f2290ef5a919d4e760406bc08fcb081a5c32a3663ae1bd9e",
+      "family": "wheel",
+      "flux_residual": 5.551115123125783e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.12220063,
+      "round": 3,
+      "scope": "specified ideal tangent disks; not real wheel rolling",
+      "task_index": 0,
+      "witness": {
+        "center_ratio": 2.598076211353316,
+        "outer_diameter_ratio": 1.3923048454132638
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "Fibonacci cubic a=3,b=5",
+      "event_sha256": "9959398007a0f3222fe9fe5227b151b230370fbaef4d65b87963e716fb5dd3b2",
+      "family": "fibonacci",
+      "flux_residual": 5.551115123125783e-17,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.12082975,
+      "round": 4,
+      "scope": "instance of binomial theorem, not new theorem",
+      "task_index": 0,
+      "witness": {
+        "lhs": 360,
+        "rhs": 360
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "synthetic 36x36 rank gate t=1e-10",
+      "event_sha256": "f17cd9c64a4ea5c0a5911eec9cd0bbeceb84e03ec773694f7e37a121e12fa13a",
+      "family": "spectral",
+      "flux_residual": 4.440892098500626e-16,
+      "grade": "FINITE_VERIFIED",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.13044478,
+      "round": 5,
+      "scope": "synthetic family; does not establish properties of actual ZEOM operator",
+      "task_index": 1,
+      "witness": {
+        "numeric_rank": 33,
+        "precision_gate": "PRECISION_LIMIT",
+        "symbolic_rank": 34
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "block-swap/reflection orbits L=4",
+      "event_sha256": "df2e2a6e84bc826d97b4605aadf2ae608c6be56e2cad4e3eb4a5cb98b8fc5b98",
+      "family": "hierarchy",
+      "flux_residual": 1.1102230246251565e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.12907826,
+      "round": 6,
+      "scope": "exact finite orbit classification",
+      "task_index": 1,
+      "witness": {
+        "enumerated": 4,
+        "formula": 4
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "Fibonacci cubic a=5,b=8",
+      "event_sha256": "f8630601d5a53542c876e4782f2db6e3035bd639e7e6c230d8640ed174320749",
+      "family": "fibonacci",
+      "flux_residual": 3.3306690738754696e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.12805664,
+      "round": 7,
+      "scope": "instance of binomial theorem, not new theorem",
+      "task_index": 1,
+      "witness": {
+        "lhs": 1560,
+        "rhs": 1560
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "joint-distribution identifiability case 0",
+      "event_sha256": "a2eba9ec3f134e4f573deeb279063e7c569f16c92a55c06bc6584959ac5bdce6",
+      "family": "evidence",
+      "flux_residual": 1.1102230246251565e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.11575931,
+      "round": 8,
+      "scope": "probability bounds; association sign may be undetermined",
+      "task_index": 0,
+      "witness": {
+        "covariance_bounds": [
+          -0.005199999999999982,
+          0.014800000000000035
+        ],
+        "joint_bounds": [
+          0.72,
+          0.74
+        ],
+        "marginals": [
+          0.74,
+          0.98
+        ]
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "synthetic 36x36 rank gate t=1e-06",
+      "event_sha256": "156e56a97c2c8f68e1fea0e2c9367823f924d6eabc5503c4a9e546d94d074b2f",
+      "family": "spectral",
+      "flux_residual": 1.1102230246251565e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.13374655,
+      "round": 9,
+      "scope": "synthetic family; does not establish properties of actual ZEOM operator",
+      "task_index": 2,
+      "witness": {
+        "numeric_rank": 34,
+        "precision_gate": "PASS",
+        "symbolic_rank": 34
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "block-swap/reflection orbits L=5",
+      "event_sha256": "3bddb3cdc6b8acc7cdcd4181c112d07950192c15259c2a18fd3f19c048f1233a",
+      "family": "hierarchy",
+      "flux_residual": 2.220446049250313e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.13416492,
+      "round": 10,
+      "scope": "exact finite orbit classification",
+      "task_index": 2,
+      "witness": {
+        "enumerated": 6,
+        "formula": 6
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "rotation orbit count for L=1",
+      "event_sha256": "313c80a078d6ea23742c378b38cf72b7b2b93002085c6c828b36129321c3f32d",
+      "family": "orbits",
+      "flux_residual": 2.220446049250313e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.11195753,
+      "round": 11,
+      "scope": "exact finite count, established Burnside method",
+      "task_index": 0,
+      "witness": {
+        "formula": 1,
+        "independent_enumeration": 1
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "Langton translated masks through 10288 moves",
+      "event_sha256": "f6dc414c2101fe7a4c1d87d4dc26b779ad8b0287585c04c7346d7b046c2904de",
+      "family": "langton",
+      "flux_residual": 2.220446049250313e-16,
+      "grade": "FINITE_VERIFIED",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.1107253,
+      "round": 12,
+      "scope": "finite simulation; infinite highway continuation unproved",
+      "task_index": 0,
+      "witness": {
+        "black_sha256": "eb9fe46c038041930be26b8af8a4ca9d2766457d63c226f53ef6e684ad95a214",
+        "cycles": 3,
+        "independent_oracle": true,
+        "steps": 10288
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "synthetic 36x36 rank gate t=0.125",
+      "event_sha256": "50ac7853f95c63334c7488e0a9690ee34b05733b8c6dc8d413ee0fea4c5dc4ae",
+      "family": "spectral",
+      "flux_residual": 2.220446049250313e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.13887072,
+      "round": 13,
+      "scope": "synthetic family; does not establish properties of actual ZEOM operator",
+      "task_index": 3,
+      "witness": {
+        "numeric_rank": 34,
+        "precision_gate": "PASS",
+        "symbolic_rank": 34
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "synthetic 36x36 rank gate t=0.5",
+      "event_sha256": "3c3bf5a5c84e173efb58237a95fe65588e3e6bffbbbc8e90d81815bf464eddce",
+      "family": "spectral",
+      "flux_residual": 7.979727989493313e-17,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.14858402,
+      "round": 14,
+      "scope": "synthetic family; does not establish properties of actual ZEOM operator",
+      "task_index": 4,
+      "witness": {
+        "numeric_rank": 34,
+        "precision_gate": "PASS",
+        "symbolic_rank": 34
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "synthetic 36x36 rank gate t=1.0",
+      "event_sha256": "b6f9422a9e8f37754de5579d44859187e0ef2655066be438a1f7ccefdc4dc75b",
+      "family": "spectral",
+      "flux_residual": 1.1102230246251565e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.15816113,
+      "round": 15,
+      "scope": "synthetic family; does not establish properties of actual ZEOM operator",
+      "task_index": 5,
+      "witness": {
+        "numeric_rank": 34,
+        "precision_gate": "PASS",
+        "symbolic_rank": 34
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "rotation orbit count for L=2",
+      "event_sha256": "fd38b961cc1c388694564f9507b2bcc3319f8dea38f48c291e716e6fd05b0bcf",
+      "family": "orbits",
+      "flux_residual": 6.245004513516506e-17,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.14038376,
+      "round": 16,
+      "scope": "exact finite count, established Burnside method",
+      "task_index": 1,
+      "witness": {
+        "formula": 5,
+        "independent_enumeration": 5
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "cyclic position rotation leaves decimal value unchanged",
+      "event_sha256": "57883e6ff4f9d28c4db2027b7476741b8aacd6efd9f31734682aaab698caaa8c",
+      "family": "falsification",
+      "flux_residual": 2.220446049250313e-16,
+      "grade": "REFUTED_WITH_WITNESS",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.12567038,
+      "round": 17,
+      "scope": "counterexample from inherited modules; not live-system evidence",
+      "task_index": 0,
+      "witness": {
+        "asserted_value": 123,
+        "observed_counterexample": 231
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "all two-block arrangements are fixed by full reflection",
+      "event_sha256": "53c7ba4a630e39a91443d2b3e6c9689d2ecd69062f66c3ed73f7bac79ffe0c23",
+      "family": "falsification",
+      "flux_residual": 4.440892098500626e-16,
+      "grade": "REFUTED_WITH_WITNESS",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.14001852,
+      "round": 18,
+      "scope": "counterexample from inherited modules; not live-system evidence",
+      "task_index": 1,
+      "witness": {
+        "asserted_value": [
+          "2",
+          "111"
+        ],
+        "observed_counterexample": [
+          "111",
+          "2"
+        ]
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "polygon/outer diameter difference N=4",
+      "event_sha256": "cca69aa0d070d1efb35c5fc3db79421fe4e17d44d20e0ee4726754d927bfc256",
+      "family": "wheel",
+      "flux_residual": 1.1102230246251565e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.13274912,
+      "round": 19,
+      "scope": "specified ideal tangent disks; not real wheel rolling",
+      "task_index": 1,
+      "witness": {
+        "center_ratio": 2.82842712474619,
+        "outer_diameter_ratio": 1.6568542494923801
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "Fibonacci cubic a=8,b=13",
+      "event_sha256": "fbd5a64d2b97c6797fdefab7673855ac8de2a7cb96a2b845ad28323aa61e4801",
+      "family": "fibonacci",
+      "flux_residual": 2.220446049250313e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.14258208,
+      "round": 20,
+      "scope": "instance of binomial theorem, not new theorem",
+      "task_index": 2,
+      "witness": {
+        "lhs": 6552,
+        "rhs": 6552
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "joint-distribution identifiability case 1",
+      "event_sha256": "bb92b02ddae7e07034e19ed258f3367ccd85adf93ce85f9abc8b3f307a690734",
+      "family": "evidence",
+      "flux_residual": 5.551115123125783e-17,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.13001923,
+      "round": 21,
+      "scope": "probability bounds; association sign may be undetermined",
+      "task_index": 1,
+      "witness": {
+        "covariance_bounds": [
+          -0.12000000000000016,
+          0.18
+        ],
+        "joint_bounds": [
+          0.2999999999999998,
+          0.6
+        ],
+        "marginals": [
+          0.6,
+          0.7
+        ]
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "inscribed polygon perimeter/diameter equals pi at N=3",
+      "event_sha256": "5078bf7e436bc61882a5ce63a1859b92d443b026a49cc77ec0a25d32e9ef7ccf",
+      "family": "falsification",
+      "flux_residual": 1.6653345369377348e-16,
+      "grade": "REFUTED_WITH_WITNESS",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.14777944,
+      "round": 22,
+      "scope": "counterexample from inherited modules; not live-system evidence",
+      "task_index": 2,
+      "witness": {
+        "asserted_value": 3.141592653589793,
+        "observed_counterexample": 2.598076211353316
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "finite sampled evidence certifies an all-admissible bound",
+      "event_sha256": "8eca91e1765c31183b4312e166c437ff709c86468a065f4830d4a305b5ef9566",
+      "family": "falsification",
+      "flux_residual": 1.1102230246251565e-16,
+      "grade": "REFUTED_WITH_WITNESS",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.16141411,
+      "round": 23,
+      "scope": "counterexample from inherited modules; not live-system evidence",
+      "task_index": 3,
+      "witness": {
+        "asserted_value": true,
+        "observed_counterexample": false
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "joint-distribution identifiability case 2",
+      "event_sha256": "6de8e14034f7807156fc8f648bfccd82957c08fdd297210ba0e7ef009c4c3192",
+      "family": "evidence",
+      "flux_residual": 1.1102230246251565e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.13726178,
+      "round": 24,
+      "scope": "probability bounds; association sign may be undetermined",
+      "task_index": 2,
+      "witness": {
+        "covariance_bounds": [
+          -0.05499999999999994,
+          0.044999999999999984
+        ],
+        "joint_bounds": [
+          0.3500000000000001,
+          0.45
+        ],
+        "marginals": [
+          0.45,
+          0.9
+        ]
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "polygon/outer diameter difference N=6",
+      "event_sha256": "7400f15fa2aee5c185ec01af1f3c9450bcfd26cffe32283b5ff1bdff8f265c78",
+      "family": "wheel",
+      "flux_residual": 2.220446049250313e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.13440347,
+      "round": 25,
+      "scope": "specified ideal tangent disks; not real wheel rolling",
+      "task_index": 2,
+      "witness": {
+        "center_ratio": 2.9999999999999996,
+        "outer_diameter_ratio": 1.9999999999999998
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "polygon/outer diameter difference N=12",
+      "event_sha256": "ee16c64e1f5ed94f0c4e0894f2c57d01ca20085f198ba0f30386596991883b7f",
+      "family": "wheel",
+      "flux_residual": 3.3306690738754696e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.14586996,
+      "round": 26,
+      "scope": "specified ideal tangent disks; not real wheel rolling",
+      "task_index": 3,
+      "witness": {
+        "center_ratio": 3.105828541230249,
+        "outer_diameter_ratio": 2.4672557611148185
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "rotation orbit count for L=3",
+      "event_sha256": "074f115f0d024f009eac3ea67369b501d16c9e496f3587b5aca61d996b13e44f",
+      "family": "orbits",
+      "flux_residual": 2.220446049250313e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.13156319,
+      "round": 27,
+      "scope": "exact finite count, established Burnside method",
+      "task_index": 2,
+      "witness": {
+        "formula": 29,
+        "independent_enumeration": 29
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "block-swap/reflection orbits L=6",
+      "event_sha256": "d72fa98fd511743e9de466f5ce5f3422bd626cf9685b52afe9f952d198a8a42b",
+      "family": "hierarchy",
+      "flux_residual": 5.867591238053507e-17,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.13745385,
+      "round": 28,
+      "scope": "exact finite orbit classification",
+      "task_index": 3,
+      "witness": {
+        "enumerated": 9,
+        "formula": 9
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "rotation orbit count for L=4",
+      "event_sha256": "3f061c2ffb3ec9889c1f1a48ff1f773e37e7accc3ed45b73f505462073247123",
+      "family": "orbits",
+      "flux_residual": 1.6653345369377348e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.14114797,
+      "round": 29,
+      "scope": "exact finite count, established Burnside method",
+      "task_index": 3,
+      "witness": {
+        "formula": 185,
+        "independent_enumeration": 185
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "joint-distribution identifiability case 3",
+      "event_sha256": "db20cc709076b7da42d70c0d8b95a70cfc71e2dbfb4372e2f8738335cefc0201",
+      "family": "evidence",
+      "flux_residual": 1.1102230246251565e-16,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.13914635,
+      "round": 30,
+      "scope": "probability bounds; association sign may be undetermined",
+      "task_index": 3,
+      "witness": {
+        "covariance_bounds": [
+          -0.15,
+          0.15
+        ],
+        "joint_bounds": [
+          0,
+          0.3
+        ],
+        "marginals": [
+          0.3,
+          0.5
+        ]
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "all three-slot integer triples can equalize exactly by unit transfers",
+      "event_sha256": "e7cea5d6f6907c7dd3774ef0e49a957cb3e0bd846c1073c967479d6838557396",
+      "family": "falsification",
+      "flux_residual": 2.220446049250313e-16,
+      "grade": "REFUTED_WITH_WITNESS",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.15875004,
+      "round": 31,
+      "scope": "counterexample from inherited modules; not live-system evidence",
+      "task_index": 4,
+      "witness": {
+        "asserted_value": 0,
+        "observed_counterexample": 1
+      },
+      "world_first_established": false
+    },
+    {
+      "claim": "rotation orbit count for L=5",
+      "event_sha256": "a9082ff1db8a249f340101bcbda13ec5a45bd8f2af86c6927b2d756858df235d",
+      "family": "orbits",
+      "flux_residual": 5.551115123125783e-17,
+      "grade": "PROVED_KNOWN_METHOD",
+      "internal_novelty": "NEW_PARAMETER_CASE_NOT_PUBLICATION_NOVELTY",
+      "probability": 0.14801574,
+      "round": 32,
+      "scope": "exact finite count, established Burnside method",
+      "task_index": 4,
+      "witness": {
+        "formula": 1313,
+        "independent_enumeration": 1313
+      },
+      "world_first_established": false
+    }
+  ],
+  "generation_rounds": 32,
+  "grades": {
+    "FINITE_VERIFIED": 2,
+    "PROVED_KNOWN_METHOD": 25,
+    "REFUTED_WITH_WITNESS": 5
+  },
+  "novelty_status": "world-first unestablished; prior Egor modules independently rechecked",
+  "remaining_tasks": 28,
+  "schema": "igor.physarum-direction.audit.v29",
+  "scientific_status": "biologically inspired adaptive scheduler; no proof of optimal research choices",
+  "seed": 20261012,
+  "selected_families": {
+    "evidence": 4,
+    "falsification": 5,
+    "fibonacci": 3,
+    "hierarchy": 4,
+    "langton": 1,
+    "orbits": 5,
+    "spectral": 6,
+    "wheel": 4
+  },
+  "total_rounds": 32
+}

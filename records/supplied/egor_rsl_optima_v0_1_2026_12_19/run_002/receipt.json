@@ -1,0 +1,1044 @@
+{
+  "schema": "egor.optima.v0.1",
+  "seed": 20261219,
+  "python": "3.13.5",
+  "tasks": [
+    {
+      "task": "SPORE transfer period",
+      "train_cases": 43,
+      "holdout_cases": 46,
+      "candidates": [
+        {
+          "method": "scan",
+          "generation": 0,
+          "parent": "",
+          "train_pass": true,
+          "train_cases": 43,
+          "train_matches": 43,
+          "error": null,
+          "train_ns": [
+            239431.3125,
+            236440.3,
+            228089.2125,
+            218667.9,
+            219085.775,
+            219715.85,
+            231639.3125
+          ],
+          "train_median_ns": 228089.2125
+        },
+        {
+          "method": "incremental residue",
+          "generation": 1,
+          "parent": "scan",
+          "train_pass": true,
+          "train_cases": 43,
+          "train_matches": 43,
+          "error": null,
+          "train_ns": [
+            234134.075,
+            209727.9125,
+            208378.775,
+            195426.3625,
+            203407.275,
+            206194.1125,
+            202834.6625
+          ],
+          "train_median_ns": 206194.1125
+        },
+        {
+          "method": "Euclidean algorithm",
+          "generation": 2,
+          "parent": "incremental residue",
+          "train_pass": true,
+          "train_cases": 43,
+          "train_matches": 43,
+          "error": null,
+          "train_ns": [
+            5981.3875,
+            7518.95,
+            6288.225,
+            6015.0625,
+            5717.0,
+            5874.8625,
+            5925.05
+          ],
+          "train_median_ns": 5981.3875
+        },
+        {
+          "method": "gcd closed form",
+          "generation": 3,
+          "parent": "Euclidean algorithm",
+          "train_pass": true,
+          "train_cases": 43,
+          "train_matches": 43,
+          "error": null,
+          "train_ns": [
+            3318.25,
+            3153.125,
+            3152.0,
+            3135.35,
+            3321.75,
+            3157.2625,
+            3159.0125
+          ],
+          "train_median_ns": 3157.2625
+        },
+        {
+          "method": "fault: period off by one",
+          "generation": 3,
+          "parent": "gcd closed form",
+          "train_pass": false,
+          "train_cases": 43,
+          "train_matches": 0,
+          "error": null,
+          "status": "QUARANTINE"
+        }
+      ],
+      "training_incumbents": [
+        {
+          "method": "scan",
+          "median_ns": 228089.2125
+        },
+        {
+          "method": "incremental residue",
+          "median_ns": 206194.1125
+        },
+        {
+          "method": "Euclidean algorithm",
+          "median_ns": 5981.3875
+        },
+        {
+          "method": "gcd closed form",
+          "median_ns": 3157.2625
+        }
+      ],
+      "selected": "gcd closed form",
+      "active": "gcd closed form",
+      "promoted": true,
+      "holdout_pass": true,
+      "holdout_base_ns": [
+        1097509.15,
+        1090519.6125,
+        1069991.175,
+        1129830.6,
+        1132453.175,
+        1072624.6625,
+        1122345.075,
+        1053684.7375,
+        1108208.0375
+      ],
+      "holdout_candidate_ns": [
+        4437.9375,
+        3846.925,
+        4164.9,
+        3995.525,
+        4128.2125,
+        3831.775,
+        4058.625,
+        3814.125,
+        3894.625
+      ],
+      "speedup": 274.68459088605374,
+      "time_reduction_pct": 99.63594608755653,
+      "capability_throughput_growth_pct": 27368.459088605374,
+      "stop": "finite candidate set exhausted",
+      "train_input_sha256": "361324006b6151236e77cdf8e50a492e080ed277c2c696a7d7474da1929add71",
+      "holdout_input_sha256": "66f4290932a0b18d7dcc76326612cfe18b4bc4435aa6aa2e46f5e4b52352cfa9",
+      "oracle_output_sha256": "19cb0eeb26d6dece8c25150ee5d6f61ffd5b7535fb96c8e5e431325c19e3b5c5"
+    },
+    {
+      "task": "MICROMOUSE boundary census",
+      "train_cases": 12,
+      "holdout_cases": 20,
+      "candidates": [
+        {
+          "method": "cell enumeration",
+          "generation": 0,
+          "parent": "",
+          "train_pass": true,
+          "train_cases": 12,
+          "train_matches": 12,
+          "error": null,
+          "train_ns": [
+            4532270.0,
+            4894285.0,
+            4698631.0,
+            4521503.0,
+            4590147.0,
+            4524899.0,
+            5058263.0
+          ],
+          "train_median_ns": 4590147.0
+        },
+        {
+          "method": "boundary strata",
+          "generation": 1,
+          "parent": "cell enumeration",
+          "train_pass": true,
+          "train_cases": 12,
+          "train_matches": 12,
+          "error": null,
+          "train_ns": [
+            7221.0,
+            7060.0,
+            6900.0,
+            6450.0,
+            7071.0,
+            6440.0,
+            6360.0
+          ],
+          "train_median_ns": 6900.0
+        },
+        {
+          "method": "power difference",
+          "generation": 2,
+          "parent": "boundary strata",
+          "train_pass": true,
+          "train_cases": 12,
+          "train_matches": 12,
+          "error": null,
+          "train_ns": [
+            2123.0,
+            1603.0,
+            1973.0,
+            1583.0,
+            1462.0,
+            1513.0,
+            1352.0
+          ],
+          "train_median_ns": 1583.0
+        },
+        {
+          "method": "factored difference",
+          "generation": 3,
+          "parent": "power difference",
+          "train_pass": true,
+          "train_cases": 12,
+          "train_matches": 12,
+          "error": null,
+          "train_ns": [
+            6199.0,
+            5838.0,
+            5648.0,
+            5489.0,
+            5708.0,
+            5428.0,
+            5388.0
+          ],
+          "train_median_ns": 5648.0
+        },
+        {
+          "method": "fault: double-count corners",
+          "generation": 3,
+          "parent": "boundary strata",
+          "train_pass": false,
+          "train_cases": 12,
+          "train_matches": 0,
+          "error": null,
+          "status": "QUARANTINE"
+        }
+      ],
+      "training_incumbents": [
+        {
+          "method": "cell enumeration",
+          "median_ns": 4590147.0
+        },
+        {
+          "method": "boundary strata",
+          "median_ns": 6900.0
+        },
+        {
+          "method": "power difference",
+          "median_ns": 1583.0
+        }
+      ],
+      "selected": "power difference",
+      "active": "power difference",
+      "promoted": true,
+      "holdout_pass": true,
+      "holdout_base_ns": [
+        6184489.0,
+        6665264.0,
+        8858790.0,
+        6478743.0,
+        6455448.0,
+        6448638.0,
+        7193530.0,
+        7058778.0,
+        11662705.0
+      ],
+      "holdout_candidate_ns": [
+        3184.0,
+        2463.0,
+        3245.0,
+        2864.0,
+        2955.0,
+        2544.0,
+        3114.0,
+        2885.0,
+        3265.0
+      ],
+      "speedup": 2255.588494077834,
+      "time_reduction_pct": 99.9556656720574,
+      "capability_throughput_growth_pct": 225458.84940778342,
+      "stop": "finite candidate set exhausted",
+      "train_input_sha256": "0fce2933c0ca326538260f5c5bf9535df5e012a20e9bb3f87304a6651cbee0d5",
+      "holdout_input_sha256": "e31ad3b76c5870c46457616687da2ccdc6b4b83e9bac2097ef66684b1cba49f5",
+      "oracle_output_sha256": "cfa3ace1fcfbaa69c9df5c239d833eafe11093b4b48eba30c50735da3f336130"
+    },
+    {
+      "task": "MICROMOUSE multi-start flood",
+      "train_cases": 6,
+      "holdout_cases": 7,
+      "candidates": [
+        {
+          "method": "forward search per start",
+          "generation": 0,
+          "parent": "",
+          "train_pass": true,
+          "train_cases": 6,
+          "train_matches": 6,
+          "error": null,
+          "train_ns": [
+            12938728.0,
+            13221033.0,
+            12831006.0,
+            16266663.0,
+            14971711.0,
+            12025803.0,
+            12465484.0
+          ],
+          "train_median_ns": 12938728.0
+        },
+        {
+          "method": "reverse flood | adjacency=lazy | early_stop=False",
+          "generation": 1,
+          "parent": "forward search per start",
+          "train_pass": true,
+          "train_cases": 6,
+          "train_matches": 6,
+          "error": null,
+          "train_ns": [
+            1330124.0,
+            1393249.0,
+            1572660.0,
+            1374351.0,
+            1371336.0,
+            1356875.0,
+            1331557.0
+          ],
+          "train_median_ns": 1371336.0
+        },
+        {
+          "method": "reverse flood | adjacency=lazy | early_stop=True",
+          "generation": 2,
+          "parent": "forward search per start",
+          "train_pass": true,
+          "train_cases": 6,
+          "train_matches": 6,
+          "error": null,
+          "train_ns": [
+            1173588.0,
+            1089492.0,
+            1116272.0,
+            1210874.0,
+            1120218.0,
+            1091885.0,
+            1317356.0
+          ],
+          "train_median_ns": 1120218.0
+        },
+        {
+          "method": "reverse flood | adjacency=table | early_stop=False",
+          "generation": 2,
+          "parent": "forward search per start",
+          "train_pass": true,
+          "train_cases": 6,
+          "train_matches": 6,
+          "error": null,
+          "train_ns": [
+            1930900.0,
+            1798360.0,
+            1810218.0,
+            2057230.0,
+            2026294.0,
+            1955287.0,
+            2218843.0
+          ],
+          "train_median_ns": 1955287.0
+        },
+        {
+          "method": "reverse flood | adjacency=table | early_stop=True",
+          "generation": 3,
+          "parent": "forward search per start",
+          "train_pass": true,
+          "train_cases": 6,
+          "train_matches": 6,
+          "error": null,
+          "train_ns": [
+            1721795.0,
+            1757609.0,
+            1778710.0,
+            1856238.0,
+            1690718.0,
+            1628564.0,
+            1622124.0
+          ],
+          "train_median_ns": 1721795.0
+        },
+        {
+          "method": "fault: ignore walls",
+          "generation": 4,
+          "parent": "reverse flood",
+          "train_pass": false,
+          "train_cases": 6,
+          "train_matches": 3,
+          "error": null,
+          "status": "QUARANTINE"
+        }
+      ],
+      "training_incumbents": [
+        {
+          "method": "forward search per start",
+          "median_ns": 12938728.0
+        },
+        {
+          "method": "reverse flood | adjacency=lazy | early_stop=False",
+          "median_ns": 1371336.0
+        },
+        {
+          "method": "reverse flood | adjacency=lazy | early_stop=True",
+          "median_ns": 1120218.0
+        }
+      ],
+      "selected": "reverse flood | adjacency=lazy | early_stop=True",
+      "active": "reverse flood | adjacency=lazy | early_stop=True",
+      "promoted": true,
+      "holdout_pass": true,
+      "holdout_base_ns": [
+        12690083.0,
+        11778549.0,
+        12051091.0,
+        11894004.0,
+        12564133.0,
+        12083800.0,
+        12043028.0,
+        14359860.0,
+        11841645.0
+      ],
+      "holdout_candidate_ns": [
+        1183093.0,
+        1121440.0,
+        1132096.0,
+        1191315.0,
+        1123132.0,
+        1193028.0,
+        1102722.0,
+        1107509.0,
+        1099957.0
+      ],
+      "speedup": 10.729897287228928,
+      "time_reduction_pct": 90.68024629471307,
+      "capability_throughput_growth_pct": 972.9897287228928,
+      "stop": "finite candidate set exhausted",
+      "train_input_sha256": "4744f09235d250e15a40a6c569db11094efbbd38fd2210568e4b91d97b8d4941",
+      "holdout_input_sha256": "30716af826a753ec273722e9f38a03b6dd1401e02d08e0bc4045bef2344b075a",
+      "oracle_output_sha256": "64beee8ac2484423ba366765aa620094392d5db0d22c9bedec898ae990e8400f"
+    }
+  ],
+  "core_files_checked": 123,
+  "core_unchanged": true,
+  "core_sha256_manifest": {
+    "README.md": "6f81af3e691f8ad5dcfd159889590461f1315a7fd9e1d3132180c70b71e6c770",
+    "SHA256SUMS.txt": "ba6297e0326df86a06ec6ad55d53394be30a032b98f1689d9daf403a67662709",
+    "egor_v29_project/discovery_process.py": "0e9aaf5acddfe70ed40f0b04b40737ab9d19173992f83110d0979eeb794d500d",
+    "egor_v29_project/egor_77_104_v13.py": "5e91d32ce1db838f211e33ff2fe051135eada215f0a5d1eae72aad76f9d1271d",
+    "egor_v29_project/egor_alternating37.py": "bbd42dd5ad8f529a84b4459625e51c56f366f2dd048a99d990dae5184dba7684",
+    "egor_v29_project/egor_capacity_twin.py": "fa17054ccd1a9461f9717a4271f45b58844712bfebd1af59e3b526ea2eac6add",
+    "egor_v29_project/egor_digit_pairs.py": "4c6f9b788ef0eb45761d521ee9fe0972b2b0bc2d569a4858b4d6f603eec6418b",
+    "egor_v29_project/egor_equilibrium_orbit.py": "68dc3959a2f35455f5dced17200fbce856a1d21d971066b49d5cb5528771c897",
+    "egor_v29_project/egor_fold_mixing.py": "78d6d95c77a364b582570a98fc6746bbdb739adbab810235c4079abb02301b89",
+    "egor_v29_project/egor_integer_equilibrium.py": "3b8e3ce9645d675c69503b6783e6c0612057b684d1e85adedbfc652db716af14",
+    "egor_v29_project/egor_langton_200k.py": "f577852ec9ae17c41d1aee45a517007d9517011ea7f6235ca5356390ba460de0",
+    "egor_v29_project/egor_langton_modular_v12.py": "43c68608cf6f9b8bc21103309b3454956bf30ce7fb94f1d71a3fc823cf959460",
+    "egor_v29_project/egor_orbit_matrix_v10.py": "5eb66ca5a36cd137d9c85a7aee6e9cc7e48f36988a0642f076767785f4cf33a0",
+    "egor_v29_project/egor_reversal_grid_v11.py": "771835c8fdd6dfc1fa6af599c213b58dabf3ad821d4ef0f42effb45a19a96b9d",
+    "egor_v29_project/egor_three_slot_v15.py": "0a9eeca6f328502811add50656555a4c14b242e91b24a238f2a537d6392fcb84",
+    "egor_v29_project/egor_trace_permutation_v14.py": "2a0152608ba9eea09d3b0b3b5196a367573d7ea430731b4b95bd7e0d632a5a9e",
+    "egor_v29_project/egor_twin_fold_v04.py": "e4a60c56d6c91c8f83235fee4f3a7026d36e932557d6dccf163cb17cf5d0ff80",
+    "egor_v29_project/egor_twin_midpoints.py": "b5f9bd2b9192737f95a8a673593a83c8c659891f41ccf17f3e7b278359dd4efb",
+    "egor_v29_project/egor_v02.py": "6a5d2634fa2f76cccf789f522f0864574160f22932924fd4def7a879d65879f1",
+    "egor_v29_project/egor_v03.py": "a5c013cdf5f905becf7a100286f4eda38d7611f930f040ff8f5416152960d480",
+    "egor_v29_project/egor_v04.py": "6137823fb585e5e6fff3ceaaf07b33754b91bba2f26d4dda557de026a641a71f",
+    "egor_v29_project/egor_v05.py": "33f3e417b262e0293a49ad33a0a1e590310ad7a8d040e816ae901c74c2ca5dfd",
+    "egor_v29_project/egor_v06.py": "4ff0a4ed005750c214d3b933a94d6d7abf66139e52cad547a734469473a4ebe3",
+    "egor_v29_project/egor_v07.py": "6aafa241aa567db35a52f63328ffb3ead9c1834ddea266ee876faa020fa77066",
+    "egor_v29_project/egor_v08.py": "150d0ecf6b6eb60276ff424ed9108bc21b2ae9f168e43c1451ff45e57e56975d",
+    "egor_v29_project/egor_v09.py": "ca042ef1c1dd8a0b1a37968d2a3ab432200e40e21a24834927b32484cc33b66d",
+    "egor_v29_project/egor_v10.py": "10bfded73b9db83a854e9250cc88baace6e91a06a33d95438d054f4ac12a1f0d",
+    "egor_v29_project/egor_v11.py": "db550c4b8d8f2ed3ce1c4879c1a47d02c1ee93329dd5e6d27b2a37fd2864c726",
+    "egor_v29_project/egor_v14.py": "7b405efae3e7e41edd9dcf8d0beb523358039891bb66d26ee73b6fa826f82107",
+    "egor_v29_project/egor_v15.py": "cc3a840264f3965e986549388bc9a93076bbd1ad779e77ced78642af332dbcf5",
+    "egor_v29_project/egor_v16.py": "a32b453926d20d7eaf2919644f1d4ee6f02080b5331c7a6bd81bda53b520a042",
+    "egor_v29_project/egor_v17.py": "b150ad49b9db20044b381666c1df6e585d6f60acef7d48a8262c5cb37889a695",
+    "egor_v29_project/egor_v18.py": "46f61cba079bd995889b73260ab312c692e87e82fe9d2db6c374fd5ae64c5e3b",
+    "egor_v29_project/egor_v19.py": "1b755518a2751470a31c081ae659d89d59a7578c3bee40183b57076671ab57ed",
+    "egor_v29_project/egor_v20.py": "c939758ca20b1652e395f934d67f5d43dced0b5bf60363b33b60a092cb19d571",
+    "egor_v29_project/egor_v21.py": "57eab0cababd48180f635b6be6c32f14c5d990a232a1e4a17568759980e79819",
+    "egor_v29_project/egor_v22.py": "9b22ecbab44a2e6107e0e07adf689a4215957b60e5e66a38c78082393f55162e",
+    "egor_v29_project/egor_v23.py": "556aec43a6f160fb78e881c2cca871b33ccbe0ff4ea7b700a01b060b8315eb43",
+    "egor_v29_project/egor_v24.py": "25c4b9cda0013d1de6d7fc79cecbbbef940717d7b197764144e31e1c4fcaafc8",
+    "egor_v29_project/egor_v25.py": "f0c78af221391b746564549848a52ce27d56ed59ba318f1be774a67caa7dc007",
+    "egor_v29_project/egor_v26.py": "f734697161196dc0b2fce0ef38fe2ce410daa86ba9ca2035146192bdaebfeeee",
+    "egor_v29_project/egor_v27.py": "b9d1f4b54b8713967cf99b0d364ff443f9c18b11fe9eb93d878ac8bb632bf001",
+    "egor_v29_project/egor_v28.py": "02503a34c1012a8e22f0b555a620dfa393ad27aa4f979f205d9e6838e1c52c3d",
+    "egor_v29_project/egor_v29.py": "252c348f41f996c8594e8c37d244f7890bfc2041de276dd0aa13b169520b53f1",
+    "egor_v29_project/egregore_core.py": "c2f022ee3691028b492fa4a9219c55e7ed548741f9eb3298e41af58eaba6a9bf",
+    "egor_v29_project/genesis_phase36_37digit_folding.py": "a5a3a283788991ffb05957f8220629f5a7df93746fa35ecc238e65001d6c91f5",
+    "egor_v29_project/genesis_phase37_macro_micro_collatz.py": "8b2ab8af7265a5e537f5399966f1fac0a767c6938edefd41bee0a37a0270189d",
+    "egor_v29_project/genesis_three_number_engine.py": "cab52deaca6661f638b789433765e7f4da8ebd635c6376570120b5f3d61ebcf4",
+    "egor_v29_project/genesis_three_number_rotation.py": "8d84dfe9da77cf8f496fae3f71878b01f9e950833b9c22d843112e8eb44b7b25",
+    "egor_v29_project/igor_apex_recursion_v25.py": "b7105078cf06b142ab5ca3bcd9d798ea540b3cddd2f81471d71bdb50025e4c84",
+    "egor_v29_project/igor_autonomous_explorer_v16.py": "dfe120621e8e617f6d30efe546c22d73a6df2cd6c3182ea9ec3bbd99c4d8f212",
+    "egor_v29_project/igor_checkpoint_v25.py": "bcd095ee868d1efcca304d3417d985eafde8d3b6755bdde6c0a62c434b32db4c",
+    "egor_v29_project/igor_commuting_orbits_v21.py": "ca0f4ca066630b6cd1b340fd4ebe63170aaf1bff850bbf3f20597b6b348ec46e",
+    "egor_v29_project/igor_dual_reflection_v24.py": "24aecc3002d70b7e6e7e66b7a3a292aee2a7ca5fe9af6ef806c461355c3c2106",
+    "egor_v29_project/igor_duck_mechanics_v27.py": "d96c893e54b5c803a75ddb781d7374ec8b99f6e4f18da679df3d0d84e66d801d",
+    "egor_v29_project/igor_fibonacci_apex_lift_v25.py": "1cb7177d990fa848f5b14ca0c5f173c4a38672e9dd4f80fc8abef9eb462ea489",
+    "egor_v29_project/igor_fibonacci_geometry_v17.py": "0ae33414953826b7c86c44d61c14ea1830ed304970f138e6c26e006e78bdda35",
+    "egor_v29_project/igor_hierarchy_v23.py": "689f3dcb8a5177a88484a247de0517b96bd1a1de3ab9483cf2c50749d8294d21",
+    "egor_v29_project/igor_langton_mask_v18.py": "61946cc3963cee9cd6e2607c082a5ea017b4a41921b1b8b8026dc2e37cef255c",
+    "egor_v29_project/igor_novelty_gate_v22.py": "79c87fe78fb7dbe17d96495a335c08b272442b83daba76e3e93872991d96218f",
+    "egor_v29_project/igor_physarum_direction_v29.py": "fdc4d8a39fcc60c4559341aebb7d2d5d9f3fd90985c10d29e2abdc4b72fcef85",
+    "egor_v29_project/igor_productive_recursive_v20.py": "17ba99f638f5053e2795f60b1cd56e254d81250bdd802175eb2c84996908dbba",
+    "egor_v29_project/igor_recursive_novelty_v22.py": "a15d791c07c009d36d89e40456d71f1314c8a8ff77086ea14791277c5021ef47",
+    "egor_v29_project/igor_recursive_protocol_v19.py": "7a46a5d3610f051ecf62c8cb148cd71cbbc0dd664746bc27674d4fba622dac34",
+    "egor_v29_project/igor_rfs1_v27.py": "106e12b619893284a2857b8bb2017f8dbdb3ea780fe07c29e0a4f80384ec0e03",
+    "egor_v29_project/igor_s8_recursive_inquiry_v26.py": "2a43236790fb093b57c2a8801dcf315555731f33c7e03bf1fd879beffd4118e2",
+    "egor_v29_project/igor_scheduler_stress_v25.py": "5b5fde71d51c48b722ae6abec5d24faa7f31a9d9be20b421f7a4428b5a6ff11c",
+    "egor_v29_project/igor_v20_resource_retest.py": "570bf9a72c0b20ce179913f0bcda4d4630416e2991674d6f37c2f64dfadef592",
+    "egor_v29_project/igor_wheel_zeom_v28.py": "4c2dd842ee4552a9b996d26f4d79e15aedae21c5d4093fbc679932dcd8ded698",
+    "egor_v29_project/limit_test.py": "b1560243ce64acd7040a3229a38ee8bfe4f01c56dc7997c9df1c72dc23c8d346",
+    "egor_v29_project/parallel_orchestrator.py": "3f94156fd12babc5b74a5c88a240fd742406c62162986b7fd50b966da0195877",
+    "egor_v29_project/self_learning_loop.py": "a411a9d5c6a070d75369f107b789023681eb03c2829563464e5ccd6aec0e5638",
+    "egor_v29_project/skill_orchestrator.py": "a58c729ec6eb780263bc52cc76574ee6a38d5c8409b03a74d4ff5eea6c64d303",
+    "egor_v29_project/test_egor_77_104_v13.py": "25ec7eb0219ac3294c177dc59ee0ec44db2f2ac763bc836bf04d28c40312ea22",
+    "egor_v29_project/test_egor_alternating37.py": "a13914ab9201bcfdbdb7505c98efc975fd3cb1ffa1e1096b20e957afaa22fbb4",
+    "egor_v29_project/test_egor_capacity_twin.py": "5ddb414751d289ce9bac18582cc487ecc312ed46f2b7cd6d21655ce174027578",
+    "egor_v29_project/test_egor_digit_pairs.py": "4e8c08d97170204811a108d7eac53ea3d8c70a3b8b6b75b6bb4df781aeff651f",
+    "egor_v29_project/test_egor_equilibrium_orbit.py": "ecc13e03ff73c01002fbb2cb86f39f5dad493acc008710657c5eb3190e55fbf2",
+    "egor_v29_project/test_egor_fold_mixing.py": "c43905390ab645bef2d416200a126385b6059cb9a5c2f11afa743255a03753ed",
+    "egor_v29_project/test_egor_integer_equilibrium.py": "9ddb3771076359ba996dc24cbcd852485ed7ebe9acb83e8574d1e1eb000837d3",
+    "egor_v29_project/test_egor_langton_modular_v12.py": "30ba64c7b6711515187b54812a439f0d8f3979a47c3c0ce354f9c20e0a9d440d",
+    "egor_v29_project/test_egor_orbit_matrix_v10.py": "a3d455860886af25c74cc2cc3481c24cbc03e067580f5cbe8978b1b9252b2a3d",
+    "egor_v29_project/test_egor_parallel_v11.py": "ae3900c13cd081cc1b74a231477774f6221fcb61bcbef70803101e87c88a9826",
+    "egor_v29_project/test_egor_reversal_grid_v11.py": "5f8ac6460f8db674751a343c2ee152d0be73e837fc3dfe8e541e13ca5d1d273d",
+    "egor_v29_project/test_egor_three_slot_v15.py": "a65dcf1aa9113699c33e3c229acbbd72b81d0cf0c2fefe8847162673aeb42c40",
+    "egor_v29_project/test_egor_trace_permutation_v14.py": "6b745480ad8dd79bb0d32a1132c4c8bc046b862d9ad7edeada14e676a78c3ff1",
+    "egor_v29_project/test_egor_twin_fold_v04.py": "a355646c6fa4bc630abf416d1f312babc43b3b4c90eabf7ccc325e9d46ed995c",
+    "egor_v29_project/test_egor_twin_midpoints.py": "f1862fa245a7c65776a07351acdc2c25d201627cb563a330ae7146bd586fd2c2",
+    "egor_v29_project/test_egor_v02.py": "d0d11fb774ae66156f573803ac77f6842cc0acf89694d8e02edbf1f5538a3894",
+    "egor_v29_project/test_egor_v04.py": "c81ff9ccf5c45befd5c2e464b9289ad319d6a668e3bec377dadadd75e0bc920e",
+    "egor_v29_project/test_egor_v07.py": "c2217707e6869ba825b918e2da339ab1f24a59e56f5034330caea5f38c0912d9",
+    "egor_v29_project/test_egor_v08.py": "c21c73f84d8276da234829925bd57845b51ef5324fced2249dbd1919c00bc298",
+    "egor_v29_project/test_egor_v09.py": "af99e8fcad307403cc0a6712d3d00b687e705d8a7299ce9c1a9e83954f10bc28",
+    "egor_v29_project/test_egor_v10.py": "280a0677b66ecb8328190b55ca66ca0efe8cd9b5d39cdaa7631ca6f5d3056e72",
+    "egor_v29_project/test_egor_v11.py": "c4e9b29452f6bc183acf9ee31c6427d6eedbc26097df98964e9e95f088343685",
+    "egor_v29_project/test_egor_v17.py": "508bb9270becb4fd452438c51b8f205750fefddb05e372d99a68e998a0aebe20",
+    "egor_v29_project/test_egregore_core.py": "675046a91e12797c51e5b6ce5349461988433ea52d12d7b7419e0f4a9f8d66aa",
+    "egor_v29_project/test_genesis_phase36_37digit_folding.py": "58b097b563ae95f76985cd800d878688c6d022690b8c6342ef0e04053e400639",
+    "egor_v29_project/test_genesis_phase37_macro_micro_collatz.py": "0422850bf72b970c1b6a95c7eb839fc1e7c86b281d0cf3459639f31ef6e6518c",
+    "egor_v29_project/test_genesis_three_number_engine.py": "db0e61f7a87af050393f980ad7016caa3c647c2025f6fcf80a935391119a1c4c",
+    "egor_v29_project/test_genesis_three_number_rotation.py": "401c21363c5d2306d1071b21b7748692801aa611ff3515b41d0c0a1460aa898b",
+    "egor_v29_project/test_igor_apex_scheduler_v25.py": "2ab3ac690cb72b3fc28bfad168b0a7c4074c872526e4b0c2a48fd9ad5689074d",
+    "egor_v29_project/test_igor_autonomous_v16.py": "9fb7d4acff8e858a1a00fd12311af04dc1c3807f16551675f4c23e845e2fa2e5",
+    "egor_v29_project/test_igor_commuting_orbits_v21.py": "2619196f9ab2e89407d4aa937843fec15eb5b7fd5ce5fc07a63c4d7687d24bb5",
+    "egor_v29_project/test_igor_dual_reflection_v24.py": "6fcd38da09508c996a9e4b6a12558597dc059f27489891df9dee5453b5ba805a",
+    "egor_v29_project/test_igor_duck_mechanics_v27.py": "0280fca3f8b897d8f1cc89a4f7269b88aeedd9bde7109dfca99ca2677b9ac695",
+    "egor_v29_project/test_igor_fibonacci_geometry_v17.py": "aeefa3f1c554799ca5e4efc8576570ec7dfa5e570845c3edba407b99cf1ed572",
+    "egor_v29_project/test_igor_hierarchy_v23.py": "75efbd0397da8759177e1f8117491294e45bcf1cd20c2a595433e4c37eb82225",
+    "egor_v29_project/test_igor_langton_mask_v18.py": "21e3d5a0a0ee654fca1a58fde3fc77a6762fca2afe9041aaa23bfa80e5e501dc",
+    "egor_v29_project/test_igor_novelty_gate_v22.py": "bb43721b5807a553fef6a3d1ad9c6bdcef3bc662e123a96b0dff13c46f0ab8f5",
+    "egor_v29_project/test_igor_physarum_direction_v29.py": "d3ce0f57eb397eae1db2c0607bc8c87476f2ffd309df8a822f2195557126e1f4",
+    "egor_v29_project/test_igor_productive_recursive_v20.py": "01daea5f5acc3d3b67134cc1cc0fbdad8775a9d94b67b7f2d68e11f7948724cc",
+    "egor_v29_project/test_igor_recursive_protocol_v19.py": "82fbed280e115c0d758f822fdb96b86e3e87d9e3877857c8d33494ebcd607a96",
+    "egor_v29_project/test_igor_rfs1_v27.py": "5d58ea77908623a35b92617d38f9f6247600f1594875726a940306555a002e2a",
+    "egor_v29_project/test_igor_s8_recursive_inquiry_v26.py": "7178435cffd00d4e750b79147ab9e12e654c39870cb95c9d5ac1370ea06462d5",
+    "egor_v29_project/test_igor_wheel_zeom_v28.py": "0ae306ed0ec56c2c4a50bfa4defc1047c4844cf92592600cd858b9034ac2b704",
+    "egor_v29_project/test_limit_test.py": "627e20378d13224aa2a47fc7a776cd4972a09acf64afb8b66b17644a9799acee",
+    "immune.py": "475559196dd0c2d4728bd70b9967b04447981d2174cf13d9b2a031166327531e",
+    "integration.py": "6c126865f48b166db3a9a762bb0b68cac2a4357480c64a727e91b10e1b2a08f9",
+    "integration_receipt.json": "c9b0980e4ce560fd1c67a0529e4b7dcb4f8a6bf8559f9a3f207ce48fec173e29",
+    "rhizom.py": "4f780b807f173c2374c04c3bde2251a560345bb22d058e8066139998af196703",
+    "run_summary.json": "9ba292641601e21da18b210e7fcf303ced9709f9fb2949455a18dc40c362c80b",
+    "spore.py": "da339c2ea9bd88a810960df210e1fdd0e169c0521b4477fca20d1bc24aee1b54"
+  },
+  "ledger": [
+    {
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "result": {
+        "task": "SPORE transfer period",
+        "train_cases": 43,
+        "holdout_cases": 46,
+        "candidates": [
+          {
+            "method": "scan",
+            "generation": 0,
+            "parent": "",
+            "train_pass": true,
+            "train_cases": 43,
+            "train_matches": 43,
+            "error": null,
+            "train_ns": [
+              239431.3125,
+              236440.3,
+              228089.2125,
+              218667.9,
+              219085.775,
+              219715.85,
+              231639.3125
+            ],
+            "train_median_ns": 228089.2125
+          },
+          {
+            "method": "incremental residue",
+            "generation": 1,
+            "parent": "scan",
+            "train_pass": true,
+            "train_cases": 43,
+            "train_matches": 43,
+            "error": null,
+            "train_ns": [
+              234134.075,
+              209727.9125,
+              208378.775,
+              195426.3625,
+              203407.275,
+              206194.1125,
+              202834.6625
+            ],
+            "train_median_ns": 206194.1125
+          },
+          {
+            "method": "Euclidean algorithm",
+            "generation": 2,
+            "parent": "incremental residue",
+            "train_pass": true,
+            "train_cases": 43,
+            "train_matches": 43,
+            "error": null,
+            "train_ns": [
+              5981.3875,
+              7518.95,
+              6288.225,
+              6015.0625,
+              5717.0,
+              5874.8625,
+              5925.05
+            ],
+            "train_median_ns": 5981.3875
+          },
+          {
+            "method": "gcd closed form",
+            "generation": 3,
+            "parent": "Euclidean algorithm",
+            "train_pass": true,
+            "train_cases": 43,
+            "train_matches": 43,
+            "error": null,
+            "train_ns": [
+              3318.25,
+              3153.125,
+              3152.0,
+              3135.35,
+              3321.75,
+              3157.2625,
+              3159.0125
+            ],
+            "train_median_ns": 3157.2625
+          },
+          {
+            "method": "fault: period off by one",
+            "generation": 3,
+            "parent": "gcd closed form",
+            "train_pass": false,
+            "train_cases": 43,
+            "train_matches": 0,
+            "error": null,
+            "status": "QUARANTINE"
+          }
+        ],
+        "training_incumbents": [
+          {
+            "method": "scan",
+            "median_ns": 228089.2125
+          },
+          {
+            "method": "incremental residue",
+            "median_ns": 206194.1125
+          },
+          {
+            "method": "Euclidean algorithm",
+            "median_ns": 5981.3875
+          },
+          {
+            "method": "gcd closed form",
+            "median_ns": 3157.2625
+          }
+        ],
+        "selected": "gcd closed form",
+        "active": "gcd closed form",
+        "promoted": true,
+        "holdout_pass": true,
+        "holdout_base_ns": [
+          1097509.15,
+          1090519.6125,
+          1069991.175,
+          1129830.6,
+          1132453.175,
+          1072624.6625,
+          1122345.075,
+          1053684.7375,
+          1108208.0375
+        ],
+        "holdout_candidate_ns": [
+          4437.9375,
+          3846.925,
+          4164.9,
+          3995.525,
+          4128.2125,
+          3831.775,
+          4058.625,
+          3814.125,
+          3894.625
+        ],
+        "speedup": 274.68459088605374,
+        "time_reduction_pct": 99.63594608755653,
+        "capability_throughput_growth_pct": 27368.459088605374,
+        "stop": "finite candidate set exhausted",
+        "train_input_sha256": "361324006b6151236e77cdf8e50a492e080ed277c2c696a7d7474da1929add71",
+        "holdout_input_sha256": "66f4290932a0b18d7dcc76326612cfe18b4bc4435aa6aa2e46f5e4b52352cfa9",
+        "oracle_output_sha256": "19cb0eeb26d6dece8c25150ee5d6f61ffd5b7535fb96c8e5e431325c19e3b5c5"
+      },
+      "sha256": "7849932df51c890748fcbe0d96fad1dae7e36e4a7be1f315a1de0a819427a4ad"
+    },
+    {
+      "previous": "7849932df51c890748fcbe0d96fad1dae7e36e4a7be1f315a1de0a819427a4ad",
+      "result": {
+        "task": "MICROMOUSE boundary census",
+        "train_cases": 12,
+        "holdout_cases": 20,
+        "candidates": [
+          {
+            "method": "cell enumeration",
+            "generation": 0,
+            "parent": "",
+            "train_pass": true,
+            "train_cases": 12,
+            "train_matches": 12,
+            "error": null,
+            "train_ns": [
+              4532270.0,
+              4894285.0,
+              4698631.0,
+              4521503.0,
+              4590147.0,
+              4524899.0,
+              5058263.0
+            ],
+            "train_median_ns": 4590147.0
+          },
+          {
+            "method": "boundary strata",
+            "generation": 1,
+            "parent": "cell enumeration",
+            "train_pass": true,
+            "train_cases": 12,
+            "train_matches": 12,
+            "error": null,
+            "train_ns": [
+              7221.0,
+              7060.0,
+              6900.0,
+              6450.0,
+              7071.0,
+              6440.0,
+              6360.0
+            ],
+            "train_median_ns": 6900.0
+          },
+          {
+            "method": "power difference",
+            "generation": 2,
+            "parent": "boundary strata",
+            "train_pass": true,
+            "train_cases": 12,
+            "train_matches": 12,
+            "error": null,
+            "train_ns": [
+              2123.0,
+              1603.0,
+              1973.0,
+              1583.0,
+              1462.0,
+              1513.0,
+              1352.0
+            ],
+            "train_median_ns": 1583.0
+          },
+          {
+            "method": "factored difference",
+            "generation": 3,
+            "parent": "power difference",
+            "train_pass": true,
+            "train_cases": 12,
+            "train_matches": 12,
+            "error": null,
+            "train_ns": [
+              6199.0,
+              5838.0,
+              5648.0,
+              5489.0,
+              5708.0,
+              5428.0,
+              5388.0
+            ],
+            "train_median_ns": 5648.0
+          },
+          {
+            "method": "fault: double-count corners",
+            "generation": 3,
+            "parent": "boundary strata",
+            "train_pass": false,
+            "train_cases": 12,
+            "train_matches": 0,
+            "error": null,
+            "status": "QUARANTINE"
+          }
+        ],
+        "training_incumbents": [
+          {
+            "method": "cell enumeration",
+            "median_ns": 4590147.0
+          },
+          {
+            "method": "boundary strata",
+            "median_ns": 6900.0
+          },
+          {
+            "method": "power difference",
+            "median_ns": 1583.0
+          }
+        ],
+        "selected": "power difference",
+        "active": "power difference",
+        "promoted": true,
+        "holdout_pass": true,
+        "holdout_base_ns": [
+          6184489.0,
+          6665264.0,
+          8858790.0,
+          6478743.0,
+          6455448.0,
+          6448638.0,
+          7193530.0,
+          7058778.0,
+          11662705.0
+        ],
+        "holdout_candidate_ns": [
+          3184.0,
+          2463.0,
+          3245.0,
+          2864.0,
+          2955.0,
+          2544.0,
+          3114.0,
+          2885.0,
+          3265.0
+        ],
+        "speedup": 2255.588494077834,
+        "time_reduction_pct": 99.9556656720574,
+        "capability_throughput_growth_pct": 225458.84940778342,
+        "stop": "finite candidate set exhausted",
+        "train_input_sha256": "0fce2933c0ca326538260f5c5bf9535df5e012a20e9bb3f87304a6651cbee0d5",
+        "holdout_input_sha256": "e31ad3b76c5870c46457616687da2ccdc6b4b83e9bac2097ef66684b1cba49f5",
+        "oracle_output_sha256": "cfa3ace1fcfbaa69c9df5c239d833eafe11093b4b48eba30c50735da3f336130"
+      },
+      "sha256": "5c5f2f6c4e313a6352f95bf262402563580c73f582bba0b81692cb4a17b89d54"
+    },
+    {
+      "previous": "5c5f2f6c4e313a6352f95bf262402563580c73f582bba0b81692cb4a17b89d54",
+      "result": {
+        "task": "MICROMOUSE multi-start flood",
+        "train_cases": 6,
+        "holdout_cases": 7,
+        "candidates": [
+          {
+            "method": "forward search per start",
+            "generation": 0,
+            "parent": "",
+            "train_pass": true,
+            "train_cases": 6,
+            "train_matches": 6,
+            "error": null,
+            "train_ns": [
+              12938728.0,
+              13221033.0,
+              12831006.0,
+              16266663.0,
+              14971711.0,
+              12025803.0,
+              12465484.0
+            ],
+            "train_median_ns": 12938728.0
+          },
+          {
+            "method": "reverse flood | adjacency=lazy | early_stop=False",
+            "generation": 1,
+            "parent": "forward search per start",
+            "train_pass": true,
+            "train_cases": 6,
+            "train_matches": 6,
+            "error": null,
+            "train_ns": [
+              1330124.0,
+              1393249.0,
+              1572660.0,
+              1374351.0,
+              1371336.0,
+              1356875.0,
+              1331557.0
+            ],
+            "train_median_ns": 1371336.0
+          },
+          {
+            "method": "reverse flood | adjacency=lazy | early_stop=True",
+            "generation": 2,
+            "parent": "forward search per start",
+            "train_pass": true,
+            "train_cases": 6,
+            "train_matches": 6,
+            "error": null,
+            "train_ns": [
+              1173588.0,
+              1089492.0,
+              1116272.0,
+              1210874.0,
+              1120218.0,
+              1091885.0,
+              1317356.0
+            ],
+            "train_median_ns": 1120218.0
+          },
+          {
+            "method": "reverse flood | adjacency=table | early_stop=False",
+            "generation": 2,
+            "parent": "forward search per start",
+            "train_pass": true,
+            "train_cases": 6,
+            "train_matches": 6,
+            "error": null,
+            "train_ns": [
+              1930900.0,
+              1798360.0,
+              1810218.0,
+              2057230.0,
+              2026294.0,
+              1955287.0,
+              2218843.0
+            ],
+            "train_median_ns": 1955287.0
+          },
+          {
+            "method": "reverse flood | adjacency=table | early_stop=True",
+            "generation": 3,
+            "parent": "forward search per start",
+            "train_pass": true,
+            "train_cases": 6,
+            "train_matches": 6,
+            "error": null,
+            "train_ns": [
+              1721795.0,
+              1757609.0,
+              1778710.0,
+              1856238.0,
+              1690718.0,
+              1628564.0,
+              1622124.0
+            ],
+            "train_median_ns": 1721795.0
+          },
+          {
+            "method": "fault: ignore walls",
+            "generation": 4,
+            "parent": "reverse flood",
+            "train_pass": false,
+            "train_cases": 6,
+            "train_matches": 3,
+            "error": null,
+            "status": "QUARANTINE"
+          }
+        ],
+        "training_incumbents": [
+          {
+            "method": "forward search per start",
+            "median_ns": 12938728.0
+          },
+          {
+            "method": "reverse flood | adjacency=lazy | early_stop=False",
+            "median_ns": 1371336.0
+          },
+          {
+            "method": "reverse flood | adjacency=lazy | early_stop=True",
+            "median_ns": 1120218.0
+          }
+        ],
+        "selected": "reverse flood | adjacency=lazy | early_stop=True",
+        "active": "reverse flood | adjacency=lazy | early_stop=True",
+        "promoted": true,
+        "holdout_pass": true,
+        "holdout_base_ns": [
+          12690083.0,
+          11778549.0,
+          12051091.0,
+          11894004.0,
+          12564133.0,
+          12083800.0,
+          12043028.0,
+          14359860.0,
+          11841645.0
+        ],
+        "holdout_candidate_ns": [
+          1183093.0,
+          1121440.0,
+          1132096.0,
+          1191315.0,
+          1123132.0,
+          1193028.0,
+          1102722.0,
+          1107509.0,
+          1099957.0
+        ],
+        "speedup": 10.729897287228928,
+        "time_reduction_pct": 90.68024629471307,
+        "capability_throughput_growth_pct": 972.9897287228928,
+        "stop": "finite candidate set exhausted",
+        "train_input_sha256": "4744f09235d250e15a40a6c569db11094efbbd38fd2210568e4b91d97b8d4941",
+        "holdout_input_sha256": "30716af826a753ec273722e9f38a03b6dd1401e02d08e0bc4045bef2344b075a",
+        "oracle_output_sha256": "64beee8ac2484423ba366765aa620094392d5db0d22c9bedec898ae990e8400f"
+      },
+      "sha256": "abdc474c65c94889bbb58e48b01b4a30ac63e155b47b07065afd4a6441dd0d21"
+    }
+  ],
+  "demo_logical_requests": {
+    "SPORE transfer period": 2,
+    "MICROMOUSE boundary census": 2,
+    "MICROMOUSE multi-start flood": 2
+  },
+  "optimization_triggers": 3,
+  "rattle_required_growth_events": 0,
+  "accepted_skill_extensions": 3,
+  "completed_sheds": 0,
+  "limitations": "Finite manually defined method families with generated flood configurations, test-only correctness, local latency measurements, no global maximum, no live integration, no arbitrary untrusted code execution."
+}

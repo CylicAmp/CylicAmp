@@ -4,6 +4,11 @@ Audit, line for line, of the pasted "EGOR RSL -- Scientific Method x Slime Mold 
 line"). Source as given: records/pasted_egor_rsl_slime_mold_as_given_2026_12_19.md. EGOR is the owner's tool, so the V29 scheduler and its
 results are the owner's work.
 
+LATER THE SAME DAY: the V29 record was recovered and uploaded (records/supplied/egor_v29_physarum_recovery_2026_12_19/). Checked in
+math/theorems/pasted_egor_v29_recovery_audit_2026_12_19.py: 32 rounds, 8 families, 25 + 5 + 2, the archived rule = the rule below with
+x0.85 on EXECUTION_FAILURE and rounding to 9 decimals, the 18% floor applied as 0.18/m over the open families. The "blocked" lines
+below are settled there.
+
 LINE BY LINE (right / wrong, with the number; "design" = a statement of how EGOR should work, nothing to compute)
   intro     "scientific method governs what EGOR accepts ... slime mold logic governs how EGOR searches" -- design; it is the split the repo
             already keeps: the audit chain decides acceptance (.claude/skills/audit-chain: Find -> ... -> Interpret), search is separate.
@@ -28,7 +33,10 @@ LINE BY LINE (right / wrong, with the number; "design" = a statement of how EGOR
             a discretization. That it is V29's archived rule is the blocked check above; c_e is not defined in the message.
             What the rule does, computed:
               steady state before the clip: D* = 6 |Q| + (40/11) I c  (0.33 / 0.055 = 6, 0.20 / 0.055 = 40/11);
-              with no evidence the cap 4 is reached once |Q| >= 2/3;
+              with no evidence the cap 4 is reached in finitely many rounds once |Q| > 2/3 (|Q| = 0.7: round 50 from D = 1);
+              at |Q| = 2/3 exactly D only approaches 4 (D_n = 4 - 3 * 0.945^n from 1; 3.999999999999996 in floats, 3.999999991
+              under V29's 9-decimal rounding) -- corrected 2026-12-19: this line first said "once |Q| >= 2/3", wrong at 2/3
+              (math/theorems/pasted_egor_v29_recovery_audit_2026_12_19.py);
               a pathway with no flow and no evidence falls from 1 to the floor 0.035 at round 60 (0.945^59 = 0.0355, 0.945^60 = 0.0336);
               after 32 rounds (the V29 run) it is at 0.945^32 = 0.1636.
             Two parallel paths, lengths 1 and 2, total flux 1, both D = 1, no evidence: after 32 rounds D = 4 and 0.905; after 200
@@ -116,7 +124,15 @@ for Q, Ic in ((0.1, 0.0), (0.5, 0.3), (0.2, 0.1)):               # steady state 
     for _ in range(2000):
         D = step(D, Q, Ic, 1.0)
     assert abs(D - min(4.0, 6 * Q + 40 / 11 * Ic)) < 1e-9
-assert step(4.0, 2 / 3) == 4.0 and 6 * (2 / 3) == 4.0
+assert step(4.0, 2 / 3) == 4.0 and 6 * (2 / 3) == 4.0               # 4 is the fixed point at |Q| = 2/3 ...
+D = 1.0
+for _ in range(5000):
+    D = step(D, 2 / 3)
+assert D == 3.999999999999996                                      # ... but from D = 1 it is never reached
+D, t = 1.0, 0
+while D < 4.0:
+    D, t = step(D, 0.7), t + 1
+assert t == 50                                                     # above 2/3 the cap comes in finite time
 D, t = 1.0, 0
 while D > 0.035:
     D, t = step(D, 0.0), t + 1
@@ -191,7 +207,7 @@ if len(sys.argv) > 1:
 
 print("V29 counts: 25 + 5 + 2 = 32 rounds -- right (values blocked: igor_physarum_audit_v29.json not in the repo)")
 print("flow equation = Tero 2007 eq. (1) -- right; rule = one round of eq. (4) with f linear, decay 0.055 -- right as a discretization")
-print("rule: steady state 6|Q| + (40/11) I c; cap at |Q| >= 2/3; no flow 1 -> floor at round 60; 0.1636 after 32 rounds")
+print("rule: steady state 6|Q| + (40/11) I c; cap for |Q| > 2/3 (approached, not reached, at 2/3); no flow 1 -> floor at round 60; 0.1636 after 32 rounds")
 print("two paths 1 and 2, no evidence: 32 rounds -> 4 and 0.905, 200 -> 4 and 0.068; evidence 1 on the long path keeps it at 4")
 print("fitness: rises with I, N, R, X, falls with C, unchanged by a repeated unverified claim -- consistent with table 5")
 print("faults that change a number: none")

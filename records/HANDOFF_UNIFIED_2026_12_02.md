@@ -2285,3 +2285,10 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   rule (shell_profile -> reuse, ratios <= 0.7846; period_batch -> compose kept, normalize better only in pairs 5 and 6), samples are
   30-run means in whole ns, and the sha256 is the canonical JSON (sort_keys, "," ":") without the field, as in sovereign_kernel_v3.
   `math/theorems/pasted_egor_skill_routing_audit_2026_12_19.py`.
+- 2026-12-19 EGOR V29 Physarum record recovered (three uploaded zips, kept in records/supplied/): every line of the recovery message
+  right; independent replay rebuilds all 32 choices, probabilities, event hashes, the chain and final D; the bridges carry no current
+  (each family's two edges keep equal D), so p_i = 0.82 D_i / sum D_open + 0.18/m; the theorem file's "sum_finished_or_open" would
+  change rounds 16-32. Cap at |Q| = 2/3 approached, not reached (3.999999991) -- the slime-mold audit's ">= 2/3" corrected to "> 2/3".
+  RSL OPTIMA + Skill Evolution: ledger rebuilt byte for byte (head 10fa7b4e...), costs and primitive_calls choices reproduced, both run
+  as given. `math/theorems/pasted_egor_v29_recovery_audit_2026_12_19.py`,
+  `math/theorems/pasted_egor_rsl_optima_skill_evolution_audit_2026_12_19.py`.

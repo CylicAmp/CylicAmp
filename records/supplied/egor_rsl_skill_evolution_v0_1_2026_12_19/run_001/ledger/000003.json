@@ -1,0 +1,24 @@
+{
+  "seq": 3,
+  "prev": "bad76233093703f80c372ded0c8edba5ff85eef8d850c386b141f61ceef5560a",
+  "kind": "PROMOTE",
+  "task": "shell_profile",
+  "mode": "compose",
+  "parent": "706bb7f38e0e4019204a5099cdc8caab1071b16616d4bd78d4dfcf03b00e96dc",
+  "generation": 1,
+  "training": {
+    "pass": true,
+    "cases": 50,
+    "cost": 1500,
+    "outputs_sha256": "6f912de5cb17a59e46321232cdd9e7adc14a0d93102e47f8a3402087100009a7"
+  },
+  "holdout": {
+    "pass": true,
+    "cases": 44,
+    "cost": 1552,
+    "outputs_sha256": "74a7f03c1aa69ad0ceb011b7cab504f224d87ef37eb31b5fb3d2afd7e9eba587"
+  },
+  "scope": "finite verification; cost is exponent evaluations or gcd calls, not global runtime optimality",
+  "source_sha256": "706bb7f38e0e4019204a5099cdc8caab1071b16616d4bd78d4dfcf03b00e96dc",
+  "sha256": "8e656aca1c974b773e0e1ee7f100827687c30fbb7a5ea4ae9c10fd7ad97cab0e"
+}

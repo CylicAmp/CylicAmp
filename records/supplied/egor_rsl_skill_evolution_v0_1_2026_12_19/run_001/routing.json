@@ -1,0 +1,88 @@
+{
+  "schema": "egor.skill.routing.v0.1",
+  "ledger_head": "10fa7b4e450adfdce5a25f670f1893dafea66be17a2cade80f2ec45317668788",
+  "seed": 20281222,
+  "policies": {
+    "shell_profile": {
+      "latency": "reuse",
+      "primitive_calls": "reuse",
+      "median_ns": {
+        "compose": 172030.96666666667,
+        "reuse": 131149.66666666666
+      },
+      "paired_samples_ns": {
+        "compose": [
+          167133.9,
+          172030.96666666667,
+          172841.16666666666,
+          172221.6,
+          171219.73333333334,
+          171901.1,
+          216112.4,
+          1524879.6,
+          160169.73333333334
+        ],
+        "reuse": [
+          131129.96666666667,
+          131149.66666666666,
+          133383.36666666667,
+          132943.03333333333,
+          132666.26666666666,
+          134259.7,
+          130682.63333333333,
+          130814.5,
+          122001.2
+        ]
+      },
+      "cases": 44,
+      "threshold": "5% improvement in each of nine interleaved samples over composed version; otherwise retain baseline"
+    },
+    "period_batch": {
+      "latency": "compose",
+      "primitive_calls": "normalize",
+      "median_ns": {
+        "compose": 280181.26666666666,
+        "reuse": 334947.1666666667,
+        "normalize": 307665.73333333334
+      },
+      "paired_samples_ns": {
+        "compose": [
+          278375.93333333335,
+          280181.26666666666,
+          279175.1,
+          289693.6,
+          327186.4666666667,
+          310723.9666666667,
+          276143.5333333333,
+          282637.9666666667,
+          275443.8333333333
+        ],
+        "reuse": [
+          332761.2,
+          332493.13333333336,
+          334947.1666666667,
+          376363.93333333335,
+          338840.0,
+          327801.36666666664,
+          334234.7,
+          341651.6,
+          342240.43333333335
+        ],
+        "normalize": [
+          312486.3333333333,
+          310712.93333333335,
+          305344.56666666665,
+          327919.86666666664,
+          315699.8333333333,
+          301967.43333333335,
+          307665.73333333334,
+          306700.23333333334,
+          305531.5
+        ]
+      },
+      "cases": 7,
+      "threshold": "5% improvement in each of nine interleaved samples over composed version; otherwise retain baseline"
+    }
+  },
+  "sha256": "ec66188a65e3038da60626b2f7d1f0dd16241c32fe5734fc4c9db53a874a6497"
+}

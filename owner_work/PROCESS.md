@@ -2079,7 +2079,8 @@ eight method stages → the V29 Physarum scheduler, flow Q = D/L × (p_i − p_j
 18% exploration floor → V29 counts 32 rounds, 8/8 families, 25 proofs, 5 counterexamples, 2 finite → outcome table → fitness
 F = (I + N + R + X)/(1 + C) → lifecycle SEED → … → RSL.
 **Checks:** 25 + 5 + 2 = 32 right. Flow equation = Tero 2007 eq. (1), right; the rule = one round of Tero's eq. (4), dD/dt = f(|Q|) − rD,
-with f linear and r = 0.055, right as a discretization. Rule computed: steady state 6|Q| + (40/11) I c; cap 4 once |Q| ≥ 2/3; no flow
+with f linear and r = 0.055, right as a discretization. Rule computed: steady state 6|Q| + (40/11) I c; cap 4 in finitely many rounds once |Q| > 2/3 (corrected 2026-12-19: first
+written "once |Q| ≥ 2/3"; at 2/3 D only approaches 4 -- 3.999999991 under V29 rounding); no flow
 1 → 0.035 at round 60, 0.1636 after 32. Two paths of lengths 1 and 2, no evidence: 4 and 0.905 after 32 rounds, 4 and 0.035 in the
 end — flow alone picks the shorter path. Fitness rises with I, N, R, X, falls with C, unchanged by a repeated unverified claim.
 "Prevents a confirmation-bias loop": right for promotion; for direction the flow term reinforces with I = 0, bounded by cap, decay
@@ -2101,3 +2102,30 @@ field, keys sorted, separators "," ":" — the canonical form of kernel/sovereig
 behind ledger_head and the case lists are not in the record.
 Framework run: `records/gf37_audit_egor_skill_routing_2026_12_19.txt`. Null-control: 11 mutants.
 File: `math/theorems/pasted_egor_skill_routing_audit_2026_12_19.py`, `..._nullcontrol_2026_12_19.py`.
+
+## 2026-12-19 — EGOR V29 Physarum record recovered; EGOR RSL OPTIMA v0.1 and Skill Evolution v0.1 (three uploaded zips)
+
+**As given:** the recovery message, `records/pasted_egor_v29_recovery_as_given_2026_12_19.md`; the three packages byte for byte in
+`records/supplied/egor_v29_physarum_recovery_2026_12_19/`, `records/supplied/egor_rsl_optima_v0_1_2026_12_19/`,
+`records/supplied/egor_rsl_skill_evolution_v0_1_2026_12_19/` (every SHA256SUMS line matches).
+**Process (V29, as recorded):** source → 8 family nodes → sink, 7 bridges of length 3 → Kirchhoff solve, Q = D/L × (p_i − p_j) →
+p_i = 0.82 × |Q_source,i| / Σ open + 0.18 / m → keyed draw sha256(seed/round/physarum) → evaluate the family's next task → grade →
+D' = round9(clip((0.945 D + 0.33 |Q| + 0.20 × weight on the chosen family's two edges) × 0.85 if failure, 0.035, 4)) → event hash → chain.
+**Checks (V29):** right: sizes 22,023 / 17,827 / 3,956; 32 rounds, 8 families, 25 + 5 + 2 = 32, 60 − 32 = 28 left; residual
+5.551115123125783e-16; 0.55 0.45 0.66 0.04 0 × 0.20 = 0.110 0.090 0.132 0.008 0; all 32 choices, probabilities and event hashes
+rebuilt, chain b2fa69e7…, final D exact. Each family's two edges keep equal D every round → every family node at half the source
+pressure → the 7 bridges carry no current (each ends at 0.163613023) → p_i = 0.82 D_i / Σ D_open + 0.18 / m. The theorem file's
+"sum_finished_or_open" would change rounds 16 → 32 (spectral closed in round 15); the code sums open families only. The closing
+qualification is right: at |Q| = 2/3, 4 − D_n = 3 × 0.945^n > 0, D stops at 3.999999991 with the 9-decimal rounding; the cap comes in
+finite time only for |Q| > 2/3 (|Q| = 0.7: round 50) — this corrects the slime-mold entry above. Witnesses: Fibonacci 360 1560 6552,
+four Fréchet cases, wheel N sin(π/N) and N sin(π/N)/(1 + sin(π/N)) at 3 4 6 12, falsifications 231, ('111','2'), 2.598, 1;
+Langton 10288 = 9976 + 3 × 104 (owner's highway table). The recovered .py has the sha256 OPTIMA's manifest lists for the owner's
+egor_v29_project. Orbit counts 1 5 29 185 1313, hierarchy 2 4 6 9, spectral ranks, Langton grid hash and checkpoint hash need the
+five imported modules (in the owner's project, not uploaded).
+**Checks (RSL):** right: period m/gcd(m, q); boundary L^d − (L−2)^d = Σ C(d,k) 2^k (L−2)^(d−k); 64^6 − 62^6 = 11,919,241,152 of
+68,719,476,736; shell depths (L−2k)^d − (L−2k−2)^d summing to L^d; the 11 ledger rows rebuilt byte for byte (head 10fa7b4e…) with
+costs 1500 → 750, 1552 → 808, 465 → 387 → 79, 696 → 589 → 161; primitive_calls = reuse, normalize; 3268 = 7×4 + 40×81, 51 = 44 + 7;
+OPTIMA chain, skill hashes, promotions (≤ 95% in all nine pairs) and input/oracle hashes reproduced; both packages re-run as given.
+Framework run: `records/gf37_audit_egor_v29_recovery_rsl_packages_2026_12_19.txt`. Null-controls: 20 and 19 mutants.
+Files: `math/theorems/pasted_egor_v29_recovery_audit_2026_12_19.py`, `math/theorems/pasted_egor_rsl_optima_skill_evolution_audit_2026_12_19.py`,
+and their `..._nullcontrol_2026_12_19.py`.

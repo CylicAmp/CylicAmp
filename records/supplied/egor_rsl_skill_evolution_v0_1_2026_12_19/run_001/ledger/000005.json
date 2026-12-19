@@ -1,0 +1,19 @@
+{
+  "seq": 5,
+  "prev": "9f53c2b2d742768635644cbe304e8104c0ad78da890ae59e9dad5f495116ae1c",
+  "kind": "QUARANTINE",
+  "task": "shell_profile",
+  "mode": "double_count",
+  "parent": "9f53c2b2d742768635644cbe304e8104c0ad78da890ae59e9dad5f495116ae1c",
+  "generation": 3,
+  "training": {
+    "pass": false,
+    "witness": "(12, 2)",
+    "observed": "(48, 40, 32, 24, 16, 8)",
+    "expected": "(44, 36, 28, 20, 12, 4)"
+  },
+  "holdout": null,
+  "scope": "finite verification; cost is exponent evaluations or gcd calls, not global runtime optimality",
+  "source_sha256": "706bb7f38e0e4019204a5099cdc8caab1071b16616d4bd78d4dfcf03b00e96dc",
+  "sha256": "b8076cee7aefcf0929067cdaf89ab8651ef995c9fe3ebf3219f868ed5043ae95"
+}

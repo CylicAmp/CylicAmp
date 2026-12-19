@@ -147,8 +147,11 @@ Older (still open):
 - experiments/verbalized_sampler.py (2026-12-19): a Claude API key. The script runs up to its API call and stops at
   authentication; a key for api.anthropic.com cannot be stored as a network secret here, only as an environment variable of the
   cloud environment (readable by every session and command in it). Every other script of the 12-09 sweep's four groups runs.
-- EGOR RSL / slime mold design (2026-12-19): `igor_physarum_audit_v29.json`, the EGOR V29 Physarum record (32 rounds, 8/8 families,
-  25 proofs, 5 counterexamples, 2 finite verifications; the archived rule with c_e). Not on any of the 19 branches and not in Gmail.
-  Needed to check the V29 values and the rule as archived; 25 + 5 + 2 = 32 and the rule's behaviour are checked without it.
-- EGOR skill routing record (2026-12-19): the primitive-call counts behind "primitive_calls" (reuse; normalize), the ledger that
-  ledger_head 10fa7b4e... hashes, and the case lists (44; 7). Every timing, median, choice by latency and the record's own sha256 check.
+- EGOR V29 Physarum record (2026-12-19): RECOVERED the same day (records/supplied/egor_v29_physarum_recovery_2026_12_19/) and checked
+  in math/theorems/pasted_egor_v29_recovery_audit_2026_12_19.py. Still open: the five modules V29 imports (igor_commuting_orbits_v21,
+  igor_dual_reflection_v24, igor_wheel_zeom_v28, igor_langton_mask_v18, igor_checkpoint_v25 -- hashed in OPTIMA's manifest of the
+  owner's egor_v29_project), needed to re-run the orbit counts 1 5 29 185 1313, hierarchy 2 4 6 9, spectral ranks 33/34, the
+  falsification-3 gate, the Langton grid hash and the checkpoint hash.
+- EGOR skill routing record (2026-12-19): SETTLED the same day by the Skill Evolution package (records/supplied/
+  egor_rsl_skill_evolution_v0_1_2026_12_19/): primitive-call counts, the 11-row ledger behind head 10fa7b4e... and the case lists are
+  rebuilt in math/theorems/pasted_egor_rsl_optima_skill_evolution_audit_2026_12_19.py.

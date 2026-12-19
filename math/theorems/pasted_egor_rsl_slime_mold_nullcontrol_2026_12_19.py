@@ -3,7 +3,8 @@
 Null-control for pasted_egor_rsl_slime_mold_audit_2026_12_19.py: one change per mutant (6 counterexamples for 5, decay 0.94 for 0.945, the
 flow steady state read as 7|Q|, the floor reached at round 59, 0.945^32 read as 0.1637, the 32-round long path read as 0.906, the long-run
 paths swapped, the evidence-held path below the cap, falsification subtracted in the fitness, the floor share read as 9/200, HARVEST
-dropped from the lifecycle extras, the EGOR release guard misnamed); each copy must fail with an AssertionError; the unchanged file passes.
+dropped from the lifecycle extras, the EGOR release guard misnamed, the cap reached at |Q| = 2/3 -- added 2026-12-19
+      with the correction); each copy must fail with an AssertionError; the unchanged file passes.
 """
 import pathlib
 import subprocess
@@ -25,6 +26,7 @@ MUTANTS = [
     ("floor share 9/200", "Fr(18, 100) / FAMILIES == Fr(9, 400)", "Fr(18, 100) / FAMILIES == Fr(9, 200)"),
     ("HARVEST dropped", "== {\"SEED\", \"HARVEST\"}", "== {\"SEED\"}"),
     ("guard misnamed", "\"class ReleaseBlocked(Exception):\"", "\"class ReleaseAllowed(Exception):\""),
+    ("cap reached at 2/3", "assert D == 3.999999999999996", "assert D == 4.0"),
 ]
 
 

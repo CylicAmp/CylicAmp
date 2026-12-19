@@ -1,0 +1,32 @@
+[
+  {
+    "task": "SPORE transfer period",
+    "active_method": "gcd closed form",
+    "grade": "FINITE_VERIFIED",
+    "configuration": "gcd closed form",
+    "training_cases": 43,
+    "holdout_cases": 46,
+    "core_unchanged": true,
+    "receipt_sha256": "9bbe4231c33b6f198d0071810e1746c52b3e30300a9bfedec0297a158f10a148"
+  },
+  {
+    "task": "MICROMOUSE boundary census",
+    "active_method": "power difference",
+    "grade": "FINITE_VERIFIED",
+    "configuration": "power difference",
+    "training_cases": 12,
+    "holdout_cases": 20,
+    "core_unchanged": true,
+    "receipt_sha256": "a5d456d3ecee610938a51155341f2c09122d55a5bf6cb423037076c0812dd684"
+  },
+  {
+    "task": "MICROMOUSE multi-start flood",
+    "active_method": "reverse flood | adjacency=lazy | early_stop=True",
+    "grade": "FINITE_VERIFIED",
+    "configuration": "reverse flood | adjacency=lazy | early_stop=True",
+    "training_cases": 6,
+    "holdout_cases": 7,
+    "core_unchanged": true,
+    "receipt_sha256": "8b6eb5c44b9b5bcc7fdf9c621ee5cc0f32370a33f109f770a243dfe31e1fc982"
+  }
+]

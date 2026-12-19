@@ -24,6 +24,13 @@ log. Worked examples: everything of 2026-12-13 (run summary JSON, video, EGOR V4
    package path (`python3 -m`), an argument or input (the script's own usage line, a stand-in), a data file (download it), a port
    taken by another run (run it alone) -- the 54 scripts the 12-09 sweep left unrun all ran this way on 12-19
    (`records/script_rerun_2026_12_19.md`).
+   An uploaded package (a zip with code, receipts and a SHA256SUMS list): keep the unzipped files byte for byte in
+   `records/supplied/<name>_<date>/`; in the audit file check every SHA256SUMS line, rebuild every hash-chained record with your own
+   code, and run the package as given in a temporary directory with `python3 -I -B` (-B: no bytecode written into records/supplied/,
+   whose file list the audit checks -- the first run of 2026-12-19 left __pycache__ there). When the code imports modules that were not
+   uploaded, read its constants with `ast.literal_eval` instead of importing it, replay what the record carries, and name the modules
+   once. 2026-12-19: the Skill Evolution ledger (11 rows) rebuilt byte for byte; V29's 32 rounds replayed from the recorded grades,
+   which showed its 7 bridges never carry current -- a fact neither the record nor the message states.
 3. **Search before "missing".** `git grep` the numbers, the names, the keys, the owner's terms; read `owner_work/PROCESS.md`,
    `TERMS.md`, `records/`. 2026-12-13: the V4.5 "source text" asked for was already the owner's 11-22 consecutive sums; the run
    summary's "shared carrier 333" was already p36/run.py (M = 333, coprime units, mp.dps = 35, inherited parent), FARM 124's

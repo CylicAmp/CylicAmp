@@ -1,0 +1,24 @@
+[
+  {
+    "status": "FINITE_VERIFIED",
+    "task": "SPORE transfer period",
+    "method": "gcd closed form",
+    "result": 111
+  },
+  {
+    "status": "FINITE_VERIFIED",
+    "task": "MICROMOUSE boundary census",
+    "method": "power difference",
+    "result": 11919241152
+  },
+  {
+    "status": "FINITE_VERIFIED",
+    "task": "MICROMOUSE multi-start flood",
+    "method": "reverse flood | adjacency=lazy | early_stop=True",
+    "result": [
+      0,
+      -1,
+      2
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "seq": 11,
+  "prev": "f0d735bfcf428129e6ef126e284dadaa1a07651453dc84eb7ae41c2dd264ce47",
+  "kind": "QUARANTINE",
+  "task": "period_batch",
+  "mode": "bad_cache",
+  "parent": "f0d735bfcf428129e6ef126e284dadaa1a07651453dc84eb7ae41c2dd264ce47",
+  "generation": 4,
+  "training": {
+    "pass": false,
+    "witness": "((1, 12), (4, 12), (1, 12))",
+    "observed": "(12, 12, 12)",
+    "expected": "(12, 3, 12)"
+  },
+  "holdout": null,
+  "scope": "finite verification; cost is exponent evaluations or gcd calls, not global runtime optimality",
+  "source_sha256": "706bb7f38e0e4019204a5099cdc8caab1071b16616d4bd78d4dfcf03b00e96dc",
+  "sha256": "10fa7b4e450adfdce5a25f670f1893dafea66be17a2cade80f2ec45317668788"
+}

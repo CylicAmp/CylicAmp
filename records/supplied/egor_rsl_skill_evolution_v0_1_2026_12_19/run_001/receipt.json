@@ -1,0 +1,47 @@
+{
+  "schema": "egor.skill_evolution.v0.1",
+  "seed": 20261219,
+  "tasks": {
+    "shell_profile": {
+      "created": "compose",
+      "active": "reuse",
+      "generations": 2,
+      "train_cost_initial": 1500,
+      "train_cost_final": 750,
+      "holdout_cost_initial": 1552,
+      "holdout_cost_final": 808,
+      "holdout_raw_ns_initial": 188896.7,
+      "holdout_raw_ns_final": 135729.5,
+      "train_cases": 50,
+      "holdout_cases": 44
+    },
+    "period_batch": {
+      "created": "compose",
+      "active": "normalize",
+      "generations": 3,
+      "train_cost_initial": 465,
+      "train_cost_final": 79,
+      "holdout_cost_initial": 696,
+      "holdout_cost_final": 161,
+      "holdout_raw_ns_initial": 276589.8,
+      "holdout_raw_ns_final": 314180.5,
+      "train_cases": 5,
+      "holdout_cases": 7
+    }
+  },
+  "events": {
+    "REQUEST": 4,
+    "PROMOTE": 5,
+    "QUARANTINE": 2
+  },
+  "fresh_dispatches": 51,
+  "independent_enumeration_cases": 3268,
+  "malformed_rejected": 6,
+  "tamper_detected": true,
+  "core_files_unchanged": 9,
+  "parent_sha256": "706bb7f38e0e4019204a5099cdc8caab1071b16616d4bd78d4dfcf03b00e96dc",
+  "source_sha256": "96d13cc1fc0cbd11df9a06fd9799d14405c6182a52ee3482e76a14da67e53a68",
+  "rattle_required": 0,
+  "sheds_completed": 0,
+  "ledger_head": "10fa7b4e450adfdce5a25f670f1893dafea66be17a2cade80f2ec45317668788"
+}

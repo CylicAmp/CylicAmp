@@ -2,6 +2,8 @@
 """
 Audit of the pasted EGOR skill-routing record (schema egor.skill.routing.v0.1, 2026-12-19, pasted with no words). Source as given, byte for
 byte: records/pasted_egor_skill_routing_as_given_2026_12_19.json. EGOR is the owner's tool, so the timings and choices are the owner's results.
+Later the same day the Skill Evolution package that wrote this record was uploaded; its run_001/routing.json is this file byte for
+byte, and its ledger, primitive-call counts and case lists are rebuilt in math/theorems/pasted_egor_rsl_optima_skill_evolution_audit_2026_12_19.py.
 
 VERDICTS (right / wrong, with the number)
   medians: every median_ns is the median of its nine paired samples -- right (shell_profile 172030.97 / 131149.67; period_batch

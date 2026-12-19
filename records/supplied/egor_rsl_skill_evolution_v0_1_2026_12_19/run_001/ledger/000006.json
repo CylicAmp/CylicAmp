@@ -1,0 +1,8 @@
+{
+  "seq": 6,
+  "prev": "b8076cee7aefcf0929067cdaf89ab8651ef995c9fe3ebf3219f868ed5043ae95",
+  "kind": "REQUEST",
+  "task": "period_batch",
+  "request_id": "A",
+  "sha256": "c71ae8641ff140dcb307fd3264fd0561a8f8a4e8fa84e7c5a5298b989069c5da"
+}

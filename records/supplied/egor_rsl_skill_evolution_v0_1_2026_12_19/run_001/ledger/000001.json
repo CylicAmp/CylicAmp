@@ -1,0 +1,8 @@
+{
+  "seq": 1,
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+  "kind": "REQUEST",
+  "task": "shell_profile",
+  "request_id": "A",
+  "sha256": "9e78e75fddcdd997a3304ea022758b0bc540bdbcaccc7b198b22251ed670f71a"
+}
