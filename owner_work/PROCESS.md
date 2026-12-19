@@ -2129,3 +2129,22 @@ OPTIMA chain, skill hashes, promotions (≤ 95% in all nine pairs) and input/ora
 Framework run: `records/gf37_audit_egor_v29_recovery_rsl_packages_2026_12_19.txt`. Null-controls: 20 and 19 mutants.
 Files: `math/theorems/pasted_egor_v29_recovery_audit_2026_12_19.py`, `math/theorems/pasted_egor_rsl_optima_skill_evolution_audit_2026_12_19.py`,
 and their `..._nullcontrol_2026_12_19.py`.
+
+## 2026-12-19 — the V29 record through EGOR
+
+**As given:** "run the V29 record through EGOR", with the recovery message again (byte-identical to
+`records/pasted_egor_v29_recovery_as_given_2026_12_19.md`).
+**Process (EGOR):** walk 1 → 9^4 frozen and pinned → release EGOR_V29 with v29_files, v29_events, v29_choice, v29_edges, v29_witness,
+v29_cap (18 objects and 45,921 rows inherited) → published once → every result read back by SQL.
+**Checks:** right, from the ledger: the three files and their SHA256SUMS; 25 + 5 + 2 = 32; every event hash and the chain b2fa69e7…;
+probabilities and residuals exactly; round-32 D = the record; each family's two edges equal in all 60 rounds; bridges idle;
+p = 0.82 D_i / Σ D_open + 0.18 / m in all 348 open family-rounds; the all-eight normaliser differs from round 16 → 32.
+The rest of the run, rounds 33 → 60, with the grades the code gives (no failure): hierarchy, evidence, fibonacci, evidence,
+falsification, wheel, falsification, wheel × 3, falsification, langton, hierarchy × 3, fibonacci, evidence × 2, langton, fibonacci × 3,
+langton, fibonacci × 4, langton (probability 1) → every family at its limit, 5 + 8 + 12 + 8 + 6 + 5 + 8 + 8 = 60; grades 46 + 8 + 6 = 60.
+Bridges hit the floor 0.035 in round 60, the last round, the same round 60 as the no-flow floor of the slime-mold audit.
+Fibonacci cubic 3ab(a + b) for all 12 tasks: 360, 1560, 6552, 27846, 117810, 499290, 2114640, 8958384, 37947312, 160749030,
+680941170, 2884517370. Cap at |Q| = 2/3: 4 − D_n = 3 × (189/200)^n > 0 for n = 0 → 800; round9 stops at 3.999999991 from round 345;
+|Q| = 7/10 → 4 at round 50.
+Framework run: `records/gf37_audit_egor_v29_through_egor_2026_12_19.txt`. Null-control: 17 mutants.
+File: `math/theorems/egor_v29_through_egor_2026_12_19.py`, `..._nullcontrol_2026_12_19.py`.

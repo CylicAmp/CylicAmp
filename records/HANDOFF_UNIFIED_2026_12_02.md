@@ -2292,3 +2292,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   RSL OPTIMA + Skill Evolution: ledger rebuilt byte for byte (head 10fa7b4e...), costs and primitive_calls choices reproduced, both run
   as given. `math/theorems/pasted_egor_v29_recovery_audit_2026_12_19.py`,
   `math/theorems/pasted_egor_rsl_optima_skill_evolution_audit_2026_12_19.py`.
+- 2026-12-19 The V29 record through EGOR: walk 1 .. 9^4 -> release EGOR_V29 (v29_files, v29_events, v29_choice, v29_edges, v29_witness,
+  v29_cap; checked (18, 4, 45921)); every result read back by SQL, right. The rest of the run (rounds 33 .. 60, grades as coded, no
+  failure) ends every family at its limit (60 tasks; 46 + 8 + 6 grades); the bridges reach the floor in round 60, the slime-mold audit's
+  no-flow floor round. `math/theorems/egor_v29_through_egor_2026_12_19.py`.
