@@ -2086,3 +2086,18 @@ end — flow alone picks the shorter path. Fitness rises with I, N, R, X, falls 
 and floor. Literature lines right (Tero 2007 J. Theor. Biol. 244; Tero 2010 Science 327). The V29 record is not in the repo or Gmail.
 Framework run: `records/gf37_audit_egor_rsl_slime_mold_2026_12_19.txt`. Null-control: 12 mutants.
 File: `math/theorems/pasted_egor_rsl_slime_mold_audit_2026_12_19.py`, `..._nullcontrol_2026_12_19.py`.
+
+## 2026-12-19 — EGOR skill routing record (egor.skill.routing.v0.1, pasted JSON)
+
+**As given:** a JSON record with no words, byte for byte in `records/pasted_egor_skill_routing_as_given_2026_12_19.json`.
+**Process (the record's):** two policies (shell_profile, 44 cases; period_batch, 7 cases) → nine interleaved paired timings per
+version (compose, reuse, normalize) → median → rule: switch from compose only on a 5% gain in each of the nine pairs → choice for
+latency and for primitive calls → SHA-256 of the record.
+**Checks:** right, every value the record carries. Medians 5 of 5. Every sample × 30 is whole ns (a mean of 30 runs). shell_profile:
+reuse / compose ≤ 0.7846 in all nine pairs → reuse, 23.8% faster at the median; pair 8 of compose (1524879.6, 8.86 × its median) is
+an outlier and does not change the choice. period_batch: reuse slower in all nine (1.0356 → 1.2992), normalize better only in pairs
+5 and 6 (0.9649, 0.9718) → compose kept; at the medians reuse +19.5%, normalize +9.8%. sha256 = SHA-256 of the record without the
+field, keys sorted, separators "," ":" — the canonical form of kernel/sovereign_kernel_v3.py. The primitive-call counts, the ledger
+behind ledger_head and the case lists are not in the record.
+Framework run: `records/gf37_audit_egor_skill_routing_2026_12_19.txt`. Null-control: 11 mutants.
+File: `math/theorems/pasted_egor_skill_routing_audit_2026_12_19.py`, `..._nullcontrol_2026_12_19.py`.

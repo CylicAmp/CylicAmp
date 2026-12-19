@@ -2281,3 +2281,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   0.055 (steady state 6|Q| + (40/11) I c, floor at round 60); flow alone picks the shorter of two paths with no evidence, so the
   "no confirmation-bias loop" line is right for promotion and bounded (not removed) for direction. igor_physarum_audit_v29.json is not
   in the repo or Gmail. `math/theorems/pasted_egor_rsl_slime_mold_audit_2026_12_19.py`.
+- 2026-12-19 EGOR skill routing record (egor.skill.routing.v0.1, pasted JSON): every value right -- medians, the 5%-in-all-nine-pairs
+  rule (shell_profile -> reuse, ratios <= 0.7846; period_batch -> compose kept, normalize better only in pairs 5 and 6), samples are
+  30-run means in whole ns, and the sha256 is the canonical JSON (sort_keys, "," ":") without the field, as in sovereign_kernel_v3.
+  `math/theorems/pasted_egor_skill_routing_audit_2026_12_19.py`.

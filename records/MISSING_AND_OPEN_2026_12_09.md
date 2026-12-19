@@ -150,3 +150,5 @@ Older (still open):
 - EGOR RSL / slime mold design (2026-12-19): `igor_physarum_audit_v29.json`, the EGOR V29 Physarum record (32 rounds, 8/8 families,
   25 proofs, 5 counterexamples, 2 finite verifications; the archived rule with c_e). Not on any of the 19 branches and not in Gmail.
   Needed to check the V29 values and the rule as archived; 25 + 5 + 2 = 32 and the rule's behaviour are checked without it.
+- EGOR skill routing record (2026-12-19): the primitive-call counts behind "primitive_calls" (reuse; normalize), the ledger that
+  ledger_head 10fa7b4e... hashes, and the case lists (44; 7). Every timing, median, choice by latency and the record's own sha256 check.
