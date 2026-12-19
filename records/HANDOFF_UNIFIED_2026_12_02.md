@@ -2262,3 +2262,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   restored under dated names for run_experiments.py and dashboard.py (the current pipeline.py and g5_solver.py untouched);
   chart_angles_nodes usage line had the coordinate pairs swapped against its record; the sampler no longer sends temperature.
   The two astronomy tools reproduce their records (sun exact, 201 years; chart within 5.4e-9 degrees). `records/script_rerun_2026_12_19.md`.
+- 2026-12-19 EGOR Tao / 3n - 1 audit script (pasted, no words): every number right by separate code. 3n - 1 cycles (1), (5, 7, 10),
+  (17 .. 34, length 11) -- the only positive cycles of length <= 18 (47 words); basins of n <= 100,000: 33,030 / 32,104 / 34,866;
+  Collatz first-descent record 135 at 35,655 (OEIS A060412/3); survivor words = A076227 for both signs; the 3-adic model is Tao's
+  Syracuse variable (eq. 1.29), mod 9 = his example. `math/theorems/pasted_egor_tao_pettis_audit_2026_12_19.py`.

@@ -2002,3 +2002,20 @@ adding keeps the value mod 9, so 510 + 204 and 7 + 14 land on 3 like 510204's di
 Framework run: `records/gf37_audit_owner_3_571428_chain_2026_12_16.txt` (571428 = 4 x 142857 -> 0 SEAM; 714 -> 11 NEG_H;
 73 twin with 71).
 File: `math/theorems/owner_3_571428_division_chain_audit_2026_12_16.py`, `..._nullcontrol_2026_12_16.py`.
+
+## 2026-12-19 — EGOR: Tao / 3n - 1 audit script (cycles, basins, first descent, prefix survivors, 3-adic model)
+
+**As given:** a Python script pasted with no words (computed in the owner's EGOR; output file EGOR_Tao_Pettis_Audit_Results.json),
+byte for byte in `records/pasted_egor_tao_pettis_audit_as_given_2026_12_19.py`. Runs as given (0.55 s) with its /mnt/data path moved.
+**Process:** the map T(n) = (3n + s)/2 odd, n/2 even, for s = 1 and s = -1 -> every parity word of length 1..18 -> its one rational
+fixed point s B/(2^L - 3^a) -> the positive whole ones are the cycles -> basins of n <= 100,000 -> first descent of n <= 100,000 ->
+survivors of n <= 5,000 for L <= 12 and the words that survive for ever -> the 3-adic model x -> (3x + s) 2^(-a) mod 3^k, a ~ Geom(2).
+**Checks:** right, every number, by separate code: s = 1 one cycle (1, 2) from 18 words; s = -1 three cycles (1), (5, 7, 10),
+(17 25 37 55 82 41 61 91 136 68 34) from 18 + 18 + 11 = 47 words -- the only positive cycles of length <= 18; basins 100,000 and
+33,030 + 32,104 + 34,866 = 100,000; longest first descent 135 at 35,655 (= OEIS A060412 / A060413) and 130 at 54,081; 5 and 17 never
+drop; survivor words 1 1 2 3 4 8 13 19 38 64 128 226 = OEIS A076227 for both signs (forced); the 3-adic model for s = 1 is Tao's
+Syracuse variable (Forum Math. Pi 2022, eq. 1.29), equal at every residue k = 1..4, his mod-9 example right; mod 3 = 0, 1/3, 2/3;
+distance from uniform 1/6, 5/18, 0.3460, 0.3705.
+Prior art: T428 (affine parity-word map), FARM 109 audit (A076227, s = 1). New: the 3n - 1 side and the 3-adic model.
+Null-control: 13 mutants. Framework run: `records/gf37_audit_egor_tao_pettis_2026_12_19.txt`.
+File: `math/theorems/pasted_egor_tao_pettis_audit_2026_12_19.py`, `..._nullcontrol_2026_12_19.py`.
