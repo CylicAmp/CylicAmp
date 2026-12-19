@@ -147,3 +147,6 @@ Older (still open):
 - experiments/verbalized_sampler.py (2026-12-19): a Claude API key. The script runs up to its API call and stops at
   authentication; a key for api.anthropic.com cannot be stored as a network secret here, only as an environment variable of the
   cloud environment (readable by every session and command in it). Every other script of the 12-09 sweep's four groups runs.
+- EGOR RSL / slime mold design (2026-12-19): `igor_physarum_audit_v29.json`, the EGOR V29 Physarum record (32 rounds, 8/8 families,
+  25 proofs, 5 counterexamples, 2 finite verifications; the archived rule with c_e). Not on any of the 19 branches and not in Gmail.
+  Needed to check the V29 values and the rule as archived; 25 + 5 + 2 = 32 and the rule's behaviour are checked without it.

@@ -2276,3 +2276,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   the digital root; (3n + 1)/4 keeps (h, u) on 1,640 steps; 4,374 classes start inside the walk with 1 + floor(h/2) members.
   `math/theorems/egor_six_tracks_through_egor_2026_12_19.py`. Repeated blocks of 1137 (pasted): every statement right; width table
   4 .. 12 computed (73, 137 at width 8 lock only at k = 73, 137). `math/theorems/pasted_1137_repeated_blocks_audit_2026_12_19.py`.
+- 2026-12-19 EGOR RSL, scientific method x slime mold logic (pasted design, audited line for line): every checkable line right --
+  25 + 5 + 2 = 32 V29 rounds; flow equation = Tero 2007 eq. (1); the archived rule = one round of Tero's eq. (4) with f linear, decay
+  0.055 (steady state 6|Q| + (40/11) I c, floor at round 60); flow alone picks the shorter of two paths with no evidence, so the
+  "no confirmation-bias loop" line is right for promotion and bounded (not removed) for direction. igor_physarum_audit_v29.json is not
+  in the repo or Gmail. `math/theorems/pasted_egor_rsl_slime_mold_audit_2026_12_19.py`.

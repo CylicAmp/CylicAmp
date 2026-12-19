@@ -2070,3 +2070,19 @@ Connections: owner_work #368 (1137 = 1000 + 137, `owner_1125_1137_ones_by_zeros_
 Framework run: `records/gf37_audit_six_tracks_egor_1137_blocks_2026_12_19.txt`. Null-controls: 12 and 12 mutants.
 Files: `math/theorems/egor_six_tracks_through_egor_2026_12_19.py`, `math/theorems/pasted_1137_repeated_blocks_audit_2026_12_19.py`,
 and their null-controls.
+
+## 2026-12-19 — EGOR RSL: scientific method × slime mold logic (pasted design, "audit line for line")
+
+**As given:** an EGOR design document (the owner's tool), in `records/pasted_egor_rsl_slime_mold_as_given_2026_12_19.md`.
+**Process (the document's):** seven components (scientific method, slime mold logic, FARM, RHIZOM, SPORE, immune system, RSL) →
+eight method stages → the V29 Physarum scheduler, flow Q = D/L × (p_i − p_j), rule D' = clip(0.945 D + 0.33 |Q| + 0.20 I c, 0.035, 4),
+18% exploration floor → V29 counts 32 rounds, 8/8 families, 25 proofs, 5 counterexamples, 2 finite → outcome table → fitness
+F = (I + N + R + X)/(1 + C) → lifecycle SEED → … → RSL.
+**Checks:** 25 + 5 + 2 = 32 right. Flow equation = Tero 2007 eq. (1), right; the rule = one round of Tero's eq. (4), dD/dt = f(|Q|) − rD,
+with f linear and r = 0.055, right as a discretization. Rule computed: steady state 6|Q| + (40/11) I c; cap 4 once |Q| ≥ 2/3; no flow
+1 → 0.035 at round 60, 0.1636 after 32. Two paths of lengths 1 and 2, no evidence: 4 and 0.905 after 32 rounds, 4 and 0.035 in the
+end — flow alone picks the shorter path. Fitness rises with I, N, R, X, falls with C, unchanged by a repeated unverified claim.
+"Prevents a confirmation-bias loop": right for promotion; for direction the flow term reinforces with I = 0, bounded by cap, decay
+and floor. Literature lines right (Tero 2007 J. Theor. Biol. 244; Tero 2010 Science 327). The V29 record is not in the repo or Gmail.
+Framework run: `records/gf37_audit_egor_rsl_slime_mold_2026_12_19.txt`. Null-control: 12 mutants.
+File: `math/theorems/pasted_egor_rsl_slime_mold_audit_2026_12_19.py`, `..._nullcontrol_2026_12_19.py`.
