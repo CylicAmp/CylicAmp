@@ -2148,3 +2148,21 @@ Fibonacci cubic 3ab(a + b) for all 12 tasks: 360, 1560, 6552, 27846, 117810, 499
 |Q| = 7/10 → 4 at round 50.
 Framework run: `records/gf37_audit_egor_v29_through_egor_2026_12_19.txt`. Null-control: 17 mutants.
 File: `math/theorems/egor_v29_through_egor_2026_12_19.py`, `..._nullcontrol_2026_12_19.py`.
+
+## 2026-12-19 — OPTIMA and Skill Evolution through EGOR
+
+**As given:** "run the OPTIMA and Skill Evolution packages through EGOR" (the packages in `records/supplied/egor_rsl_*_2026_12_19/`).
+**Process (EGOR):** walk 1 → 9^4 frozen and pinned → release EGOR_RSL with rsl_files, rsl_ledger, rsl_cost, rsl_routing,
+optima_candidates, optima_holdout, optima_inputs, rsl_census, rsl_shell, rsl_fresh, rsl_manifest (18 objects, 45,921 rows inherited)
+→ published once → every result read back by SQL; both packages run again as given into rsl_fresh.
+**Checks:** right, from the ledger: every file = its SHA256SUMS line; the 11 ledger rows = the rows rebuilt here = the rows a fresh
+evolve.py run writes, chain → 10fa7b4e…; costs summed case by case: 1500 → 750, 1552 → 808, 465 → 387 → 79, 696 → 589 → 161;
+cheapest correct mode = reuse, normalize = primitive_calls; latency: reuse in all 9 shell pairs, normalize faster only in pairs 5, 6
+→ compose; OPTIMA: 16 candidates, 3 faults, fastest correct selected, 9 of 9 holdout pairs ≤ 95% in each task, input and oracle
+hashes folded from the table; census boundary = strata = factored for 378 (L, d), 64^6 → 11,919,241,152; shells sum to L^d for 64 (L, d).
+**Where the savings come from:** each base pair (q, m) appears 6 times as q + k m, k = 0, 0, 1, 2, −1, 7 → compose 6, reuse 5,
+normalize 1 per base: 6 × 77 + 3 = 465, 5 × 77 + 2 = 387, 77 + 2 = 79; 6 × 107 + 54 = 696, 5 × 107 + 54 = 589, 107 + 54 = 161.
+Shells: compose 2 per width above 1, reuse 1 per width → even L: L → L/2 (1500 → 750, every training L even); odd L: L − 1 → (L + 1)/2.
+The period of q + k m is the period of q, so a generator with k = 0, 1, 1, 2, −1, 7 gives the same ledger (found by the null-control).
+Framework run: `records/gf37_audit_egor_rsl_packages_through_egor_2026_12_19.txt` (107: twin 107/109, safe prime, 53 = (107 − 1)/2).
+Null-control: 19 mutants. File: `math/theorems/egor_rsl_packages_through_egor_2026_12_19.py`, `..._nullcontrol_2026_12_19.py`.
