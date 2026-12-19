@@ -2047,3 +2047,26 @@ trinity {3, 6, 9}), T325 (rotation abc → cab: the d = 6 grid; d = 3 rotates th
 Frameworks: twins 19, 191, 617, 197, 2341; Sophie Germain 173 → 347, 191 → 383, 113 → 227, 1671671 → 3343343; safe 167, 13967.
 `records/gf37_audit_decade_lock_six_tracks_2026_12_19.txt`. Null-control: 18 mutants.
 File: `math/theorems/pasted_decade_lock_six_tracks_audit_2026_12_19.py`, `..._nullcontrol_2026_12_19.py`.
+
+## 2026-12-19 — the six tracks through EGOR; repeated blocks of 1137 (pasted)
+
+**As given:** "run the six tracks through EGOR", with a pasted verification of modular claims for repeated blocks of 1137, kept in
+`records/pasted_1137_repeated_blocks_as_given_2026_12_19.md`.
+**Process (EGOR):** walk 1 → 9^4 (6,561 seeds) → frozen and pinned → release EGOR_SIX_TRACKS with five tables (six_split: T_R, T_L,
+gap, T_L mod 37, where each split ends; six_branch: n − 1 = 2^a 3^b u, h, (3n + 1)/4; six_stream: seven seeds, both cuts;
+six_brick: d = 0 → 9, m = 1 → 54; six_period: 1/37, 1/73, 1/137) → every track read back by SQL.
+**Checks (EGOR):** right, every track. New from the ledger: T_R = 10 on 10 seeds (the nine x + y = 10 and 100), T_R = 20 on 10
+(the nine 1xy and 200); repeating T_R or T_L ends at the digital root for all 6,561 seeds; every 1ab1 (100 seeds) has gap
+9 × (ab − 11); (3n + 1)/4 keeps (h, u) on all 1,640 steps; 4,374 classes start inside the walk, each with 1 + floor(h/2) members
+(5,832 seeds), 546 start beyond 9^4 (4,920 classes); 3 divides every brick sum for d = 0, 3, 6, 9 only.
+**Process (1137 blocks):** N_k = 1137 written in m digits, repeated k times → mod 9, 37, 73, 137, 333 for k = 1 → 400 → widths 2 → 16.
+**Checks (1137 blocks):** right, every statement. N_k = 3k mod 9 at every width (digital roots 3 6 9); width 4: 37 when 3 | k
+(residues 0, 27, 1), 73 and 137 when k is even, 333 when 3 | k, all four when 6 | k, first at 1137 × 6 (24 digits); width 2 (B = 37):
+4 | k; width 6: 37 | k; width 5: 8 | k. Width table 4 → 12: 9 → 3 always; 37 → 3 3 37 3 3 37 3 3 37; 73 and 137 → 2 8 4 8 (73 or
+137) 8 4 8 2 — at width 8, 10^8 = 1 mod 73 and 137, so each divides only at k = 73 or 137. Rule: q | N_k when ord(10^m) | k, or
+q | k when 10^m = 1 mod q. The table the paste says it matches is not in the message.
+Connections: owner_work #368 (1137 = 1000 + 137, `owner_1125_1137_ones_by_zeros_2026_10_19.py`), the 12-10 concatenation closure
+(1137 = 3 mod 81, width period), track 4 (11371137 = 1137 × 73 × 137).
+Framework run: `records/gf37_audit_six_tracks_egor_1137_blocks_2026_12_19.txt`. Null-controls: 12 and 12 mutants.
+Files: `math/theorems/egor_six_tracks_through_egor_2026_12_19.py`, `math/theorems/pasted_1137_repeated_blocks_audit_2026_12_19.py`,
+and their null-controls.

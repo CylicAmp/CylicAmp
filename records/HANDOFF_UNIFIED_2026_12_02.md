@@ -2271,3 +2271,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   floor(h/2)), 999 / 10001 periods 3 and 8, brick sums S(m) = (m + 1)(m(m + 2) + 2d)/2 with Latin grids for d = 3, 6, seven seed
   streams. Tracks 1, 4, 5 cut the stream 2, 3, 4, …; tracks 2, 6 cut it 1, 2, 3, …. Two blank display formulas re-derived.
   `math/theorems/pasted_decade_lock_six_tracks_audit_2026_12_19.py`.
+- 2026-12-19 The six tracks through EGOR: walk 1 .. 9^4 released as EGOR_SIX_TRACKS (six_split, six_branch, six_stream, six_brick,
+  six_period), every track read back by SQL, right. From the ledger: T_R = 10 also at 100 and T_R = 20 at 200; repeated T_R / T_L end at
+  the digital root; (3n + 1)/4 keeps (h, u) on 1,640 steps; 4,374 classes start inside the walk with 1 + floor(h/2) members.
+  `math/theorems/egor_six_tracks_through_egor_2026_12_19.py`. Repeated blocks of 1137 (pasted): every statement right; width table
+  4 .. 12 computed (73, 137 at width 8 lock only at k = 73, 137). `math/theorems/pasted_1137_repeated_blocks_audit_2026_12_19.py`.
