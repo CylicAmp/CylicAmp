@@ -18,6 +18,8 @@ files that check them and in owner_work/PROCESS.md.
   re-derived; the five module files still missing) and the 1137 triangle rows 16 .. 24 (pasted_1137_triangle_rows_16_24_audit_2026_12_20.py).
 - 12-20: the 1137 triangle through EGOR (egor_1137_triangle_through_egor_2026_12_20.py); the ZEOM spectral controls paste
   (pasted_zeom_spectral_integration_audit_2026_12_20.py; its script is missing).
+- 12-20: the P vs NP working paper of 2026-08-12 (pasted_p_vs_np_gf37_working_paper_audit_2026_12_20.py); the dated record of the
+  work by topic from git: tools/work_record_by_topic.py -> records/work_record_by_topic_2026_12_20.md.
 - Open owner inputs: records/MISSING_AND_OPEN_2026_12_09.md -- newest: the five modules V29 imports (in the owner's egor_v29_project),
   a Claude API key for experiments/verbalized_sampler.py (environment variable only), the image 1000280931.jpg for the 14-panel grid.
 

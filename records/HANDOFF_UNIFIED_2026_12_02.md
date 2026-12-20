@@ -2320,3 +2320,9 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   ranks and singular values; SVD cutoff ranks; four contour counts to the last digit, on the unscaled operator; the float b = 1
   recovery reproduced in 40 of 40 starts); the three arXiv sources exist. The script is missing for 1.10e-14, 4.29e-15 and the
   check counts. `math/theorems/pasted_zeom_spectral_integration_audit_2026_12_20.py`.
+- 2026-12-20 Working paper "On the P vs. NP Problem via GF(37)" (pasted, dated 2026-08-12): orbit table, ord 26 = 3, ord 2 = 36, separation
+  1 26 10, precision table, 2^n mod 36 = 4 8 16 32 28 20, level-3k expansions right; "all 2^n assignments in 36 steps" wrong from n = 6
+  (64 > 36); "critical-line confinement (T175)" wrong (T175 is a computation, RH open); T178 docstring set and T177 line corrected in the
+  audit. Its theorems: T137 04061e38 (08-07), T175 a75ce890, T176-T178 bcfb53e4 (08-12). pasted_p_vs_np_gf37_working_paper_audit_2026_12_20.py.
+  New tool: tools/work_record_by_topic.py -> records/work_record_by_topic_2026_12_20.md (Rule 30 26 files from 2026-08-22; RH 39 from
+  04-14; primes 190 from 04-14; Collatz 15 from 04-26; Euler 8 from 04-16; every file with the commit that first added it).

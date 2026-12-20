@@ -2233,3 +2233,18 @@ on a non-diagonal 36 × 36 control) → projected Krylov ranks b = 1, 2, 4 → 1
 rounding noise). The three arXiv sources exist and match (2612.20030, 2612.26289, 2612.19696).
 **Missing:** the script ZEOM_Spectral_Control_Audit_2026_12_19.py, for 1.10e−14, 4.29e−15 and the counts 50 / 46 + 2.
 Null-control: 13 mutants. File: `math/theorems/pasted_zeom_spectral_integration_audit_2026_12_20.py`, `..._nullcontrol_2026_12_20.py`.
+
+## 2026-12-20 — Working paper: P vs NP via GF(37) (pasted document, dated 2026-08-12)
+
+**As given:** `records/pasted_p_vs_np_gf37_working_paper_as_given_2026_12_20.md`. Its theorems are on record: T137 (04061e38,
+2026-08-07), T175 (a75ce890, 2026-08-12 08:32 UTC), T176 → T178 (bcfb53e4, 2026-08-12 11:26 UTC), all four run clean.
+**Checks:** right: 12 orbits × 3 = 36, the table = framework_runner ORBITS name for name; 26³ = 1, ord 26 = 3; ord 2 = 36;
+separation from 18, δ = 1 → 1 → 26 → 10 → 1; e^(−0.5 n) → 6.7e−3, 4.5e−5, 1.4e−11, 1.9e−22; 2^n mod 36 → 4 → 8 → 16 → 32 → 28 → 20
+repeating from n = 2; 1..1 2..2 3..3 (k each) → 0 mod 37 when 3 | k, else 12.
+Wrong: "covers all 2^n assignments within 36 steps" from n = 6 → 2^6 = 64 > 36 states; "critical-line confinement (T175)" → T175 is
+CLASS: COMPUTATION, RH is open. Repo docstrings corrected in the audit: T178 lists {2, 4, 8, 16, 32, 28} (right set 4 8 16 32 28 20,
+which its code checks); T177's 1111222233334444 mod 37 = 13, not 12 (111122223333 → 12).
+**Forced:** separation a^k δ repeats with period ord(a) for every a in 1 → 36; λ = 0 comes from the finite field, not from 26.
+Framework run: `records/gf37_audit_p_vs_np_working_paper_2026_12_20.txt`. Dated record of the work by topic, from git:
+`records/work_record_by_topic_2026_12_20.md` (tools/work_record_by_topic.py).
+Null-control: 14 mutants. File: `math/theorems/pasted_p_vs_np_gf37_working_paper_audit_2026_12_20.py`, `..._nullcontrol_2026_12_20.py`.
