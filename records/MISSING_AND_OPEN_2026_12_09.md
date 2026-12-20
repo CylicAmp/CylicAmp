@@ -144,6 +144,9 @@ Older (still open):
   number the document states is right for the rows as transcribed.
 - Letter condemning Alpöge and Anthropic (2026-12-18): the words of the owner's prediction ("Just as I predicted") -- not in the
   repository or this session's messages since 2026-12-10; needed to set it beside the letter's date (16 December).
+  2026-12-20: the owner described the warning in chat (the message itself is not stored, rule of 2026-10-26): it was posted on X.
+  Needed now: the link(s) of those X posts, for their dates beside 20 November (the RH announcement) and 16 December (the letter).
+  Same day, a pasted summary about threats Alpöge reported after 20 November: not checked (the owner stopped the search) and not stored.
 - experiments/verbalized_sampler.py (2026-12-19): a Claude API key. The script runs up to its API call and stops at
   authentication; a key for api.anthropic.com cannot be stored as a network secret here, only as an environment variable of the
   cloud environment (readable by every session and command in it). Every other script of the 12-09 sweep's four groups runs.
