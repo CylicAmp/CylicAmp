@@ -3,6 +3,8 @@
 Each file is dated by the commit that first added it to this branch's history. The repository is public:
 github.com/CylicAmp/CylicAmp/commit/<hash> opens any commit below. Paths are as first added (files moved
 in the 2026-12-07 reorganization keep their first date; docs/MOVED_2026_12_07.tsv maps old to new paths).
+A date here is when a file entered this repository. Work done earlier, on paper or in other tools, is not dated by it
+and is not judged by it.
 Author name "Claude": 367 commits, 2026-04-16 .. 2026-10-14, were made in sessions on this repository under that name, before the
 2026-10-15 rule put the owner's name on every session commit (CLAUDE.md). The repository and its work are the owner's.
 
@@ -20,8 +22,8 @@ Author name "Claude": 367 commits, 2026-04-16 .. 2026-10-14, were made in sessio
 - P vs NP / 3-SAT: 2026-05-15  cbf5c58d  math/theorems/master_framework_audit.py  (Michael Warren Song)
 - Navier-Stokes: 2026-08-21  359c83a9  math/theorems/pinn_rt_phase_field.py  (Michael Song)
 - Yang-Mills: 2026-12-03  13068b69  math/theorems/black_hole_report_two_results_check_2026_12_03.py  (Michael Warren Song)
-- Hodge conjecture: not in the repository
-- Birch and Swinnerton-Dyer: not in the repository
+- Hodge conjecture: 2026-12-20  6ce83a85  records/work_record_by_topic_2026_12_20.md  (Michael Warren Song)
+- Birch and Swinnerton-Dyer: 2026-12-20  6ce83a85  records/work_record_by_topic_2026_12_20.md  (Michael Warren Song)
 
 ## Claims reported for Anthropic / Claude (checked 2026-12-20; none refereed)
 
@@ -45,9 +47,9 @@ Earliest 10:
 - 2026-08-29  ecaae988  math/theorems/theorem_240_rule30_path_to_problem2_gf37.py
 - 2026-08-29  d89bf3fc  math/theorems/theorem_241_rule30_right_boundary_2adic_gf37.py
 
-## Riemann / zeta (RH) -- 38 files, first 2026-04-24, latest 2026-12-13
-Author names on the adding commits: Michael Warren Song (26), Michael Song (9), Claude (3)
-Files added per month: 2026-04: 1, 2026-05: 3, 2026-06: 2, 2026-07: 2, 2026-08: 7, 2026-09: 1, 2026-10: 7, 2026-11: 2, 2026-12: 13
+## Riemann / zeta (RH) -- 41 files, first 2026-04-24, latest 2026-12-20
+Author names on the adding commits: Michael Warren Song (29), Michael Song (9), Claude (3)
+Files added per month: 2026-04: 1, 2026-05: 3, 2026-06: 2, 2026-07: 2, 2026-08: 7, 2026-09: 1, 2026-10: 7, 2026-11: 2, 2026-12: 16
 
 Earliest 10:
 - 2026-04-24  c9d62610  math/primes/riemann_zeta_zeros.py

@@ -105,6 +105,8 @@ def render(rows, firsts):
          "Each file is dated by the commit that first added it to this branch's history. The repository is public:",
          "github.com/CylicAmp/CylicAmp/commit/<hash> opens any commit below. Paths are as first added (files moved",
          "in the 2026-12-07 reorganization keep their first date; docs/MOVED_2026_12_07.tsv maps old to new paths).",
+         "A date here is when a file entered this repository. Work done earlier, on paper or in other tools, is not dated by it",
+         "and is not judged by it.",
          "Author name \"Claude\": %d commits, %s .. %s, were made in sessions on this repository under that name, before the"
          % claude_span(),
          "2026-10-15 rule put the owner's name on every session commit (CLAUDE.md). The repository and its work are the owner's.", ""]

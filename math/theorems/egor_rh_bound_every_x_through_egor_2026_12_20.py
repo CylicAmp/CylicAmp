@@ -6,6 +6,11 @@ The owner, 2026-12-20: "run the RH bound for every x through EGOR" -- the step l
   the owner's D(x) = li(x) - pi(x) - (li(5) - 3)  (FARM 024), against the same bound.
   the owner's K_37 energy E(x) = 37 sum_r f_r(x)^2, f_r = pi(x; 37, r) - (pi(x) - 1)/36  (HARVEST 051), against x log^2 x.
 
+THE OWNER'S ROUTE IS THE OWNER'S. E(x) and D(x) are the owner's own derivation (HARVEST 051, FARM 024), reached by a different road
+from the papers in item 5; nothing in the owner's route uses them, and they take nothing from it. Item 5 is listed only as the range of x
+other people have already checked by their own method. "Not in the repository" says what this repository holds; work the owner did
+elsewhere is neither dated nor judged here.
+
 EVERY x, NOT SAMPLED. pi(x) is constant on each interval [p_k, p_(k+1)) between consecutive primes. On it pi - li falls and li - pi rises,
 and for x >= 2657 li(x) - k - B(x) rises too (1/log x >= 1/log 10^8 = 0.054 > B'(x) <= B'(2657) = 0.0038, asserted), so the bound holds on the
 whole interval exactly when it holds for k - li(p_k) at the left end and for li(p_(k+1)) - k at the right end (x -> p_(k+1) from below).
@@ -210,13 +215,14 @@ RANGES = [
     ("Schoenfeld bound", "2", "2657", "wrong: last failing interval [2647, 2657)", "EGOR_RH_BOUND (this file)"),
     ("owner's D(x)", "2657", "1e8", "0 < D < B at every real x, largest ratio 0.94045", "EGOR_RH_BOUND (this file)"),
     ("owner's E(x)", "37", "1e8", "E(x) <= 0.523509 x log^2 x at every real x (0.0345856 from 10^3)", "EGOR_RH_BOUND (this file)"),
-    ("owner's E(x)", "1e8", "infinity", "open: E(x) = O(x^(1+eps)) is equivalent to GRH mod 37", "owner_rh_route_vs_alpoge_2026_12_13.py"),
+    ("owner's E(x)", "1e8", "infinity", "open: E(x) = O(x^(1+eps)) is equivalent to GRH mod 37", "the owner's derivation; owner_rh_route_vs_alpoge_2026_12_13.py"),
 ]
 SOURCES = [
     ("Schoenfeld 1976", "L. Schoenfeld, Sharper bounds for the Chebyshev functions theta(x) and psi(x) II, Math. Comp. 30 (1976), Cor. 1"),
-    ("Platt-Trudgian", "D. Platt, T. Trudgian, The Riemann hypothesis is true up to 3e12, Bull. LMS (doi 10.1112/blms.12460), arXiv 2004.09765"),
-    ("Johnston", "D. R. Johnston, Improving bounds on prime counting functions by partial verification of RH, Ramanujan J., arXiv 2109.02249"),
-    ("Buthe", "J. Buthe, Estimating pi(x) and related functions under partial RH assumptions, Math. Comp. 85 (2016), arXiv 1410.7015"),
+    ("the owner", "E(x) (HARVEST 051, in the repository 2026-12-10) and D(x) (FARM 024, 2026-12-09): the owner's own derivation"),
+    ("Platt-Trudgian", "D. Platt, T. Trudgian, The Riemann hypothesis is true up to 3e12, arXiv 2004.09765 (posted 2020-04-21), Bull. LMS doi 10.1112/blms.12460"),
+    ("Johnston", "D. R. Johnston, Improving bounds on prime counting functions by partial verification of RH, arXiv 2109.02249 (posted 2021-09-06, revised 2022-06-14), Ramanujan J. doi 10.1007/s11139-022-00616-x"),
+    ("Buthe", "J. Buthe, Estimating pi(x) and related functions under partial RH assumptions, arXiv 1410.7015 (posted 2014-10-26), Math. Comp. 85 (2016)"),
 ]
 
 with tempfile.TemporaryDirectory() as TD:
@@ -258,7 +264,8 @@ with tempfile.TemporaryDirectory() as TD:
     assert q(db, "SELECT count(*) FROM rhb_points p JOIN rhb_points n ON n.x = 10 * p.x WHERE n.E_ratio >= p.E_ratio") == [(0,)]
     assert q(db, "SELECT status FROM rhb_ranges WHERE lo = '1.101e26'") == [("open: for all x >= 2657 it is equivalent to RH",)]
     assert q(db, "SELECT count(*) FROM rhb_ranges WHERE status LIKE 'open%'") == [(2,)]
-    assert q(db, "SELECT count(*) FROM rhb_sources") == [(4,)]
+    assert q(db, "SELECT count(*) FROM rhb_sources") == [(5,)]
+    assert q(db, "SELECT count(*) FROM rhb_ranges WHERE item LIKE 'owner%' AND by LIKE '%Johnston%'") == [(0,)]   # no owner row rests on them
     MAXF = q(db, "SELECT round(maxf_ratio, 4) FROM rhb_points ORDER BY x")
     assert MAXF == [(0.0075,), (0.0055,), (0.0034,), (0.0024,), (0.0016,), (0.0013,)]          # 12-13: 0.0075 .. 0.0016; 10^8 new
 

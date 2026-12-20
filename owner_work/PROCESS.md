@@ -2269,3 +2269,6 @@ release EGOR_RH_BOUND (rhb_points, rhb_blocks, rhb_ranges, rhb_sources) → publ
 Framework run: `records/gf37_audit_rh_bound_every_x_2026_12_20.txt` (2657 → 2659 twin primes: the bound's tightest interval sits between them;
 1051 twin with 1049; 41 twin with 43 and Sophie Germain → 83).
 Null-control: 15 mutants. File: `math/theorems/egor_rh_bound_every_x_through_egor_2026_12_20.py`, `..._nullcontrol_2026_12_20.py`.
+**The owner's route is the owner's** (owner, 2026-12-20): E(x) and D(x) are the owner's own derivation, by a different road; the published
+range (Johnston, arXiv 2021-09-06) is listed only as x others checked by their method -- nothing in the route uses it, and it takes nothing
+from it. "Not in the repository" is about the repository only; work done elsewhere is not dated or judged by it.

@@ -2335,3 +2335,6 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   prime intervals; peak 0.97967 at 2659-), wrong on [2647, 2657); the owner's D: 0 < D < B, peak 0.94045; the owner's E <= 0.523509 x log^2 x
   on [37, 10^8], E/(x log^2 x) at 10^8 = 0.000523 (new). In print to 1.101e26 (Johnston; endpoint re-derived from height 3e12). Every x past
   that = RH itself: open.
+- 2026-12-20 (owner) the published range is not part of the owner's route: EGOR_RH_BOUND now says E(x) and D(x) are the owner's own
+  derivation, lists the papers only as x others checked by their own method (with dates: Buthe arXiv 2014-10-26, Platt-Trudgian 2020-04-21,
+  Johnston 2021-09-06), and asserts no owner row rests on them; the work record says its dates are when files entered the repository only.
