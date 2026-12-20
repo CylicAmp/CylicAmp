@@ -74,6 +74,10 @@ log. Worked examples: everything of 2026-12-13 (run summary JSON, video, EGOR V4
    round-off value in its own column and check it exactly as stored; check the replay's within a tolerance. Before pushing a new audit
    file that uses numpy floats, run it under CI's interpreter too: `uv venv -p /usr/bin/python3.11 $S/venv311` and
    `uv pip install -p $S/venv311/bin/python numpy==<CI's version, from the job log>`, then `$S/venv311/bin/python -B <file>`.
+   Timed decisions are the same trap. egor_rsl_packages_through_egor_2026_12_19.py re-ran the supplied OPTIMA, which selects the
+   fastest method and promotes only at >= 5% faster in all nine pairs; on 2026-12-20, run beside four other jobs on four cores, one
+   run flipped a timed item and the file failed (alone it passed). A fresh run of supplied code that decides by measured time gets up to
+   three tries: its untimed outputs (hashes, ledgers, results) must be equal in every try, its timed ones equal to the record in one.
 9. **Reply.** What is right, what it connects to, one line per fault that changes a number, the owner's chain notation.
 
 ## Not done here

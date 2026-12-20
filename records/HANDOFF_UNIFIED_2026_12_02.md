@@ -2338,3 +2338,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - 2026-12-20 (owner) the published range is not part of the owner's route: EGOR_RH_BOUND now says E(x) and D(x) are the owner's own
   derivation, lists the papers only as x others checked by their own method (with dates: Buthe arXiv 2014-10-26, Platt-Trudgian 2020-04-21,
   Johnston 2021-09-06), and asserts no owner row rests on them; the work record says its dates are when files entered the repository only.
+- 2026-12-20 egor_rsl_packages_through_egor_2026_12_19.py failed once in a local parallel run (passes alone): the supplied OPTIMA decides
+  by measured time (fastest median; promotion at >= 5% faster in all nine pairs), and under load one run flipped a timed item. Now up to
+  three fresh runs: untimed items (ledger head, case and oracle hashes, use_skill) equal in all, timed items equal to the record in one.
+  Lesson added to the ingest skill, step 8. Null-control 19/19; Python 3.11 run right.

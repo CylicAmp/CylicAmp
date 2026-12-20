@@ -29,7 +29,8 @@ pasted_egor_rsl_optima_skill_evolution_audit_2026_12_19.py) are written into EGO
    latency: reuse <= 0.95 compose in all nine shell pairs; for period_batch reuse in none, normalize only in pairs 5 and 6 -> compose;
    OPTIMA: 16 candidates, 3 faults quarantined, each task's selection = its fastest correct training median, each promotion = all nine
    holdout pairs at or under 95% of the baseline; the case inputs folded from optima_inputs hash to the receipt's input hashes and the
-   oracle column to its oracle-output hash; the fresh OPTIMA run selects and promotes the same three methods;
+   oracle column to its oracle-output hash; the fresh OPTIMA run selects and promotes the same three methods (these are timed
+   decisions: up to three fresh runs, the untimed items equal in all, the timed ones equal to the record in one -- 2026-12-20);
    census: boundary = strata = factored for all 378 (L, d), = enumeration where enumerated; 64^6 -> 11,919,241,152 of 68,719,476,736;
    shells sum to L^d for all 64 (L, d), = enumeration for L <= 9; use_skill: 111, 11919241152, [0, -1, 2];
    the manifest holds igor_physarum_direction_v29.py with the sha256 of the recovered V29 file.
@@ -305,20 +306,42 @@ def run(pkg, script, *args):
                           text=True, timeout=600, check=True).stdout
 
 
-FRESH = []
-with tempfile.TemporaryDirectory() as TD:
-    td = pathlib.Path(TD)
-    run(EVO, "evolve.py", "--out", str(td / "evo"), "--seed", "20261219")
-    fresh_rows = [json.loads(p.read_text()) for p in sorted((td / "evo" / "ledger").glob("*.json"))]
-    FRESH.append(("skill_evolution", "ledger_head", json.loads((td / "evo" / "receipt.json").read_text())["ledger_head"]))
-    run(EVO, "route_skill.py", str(td / "evo"), "--calibrate")
-    for task, pol in json.loads((td / "evo" / "routing.json").read_text())["policies"].items():
-        FRESH.append(("skill_evolution", "primitive_calls/" + task, pol["primitive_calls"]))
-    run(OPT, "optima.py", "--out", str(td / "opt"))
-    for e in json.loads((td / "opt" / "receipt.json").read_text())["tasks"]:
-        for k in ("selected", "promoted", "train_input_sha256", "holdout_input_sha256", "oracle_output_sha256"):
-            FRESH.append(("optima", k + "/" + e["task"], str(e[k])))
-    FRESH.append(("optima", "use_skill", canon([x["result"] for x in json.loads(run(OPT, "use_skill.py", str(OPT / "run_002")))])))
+def fresh_run():
+    out = []
+    with tempfile.TemporaryDirectory() as TD:
+        td = pathlib.Path(TD)
+        run(EVO, "evolve.py", "--out", str(td / "evo"), "--seed", "20261219")
+        rows = [json.loads(p.read_text()) for p in sorted((td / "evo" / "ledger").glob("*.json"))]
+        out.append(("skill_evolution", "ledger_head", json.loads((td / "evo" / "receipt.json").read_text())["ledger_head"]))
+        run(EVO, "route_skill.py", str(td / "evo"), "--calibrate")
+        for task, pol in json.loads((td / "evo" / "routing.json").read_text())["policies"].items():
+            out.append(("skill_evolution", "primitive_calls/" + task, pol["primitive_calls"]))
+        run(OPT, "optima.py", "--out", str(td / "opt"))
+        for e in json.loads((td / "opt" / "receipt.json").read_text())["tasks"]:
+            for k in ("selected", "promoted", "train_input_sha256", "holdout_input_sha256", "oracle_output_sha256"):
+                out.append(("optima", k + "/" + e["task"], str(e[k])))
+        out.append(("optima", "use_skill", canon([x["result"] for x in json.loads(run(OPT, "use_skill.py", str(OPT / "run_002")))])))
+    return out, rows
+
+
+# OPTIMA selects by measured time (fastest training median) and promotes only when the candidate is >= 5% faster in all nine holdout
+# pairs. On a loaded machine one run can flip such a decision: on 2026-12-20 a run beside four other jobs on four cores changed one
+# OPTIMA timing item. So up to three fresh runs: every run must give the same untimed items (ledger head, case and oracle hashes,
+# use_skill); the timed items (selected, promoted, and the routing choice) must equal the record in one of them, which is kept.
+TIMED = {"primitive_calls/" + t: p["primitive_calls"] for t, p in routing["policies"].items()}
+TIMED.update({k + "/" + e["task"]: str(e[k]) for e in orc["tasks"] for k in ("selected", "promoted")})
+UNTIMED = None
+for ATTEMPT in range(1, 4):
+    FRESH, fresh_rows = fresh_run()
+    got = {i: v for _, i, v in FRESH}
+    assert set(TIMED) <= set(got)
+    untimed = {i: v for i, v in got.items() if i not in TIMED}
+    assert UNTIMED is None or untimed == UNTIMED, "untimed items changed between fresh runs"
+    UNTIMED = untimed
+    if {i: got[i] for i in TIMED} == TIMED:
+        break
+else:
+    raise AssertionError("no fresh run in three reproduced the recorded timing decisions")
 
 LEDGER = [(s["seq"], s["kind"], s["task"], s.get("mode"), s.get("generation"),
            (s.get("training") or {}).get("cost"), (s.get("holdout") or {}).get("cost"), s["prev"], s["sha256"],
@@ -453,3 +476,4 @@ with tempfile.TemporaryDirectory() as TD:
 print("EGOR_RSL released (checked %s): ledger 11 rows = rebuilt = fresh run, head 10fa7b4e...; costs 1500/750 1552/808, "
       "465/387/79 696/589/161 from the cases; cheapest correct = reuse, normalize; OPTIMA selections, promotions and input hashes "
       "from the tables; census 378/378, shells 64/64; the savings come from the generator (6 : 5 : 1 per base) and L's parity" % (CHECKED,))
+print("fresh runs used: %d of at most 3 (timing decisions re-measured only when a loaded machine flipped one)" % ATTEMPT)
