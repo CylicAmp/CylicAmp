@@ -2169,3 +2169,39 @@ Shells: compose 2 per width above 1, reuse 1 per width → even L: L → L/2 (15
 The period of q + k m is the period of q, so a generator with k = 0, 1, 1, 2, −1, 7 gives the same ledger (found by the null-control).
 Framework run: `records/gf37_audit_egor_rsl_packages_through_egor_2026_12_19.txt` (107: twin 107/109, safe prime, 53 = (107 − 1)/2).
 Null-control: 19 mutants. File: `math/theorems/egor_rsl_packages_through_egor_2026_12_19.py`, `..._nullcontrol_2026_12_19.py`.
+
+## 2026-12-20 — The V29 modules through EGOR
+
+**As given:** "run the V29 modules through EGOR". The five modules V29 imports (igor_checkpoint_v25, igor_commuting_orbits_v21,
+igor_dual_reflection_v24, igor_wheel_zeom_v28, igor_langton_mask_v18) are not in the repository or in the 12-19 upload.
+**Process (EGOR):** walk 1 → 9^4 frozen and pinned → release EGOR_V29_MODULES with v29m_modules (the five, SHA-256 from OPTIMA's
+manifest), v29m_calls (16 calls parsed from V29), v29m_record (24 recorded module rounds), v29m_rederived, v29m_langton,
+v29m_langton_mask, v29m_wheel, v29m_open, v29m_witness (rounds 33 → 60) → published once → every result read back by SQL.
+**Checks:** right: V29's own code with the recorded results rebuilds the 32 event hashes, chain b2fa69e7… and the round-32 state;
+SHA-256 of V29's canonical JSON of that state = the record's checkpoint hash f3c3ec91… → the checkpoint hash is re-derived.
+Langton (right on white, heading north, y counted down): 10,288 moves → 750 black cells = 714 + 12 × 3, hash eb9fe46c… = the record
+(sorted black cells, one "x,y" line each). The owner's v18 table holds: onset 9,976, period 104, shift (−2, +2), odd-flip mask 34 cells
+translated in all 865 cycles to 100,000 moves. Wheel: N sin(π/N) and N sin(π/N) / (1 + sin(π/N)) give all 8 recorded floats bit for
+bit (N = 3, 4, 6, 12) and falsification 2's 2.598076211353316 (fitted to the record; the module file confirms it).
+**New:** wheel N = 24, 48, 100, 256 → center 3.1326286132812378, 3.1393502030468667, 3.141075907812829, 3.141513801144301;
+outer 2.7709474002805647, 2.946631295625489, 3.0454170466675303, 3.1034299417964957. Langton 11,120 → 11 cycles, 846 = 714 + 12 × 11;
+20,000 → 96 + 40 moves, 1,872; 50,000 → 384 + 88, 5,334; 100,000 → 865 + 64, 11,108. Rounds 33 → 60 needing a module: 13 → 5.
+**Still blocked (needs the module files):** orbits 1 5 29 185 1313 (not in OEIS), hierarchy 2 4 6 9 and L = 7 → 10, the six spectral
+gates, falsifications 0, 1, 3 and 6.
+Framework run: `records/gf37_audit_1137_triangle_v29_modules_2026_12_20.txt`. Null-control: 18 mutants.
+File: `math/theorems/egor_v29_modules_through_egor_2026_12_20.py`, `..._nullcontrol_2026_12_20.py`.
+
+## 2026-12-20 — The 1137 triangle, rows 16 → 24 (pasted document)
+
+**As given:** `records/pasted_1137_triangle_rows_16_24_as_given_2026_12_20.md` (pasted with "run the V29 modules through EGOR").
+**Cleaned:** the stream 1137 1137 … written into rows of 1, 2, 3, … digits, each row continuing where the last stopped; the shifted
+triangle starts row 15 one digit later (371137113711371) and continues from there.
+**Checks:** right, every one: rows 15 → 24 both ways, all 20 digital roots and every residue in the table; row 15: shifted − pure =
+234 × 1000100010001; row 23: shifted − pure = 234 × 100010001000100010001 = 234 × 3 × 7 × 13 × 37 × 73 × 137 × 9901 × 99990001, so
+both rows are 212,142,212 mod 303,060,303 = 3² × 7 × 13 × 37 × 73 × 137; row 24: 1137 → 3 × 379, 1371 → 3 × 457, both 666 mod 999;
+sums 134,951,968,016,186,346,828,522 (dr 9, 1 mod 73, 27 mod 137) and 176,148,568,484,233,151,508,990 (dr 9, 0 mod 10); row digital
+roots repeat every 24 rows (8 phases × 3); shells: 15 rows 126 + 234 = 360; 20 rows 169 + 457 = 626, shell 2 = 144; 24 rows 207 + 693
+= 900, shell 6 = 72, core 18; shifted 203 + 697 = 900; cores 1 / 13 / 711, 1 / 13, 1 / 71 / 711, 1 / 11 / 113; S(10) = 11 × 126 / 2
+= 693 (Brick 4, d = 3); diamonds 2 × 120 − 15 = 225, 2 × 360 − 47 = 673 (prime), 240, 720.
+Framework run: `records/gf37_audit_1137_triangle_v29_modules_2026_12_20.txt` (379, 457, 673 prime; none twin or Sophie Germain).
+Null-control: 15 mutants. File: `math/theorems/pasted_1137_triangle_rows_16_24_audit_2026_12_20.py`, `..._nullcontrol_2026_12_20.py`.

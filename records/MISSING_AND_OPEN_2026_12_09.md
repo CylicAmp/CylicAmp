@@ -150,8 +150,9 @@ Older (still open):
 - EGOR V29 Physarum record (2026-12-19): RECOVERED the same day (records/supplied/egor_v29_physarum_recovery_2026_12_19/) and checked
   in math/theorems/pasted_egor_v29_recovery_audit_2026_12_19.py. Still open: the five modules V29 imports (igor_commuting_orbits_v21,
   igor_dual_reflection_v24, igor_wheel_zeom_v28, igor_langton_mask_v18, igor_checkpoint_v25 -- hashed in OPTIMA's manifest of the
-  owner's egor_v29_project), needed to re-run the orbit counts 1 5 29 185 1313, hierarchy 2 4 6 9, spectral ranks 33/34, the
-  falsification-3 gate, the Langton grid hash and the checkpoint hash.
+  owner's egor_v29_project), needed to re-run the orbit counts 1 5 29 185 1313, hierarchy 2 4 6 9 (and L = 7 .. 10), spectral ranks
+  33/34, falsifications 0, 1, 3 and 6. The Langton grid hash, the checkpoint hash and the wheel values were re-derived without them on
+  2026-12-20 (math/theorems/egor_v29_modules_through_egor_2026_12_20.py).
 - EGOR skill routing record (2026-12-19): SETTLED the same day by the Skill Evolution package (records/supplied/
   egor_rsl_skill_evolution_v0_1_2026_12_19/): primitive-call counts, the 11-row ledger behind head 10fa7b4e... and the case lists are
   rebuilt in math/theorems/pasted_egor_rsl_optima_skill_evolution_audit_2026_12_19.py.

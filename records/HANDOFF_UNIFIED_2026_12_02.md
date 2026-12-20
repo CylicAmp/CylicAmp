@@ -2304,3 +2304,12 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   result read back by SQL, right: ledger = rebuilt = fresh run (head 10fa7b4e...), costs summed case by case, primitive_calls = cheapest
   correct mode, OPTIMA selections, promotions and input hashes, census 378/378, shells 64/64. The cost savings are set by the case
   generator (six copies q + km per base: 6 : 5 : 1) and by L's parity. `math/theorems/egor_rsl_packages_through_egor_2026_12_19.py`.
+- 2026-12-20 The V29 modules through EGOR: the five module files are not in the repo; release EGOR_V29_MODULES (nine tables, checked
+  (18, 4, 45921)) holds their manifest hashes, V29's 16 calls to them and the 24 recorded module rounds. Re-derived without them, right:
+  the checkpoint hash f3c3ec91... (V29's canonical-JSON SHA-256 of the rebuilt round-32 state), the Langton hash eb9fe46c... at 10,288
+  (750 black cells, sorted "x,y" lines, y down), the 8 recorded wheel floats (N sin(pi/N), N sin(pi/N)/(1 + sin(pi/N))). New: wheel
+  N = 24 .. 256 and Langton 11,120 .. 100,000 (masks translate in 865 cycles). Still needs the files: orbits, hierarchy, spectral,
+  falsifications 0, 1, 3, 6. `math/theorems/egor_v29_modules_through_egor_2026_12_20.py`.
+- 2026-12-20 1137 triangle rows 16 .. 24 (pasted document): every row, residue, lock, sum, shell, core and diamond right; row 23 differs
+  by 234 x R_6, both rows 212,142,212 mod 303,060,303; row digital roots repeat every 24 rows.
+  `math/theorems/pasted_1137_triangle_rows_16_24_audit_2026_12_20.py`.
