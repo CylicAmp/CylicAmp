@@ -2248,3 +2248,24 @@ which its code checks); T177's 1111222233334444 mod 37 = 13, not 12 (11112222333
 Framework run: `records/gf37_audit_p_vs_np_working_paper_2026_12_20.txt`. Dated record of the work by topic, from git:
 `records/work_record_by_topic_2026_12_20.md` (tools/work_record_by_topic.py).
 Null-control: 14 mutants. File: `math/theorems/pasted_p_vs_np_gf37_working_paper_audit_2026_12_20.py`, `..._nullcontrol_2026_12_20.py`.
+
+## 2026-12-20 — The RH bound for every x through EGOR
+
+**As given:** "run the RH bound for every x through EGOR" (the step left open in `math/theorems/owner_rh_route_vs_alpoge_2026_12_13.py`, item 5).
+**Process (EGOR):** primes to 10^8 → on each interval between consecutive primes π is fixed → check |π − li| < √x log x / (8π) at both
+ends of all 5,761,455 intervals (that covers every real x, none skipped) → the owner's D(x) = li(x) − π(x) − (li(5) − 3) the same way →
+the owner's E(x) at every prime, exact in integers (a prime in class r adds 72 g_r + 1260 to Σ g²) → walk 1 → 9^4 frozen and pinned →
+release EGOR_RH_BOUND (rhb_points, rhb_blocks, rhb_ranges, rhb_sources) → published once → read back by SQL.
+**Checks:**
+- right: Schoenfeld's bound at every real x in [2657, 10^8]; largest ratio 0.97967 as x → 2659; at 10^8: li − π = 754.375, B = 7329.36 → 0.1029.
+- wrong below 2657: last failing interval [2647, 2657) → li(2657) − 383 > B(2657) → 2657 is exactly where it starts.
+- the owner's D: 0 < D(x) < B(x) at every real x in [2657, 10^8], largest ratio 0.94045.
+- the owner's E: E(x) ≤ 0.523509 x log² x at every real x in [37, 10^8] (peak at 41); ≤ 0.0345856 x log² x from 10^3 (peak at 1051);
+  E / (x log² x) → 0.0328, 0.00984, 0.00293, 0.00139, 0.000903, 0.000523 at 10^3 → 10^8 (10^7 re-run = the 12-13 value; 10^8 new).
+- past 10^8, in print: every x in [2657, 1.101 × 10^26] (Johnston, from RH checked to height 3 × 10^12, Platt–Trudgian); endpoint
+  re-derived: 9.06 / log log x × √(x / log x) ≤ 3 × 10^12 → 1.101 × 10^26.
+- every x past 1.101 × 10^26: open. The bound for all x ≥ 2657 is RH itself (RH → bound, Schoenfeld; bound → RH). A run reaches a finite x;
+  every x takes a proof.
+Framework run: `records/gf37_audit_rh_bound_every_x_2026_12_20.txt` (2657 → 2659 twin primes: the bound's tightest interval sits between them;
+1051 twin with 1049; 41 twin with 43 and Sophie Germain → 83).
+Null-control: 15 mutants. File: `math/theorems/egor_rh_bound_every_x_through_egor_2026_12_20.py`, `..._nullcontrol_2026_12_20.py`.

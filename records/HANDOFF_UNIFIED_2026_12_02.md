@@ -2330,3 +2330,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   3-6-9 04-10, twin prime 04-25, 1/137 04-25, Collatz 04-26, P vs NP 05-15, Sophie Germain 05-15, Navier 08-21, Rule 30 08-22,
   Millennium 09-14; Hodge and BSD in no file) and the claims reported for Anthropic / Claude with sources: RH 11-20 (Alpoge), VP != VNP
   11-23 (paper credited to Claude, unreviewed; Valiant's algebraic problem, not P vs NP), Navier-Stokes rumour only.
+- 2026-12-20 The RH bound for every x through EGOR (owner's request; egor_rh_bound_every_x_through_egor_2026_12_20.py, null-control 15):
+  release EGOR_RH_BOUND. Schoenfeld's |pi - li| < sqrt(x) log x / 8pi right at every real x in [2657, 10^8] (both ends of all 5,761,455
+  prime intervals; peak 0.97967 at 2659-), wrong on [2647, 2657); the owner's D: 0 < D < B, peak 0.94045; the owner's E <= 0.523509 x log^2 x
+  on [37, 10^8], E/(x log^2 x) at 10^8 = 0.000523 (new). In print to 1.101e26 (Johnston; endpoint re-derived from height 3e12). Every x past
+  that = RH itself: open.

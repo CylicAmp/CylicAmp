@@ -159,3 +159,5 @@ Older (still open):
 - ZEOM spectral integration (2026-12-20): the script ZEOM_Spectral_Control_Audit_2026_12_19.py (and its starting blocks), for the
   b = 1 residual 1.10e-14, the b = 2 projector error 4.29e-15 and the check counts 50 / 46 + 2. Every other number is re-run right
   in math/theorems/pasted_zeom_spectral_integration_audit_2026_12_20.py.
+- RH bound for every x (owner's route, owner_rh_route_vs_alpoge_2026_12_13.py item 5): EGOR_RH_BOUND (2026-12-20) checks it at every
+  real x in [2657, 10^8]; Johnston's print covers [2657, 1.101e26]. For every x past that it is RH itself -- open; it needs a proof, not a run.
