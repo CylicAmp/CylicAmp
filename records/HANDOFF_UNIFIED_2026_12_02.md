@@ -2326,3 +2326,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   audit. Its theorems: T137 04061e38 (08-07), T175 a75ce890, T176-T178 bcfb53e4 (08-12). pasted_p_vs_np_gf37_working_paper_audit_2026_12_20.py.
   New tool: tools/work_record_by_topic.py -> records/work_record_by_topic_2026_12_20.md (Rule 30 26 files from 2026-08-22; RH 39 from
   04-14; primes 190 from 04-14; Collatz 15 from 04-26; Euler 8 from 04-16; every file with the commit that first added it).
+- 2026-12-20 records/work_record_by_topic_2026_12_20.md gained the first appearance of each term in the repository (RH / zeta zeros 04-24,
+  3-6-9 04-10, twin prime 04-25, 1/137 04-25, Collatz 04-26, P vs NP 05-15, Sophie Germain 05-15, Navier 08-21, Rule 30 08-22,
+  Millennium 09-14; Hodge and BSD in no file) and the claims reported for Anthropic / Claude with sources: RH 11-20 (Alpoge), VP != VNP
+  11-23 (paper credited to Claude, unreviewed; Valiant's algebraic problem, not P vs NP), Navier-Stokes rumour only.
