@@ -2342,3 +2342,7 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   by measured time (fastest median; promotion at >= 5% faster in all nine pairs), and under load one run flipped a timed item. Now up to
   three fresh runs: untimed items (ledger head, case and oracle hashes, use_skill) equal in all, timed items equal to the record in one.
   Lesson added to the ingest skill, step 8. Null-control 19/19; Python 3.11 run right.
+- 2026-12-20 Anthropic, the Vatican and AI consciousness (question in the session; records/anthropic_vatican_consciousness_check_2026_12_20.md):
+  outreach to religious thinkers right (led by Chris Olah, not the CEO); Magnifica Humanitas (May 2026) says AI does not undergo experiences --
+  right; "threatened the Pope" wrong as worded -- reported: Olah threatened to pull out of the launch event, then attended; Amodei declined
+  the invitation, no reaction of his to the Pope reported. Sources: NYT (2026-09-29) via Futurism, TBPN, Inquirer.
