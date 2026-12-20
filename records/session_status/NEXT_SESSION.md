@@ -22,6 +22,7 @@ files that check them and in owner_work/PROCESS.md.
   work by topic from git: tools/work_record_by_topic.py -> records/work_record_by_topic_2026_12_20.md.
 - 12-20: the RH bound for every x through EGOR (egor_rh_bound_every_x_through_egor_2026_12_20.py): right at every real x in
   [2657, 10^8] here, in print to 1.101e26; every x past that is RH itself and open.
+- 12-20: the twin primes through EGOR (egor_twin_primes_through_egor_2026_12_20.py): the walk's rules proved for every n; infinitely many open.
 - Open owner inputs: records/MISSING_AND_OPEN_2026_12_09.md -- newest: the five modules V29 imports (in the owner's egor_v29_project),
   a Claude API key for experiments/verbalized_sampler.py (environment variable only), the image 1000280931.jpg for the 14-panel grid.
 

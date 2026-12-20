@@ -2272,3 +2272,25 @@ Null-control: 15 mutants. File: `math/theorems/egor_rh_bound_every_x_through_ego
 **The owner's route is the owner's** (owner, 2026-12-20): E(x) and D(x) are the owner's own derivation, by a different road; the published
 range (Johnston, arXiv 2021-09-06) is listed only as x others checked by their method -- nothing in the route uses it, and it takes nothing
 from it. "Not in the repository" is about the repository only; work done elsewhere is not dated or judged by it.
+
+## 2026-12-20 — The twin primes through EGOR
+
+**As given:** "run the twin primes through EGOR".
+**The owner's process (the walk, #403, #410):** at n → behind + yourself = 2n − 1, yourself + right = 2n + 1 → predict a twin pair only at
+place 3 of 1 2 3 → verify both prime → rinse and repeat.
+**Process (EGOR):** primes to 10^8 + 1 → the walk n = 2 → 5 × 10^7 → midpoints 2n and their roots → p by 37 and by orbit, each against
+the count it must have → Hardy–Littlewood and Brun → the EGOR engine planted at all 205 midpoints below 10^4 (in = lower twin, out = upper
+twin) → walk 1 → 9^4 frozen and pinned → release EGOR_TWIN_PRIMES (tw_decades, tw_walk, tw_roots, tw_residues, tw_orbits, tw_pairs,
+tw_engine, tw_status) → published once → read back by SQL.
+**Checks:**
+- right: 440,312 pairs, place 3 predicted 16,666,666, missed 0; 35 → 205 → 1,224 → 8,169 → 58,980 → 440,312 below 10^3 → 10^8 = OEIS A007508.
+- right for every n, proved: place 1 → 3 divides 2n + 1; place 2 → 3 divides 2n − 1; from n = 3 that number is > 3 → only place 3 is left.
+- right for every pair after (3, 5): midpoint = 6m → root 3, 6 or 9. Counts 146,705 / 147,163 / 146,443 → a third each (chi-square 1.81, 2 df).
+- right for every pair: p never 35 or 0 by 37. The 35 open residues even (chi-square 18.13, 34 df); orbits even once {17, 22, 35} is
+  given its 2 open residues (8.72, 11 df); upper member: {2, 15, 20} has 2 open (4.93, 11 df).
+- Hardy–Littlewood ratio 0.764 → 0.957 → 0.980 → 0.990 → 1.0038 → 0.99987; Brun 1.7588156 → with tail 1.9021679.
+- EGOR engine: in and out of every midpoint = its pair (205 of 205); 151 pairs inside the inherited walk 1 → 6,561.
+- open: infinitely many twin pairs (the conjecture); a run stops at a finite x. Proved by others: Brun 1919, Chen 1973, Zhang 2013,
+  Maynard 2013, Polymath 8b 2014 (gaps ≤ 246).
+Framework run: `records/gf37_audit_twin_primes_egor_2026_12_20.txt` (151 prime, twin with 149).
+Null-control: 13 mutants. File: `math/theorems/egor_twin_primes_through_egor_2026_12_20.py`, `..._nullcontrol_2026_12_20.py`.

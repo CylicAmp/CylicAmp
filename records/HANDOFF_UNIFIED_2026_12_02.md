@@ -2346,3 +2346,8 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   outreach to religious thinkers right (led by Chris Olah, not the CEO); Magnifica Humanitas (May 2026) says AI does not undergo experiences --
   right; "threatened the Pope" wrong as worded -- reported: Olah threatened to pull out of the launch event, then attended; Amodei declined
   the invitation, no reaction of his to the Pope reported. Sources: NYT (2026-09-29) via Futurism, TBPN, Inquirer.
+- 2026-12-20 The twin primes through EGOR (owner's request; egor_twin_primes_through_egor_2026_12_20.py, null-control 13): release
+  EGOR_TWIN_PRIMES. The owner's walk to n = 5e7: 440,312 pairs, missed 0, = A007508 at 10^3 .. 10^8; place-3 rule, midpoint root 3/6/9 and
+  the forbidden 35 by 37 proved for every n; roots, residues and orbits even against their right baselines (chi-square 1.81 / 18.13 / 8.72);
+  HL ratio 0.99987 at 10^8; Brun 1.7588156 (+ tail 1.9021679); EGOR engine in/out of all 205 midpoints below 10^4 = the pairs. Open:
+  infinitely many (the conjecture). Earlier: owner_engine_walk_10t_2026_10_24.py (to 10^13), egor_twin_primes_199_109_2026_12_14.py.
