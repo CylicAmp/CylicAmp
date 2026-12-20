@@ -156,3 +156,6 @@ Older (still open):
 - EGOR skill routing record (2026-12-19): SETTLED the same day by the Skill Evolution package (records/supplied/
   egor_rsl_skill_evolution_v0_1_2026_12_19/): primitive-call counts, the 11-row ledger behind head 10fa7b4e... and the case lists are
   rebuilt in math/theorems/pasted_egor_rsl_optima_skill_evolution_audit_2026_12_19.py.
+- ZEOM spectral integration (2026-12-20): the script ZEOM_Spectral_Control_Audit_2026_12_19.py (and its starting blocks), for the
+  b = 1 residual 1.10e-14, the b = 2 projector error 4.29e-15 and the check counts 50 / 46 + 2. Every other number is re-run right
+  in math/theorems/pasted_zeom_spectral_integration_audit_2026_12_20.py.

@@ -2313,3 +2313,10 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
 - 2026-12-20 1137 triangle rows 16 .. 24 (pasted document): every row, residue, lock, sum, shell, core and diamond right; row 23 differs
   by 234 x R_6, both rows 212,142,212 mod 303,060,303; row digital roots repeat every 24 rows.
   `math/theorems/pasted_1137_triangle_rows_16_24_audit_2026_12_20.py`.
+- 2026-12-20 The 1137 triangle through EGOR: release EGOR_1137_TRIANGLE (600 cells, 48 rows, locks, dr cycle, diamonds; checked
+  (18, 4, 45921)); every row, shell, core, lock and diamond rebuilt from the cells by SQL, right. New: of the 8 shells of the pure
+  24-row triangle, 1, 6 and 8 have mean exactly 3. `math/theorems/egor_1137_triangle_through_egor_2026_12_20.py`.
+- 2026-12-20 ZEOM spectral integration (pasted document): every number re-run right (exact projected-Krylov ranks 1, 2, 2; bank
+  ranks and singular values; SVD cutoff ranks; four contour counts to the last digit, on the unscaled operator; the float b = 1
+  recovery reproduced in 40 of 40 starts); the three arXiv sources exist. The script is missing for 1.10e-14, 4.29e-15 and the
+  check counts. `math/theorems/pasted_zeom_spectral_integration_audit_2026_12_20.py`.

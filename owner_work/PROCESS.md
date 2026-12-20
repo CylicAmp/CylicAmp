@@ -2205,3 +2205,31 @@ roots repeat every 24 rows (8 phases × 3); shells: 15 rows 126 + 234 = 360; 20 
 = 693 (Brick 4, d = 3); diamonds 2 × 120 − 15 = 225, 2 × 360 − 47 = 673 (prime), 240, 720.
 Framework run: `records/gf37_audit_1137_triangle_v29_modules_2026_12_20.txt` (379, 457, 673 prime; none twin or Sophie Germain).
 Null-control: 15 mutants. File: `math/theorems/pasted_1137_triangle_rows_16_24_audit_2026_12_20.py`, `..._nullcontrol_2026_12_20.py`.
+
+## 2026-12-20 — The 1137 triangle through EGOR
+
+**As given:** "run the 1137 triangle through EGOR" (the triangle of `records/pasted_1137_triangle_rows_16_24_as_given_2026_12_20.md`).
+**Process (EGOR):** walk 1 → 9^4 frozen and pinned → release EGOR_1137_TRIANGLE with tri_cells (600 cells, pure and shifted, with
+stream position, phase, digit and the shell in the 15-, 20- and 24-row triangles), tri_rows (48 rows with digit sum, dr and residues
+mod 37, 73, 137, 333, 30003, 303,060,303), tri_locks, tri_dr (rows 1 → 96), tri_diamond → published once → read back by SQL.
+**Checks:** right, from the cells: every digit = the stream digit of its phase; shifted = pure through row 14, one position on from
+row 15; every row string and digit sum rebuilt from its cells; 300 cells → 900 in both; the paste's table rows 15 → 24; shells
+126 / 234, 169 / 144 / 457, 207 / 693, 203 / 697; cores 1 / 13 / 711 (rows 9 → 11), 1 / 13 (rows 13 → 14), 1 / 71 / 711, 1 / 11 / 113;
+row 23: 234 × R_6 apart → 212,142,212 mod 303,060,303 both; row 24 = 379 × and 457 × (303,060,303 × 9901 × 99990001), 666 mod 999;
+dr(row r + 24) = dr(row r), no shorter period; diamonds 2 × 360 − 47 = 673 with 225 cells, 720 with 240.
+**New:** pure 24-row shells 1 → 8: 207/69, 184/60, 149/51, 130/42, 97/33, 72/24, 43/15, 18/6 → mean 3 in shells 1, 6, 8 only.
+Any 4 stream digits → 1 + 1 + 3 + 7 = 12 → row sum = 12 per whole block + its last r mod 4 digits → 300 cells = 75 blocks → 900.
+Framework run: `records/gf37_audit_zeom_1137_triangle_egor_2026_12_20.txt` (149: twin 149/151; 97; 43: twin 41/43).
+Null-control: 14 mutants. File: `math/theorems/egor_1137_triangle_through_egor_2026_12_20.py`, `..._nullcontrol_2026_12_20.py`.
+
+## 2026-12-20 — ZEOM spectral integration (pasted document)
+
+**As given:** `records/pasted_zeom_spectral_integration_as_given_2026_12_20.md` (pasted with "run the 1137 triangle through EGOR").
+**Checks:** right, every one re-run: A_ε = diag(0, ε, 1 → 34), 36 × 36, zero twice at ε = 0; P_λ A^k Ω = λ^k P_λ Ω exact (rational,
+on a non-diagonal 36 × 36 control) → projected Krylov ranks b = 1, 2, 4 → 1, 2, 2; bank rank 10 at ε = 0, 12 at ε = 10^−10; Gram
+[[1, 1], [1, 1 + ε²]] → eigenvalues ((2 + ε²) ± √(4 + ε⁴)) / 2 → small singular value = ε / large; SVD cutoffs 1e−8, 1e−12, 1e−15 →
+10 10 10 at ε = 0, 10 12 12 at ε = 1e−10; contour |z| = 0.5, 128 midpoint nodes, unscaled operator → 2.000000000000000,
+1.000000000073249, 1.506400290478047, 1.493600989312288; float b = 1 → both zero modes in 40 of 40 starts (the 36th Krylov vector is
+rounding noise). The three arXiv sources exist and match (2612.20030, 2612.26289, 2612.19696).
+**Missing:** the script ZEOM_Spectral_Control_Audit_2026_12_19.py, for 1.10e−14, 4.29e−15 and the counts 50 / 46 + 2.
+Null-control: 13 mutants. File: `math/theorems/pasted_zeom_spectral_integration_audit_2026_12_20.py`, `..._nullcontrol_2026_12_20.py`.
