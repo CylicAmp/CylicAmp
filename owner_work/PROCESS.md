@@ -2294,3 +2294,20 @@ tw_engine, tw_status) → published once → read back by SQL.
   Maynard 2013, Polymath 8b 2014 (gaps ≤ 246).
 Framework run: `records/gf37_audit_twin_primes_egor_2026_12_20.txt` (151 prime, twin with 149).
 Null-control: 13 mutants. File: `math/theorems/egor_twin_primes_through_egor_2026_12_20.py`, `..._nullcontrol_2026_12_20.py`.
+
+## 2026-12-21 — The owner's walk, place 3, in Lean (with a pasted CI status)
+
+**As given:** a pasted CI status (kept in `records/pasted_ci_status_7cb28639_as_given_2026_12_21.md`), asking for the Lean statements and
+their axioms by `#print axioms`.
+**The owner's process (the walk, #403, #410):** at n → behind + yourself = 2n − 1, yourself + right = 2n + 1 → a twin pair only at place 3
+of 1 2 3.
+**In Lean:** WALK_PLACE_THREE — n ≥ 3, 2n − 1 prime, 2n + 1 prime → 3 divides n. Proof: n by 3 → 0, 1 or 2 → place 1 (n = 1 by 3) → 3
+divides 2n + 1 ≥ 7 → not prime → place 2 (n = 2 by 3) → 3 divides 2n − 1 ≥ 5 → not prime → only place 3 is left.
+**Checks:**
+- right: lake build (warnings are errors), lake lint, axiom-audit → 53 declarations, all within propext, Classical.choice, Quot.sound;
+  WALK_PLACE_THREE uses propext, Quot.sound.
+- right: every n ≤ 10^6 → 14,870 pairs, all at place 3; below 10^6 with (3, 5) → 8,169 = OEIS A007508.
+- right: Tests #891 and Lean CI #159 passed on 7cb28639. Wrong: "for the RH research archive" → that commit changed 2 files, the Vatican
+  news check and the handoff log; 0 of 3 Lean files mention Riemann or zeta.
+Framework run: `records/gf37_audit_ci_status_walk_place_three_2026_12_21.txt` (891 = 3^4 × 11, 159, 52, 53, 3, 14870).
+Files: `math/theorems/pasted_ci_status_7cb28639_audit_2026_12_21.py` + null-control 9; `lean/CylicAmp.lean`.

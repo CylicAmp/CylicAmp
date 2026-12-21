@@ -12,8 +12,10 @@ n, and each pattern tested against the count it must have before anything is rea
    Twin pairs below 10^3 .. 10^8: 35, 205, 1,224, 8,169, 58,980, 440,312 = OEIS A007508 -- right.
    MISSED 0 FOR EVERY n, PROVED (not only to 5 x 10^7): of 2n - 1, 2n, 2n + 1 one is a multiple of 3. At place 1 (n = 1 by 3) it is
    2n + 1, at place 2 it is 2n - 1, and from n = 3 on that number is larger than 3, so not prime. Only place 3 is left. Right for every n.
+   Machine-checked in Lean (2026-12-21): WALK_PLACE_THREE in lean/CylicAmp.lean -- n >= 3, 2n - 1 and 2n + 1 prime -> 3 | n; built
+   with warnings as errors, linted, axioms propext and Quot.sound only.
 2. THE MIDPOINT 2n. Every twin midpoint after (3, 5) is a multiple of 6 (2n with n at place 3), so its root is 3, 6 or 9 -- right for
-   every pair, proved by the same line. Below 10^8: root 3: 146,705, root 6: 147,163, root 9: 146,443 of 440,311; a third each is
+   every pair, proved by the same line (in Lean: TWIN_CENTER_DIV6, p > 3 -> 6 | p + 1). Below 10^8: root 3: 146,705, root 6: 147,163, root 9: 146,443 of 440,311; a third each is
    146,770.3; chi-square 1.81 on 2 degrees of freedom -- the three roots come equally often, none is favoured.
 3. THROUGH THE EGOR ENGINE (in n - 1, normal n, out n + 1): all 205 midpoints below 10^4 planted, one round each (run(205) processes
    exactly them): in = the lower twin, out = the upper twin, for all 205 -- the engine's in and out of 2n are the walk's behind +
@@ -120,6 +122,9 @@ MISSED = int(((HIT >= 3) & (HIT % 3 != 0)).sum())
 assert MISSED == 0 and HIT[0] == 2                                    # (3, 5) at n = 2, every other pair at place 3
 for place, culprit in ((1, +1), (2, -1)):                             # the proof for every n: the multiple of 3 is 2n + culprit
     assert all((2 * x + culprit) % 3 == 0 for x in range(place, 300, 3))
+LEAN = (ROOT / "lean" / "CylicAmp.lean").read_text(encoding="utf-8")         # the same rule for every n, machine-checked
+assert "theorem WALK_PLACE_THREE (n : ℕ) (hn : 3 ≤ n) (h1 : Nat.Prime (2 * n - 1)) (h2 : Nat.Prime (2 * n + 1)) :\n    3 ∣ n := by" in LEAN
+assert "(hgt : p > 3) : 6 ∣ (p + 1) := by" in LEAN and "#print axioms WALK_PLACE_THREE" in LEAN and "sorry" not in LEAN
 LOW = 2 * HIT - 1
 COUNTS = [int((LOW + 2 < 10 ** k).sum()) for k in range(3, 9)]
 assert COUNTS == A007508

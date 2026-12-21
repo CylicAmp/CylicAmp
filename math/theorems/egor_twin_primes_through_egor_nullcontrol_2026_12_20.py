@@ -3,7 +3,7 @@
 Null-control for egor_twin_primes_through_egor_2026_12_20.py: one change per mutant (the walk to 5 x 10^7 + 3, place 3 predicted one
 fewer, A007508 at 10^6 = 8170, the proof's culprit 2n + 1 at place 2, root 9 count 146444, residue 34 forbidden instead of 35, the orbit
 {17, 22, 35} with 3 open residues, the upper member's forbidden 3, C_2 = 0.66, Brun tail 2 C_2, engine out = n + 2, 148 pairs in the
-walk, three open items); each copy must fail with an AssertionError; the unchanged file passes.
+walk, three open items, the Lean rule stated from n = 2); each copy must fail with an AssertionError; the unchanged file passes.
 """
 import pathlib
 import subprocess
@@ -25,6 +25,7 @@ MUTANTS = [
     ('Brun tail 2 C_2', 'BRUN + 4 * float(C2) / math.log(1e8)', 'BRUN + 2 * float(C2) / math.log(1e8)'),
     ('engine out = n + 2', 'INOUT[(p + 1, "out")], root(p + 1))', 'INOUT[(p + 1, "out")] + 1, root(p + 1))'),
     ('148 pairs in the walk', 'assert IN_WALK == 151 == sum', 'assert IN_WALK == 148 == sum'),
+    ('Lean rule from n = 2', '(hn : 3 ≤ n) (h1', '(hn : 2 ≤ n) (h1'),
     ('three open items', 'WHERE status = \'open\'") == [(2,)]', 'WHERE status = \'open\'") == [(3,)]'),
 ]
 

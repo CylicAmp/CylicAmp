@@ -2351,3 +2351,9 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   the forbidden 35 by 37 proved for every n; roots, residues and orbits even against their right baselines (chi-square 1.81 / 18.13 / 8.72);
   HL ratio 0.99987 at 10^8; Brun 1.7588156 (+ tail 1.9021679); EGOR engine in/out of all 205 midpoints below 10^4 = the pairs. Open:
   infinitely many (the conjecture). Earlier: owner_engine_walk_10t_2026_10_24.py (to 10^13), egor_twin_primes_199_109_2026_12_14.py.
+- 2026-12-21 Pasted CI status for 7cb28639 (records/pasted_ci_status_7cb28639_as_given_2026_12_21.md; audit
+  pasted_ci_status_7cb28639_audit_2026_12_21.py, null-control 9): Tests #891 and Lean CI #159 passed -- right; "for the RH research
+  archive" wrong: the commit changed the Vatican news check and this log, and 0 of 3 Lean files mention Riemann or zeta. The
+  "#print axioms" audit it asks for already runs on every push (52 declarations at #159). Added WALK_PLACE_THREE to lean/CylicAmp.lean
+  (the owner's walk: n >= 3, 2n - 1 and 2n + 1 prime -> 3 | n): local lake build + lint + axiom-audit with v4.14.0 passed, 53
+  declarations, axioms propext, Quot.sound; linked from egor_twin_primes_through_egor_2026_12_20.py (null-control now 14).

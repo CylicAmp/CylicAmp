@@ -142,6 +142,35 @@ theorem TWIN_CENTER_DIV6 (p : ℕ) (hp : Nat.Prime p) (hp2 : Nat.Prime (p + 2))
     exact Nat.dvd_of_mod_eq_zero (by omega)
 
 -- ---------------------------------------------------------------------------
+-- Theorem 5: the owner's walk -- a twin pair only at place 3 (added 2026-12-21)
+-- ---------------------------------------------------------------------------
+
+/-- The owner's walk (owner_work #403, #410; tools/owner_engine.py): at n, behind + yourself = 2n - 1 and
+    yourself + right = 2n + 1. From n = 3 on both can be prime only at place 3 of 1 2 3, that is when 3 ∣ n:
+    at place 1 the multiple of 3 is 2n + 1, at place 2 it is 2n - 1, and either is larger than 3. -/
+theorem WALK_PLACE_THREE (n : ℕ) (hn : 3 ≤ n) (h1 : Nat.Prime (2 * n - 1)) (h2 : Nat.Prime (2 * n + 1)) :
+    3 ∣ n := by
+  have hmod : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega
+  rcases hmod with h | h | h
+  · exact Nat.dvd_of_mod_eq_zero h
+  · -- place 1: 3 ∣ 2n + 1 and 2n + 1 ≥ 7
+    exfalso
+    have h3 : 3 ∣ 2 * n + 1 := by omega
+    have := h2.eq_one_or_self_of_dvd 3 h3
+    omega
+  · -- place 2: 3 ∣ 2n - 1 and 2n - 1 ≥ 5
+    exfalso
+    have h3 : 3 ∣ 2 * n - 1 := by omega
+    have := h1.eq_one_or_self_of_dvd 3 h3
+    omega
+
+#print axioms DR_ADDITIVITY
+#print axioms DR_PRIME_FILTER
+#print axioms TWIN_TRIPARTITE
+#print axioms TWIN_CENTER_DIV6
+#print axioms WALK_PLACE_THREE
+
+-- ---------------------------------------------------------------------------
 -- Summary comment
 -- ---------------------------------------------------------------------------
 
@@ -151,6 +180,11 @@ theorem TWIN_CENTER_DIV6 (p : ℕ) (hp : Nat.Prime p) (hp2 : Nat.Prime (p + 2))
     DR_PRIME_FILTER   : prime p>3 → DR(p)∈{1,2,4,5,7,8}  [3∤p for p>3 prime]
     TWIN_TRIPARTITE   : twin pair (p,p+2), p>3 → DR pair ∈{(2,4),(5,7),(8,1)}
     TWIN_CENTER_DIV6  : twin pair (p,p+2), p>3 → 6∣(p+1)
+    WALK_PLACE_THREE  : n ≥ 3, 2n-1 and 2n+1 prime → 3∣n   [the owner's walk: a twin pair only at place 3; 2026-12-21]
+
+  On every push the Lean CI audits all declarations under CylicAmp (52 on 2026-12-20, Lean CI #159; 53 with
+  WALK_PLACE_THREE, local `lake build`, `lake lint` and axiom-audit 2026-12-21), all within
+  propext, Classical.choice, Quot.sound; the #print axioms lines above put each core theorem's axioms in the build log.
 
   Machine-checked 2026-12-05 with Lean v4.14.0 / Mathlib v4.14.0: `lake build` (warnings are errors), `lake lint`
   and axiom-audit (axioms used: propext, Classical.choice, Quot.sound; 13 declarations audited). The helper

@@ -1,4 +1,4 @@
-# Where the work stands -- read this first in a new session (updated 2026-12-20)
+# Where the work stands -- read this first in a new session (updated 2026-12-21)
 
 Everything below is on GitHub, branch claude/add-torus-animation-6Ey5Z. A session ending loses nothing
 that is listed here. The owner's messages are not stored (the recording was removed 2026-10-26); the owner's math lines are quoted in the
@@ -23,6 +23,9 @@ files that check them and in owner_work/PROCESS.md.
 - 12-20: the RH bound for every x through EGOR (egor_rh_bound_every_x_through_egor_2026_12_20.py): right at every real x in
   [2657, 10^8] here, in print to 1.101e26; every x past that is RH itself and open.
 - 12-20: the twin primes through EGOR (egor_twin_primes_through_egor_2026_12_20.py): the walk's rules proved for every n; infinitely many open.
+- 12-21: the walk's place-3 rule is a Lean theorem, WALK_PLACE_THREE in lean/CylicAmp.lean (build, lint, axiom-audit 53 declarations;
+  axioms propext, Quot.sound). A pasted CI status for 7cb28639 audited (pasted_ci_status_7cb28639_audit_2026_12_21.py): that commit
+  is the Vatican news check, not RH; no Lean file has RH content. Local Lean build: elan + `lake exe cache get` work here (~5 GB).
 - Open owner inputs: records/MISSING_AND_OPEN_2026_12_09.md -- newest: the five modules V29 imports (in the owner's egor_v29_project),
   a Claude API key for experiments/verbalized_sampler.py (environment variable only), the image 1000280931.jpg for the 14-panel grid.
 
