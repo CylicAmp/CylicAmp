@@ -1,0 +1,19 @@
+Source: https://platform.claude.com/docs/en/models/overview
+Fetched 2026-12-22 through the web-fetch agent (HTTP 200, text/markdown, 20,438 characters).
+Quotes as the agent reported them, verbatim (markdown link targets removed).
+
+Prose:
+If you’re unsure which model to use, start with Claude Opus 5.6 for most workloads. Use Claude Fable 5.2 for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.6 at higher effort still fall short.
+
+Latest models table:
+| Description | For demanding reasoning and long-horizon agentic work | For long-running agentic coding and knowledge work | The best combination of speed and intelligence | For high-volume, latency-sensitive tasks such as classification, extraction, and routing |
+| Claude API ID | `claude-fable-5-2` | `claude-opus-5-6` | `claude-sonnet-5-6` | `claude-haiku-5-5` |
+
+Pricing row:
+| Claude Fable 5.2 | 1M tokens | 128K tokens | $8 / MTok | $40 / MTok |
+
+All models table, status notes:
+Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5 are marked "limited availability".
+Footnote: "Limited access" is defined as "Available only to organizations verified through Anthropic’s verification programs, such as the Cyber Verification Program."
+
+Not on the page (agent's report): "most capable", "unreleased", "research preview", "research".
