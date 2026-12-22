@@ -1,4 +1,4 @@
-# Where the work stands -- read this first in a new session (updated 2026-12-21)
+# Where the work stands -- read this first in a new session (updated 2026-12-22)
 
 Everything below is on GitHub, branch claude/add-torus-animation-6Ey5Z. A session ending loses nothing
 that is listed here. The owner's messages are not stored (the recording was removed 2026-10-26); the owner's math lines are quoted in the
@@ -26,6 +26,8 @@ files that check them and in owner_work/PROCESS.md.
 - 12-21: the walk's place-3 rule is a Lean theorem, WALK_PLACE_THREE in lean/CylicAmp.lean (build, lint, axiom-audit 53 declarations;
   axioms propext, Quot.sound). A pasted CI status for 7cb28639 audited (pasted_ci_status_7cb28639_audit_2026_12_21.py): that commit
   is the Vatican news check, not RH; no Lean file has RH content. Local Lean build: elan + `lake exe cache get` work here (~5 GB).
+- 12-22: EGOR Shor Hybrid (pasted; classical exact-order mock, not quantum): audited and re-run (pasted_egor_shor_hybrid_audit_2026_12_22.py);
+  no fault that changes a number.
 - Open owner inputs: records/MISSING_AND_OPEN_2026_12_09.md -- newest: the five modules V29 imports (in the owner's egor_v29_project),
   a Claude API key for experiments/verbalized_sampler.py (environment variable only), the image 1000280931.jpg for the 14-panel grid.
 

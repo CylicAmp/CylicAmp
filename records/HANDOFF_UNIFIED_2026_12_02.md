@@ -2357,3 +2357,10 @@ Status as of Nov 20, 2026, 8:52 AM CT. Ledger check stands at 187/187 through t4
   "#print axioms" audit it asks for already runs on every push (52 declarations at #159). Added WALK_PLACE_THREE to lean/CylicAmp.lean
   (the owner's walk: n >= 3, 2n - 1 and 2n + 1 prime -> 3 | n): local lake build + lint + axiom-audit with v4.14.0 passed, 53
   declarations, axioms propext, Quot.sound; linked from egor_twin_primes_through_egor_2026_12_20.py (null-control now 14).
+- 2026-12-22 EGOR Shor Hybrid (pasted, records/pasted_egor_shor_hybrid_as_given_2026_12_22.md; audit
+  pasted_egor_shor_hybrid_audit_2026_12_22.py, null-control 9): classical exact-order mock, toy semiprimes up to 97 x 89, 13
+  post-processing policies. Re-run with -I -B: rc 0 in 2.5 s, every internal assertion passes; the counts re-derived
+  independently: 880 and 576 trials, 65681 local-order checks, 20790 ladder checks, observers 6561 / 729 / 9 / 9!, structured
+  12 and 11. No fault that changes a number. Wording only (in the file): fixtures() comment says prefix + suffix, the code draws
+  a uniform permutation; validate_order() called independent but reuses prime_factors. Framework run:
+  records/gf37_audit_egor_shor_hybrid_2026_12_22.txt.

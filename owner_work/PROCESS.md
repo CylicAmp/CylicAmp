@@ -2311,3 +2311,19 @@ divides 2n + 1 ≥ 7 → not prime → place 2 (n = 2 by 3) → 3 divides 2n −
   news check and the handoff log; 0 of 3 Lean files mention Riemann or zeta.
 Framework run: `records/gf37_audit_ci_status_walk_place_three_2026_12_21.txt` (891 = 3^4 × 11, 159, 52, 53, 3, 14870).
 Files: `math/theorems/pasted_ci_status_7cb28639_audit_2026_12_21.py` + null-control 9; `lean/CylicAmp.lean`.
+
+## 2026-12-22 — EGOR Shor Hybrid (pasted code, no request in the message)
+
+**As given:** a pasted file "EGOR Shor Hybrid — RSL integration, 2026-12-20" (records/pasted_egor_shor_hybrid_as_given_2026_12_22.md).
+**What it does:** an exact-order mock stands in for the order finder; Shor's classical post-processing (gcd of a^(r/ell) - 1 with n) runs
+on toy semiprimes 13 x 17 .. 89 x 97 under 13 policies; counts of order calls, multiplications, gcds and trial divisions are compared on
+training primes (13..53) and holdout primes (59..97) with separate seeds.
+**Checks:**
+- right: re-run with -I -B, rc 0, 2.5 s, every internal assertion passes.
+- right: 880 = 55 pairs x 16; 576 = 36 x 16; every policy succeeds on every trial.
+- right: 65,681 = 7 x sum of ((p - 1)(q - 1) - 1) over pairs of primes 3..31 = 7 x 9,383.
+- right: 20,790 = 10 x (2 + ... + 64); observers 6,561 = 9^4, 729 = 9^3, 9 keys, 362,880 = 9!, 3 candidates.
+- right: holdout reduction at weight 10 for ladder_precheck = 1 - 15,557 / 19,957 = 0.2204740191.
+- right: 2701 = 37 x 73; 217 = 7 x 31; 137 has order 3 mod 2701; 2 has order 15 mod 217.
+- Wording only: the fixtures() comment says "prefix, then suffix"; the code draws one uniform permutation.
+Framework run: `records/gf37_audit_egor_shor_hybrid_2026_12_22.txt`. Files: `math/theorems/pasted_egor_shor_hybrid_audit_2026_12_22.py`, null-control 9.
