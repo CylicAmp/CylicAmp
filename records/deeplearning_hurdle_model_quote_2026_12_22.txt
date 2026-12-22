@@ -1,0 +1,8 @@
+Source: https://www.deeplearning.ai/the-batch/mathematical-hurdle-falls-to-claude/
+Page shows "Published Dec 04, 2026" and loaded with HTTP 200 through the web-fetch agent (2026-12-22).
+The agent reported the sentence below; the ellipsis in its report stood for "the Riemann Hypothesis".
+Quoted as reported:
+
+On November 20, Levent Alpöge, a mathematician who is part of the technical staff at Anthropic, claimed to prove the Riemann Hypothesis using an unreleased model of Claude.
+
+The article gives no model name, and does not say in so many words that the model is not publicly available.
