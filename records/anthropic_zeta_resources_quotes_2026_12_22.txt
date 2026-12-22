@@ -1,0 +1,28 @@
+Source: https://www.anthropic.com/news/riemann-zeta
+"Published Aug 10, 2026"; changelog "updated on August 13, 2026".
+Read 2026-12-22 through the web-fetch agent (HTTP 200, full text). Quotes as the agent reported
+them, verbatim; quotes from a non-preapproved source are capped at 125 characters by the agent.
+
+This post is about the zeta-zero lower bound (41.6% raised to 67.2%). It is not the November 20
+Riemann hypothesis claim.
+
+Resource figures, as stated in the post:
+- "using a total of 31 million output tokens" (two sessions in Claude Code)
+- "generated and tried 650 ideas, none of which worked"
+- "it spent a day and a half coordinating about 60 Claude subagents"
+- "they ran 2,400 shell commands and wrote hundreds of Python scripts"
+- "download 54 papers from the arXiv to check that its finding hadn't already been made"
+- footnote 1: "13 served as validators to check the correctness of the arguments"
+- footnote 1: "Out of the 60 subagents, two were responsible for developing the key mathematical ideas"
+- footnote 1: "13 contributed ideas to these agents"
+- footnote 1: "30 attempted (but were unable) to develop new ideas"
+- footnote 1: "the final two helped to write the initial paper"
+
+Skepticism and encouragement, as stated in the post:
+- "helped Claude overcome some initial skepticism that it could make meaningful progress."
+- "Jarred's input was mostly limited to sending Claude messages of encouragement."
+
+Hours: the post gives "a day and a half", not an hour count.
+
+Keyword check (agent's report): "EGOR", "SEED", "FARM", "RHIZOM", "SPORE", "IMMUNE", "PHYSARUM", "OPTIMA", "HARVEST" do not appear. "Lean" appears (Lean formalization of the result).
+The post has no table.
