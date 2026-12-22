@@ -1,0 +1,15 @@
+Source: https://www.anthropic.com/news/riemann-zeta
+"Published Aug 10, 2026"; changelog "updated on August 13, 2026".
+Fetched 2026-12-22 through the web-fetch agent (HTTP 200). Quotes as the agent reported them,
+verbatim, with the agent's note that quotes were cut at 125 characters.
+
+Sentences naming a Claude model:
+An unreleased research version of Claude has improved on a longstanding lower bound
+An unreleased research version of Claude found the new lower bound over two sessions in Claude Code
+
+Other naming on the page, as reported: bare "Claude" (for example "Claude subagents" and "Claude Code").
+Not on the page, as reported: "Fable", "Opus", "Sonnet", "Haiku", "Model 7".
+No build number or version string is given for the model in either sentence (agent's report).
+
+Riemann statement, as reported:
+Even though it couldn't resolve the Riemann hypothesis itself, this result emerged as the unintended byproduct of that original request.
