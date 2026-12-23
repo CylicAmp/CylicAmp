@@ -1,23 +1,12 @@
 """
-Audit: owner's paste — 14134725141 sorted-digit pairing and D-monoid chains.
+Audit: owner's pastes — 14134725141 structure, D-monoid chains, palindromic frame.
 
-14134725141
-11112344457
+Paste 1:
+14134725141 / 11112344457 / 2 / 52 / 461 / 6959 / 8769
+11 / 11 / 23 / 44 / 57 / 4+4=8+2=1 / 1+1=2+8=1
 
-2
-52
-461
-6959
-8769
-
-11
-11
-23
-44
-57
-
-4+4=8+2=1
-1+1=2+8=1
+Paste 2:
+141(34725)141 / 1.434.(111247) / 1.137 / 1.357 / 3x4=12 / 282
 """
 
 def dr(n):
@@ -163,7 +152,64 @@ assert tri_orbits[4] == (8769, 0, 'ZERO')
 # Factorization
 assert num == 3 * 23 * 204851089
 
-# ── 7. Null control ──────────────────────────────────────────────
+# ── 7. Palindromic frame (paste 2) ────────────────────────────────
+# 141(34725)141: prefix and suffix are 141, core is 34725
+prefix = [1, 4, 1]
+core = [3, 4, 7, 2, 5]
+suffix = [1, 4, 1]
+assert ds == prefix + core + suffix
+assert prefix == suffix
+assert str(141) == str(141)[::-1]  # palindrome
+
+# ── 8. 1.434.(111247): digit extraction ──────────────────────────
+# Remove digits [1,4,3,4,5] from 14134725141 → sorted remainder = 111247
+extract = [1, 4, 3, 4, 5]
+test = list(ds)
+for d in extract:
+    test.remove(d)
+assert sorted(test) == [1, 1, 1, 2, 4, 7]
+assert int(''.join(str(d) for d in sorted(test))) == 111247
+
+# Specific positions: 0,1,3,4,7 → [1,4,3,4,5]; remainder 2,5,6,8,9,10 → sorted 111247
+assert [ds[i] for i in [0, 1, 3, 4, 7]] == [1, 4, 3, 4, 5]
+
+# ── 9. 3×4=12 ────────────────────────────────────────────────────
+assert core[0] == 3
+assert core[1] == 4
+assert core[0] * core[1] == 12
+assert dr(12) == 3
+
+# ── 10. 282 = 2 × 141 ───────────────────────────────────────────
+assert 282 == 2 * 141
+assert str(282) == str(282)[::-1]  # palindrome
+assert 282 % 37 == 23  # MULT orbit
+assert 141 % 37 == 30  # target/anchor
+
+# ── 11. 1.137 and 1.357 ─────────────────────────────────────────
+assert 1137 == 1000 + 137  # embeds 137
+assert 1357 == 23 * 59     # factors include pair number 23
+assert 1137 == 3 * 379
+
+# 1137 is a valid subsequence of 14134725141 at positions [0,2,3,5]
+assert [ds[i] for i in [0, 2, 3, 5]] == [1, 1, 3, 7]
+
+# 1357 and 111247 share GF(37) value and dr
+assert 1357 % 37 == 25
+assert 111247 % 37 == 25
+assert dr(1357) == 7
+assert dr(111247) == 7
+
+# dr families
+assert dr(282) == dr(34725) == dr(12) == dr(1137) == 3
+assert dr(1357) == dr(111247) == 7
+assert dr(141) == dr(num) == 6
+
+# GF(37)
+assert 1137 % 37 == 27
+assert 357 % 37 == 24  # cascade/seed orbit
+assert 137 % 37 == 26   # MULT
+
+# ── 12. Null control ─────────────────────────────────────────────
 wrong_num = 14134725142  # last digit changed
 wrong_ds = sorted([int(d) for d in str(wrong_num)])
 assert wrong_ds != sorted_ds  # different sorted digits
