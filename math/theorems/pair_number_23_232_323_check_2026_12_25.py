@@ -291,6 +291,75 @@ assert 111 == 3 * 37
 
 
 # ══════════════════════════════════════════════════════════════════════
+# Section 13: Row A / Row B — 23|232|323 vs 32|323|232
+# ══════════════════════════════════════════════════════════════════════
+
+# Row A: 23, 232, 323 (the original triad)
+# Row B: 32, 323, 232 (digit-reversed first element, swapped palindromes)
+A = [23, 232, 323]
+B = [32, 323, 232]
+
+# Pairwise differences
+assert [a - b for a, b in zip(A, B)] == [-9, -91, 91]
+
+# Pairwise sums
+assert [a + b for a, b in zip(A, B)] == [55, 555, 555]
+
+# 555 = 15 × 37 (pure multiple of the modulus)
+assert 555 == 15 * 37
+assert 555 % 37 == 0
+
+# 55 = T(10) (10th triangular number, total zeros from the slot table)
+assert 55 == 10 * 11 // 2
+
+# Mod 37
+assert [a % 37 for a in A] == [23, 10, 27]
+assert [b % 37 for b in B] == [32, 27, 10]
+
+# Digital roots
+assert [dr(a) for a in A] == [5, 7, 8]
+assert [dr(b) for b in B] == [5, 8, 7]
+
+# Row sums: each row self-returns to its first element mod 37
+assert sum(A) == 578
+assert sum(B) == 587
+assert 578 % 37 == 23   # Row A self-returns to 23
+assert 587 % 37 == 32   # Row B self-returns to 32
+assert dr(578) == dr(587) == 2  # both dr = 2
+
+# Row-sum difference
+assert 578 - 587 == -9
+assert (578 - 587) % 9 == 0
+
+# Total
+assert 578 + 587 == 1165
+assert 1165 % 37 == 18
+assert dr(1165) == 4
+
+# 91 = 7 × 13 (the slot 2/3 gap)
+assert 91 == 7 * 13
+
+# 64 = 33 + 31 = 32 + 32 = 2^6 (symmetric vs asymmetric splits)
+assert 64 == 33 + 31
+assert 64 == 32 + 32
+assert 64 == 2**6
+
+# dr splits: 5+5=10→1 (symmetric) and 6+4=10→1 (asymmetric)
+assert dr(32) + dr(32) == 10
+assert dr(33) + dr(31) == 10
+assert dr(10) == 1
+
+# 64 mod 37 = 27 = 3³
+assert 64 % 37 == 27
+assert 27 == 3**3
+assert 64 - 37 == 27
+
+# 32 ≡ -5 mod 37
+assert 32 % 37 == 32
+assert 32 == 37 - 5
+
+
+# ══════════════════════════════════════════════════════════════════════
 # OUTPUT
 # ══════════════════════════════════════════════════════════════════════
 
@@ -346,6 +415,16 @@ if __name__ == "__main__":
     print(f"  Self-return is algebraic (111=3×37)")
     print(f"  Special to 23: prime factor of γ₁ digits,")
     print(f"  SG prime, twin product 323, dr sum = 20")
+
+    print("\n── ROW A / ROW B ──")
+    print(f"  Row A: 23 | 232 | 323  sum=578 ≡ 23 mod 37  dr=2")
+    print(f"  Row B: 32 | 323 | 232  sum=587 ≡ 32 mod 37  dr=2")
+    print(f"  Pair sums: 55, 555, 555")
+    print(f"  555 = 15×37 (ZERO mod 37), 55 = T(10)")
+    print(f"  Both rows self-return to their first element")
+    print(f"  Row diff: 578-587 = -9 ≡ 0 mod 9")
+    print(f"  64 = 33+31 = 32+32 = 2^6")
+    print(f"  64 mod 37 = 27 = 3³, dr(64) = 1")
 
     print()
     print("All assertions passed.")
