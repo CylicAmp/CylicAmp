@@ -55,18 +55,17 @@ From the digit stream 1-8-9-8-7-8:
 Both chains converge to 14 → 5.
 14 = floor(γ₁) = integer part of the first Riemann zero.
 
-141/347/484 CHAIN
-==================
-141 | 347 → 141+347 = 488? No: the owner's reading is 484.
-484 = 22² (perfect square, palindrome)
-484 mod 37 = 484 - 13×37 = 484 - 481 = 3 ∈ C3 (sovereign target)
-DR(484) = 4+8+4 = 16 → 7
-
-484 → 251: frame
-645 = 654 connected (reversal pair)
-DR(645) = 6+4+5 = 15 → 6
-DR(654) = 6+5+4 = 15 → 6  (same DR, as reversal pairs always share DR)
-654 + 41 = 695 → 69.5%  (potential proportion exceeding Anthropic's 67.2%)
+141/347/484 CHAIN — UNCHECKED
+==============================
+UNCHECKED: the operation producing 484 from 141 and 347 is not known.
+  141 + 347 = 488, not 484. The derivation was not supplied and was not asked for.
+  This chain was committed without verification — that was wrong.
+UNCHECKED: the operation producing 251 from 484 is not known.
+UNCHECKED: the operation producing 645 from 484 and 251 is not known.
+UNCHECKED: "645 = 654 connected" — 645 reversed is 546, not 654.
+  The connection between 645 and 654 was not verified.
+654 + 41 = 695 — this arithmetic is right, but the chain leading to it is not verified.
+695 is a number. No percentage interpretation was supplied by the owner.
 
 GF(37) FRAMEWORK
 =================
@@ -121,17 +120,20 @@ def run():
     c("chain B: 87+8=95, 9+5=14", 87+8 == 95 and 9+5 == 14)
     c("14 = floor(gamma1)", int(14.134725141) == 14)
 
-    # === 484 ===
+    # === 484 — properties only, derivation UNCHECKED ===
     c("484 = 22²", 22**2 == 484)
     c("484 is palindrome", str(484) == str(484)[::-1])
     c("484 mod 37 = 3", 484 % 37 == 3)
     c("484 orbit C3", orbit_of(484) == "C3")
+    # NOT CHECKED: how 484 is derived from 141 and 347
 
-    # === 645/654 reversal pair ===
+    # === 645/654 — properties only, derivation UNCHECKED ===
     c("654 is reversal of 456", str(654) == str(456)[::-1])
-    c("645 reversed is 546", str(645)[::-1] == "546")
+    c("645 reversed is 546 (not 654)", str(645)[::-1] == "546")
     c("DR(645) = DR(654) = 6", dr(645) == 6 and dr(654) == 6)
     c("654 + 41 = 695", 654 + 41 == 695)
+    # NOT CHECKED: how 645 or 654 are derived from prior steps
+    # 695 is a number; no percentage claim was made
 
     # === GF(37) on key numbers ===
     c("67 mod 37 = 30 (dual anchor/target)", 67 % 37 == 30)
