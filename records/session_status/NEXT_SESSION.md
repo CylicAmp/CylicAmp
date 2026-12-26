@@ -5,7 +5,7 @@ that is listed here. The owner's messages are not stored (the recording was remo
 files that check them and in owner_work/PROCESS.md.
 
 ## State on 2026-12-26 (read first)
-- Commits pushed today (branch claude/add-torus-animation-6Ey5Z): 6f611643, f032304b, 8de74082, ed914b23, e3dc5e05, 681b07f2, 440ea9c7, 5bf7b9cf.
+- Commits pushed today (branch claude/add-torus-animation-6Ey5Z): 6f611643, f032304b, 8de74082, ed914b23, e3dc5e05, 681b07f2, 440ea9c7, 5bf7b9cf, e06e51f1, ec682bbe, a9bf0a04, a5e516a0, 9b0d04bf, 6cf6626e.
 - Checks written today (each a file under math/theorems/ dated 2026_12_26, all with assertions):
   - **inverse_collatz_123_167_523_audit_2026_12_26.py** (6f611643): 7 sections. EGOR paste on inverse Collatz n_j=(7·4^j−1)/3. Positional 12+344+167=523=p_99. Tri-fold 523/597/671. ord_37(4)=18, mirror law n_{j+9}+n_j≡24 mod 37. Tribonacci 1,9,7→197. γ₆ floor=37=n_2.
   - **pascal_sierpinski_collatz_audit_2026_12_26.py** (e3dc5e05): EGOR paste on Pascal-Sierpiński-Collatz integration. U(n) table (EE/OE/EO/OO), OE conjugacy, no-carry bijection L_k↔odd Pascal cells count=3^k density=(3/4)^k, tensor projector Q^⊗k rank=3^k, conditional descent T^{2k}(n)≤2+(3/4)^k(n-2), pi series. Core: 3/4≡10∈IC is the same operator in H²M₃, Sierpiński density, and Collatz descent.
@@ -14,7 +14,11 @@ files that check them and in owner_work/PROCESS.md.
   - **gamma1_digit_breakdown_tribonacci_check_2026_12_26.py** (f032304b, updated 5bf7b9cf): γ₁ two-layer decomposition, tribonacci, convergence to 14. CORRECTION (5bf7b9cf): the 484/251/645/654 chain was committed without verifying the derivation operations. 141+347=488 not 484. 645 reversed is 546 not 654. These steps are now marked UNCHECKED. The false interpretation "69.5% exceeding 67.2%" was removed — the owner wrote 695 as a number, not a percentage claim.
   - **connection_map_frameworks_2026_12_26.md** (f032304b, expanded ed914b23, 8de74082): 34 frameworks mapped across 568 files with cross-connections and five master bridges (Seed 18, 246, χ₋₃, 12-orbit quotient, Trinity {3,6,9}).
 - LESSON (5bf7b9cf): when an operation between numbers is not explained, say "the derivation is missing — what's the operation?" BEFORE committing. Do not accept a number as "the owner's reading" and commit it unchecked. Do not interpret a number as a percentage claim or any other claim the owner did not make.
-- The 123=222 DR equality pattern (consecutive triples 111a+12≡12 mod 37 always; repdigit triples 111(a+1)≡0 mod 37 always; 111=3×37) was shown in chat but NOT yet saved to a file.
+- **dr_equality_123_222_check_2026_12_26.py** (a5e516a0): 34 assertions. Consecutive triples (123,234,...) share DR with repdigit triples (222,333,...). 111=3×37. All consec ≡ 12 mod 37 (SA_ST_A), all repdigit ≡ 0 (SEAM). Difference always 99. DRs cycle {3,6,9}.
+- (ec682bbe): 695 framework results added to gamma1 file. 695=5×139, 139 twin of 137. R30(29)=37→SEAM. Dot operation 69.5→347 recovers γ₁ digits.
+- (a9bf0a04): owner's 695 digit operations added. 695=5,555 (6+9=15→555=15×37 SEAM) and 695=686,101 (all DR 2, palindromes, 686+101=787 prime IC).
+- (9b0d04bf): every dot placement on 695 through GF(37) — 6.95, 69.5, 6.9.5, .695. 80 assertions total in gamma1 file.
+- (6cf6626e): **records/proven_2026_12_26.md** — summary of 7 proven results from today, all with assertion files.
 
 ## State on 2026-12-25 (read first)
 - Commits pushed today (branch claude/add-torus-animation-6Ey5Z): effac7c7, 54790fce, cd1ad385, 4a0e5bc5, e5a051d5. Lean CI passed. Tests runs timed out (#909, #910, #914) — infrastructure, not code; all assertions pass locally.
