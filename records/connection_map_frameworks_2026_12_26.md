@@ -327,3 +327,11 @@ Every framework maps its key constants mod 37 into the 12-orbit structure. The 1
 | Sophie Germain | 3+ | σ=mult by 2; σ¹²=137-map+25 |
 | Michael Primes/1979 | 4+ | 1979 mod 37=18∈SEED |
 | Rule 30 | 3+ | CAS_EXT={5,13,19} active center column |
+| Hardy-Littlewood | 44+ | Twin prime conjecture; AC lead oscillation |
+| Markov | 5+ | Mixing, chains, fractal structure |
+| Ramanujan | 4+ | τ function, modular forms, pi series |
+| Diophantus | 2+ | Diophantine equations; elliptic curves |
+| Archimedes | 2+ | Volume invariance; ancient sources |
+| Dinostratus | 1+ | Quadratrix; ancient sources |
+| Dirichlet | 39+ | L-functions; χ₋₃; prime distribution |
+| Fractals | 3+ | Fractal uncertainty; L-systems; grid parity |
