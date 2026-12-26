@@ -65,7 +65,31 @@ UNCHECKED: the operation producing 645 from 484 and 251 is not known.
 UNCHECKED: "645 = 654 connected" — 645 reversed is 546, not 654.
   The connection between 645 and 654 was not verified.
 654 + 41 = 695 — this arithmetic is right, but the chain leading to it is not verified.
-695 is a number. No percentage interpretation was supplied by the owner.
+
+695 FRAMEWORK RESULTS (checked 2026-12-26, after the unchecked chain was flagged)
+===================================================================================
+695 = 5 × 139. 139 is prime, TWIN OF 137.
+  139 mod 37 = 28 ∈ SA_ST_B
+  5 mod 37 = 5 ∈ CAS_EXT
+  695 mod 37 = 29 ∈ C9
+  695 mod 137 = 10
+  DR(695) = 2
+  29 is prime, twin pair (29, 31)
+  Rule 30 (6-bit): 29 → 37 → SEAM (29 under R30 produces the modulus itself)
+
+THE DOT OPERATION (owner's method: place decimal before trailing 5 to get a half reading)
+  69 mod 37 = 32 ∈ SEED (seed orbit {18, 24, 32})
+  695 ÷ 2 = 347 (integer half)
+  347 mod 37 = 14 ∈ C9 (same orbit as 695)
+  347 is prime, DR = 5
+  347 = digits 3-5 of 14134725141 (the γ₁ cut)
+  The dot operation on 695 recovers one of the γ₁ digit groups.
+
+654 + 41 = 695 COMPONENTS
+  654 mod 37 = 25 ∈ SA_ST_B
+  41 mod 37 = 4 ∈ C3
+  25 + 4 = 29 ≡ 695 mod 37
+  139 (twin of 137) in SA_ST_B, same orbit as 654.
 
 GF(37) FRAMEWORK
 =================
@@ -134,6 +158,37 @@ def run():
     c("654 + 41 = 695", 654 + 41 == 695)
     # NOT CHECKED: how 645 or 654 are derived from prior steps
     # 695 is a number; no percentage claim was made
+
+    # === 695 FRAMEWORK (checked after unchecked chain was flagged) ===
+    from math import isqrt
+    def _ip(n):
+        if n < 2: return False
+        if n < 4: return True
+        if n % 2 == 0 or n % 3 == 0: return False
+        i = 5
+        while i <= isqrt(n):
+            if n % i == 0 or n % (i+2) == 0: return False
+            i += 6
+        return True
+    c("695 = 5 × 139", 695 == 5 * 139)
+    c("139 is prime", _ip(139))
+    c("139 is twin of 137", _ip(137) and _ip(139) and 139 - 137 == 2)
+    c("139 mod 37 = 28 SA_ST_B", 139 % 37 == 28 and orbit_of(139) == "SA_ST_B")
+    c("695 mod 37 = 29 C9", 695 % 37 == 29 and orbit_of(695) == "C9")
+    c("695 mod 137 = 10", 695 % 137 == 10)
+    c("DR(695) = 2", dr(695) == 2)
+    c("29 is prime, twin (29,31)", _ip(29) and _ip(31))
+    c("695 ÷ 2 = 347", 695 // 2 == 347)
+    c("347 is prime", _ip(347))
+    c("347 mod 37 = 14 C9 (same orbit as 695)", 347 % 37 == 14 and orbit_of(347) == "C9")
+    c("347 = digits 3-5 of gamma1", [1,4,1,3,4,7,2,5,1,4,1][3]*100 + [1,4,1,3,4,7,2,5,1,4,1][4]*10 + [1,4,1,3,4,7,2,5,1,4,1][5] == 347)
+    c("69 mod 37 = 32 SEED", 69 % 37 == 32 and orbit_of(69) == "SEED")
+    c("654 mod 37 = 25 SA_ST_B", 654 % 37 == 25 and orbit_of(654) == "SA_ST_B")
+    c("41 mod 37 = 4 C3", 41 % 37 == 4 and orbit_of(41) == "C3")
+    c("654+41 residues: 25+4=29 mod 37", (25 + 4) % 37 == 29)
+    mask6 = (1 << 6) - 1
+    r30_29 = ((29 << 1) ^ (29 | (29 >> 1))) & mask6
+    c("R30(29) = 37 → SEAM", r30_29 == 37 and r30_29 % 37 == 0)
 
     # === GF(37) on key numbers ===
     c("67 mod 37 = 30 (dual anchor/target)", 67 % 37 == 30)
