@@ -91,6 +91,24 @@ THE DOT OPERATION (owner's method: place decimal before trailing 5 to get a half
   25 + 4 = 29 ≡ 695 mod 37
   139 (twin of 137) in SA_ST_B, same orbit as 654.
 
+695 DIGIT OPERATIONS (owner's method)
+======================================
+695 = 5, 555
+  Digits of 695: 6, 9, 5.
+  6 + 9 = 15 → three 5s → 555.
+  Plus the existing 5 → four 5s total.
+  555 = 15 × 37 = 3 × 5 × 37 → SEAM (mod 37 = 0).
+  555 is a palindrome, DR = 6.
+  The non-5 digits of 695 sum to a multiple of 37 expressed in 5s.
+
+695 = 686, 101
+  All three share DR 2:  695 digit sum 20 (DR 2), 686 digit sum 20 (DR 2), 101 digit sum 2 (DR 2).
+  686: palindrome. 686 = 2 × 7³. mod 37 = 20 ∈ DARK_A. mod 137 = 1.
+  101: palindrome, prime. mod 37 = 27 ∈ NEG_H. mod 137 = 101.
+  686 + 101 = 787 (palindrome, prime, mod 37 = 10 ∈ IC).
+  686 - 101 = 585 (palindrome, mod 37 = 30 ∈ C3, sovereign anchor+target).
+  695 - 686 = 9.
+
 GF(37) FRAMEWORK
 =================
 """
@@ -189,6 +207,32 @@ def run():
     mask6 = (1 << 6) - 1
     r30_29 = ((29 << 1) ^ (29 | (29 >> 1))) & mask6
     c("R30(29) = 37 → SEAM", r30_29 == 37 and r30_29 % 37 == 0)
+
+    # === 695 = 5, 555 (owner's digit operation) ===
+    c("6 + 9 = 15", 6 + 9 == 15)
+    c("15 = three 5s → 555", 5 * 111 == 555)
+    c("555 = 15 × 37", 555 == 15 * 37)
+    c("555 = 3 × 5 × 37 SEAM", 555 == 3 * 5 * 37 and orbit_of(555) == "SEAM")
+    c("555 palindrome", str(555) == str(555)[::-1])
+    c("DR(555) = 6", dr(555) == 6)
+
+    # === 695 = 686, 101 (owner's digit operation) ===
+    c("DR(695) = DR(686) = DR(101) = 2",
+      dr(695) == 2 and dr(686) == 2 and dr(101) == 2)
+    c("digit sum 695 = 20", sum(int(d) for d in "695") == 20)
+    c("digit sum 686 = 20", sum(int(d) for d in "686") == 20)
+    c("digit sum 101 = 2", sum(int(d) for d in "101") == 2)
+    c("686 palindrome", str(686) == str(686)[::-1])
+    c("101 palindrome and prime", str(101) == str(101)[::-1] and _ip(101))
+    c("686 = 2 × 7³", 686 == 2 * 7**3)
+    c("686 mod 37 = 20 DARK_A", 686 % 37 == 20 and orbit_of(686) == "DARK_A")
+    c("101 mod 37 = 27 NEG_H", 101 % 37 == 27 and orbit_of(101) == "NEG_H")
+    c("686 mod 137 = 1", 686 % 137 == 1)
+    c("686 + 101 = 787 palindrome prime", 686 + 101 == 787 and _ip(787) and str(787) == str(787)[::-1])
+    c("787 mod 37 = 10 IC", 787 % 37 == 10 and orbit_of(787) == "IC")
+    c("686 - 101 = 585 palindrome", 686 - 101 == 585 and str(585) == str(585)[::-1])
+    c("585 mod 37 = 30 C3", 585 % 37 == 30 and orbit_of(585) == "C3")
+    c("695 - 686 = 9", 695 - 686 == 9)
 
     # === GF(37) on key numbers ===
     c("67 mod 37 = 30 (dual anchor/target)", 67 % 37 == 30)
