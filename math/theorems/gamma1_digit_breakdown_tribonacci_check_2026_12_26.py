@@ -109,6 +109,14 @@ THE DOT OPERATION (owner's method: place decimal before trailing 5 to get a half
   686 - 101 = 585 (palindrome, mod 37 = 30 ∈ C3, sovereign anchor+target).
   695 - 686 = 9.
 
+DOT PLACEMENTS ON 695 (every reading through GF(37))
+======================================================
+6.95:  6 → TESLA, 95 → 21 SA_ST_B. 6+95=101 → NEG_H. 6×95=570 → 15 DARK_A.
+69.5:  69 → 32 SEED. Half=347 → 14 C9 (prime, γ₁ digits 3-5). 69+5=74 → SEAM. 69×5=345 → 12 SA_ST_A.
+6.9.5: 6 TESLA, 9 SA_ST_A, 5 CAS_EXT. 6+9=15→555 SEAM. 6×5=30 C3. 9×5=45→8 TESLA. 6×9×5=270→11 NEG_H.
+.695:  1000≡1 mod 37 (IC), so .695 ≡ 29 C9 (same as 695).
+69×5 = 345 ≡ 12 mod 37 — same sovereign target as every consecutive triple (123=222 pattern).
+
 GF(37) FRAMEWORK
 =================
 """
@@ -233,6 +241,24 @@ def run():
     c("686 - 101 = 585 palindrome", 686 - 101 == 585 and str(585) == str(585)[::-1])
     c("585 mod 37 = 30 C3", 585 % 37 == 30 and orbit_of(585) == "C3")
     c("695 - 686 = 9", 695 - 686 == 9)
+
+    # === DOT PLACEMENTS ON 695 ===
+    # 6.95
+    c("6+95=101 NEG_H", 6 + 95 == 101 and orbit_of(101) == "NEG_H")
+    c("95 mod 37 = 21 SA_ST_B", 95 % 37 == 21 and orbit_of(95) == "SA_ST_B")
+    # 69.5
+    c("69 mod 37 = 32 SEED", 69 % 37 == 32 and orbit_of(69) == "SEED")
+    c("69+5=74 SEAM", 69 + 5 == 74 and orbit_of(74) == "SEAM")
+    c("69×5=345 mod 37=12 SA_ST_A", 69 * 5 == 345 and 345 % 37 == 12 and orbit_of(345) == "SA_ST_A")
+    # 6.9.5
+    c("6 TESLA", orbit_of(6) == "TESLA")
+    c("9 SA_ST_A", orbit_of(9) == "SA_ST_A")
+    c("5 CAS_EXT", orbit_of(5) == "CAS_EXT")
+    c("6×5=30 C3", 6 * 5 == 30 and orbit_of(30) == "C3")
+    c("9×5=45 mod 37=8 TESLA", 9 * 5 == 45 and 45 % 37 == 8 and orbit_of(45) == "TESLA")
+    c("6×9×5=270 mod 37=11 NEG_H", 6*9*5 == 270 and 270 % 37 == 11 and orbit_of(270) == "NEG_H")
+    # .695
+    c("1000 mod 37 = 1 IC", 1000 % 37 == 1 and orbit_of(1000) == "IC")
 
     # === GF(37) on key numbers ===
     c("67 mod 37 = 30 (dual anchor/target)", 67 % 37 == 30)
