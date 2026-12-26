@@ -335,3 +335,292 @@ Every framework maps its key constants mod 37 into the 12-orbit structure. The 1
 | Dinostratus | 1+ | Quadratrix; ancient sources |
 | Dirichlet | 39+ | L-functions; χ₋₃; prime distribution |
 | Fractals | 3+ | Fractal uncertainty; L-systems; grid parity |
+| Fermat | 3+ | Little theorem; Fermat primes; F(3)=257∈D7 |
+| Mersenne | 5+ | DR period 6; seam-Kervaire; R30 crossover |
+| Goldbach | 3+ | GF(37) partition; proof attempt |
+| Pell | 2+ | √37 CF; 10101 audit |
+| Erdős | 2+ | Primitive set bound; Erdős-Straus |
+| Kaprekar | 4+ | 6174 cycle; 495∈C9; rotation decomposition |
+| Kolakoski | 1 | GF(37) orbit labelling |
+| Ulam | 4+ | Spiral; tent map; diagonal; leveling |
+| Lo Shu | 2+ | Magic square; DR 9 antidiagonal cycle |
+| Jacobi | 2+ | θ-function cascade; Hadamard |
+| Selberg | 2+ | Selberg-Maass; parity problem |
+| Cunningham | 1+ | Modulus audit |
+| Mohr-Mascheroni | 1 | Compass-only construction in GF(37) |
+| Shor | 1+ | Hybrid quantum audit |
+| Rubik's Cube | 1 | Group theory in GF(37) |
+
+---
+
+## 16. HARDY-LITTLEWOOD
+
+**Files (44+):**
+- `twin_prime_hl_audit.py` — C₂=0.6601618...; π₂(N) ~ 2C₂N/ln²N; count vs prediction matches to 0.01% at 10⁸
+- `theorem_363_ac_lead_oscillates_quadratic_census.py` — A and C forms (Δ=−12) trade the lead 90 times below 300k; A−C is a random walk around zero (Littlewood-type oscillation for quadratic forms)
+- `twin_prime_divergent_lower_bound_2026_10_19.py` — Hardy-Littlewood heuristic is a conjecture, not proof; Brun's constant 1.902...; Chen 1973; Selberg parity; Maynard-Tao 246
+- `twin_prime_tripartite_audit.py` — the three DR tracks (2,4), (5,7), (8,1) that Hardy-Littlewood counts split into
+
+**Key cross-connections:**
+- → TWIN PRIMES: Hardy-Littlewood IS the twin prime conjecture's density formula; C₂ is the twin prime constant
+- → MARKOV: the three DR tracks whose density H-L predicts are exactly the states of the twin-prime Markov chain (twin_prime_markov_audit.py)
+- → RIEMANN: RH implies sharper error terms for π₂(N); the H-L constant appears in the leading term
+- → GF(37): the three tracks align with GF(37) orbits: track A (2∈DARK_A, 4∈C3), track B (5∈CAS_EXT, 7∈D7), track C (8∈TESLA, 1∈IC)
+- → MAYNARD-TAO: H-L predicts gap density; Maynard-Tao proves infinitely many gaps ≤246
+
+---
+
+## 17. MARKOV CHAINS / TRANSITION MATRICES
+
+**Files (5+):**
+- `twin_prime_markov_audit.py` — 3×3 transition matrix for twin DR tracks; nearly doubly stochastic; MI→0; stationary ≈ (1/3,1/3,1/3)
+- `pasted_signs_percent_equals_markov_audit_2026_10_22.py` — sign/percent/equals Markov audit
+- `markov23_mixing_supplied_audit_2026_10_04.py` — 23-state chain; mixing time 33; subdominant eigenvalue 0.968
+- `twin_prime_tripartite_audit.py` — the three-state partition the Markov chain operates on
+
+**Key cross-connections:**
+- → HARDY-LITTLEWOOD: the Markov chain's stationary distribution (1/3 each) confirms the H-L uniform density across DR tracks
+- → TWIN PRIMES: tracks A,B,C partition all twin pairs p>3; the chain governs sequential dependence
+- → GF(37): the three tracks map into six distinct GF(37) orbits; the chain's near-independence means orbit assignment is nearly memoryless
+- → DYSON: Markov mixing connects to random matrix theory — both study eigenvalue gaps of structured matrices
+
+---
+
+## 18. RAMANUJAN
+
+**Files (4+):**
+- `ramanujan_pi_gf37.py` (T407) — 396 mod 37=26=MULT; 1103 mod 37=30=double sovereign (SA∩ST); 26390 mod 37=9∈SA; 9801 mod 37=36∈NEG_H
+- `ramanujan_tau_gf37.py` (T420) — τ(n) mod 37 distribution; 13∈CASCADE appears in tau zeros
+- `eta24_ramanujan_tau_gf37.py` — η^24: exponent 24=CASCADE∩SEED; weight 12∈ST; Δ(q) is the unique cusp form of weight 12
+- `ramanujan_modular_audit.py` — class invariants, CF of ψ; claim that 37 appears in Ramanujan's class invariants
+
+**Key cross-connections:**
+- → GF(37): every constant in Ramanujan's pi formula lands in a named GF(37) orbit — 396→26∈MULT, 1103→30∈SA∩ST, 26390→9∈SA, 9801→36∈NEG_H
+- → RIEMANN: τ(n) is multiplicative and its L-function has an Euler product; Ramanujan's conjecture |τ(p)|≤2p^{11/2} was proved by Deligne via Weil conjectures
+- → WEIL: Deligne's proof of Ramanujan's conjecture IS the last step of the Weil conjectures
+- → FIBONACCI: weight 12 and exponent 24 connect to Pisano period π(37)=76=4×19; 24∈SEED
+- → EULER: η(q) is an Euler product; Δ(q) = η(q)^24
+
+---
+
+## 19. DIOPHANTUS / DIOPHANTINE EQUATIONS
+
+**Files (2+):**
+- `ancient_sources_check_2026_11_29.py` — Plimpton 322 (c. 1800 BCE): 119²+120²=169²; Euclid IX.20
+- `theorem_254_elliptic_curves_gf37.py` — elliptic curves over F_37 (Diophantine equations over finite fields): ANOM #E=26=MULT, TWIN #E=36=φ(37), PRIME #E=43
+
+**Key cross-connections:**
+- → GF(37): elliptic curves over F_37 are Diophantine equations mod 37; group orders land in named orbits
+- → WEIL: Hasse's bound |#E−(p+1)|≤2√p IS W3 for genus 1 curves; traces of Frobenius classify curves
+- → RAMANUJAN: τ(p)≡1+p^11−#E(F_p) for certain modular forms; the connection is Eichler-Shimura
+- → GAUSS: Pythagorean triples are sums of Gaussian integers; a²+b²=c² factors over Z[i]
+
+---
+
+## 20. ARCHIMEDES
+
+**Files (2+):**
+- `ancient_sources_check_2026_11_29.py` — Archimedes' polygonal approximation: 6,12,24,48,96-gon → 3+10/71 < π < 3+1/7
+- `theorem_381_napkin_ring_volume_invariance.py` — V=πh³/6 is R-free (Cavalieri); surface diverges; 36π at h=6; 36=φ(37)
+
+**Key cross-connections:**
+- → GF(37): polygon family 6×2^k; 6∈TESLA, 12∈ST, 24∈SEED∩CB, 48≡11∈NEG_H, 96≡22∈NQR17; napkin ring volume constant 36=φ(37)=NEG_H
+- → EULER: Cavalieri's principle pre-dates Euler but leads to the integral calculus Euler systematized
+- → RAMANUJAN: Archimedes' π bounds are the first; Ramanujan's pi series is the fastest
+
+---
+
+## 21. DINOSTRATUS
+
+**Files (1+):**
+- `ancient_sources_check_2026_11_29.py` — squaring the circle via the quadratrix (c. 350 BCE); predecessor to transcendence of π
+
+**Key cross-connections:**
+- → ARCHIMEDES: both approximate π by geometric construction; Dinostratus' quadratrix predates Archimedes
+- → GF(37): the impossibility of squaring the circle (π transcendental) means π has no polynomial relation over Q — but it does have specific residue patterns mod 37
+
+---
+
+## 22. DIRICHLET
+
+**Files (39+):**
+- `twin_prime_rh_qr_gf37.py` — L(1,χ₋₃)=π/(3√3)≈0.6046; DR of lower twin∈QNR, upper∈QR (Legendre split)
+- `theorem_337_sophie_germain_map_gf37.py` — σ(x)=2x+1 uses Dirichlet's theorem on primes in arithmetic progressions
+- `dirichlet_cheeger_42_supplied_audit_2026_10_04.py` — Dirichlet Laplacian on 42-cell domain; λ₁ vs Cheeger h contradiction
+- `qr_qnr_partition_gf37.py` — QR/QNR partition; every named set is QR-homogeneous; 137-map preserves Legendre character
+- `theorem_345_twin_midpoint_forbidden_gf37.py` — forbidden twin midpoints via Dirichlet characters
+- `theorem_347_prime_gap_chi_baselines_gf37.py` — prime gap χ baselines
+
+**Key cross-connections:**
+- → TWIN PRIMES: L(1,χ₋₃)=π/(3√3) enters the twin prime density formula directly
+- → GAUSS: Dirichlet characters generalize the Legendre symbol; QR/QNR partition governs twin DR tracks
+- → RIEMANN: Dirichlet L-functions are the first generalization of ζ(s); GRH extends RH to all L(s,χ)
+- → EULER: Dirichlet's proof of primes in arithmetic progressions uses Euler products of L-functions
+- → SOPHIE GERMAIN: σ=2x+1 maps residue classes; Dirichlet's theorem guarantees primes in every class with gcd(a,q)=1
+- → GF(37): every named GF(37) set is QR-homogeneous (all QR or all QNR) — the Dirichlet character (·/37) respects the orbit structure
+
+---
+
+## 23. FRACTAL UNCERTAINTY / L-SYSTEMS
+
+**Files (3+):**
+- `theorem_186_fractal_uncertainty_gf37.py` — Fractal Uncertainty Principle (Cohen 2023/2025); Cantor set dim = log2/log3; 2=primitive root ord 36, 3=sovereign target ord 3; orbits as fractal dust density 1/12
+- `fractal_grid_parity_audit.py` — 9×9 block circulant self-similar structure; parity invariance centrosymmetric
+- `lsystem_fractal_audit.py` — L-system A→AAAAB, B→A, C→C; production matrix eigenvalues {2+√5, 1, 2−√5}; growth 4.236; Hausdorff dim corrected from 1.585 to log(2+√5)/log(2)≈2.083
+
+**Key cross-connections:**
+- → GF(37): Cantor set dim = log2/log3 encodes ord₃₇(2)=36 (numerator) and ord₃₇(26)=3 (denominator); orbits have density 1/12 = "fractal dust" in F₃₇*
+- → FIBONACCI: L-system eigenvalue 2+√5 is φ²+φ where φ=(1+√5)/2; production matrix traces back to golden ratio
+- → HILBERT-PÓLYA: fractal uncertainty principle constrains possible spectra — a Hilbert-Pólya operator cannot have fractal spectrum and fractal eigenfunctions simultaneously
+- → RIEMANN: fractal uncertainty is used in modern approaches to resonance-free strips for ζ(s)
+
+---
+
+## 24. FERMAT
+
+**Files (3+):**
+- `theorem_434_fermat_little_theorem_gf37.py` — a^36≡1 (mod 37) for all a coprime to 37; connects to ord₃₇(2)=36
+- `theorem_257_fermat_prime_f3_gf37.py` — F(3)=257; 257 mod 37=34∈D7
+- `owner_fermat_work_lookup_audit_2026_12_18.py` — owner's Fermat work lookup
+
+**Key cross-connections:**
+- → GF(37): Fermat's little theorem IS the multiplicative group structure; a^36≡1 for all a∈GF(37)*
+- → EULER: Euler's generalization φ(n) replaces p-1; φ(37)=36
+- → MERSENNE: Fermat primes F(n)=2^(2^n)+1 and Mersenne primes M(n)=2^n−1 are dual families
+- → SOPHIE GERMAIN: σ's cycle length 36 IS Fermat's little theorem applied to g=2
+
+---
+
+## 25. MERSENNE
+
+**Files (5+):**
+- `mersenne_dr9_period6_theorem.py` — DR of Mersenne primes has period 6; DR(M_p)∈{1,2,4,5,7,8}={1,...,8}\{3,6,9}
+- `mersenne_dr_audit.py`, `mersenne_dr_boundary_53_54.py` — DR analysis
+- `mersenne_seam_kervaire_gf37.py` — seam-Kervaire connection
+- `theorem_258_rule30_mersenne_gf37.py` — Rule 30 × Mersenne in GF(37)
+- `copies_of_123_division_and_mersenne_2026_10_17.py` — 123 and Mersenne
+
+**Key cross-connections:**
+- → GF(37): M_p mod 37 cycles through orbits; Mersenne DR period 6 reflects ord₃₇(2)=36 structure
+- → RULE 30: R30 and Mersenne both involve powers of 2; T258 connects them in GF(37)
+- → FERMAT: Mersenne M(n)=2^n−1 and Fermat F(n)=2^(2^n)+1 are the two families built from powers of 2
+- → TWIN PRIMES: Mersenne DR set {1,2,4,5,7,8} is exactly the doublings set, complement of trinity {3,6,9}
+
+---
+
+## 26. GOLDBACH
+
+**Files (3+):**
+- `theorem_166_goldbach_gf37.py` — Goldbach representation in GF(37)
+- `goldbach_gf37.py`, `goldbach_proof_attempt_gf37.py` — partition and proof attempt
+
+**Key cross-connections:**
+- → GF(37): every even n>2 as sum of two primes; GF(37) restricts which orbit pairs contribute
+- → TWIN PRIMES: Goldbach uses the same prime pool; twin primes are gap-2 Goldbach pairs
+- → HARDY-LITTLEWOOD: H-L also conjectured Goldbach density: G(N) ~ C_G N/ln²N
+
+---
+
+## 27. PELL EQUATIONS
+
+**Files (2+):**
+- `theorem_206_pell_sqrt_gf37.py` — Pell equation x²−37y²=1; continued fraction of √37; fundamental solution
+- `pell_10101_audit.py` — Pell and 10101
+
+**Key cross-connections:**
+- → GF(37): Pell's equation x²−37y²=1 is literally about the prime 37; the CF of √37 encodes the unit group of Q(√37)
+- → GAUSS: class number 1 for Q(√37); every ideal is principal
+- → DIRICHLET: Dirichlet's class number formula connects L(1,χ) to the class number and the fundamental unit
+
+---
+
+## 28. ERDŐS
+
+**Files (2+):**
+- `erdos_primitive_set_bound.py` — primitive set density bound
+- `pasted_erdos_straus_840_audit_2026_12_10.py` — Erdős-Straus conjecture at n=840
+
+**Key cross-connections:**
+- → TWIN PRIMES: Erdős contributed to the probabilistic model of prime gaps
+- → MAYNARD-TAO: Erdős' conjecture on large gaps was proved by Maynard-Ford-Green-Konyagin-Tao
+- → GF(37): 840 mod 37 = 26∈MULT (the 137-map multiplier)
+
+---
+
+## 29. KAPREKAR
+
+**Files (4+):**
+- `kaprekar_6174.py` — the Kaprekar constant 6174; 6174 mod 37=0 (SEAM)
+- `kaprekar_2481_1572_3693.py` — cycle structure
+- `theorem_348_cycle_495_c9_gf37.py` — 3-digit Kaprekar cycle 495; 495 mod 37=14∈C9
+- `theorem_350_kaprekar_rotation_decomposition_gf37.py` — rotation decomposition
+
+**Key cross-connections:**
+- → GF(37): 6174 mod 37=0 (SEAM); 495 mod 37=14∈C9; Kaprekar iterations land on named nodes
+- → COLLATZ: both are deterministic iterations converging to fixed points/cycles; both have GF(37) orbit structure
+- → TWIN PRIMES: C9={14,29,31}; 29 and 31 are a twin pair; Kaprekar's 495→14∈C9 hits the twin pair's orbit
+
+---
+
+## 30. KOLAKOSKI
+
+**Files (1):**
+- `theorem_276_kolakoski_gf37.py` — Kolakoski sequence through GF(37) orbits
+
+**Key cross-connections:**
+- → GF(37): orbit names used as labels for the Kolakoski run-length encoding
+- → RULE 30: both are self-referential sequences; Kolakoski describes its own run lengths
+
+---
+
+## 31. ULAM
+
+**Files (4+):**
+- `ulam_quadratic_k5000_audit.py` — Ulam spiral quadratic
+- `ulam_tent_map_pf_audit.py` — Ulam tent map
+- `ulam_diagonal_b4k2_gf37.py` — diagonal analysis
+- `leveling_ulam_audit.py` — leveling
+
+**Key cross-connections:**
+- → GF(37): Ulam spiral quadratics evaluated mod 37 land on specific orbits
+- → HARDY-LITTLEWOOD: Ulam spiral's visible lines are explained by H-L Conjecture F
+- → EULER: Euler's lucky primes n²+n+41 is the most famous Ulam spiral quadratic
+
+---
+
+## 32. LO SHU (MAGIC SQUARES)
+
+**Files (2+):**
+- `theorem_104_lo_shu_gf37.py` — 3×3 magic square: 4,9,2/3,5,7/8,1,6; every line 15; in GF(37): 4∈SA, 9∈SA, 5∈CAS_EXT
+- `theorem_422_lo_shu_dr9_antidiagonal_cycle_gf37.py` — DR 9 antidiagonal cycle
+
+**Key cross-connections:**
+- → GF(37): Lo Shu entries {1,...,9} are the first 9 elements; {4,9}⊂SA; magic constant 15 mod 37=15∈DARK_A
+- → PASCAL: magic squares and Pascal's triangle both involve combinatorial summation constraints
+- → ARCHIMEDES: Lo Shu is the oldest known mathematical artifact (c. 2800 BCE); Archimedes is ancient Greece
+
+---
+
+## 33. JACOBI
+
+**Files (2+):**
+- `jacobi_theta_cascade_audit.py` — Jacobi θ-function cascade through GF(37) orbits
+- `jacobian_3d_hadamard_668_check_2026_11_21.py` — Jacobian/Hadamard
+
+**Key cross-connections:**
+- → RAMANUJAN: Jacobi θ-functions are the building blocks of Ramanujan's modular forms; η(q) = q^{1/24}∏(1−q^n)
+- → RIEMANN: ζ(s) has an integral representation via Jacobi θ; the functional equation comes from θ's transformation
+- → GF(37): cascade structure of θ-function coefficients mod 37
+
+---
+
+## 34. SELBERG
+
+**Files (2+):**
+- `selberg_maass_montgomery.py`, `selberg_maass_montgomery_gf37.py` — Selberg trace formula; Maass forms; Montgomery pair correlation
+
+**Key cross-connections:**
+- → RIEMANN: Selberg proved a positive proportion of ζ zeros are on the critical line (1942)
+- → DYSON: Montgomery-Dyson: GUE pair correlation was discovered at tea with Dyson at IAS
+- → HARDY-LITTLEWOOD: Selberg's parity problem explains why sieves can't reach the twin prime conjecture
+- → HILBERT-PÓLYA: Selberg trace formula IS a spectral interpretation — for hyperbolic surfaces, not ζ(s)
