@@ -5,7 +5,8 @@ math/theorems/, or the folder the session status names it in. Cited paths that m
 of these are listed. Each is either explained in the file (a deliberate removal) or resolved
 here to its folder.
 
-Result on 2026-12-22: 98 cited paths; 7 did not match at the top level. Five resolve to a
+Result on 2026-12-22: 98 cited paths. Updated 2026-12-27: 109 cited paths after new commits
+added more files to NEXT_SESSION.md. 7 did not match at the top level. Five resolve to a
 folder (owner_work/PROCESS.md, owner_work/TERMS.md, .claude/skills/digit-protocols/engine.py,
 experiments/sofia_search.py, .claude/settings.json). One is a partial name
 (_2026_10_13.py). tests/test_owner_record.py was removed on purpose and the file says so.
@@ -51,11 +52,11 @@ def unexplained(paths):
 def main():
     with open(NOTES, encoding="utf-8") as f:
         paths = set(PATH.findall(f.read()))
-    assert len(paths) == 98, "cited path count changed: %d" % len(paths)
+    assert len(paths) == 109, "cited path count changed: %d" % len(paths)
     left = unexplained(paths)
     assert left == [], "unexplained missing paths: %r" % left
     assert unexplained(paths | {"records/not_a_real_file_xyz.md"}) == ["records/not_a_real_file_xyz.md"]
-    print("PASS: 98 cited paths; 0 unexplained missing; null-control reports the invented path")
+    print("PASS: 109 cited paths; 0 unexplained missing; null-control reports the invented path")
     return 0
 
 
