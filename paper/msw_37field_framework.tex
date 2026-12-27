@@ -520,6 +520,149 @@ appearance of 6 at Row 4 is the first moment the cumulative and
 multiplicative structures of $\{1,2,3\}$ are realised as a binomial coefficient.
 
 %──────────────────────────────────────────────────────────────────────────────
+\section{The Dual Pyramid of the First Four Primes}
+\label{sec:pyramid}
+%──────────────────────────────────────────────────────────────────────────────
+
+The first four primes $\{2,3,5,7\}$ assemble into a symmetric $4\times 4$ grid
+whose rows encode the cascade constants, the 37-field bridge seed, and the
+Tesla FLUX class throughout.  The \textit{dual pyramid} is defined by mirroring
+each prime pair into a row and anchoring the structure above and below:
+
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+7 & 2 & 3 & 7 \\
+\hline
+2 & 3 & 3 & 2 \\
+\hline
+5 & 7 & 7 & 5 \\
+\hline
+7 & 1 & 1 & 7 \\
+\hline
+\end{array}
+\]
+
+\noindent
+Row 1 (Top Anchor) flanks the first two primes with the fourth prime;
+Row 2 (Upper Core) mirrors the first and second primes;
+Row 3 (Lower Core) mirrors the third and fourth primes;
+Row 4 (Base Anchor) contains the digital-root resultants derived below.
+
+\subsection{Derivation of the Base Anchor}
+
+\begin{proposition}
+\label{prop:base}
+The Base Anchor entries $(7,1,1,7)$ are derived from the cross-sums of the
+first four primes:
+\[
+    P_1 + P_3 = 2 + 5 = 7 = P_4,
+    \qquad
+    \mathrm{DR}(P_2 + P_4) = \mathrm{DR}(3+7) = \mathrm{DR}(10) = 1.
+\]
+Hence the Base row is $(P_1+P_3,\;\mathrm{DR}(P_2+P_4),\;\mathrm{DR}(P_2+P_4),\;P_1+P_3)$.
+\end{proposition}
+
+\begin{proof}
+$2+5=7=P_4$; $3+7=10$; $\sigma(10)=1$.
+\end{proof}
+
+\subsection{Row Analysis}
+
+\begin{proposition}
+\label{prop:pyramid_rows}
+The row sums are:
+\[
+    (7+2+3+7,\;2+3+3+2,\;5+7+7+5,\;7+1+1+7) = (19,\;10,\;24,\;16).
+\]
+In particular:
+\begin{itemize}
+\item Row 1 sum $= 19$: the digit pair $\{1,9\}$ of the prime 191.
+\item Row 3 sum $= 24$: the third cascade offset, $\mathrm{DR}(24)=6\in\mathcal{F}$.
+\item Total grid sum $= 19+10+24+16 = 69$; $\;\mathrm{DR}(69)=6\in\mathcal{F}$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Direct computation.  $\mathrm{DR}(24)=\mathrm{DR}(69)=6$.
+\end{proof}
+
+\subsection{37-Field Residues of the Row Numbers}
+
+\begin{proposition}
+\label{prop:pyramid_mod37}
+Reading each row as a four-digit integer:
+\[
+    2332 \equiv 1 \pmod{37},\quad
+    5775 \equiv 3 \pmod{37},\quad
+    7117 \equiv 13 \pmod{37}.
+\]
+Specifically: $2332$ is the identity element of the 37-field; $5775$ reduces
+to the Tesla class $3\in\mathcal{F}$; $7117$ reduces to the first cascade
+offset 13.
+\end{proposition}
+
+\begin{proof}
+$2332 = 63\cdot37+1$;\quad $5775 = 156\cdot37+3$;\quad $7117 = 192\cdot37+13$.
+\end{proof}
+
+\subsection{Column and Diagonal Structure}
+
+\begin{proposition}
+\label{prop:pyramid_cols}
+Let $C_j$ denote the sum of column $j$ ($j=0,1,2,3$).  Then:
+\[
+    C_0 = C_3 = 21\;\;(\mathrm{DR}=3\in\mathcal{F}),
+    \qquad
+    C_1 = 13 \in \{8,13,24\},
+    \qquad
+    C_2 = 14.
+\]
+Both principal diagonals (main and anti) have entries $\{7,3,7,7\}$ and sum $24$,
+with $\mathrm{DR}(24)=6\in\mathcal{F}$.
+\end{proposition}
+
+\begin{proof}
+Columns: $7+2+5+7=21$; $2+3+7+1=13$; $3+3+7+1=14$; $7+2+5+7=21$.
+Main diagonal: $7+3+7+7=24$.  Anti-diagonal: $7+3+7+7=24$.
+$\mathrm{DR}(21)=3$; $\mathrm{DR}(24)=6$.
+\end{proof}
+
+The cascade offset 24 appears simultaneously in the Lower Core row sum
+(Proposition~\ref{prop:pyramid_rows}) and in both diagonal sums
+(Proposition~\ref{prop:pyramid_cols}); 13 appears in the central column sum
+and in $7117\bmod 37$ (Proposition~\ref{prop:pyramid_mod37}).  The structure
+encodes the cascade $\{8,13,24\}$ without it being manually inserted.
+
+\subsection{The Bridge Seed from Prime Addition}
+
+\begin{proposition}
+\label{prop:prime_bridge}
+The sum of the first four primes equals the 37-field bridge seed:
+\[
+    2 + 3 + 5 + 7 = 17 = [54]_{37} = [\text{bridge seed}]_{37}.
+\]
+Moreover, the consecutive prime sums generate the cascade offsets and the
+canonical 123-residue:
+\[
+    P_1+P_2 = 5 = P_3,\quad
+    P_2+P_3 = 8 \in \{8,13,24\},\quad
+    P_3+P_4 = 12 = [123]_{37} = [456]_{37} = [789]_{37}.
+\]
+\end{proposition}
+
+\begin{proof}
+$2+3+5+7=17$;\; $54\bmod 37=17$ (Proposition~\ref{prop:bridge}).
+$2+3=5=P_3$;\; $3+5=8$;\; $5+7=12$.
+$12\bmod 37=12=[123]_{37}$ by Proposition~\ref{prop:canon}.
+\end{proof}
+
+The first four primes, taken in consecutive pairs, produce: the next prime
+in the sequence (5), the first cascade offset (8), and the fixed point of the
+digit-sum operator (12).  The sum of all four produces the bridge seed that
+links the primes 137 and 191 through the 37-field.
+
+%──────────────────────────────────────────────────────────────────────────────
 \section{Conclusion and Open Questions}
 \label{sec:conclusion}
 %──────────────────────────────────────────────────────────────────────────────
@@ -550,6 +693,16 @@ preserved by the digit-sum operation.
 
 \item (\S\ref{sec:4143}) The sum of the twin prime pair $(41,43)$ reduces
 via 12 (the 123-residue) to 3 (the first Tesla FLUX state).
+
+\item (\S\ref{sec:pyramid}) The first four primes, mirrored into a symmetric
+$4\times 4$ dual pyramid, embed the cascade $\{8,13,24\}$ organically: the
+Lower Core row sums to 24, both diagonals sum to 24, the central column sums
+to 13, and the Upper Core as a four-digit integer is the 37-field identity
+($2332\equiv1$).  The Lower Core satisfies $5775\equiv3\pmod{37}$ (Tesla
+class) and the Base Anchor satisfies $7117\equiv13\pmod{37}$ (cascade offset).
+The sum of all four primes equals the bridge seed $17$, and their consecutive
+sums produce the cascade offset 8 and the 123-fixed-point 12.  The total grid
+sum is $69$ with $\mathrm{DR}(69)=6\in\mathcal{F}$.
 \end{enumerate}
 
 \subsection*{Open questions}
