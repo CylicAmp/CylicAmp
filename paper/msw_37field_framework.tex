@@ -701,6 +701,159 @@ digit-sum operator (12).  The sum of all four produces the bridge seed that
 links the primes 137 and 191 through the 37-field.
 
 %──────────────────────────────────────────────────────────────────────────────
+\section{The Computation Triple \texorpdfstring{$\mathcal{C}=(\mathcal{A},\Phi,\mu)$}{C=(A,Phi,mu)}}
+\label{sec:triple}
+%──────────────────────────────────────────────────────────────────────────────
+
+Every result in this paper is an instance of a single formal schema.
+We make that schema explicit here.
+
+\subsection{Definitions}
+
+\begin{definition}[Computation triple]
+\label{def:triple}
+A \emph{complete computation} is a triple
+\[
+    \mathcal{C} = (\mathcal{A},\,\Phi,\,\mu),
+\]
+where:
+\begin{enumerate}
+    \item $\mathcal{A}=(S,T,I,O)$ is the \textbf{algorithm as a mathematical
+          structure}: a set of states $S$, a transition rule $T:S\to S$, an
+          initialization map $I:X\to S$ assigning an initial state to each
+          input $x\in X$, and an output rule $O:S\to Y$.
+    \item $\Phi:S\to P$ is the \textbf{physical realization}, a map from
+          abstract states to physical states in a hardware state space $P$
+          governed by its own evolution law $H:P\to P$.
+    \item $\mu:Y\to M$ is the \textbf{interpretation}, assigning meaning in
+          a semantic domain $M$ to each output $y\in Y$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Formal execution]
+Given $\mathcal{C}=(\mathcal{A},\Phi,\mu)$ and input $x$, the \emph{formal
+execution} is the trajectory
+\[
+    s_0 = I(x)
+    \;\longrightarrow\;
+    s_{t+1} = T(s_t)
+    \;\longrightarrow\;
+    y = O(s_\tau),
+\]
+where $\tau$ is the stopping time.  The physical execution runs in parallel:
+\[
+    p_t = \Phi(s_t), \qquad p_{t+1} = H(p_t).
+\]
+The interpreted result is $m = \mu(y)$.
+\end{definition}
+
+\subsection{The Implementation Condition}
+
+\begin{definition}[Implementation]
+The hardware $H$ \emph{genuinely implements} the algorithm $\mathcal{A}$
+if and only if the following diagram commutes:
+\[
+    \boxed{\Phi \circ T = H \circ \Phi.}
+\]
+\end{definition}
+
+This single equation is the content of ``the computer does what the
+algorithm says.''  When it holds, the physical trajectory $p_0\to p_1\to\cdots$
+is the $\Phi$-image of the abstract trajectory $s_0\to s_1\to\cdots$:
+abstract mathematical transition and physical evolution are interchangeable.
+The complete chain is therefore
+\[
+\boxed{
+\text{Mathematical structure}
+\;\xrightarrow{\;\Phi\;}
+\text{physical execution}
+\;\xrightarrow{\;\mu\;}
+\text{interpreted result.}
+}
+\]
+
+\subsection{The DR Framework as an Instance}
+
+The digital root algebra of this paper is an explicit instance of
+Definition~\ref{def:triple}.
+
+\paragraph{Algorithm $\mathcal{A}$.}
+The state space is $S = \mathbb{Z}/9\mathbb{Z}^* \cong \{1,2,\ldots,9\}$,
+the nine digital root classes.  The transition rule is the digital root map
+\[
+    T(s) = \mathrm{DR}(s) = 1 + (s-1)\bmod 9.
+\]
+The 37-field layer adds a second state component $r \in \mathbb{Z}/37\mathbb{Z}$,
+so $S' = \{1,\ldots,9\}\times\mathbb{Z}/37\mathbb{Z}$ with
+$T'(s,r) = (\mathrm{DR}(s),\, r\bmod 37)$.
+Initialization maps an integer $n$ to its DR and its mod-37 residue.
+Output reads off the DR class.
+
+\paragraph{Physical realization $\Phi$.}
+$\Phi$ maps each abstract state $(s,r)$ to the register contents of the
+hardware performing the digit-sum reduction.  The implementation condition
+$\Phi\circ T = H\circ\Phi$ asserts that summing the digits of $n$ in
+hardware and then reducing to a single digit is the same process as mapping
+$n$ to its DR abstractly and then representing it.
+
+\paragraph{Interpretation $\mu$.}
+$\mu$ assigns semantic content to the output DR class:
+\begin{itemize}
+    \item $y \in \mathcal{F} = \{3,6,9\}$: \emph{Tesla FLUX state} ---
+          the value lies on the natural spine of the DR distribution.
+    \item $y \equiv 6 \pmod{9}$ and $[\,\cdot\,]_{37}=6$:
+          \emph{Tesla-191 class} --- the value shares the mod-37 residue of
+          the prime seed 191.
+    \item $y = 2$: \emph{twin-prime DR} --- the value belongs to the
+          constrained residue class of twin primes.
+    \item $y = 1$ after a DR-product chain: \emph{reduction to unity} ---
+          the multiplicative structure collapses to the identity.
+\end{itemize}
+The cascade $\{8,13,24\}$ appears at the level of the transition rule:
+the differential offsets in the lattice transform engine are values in $Y$
+that $\mu$ interprets as structurally significant gaps in the 37-field.
+
+\subsection{The Tesla FLUX Class as a Fixed Subspace}
+
+\begin{proposition}
+\label{prop:flux_fixed}
+The Tesla FLUX class $\mathcal{F}=\{3,6,9\}$ is the unique non-trivial
+$T$-invariant subset of $S=\{1,\ldots,9\}$ under the digital root transition:
+\[
+    \mathrm{DR}(3+9k)=3,\quad \mathrm{DR}(6+9k)=6,\quad \mathrm{DR}(9+9k)=9
+    \quad\text{for all } k\geq 0.
+\]
+Adding 9 (the Tesla operator) maps every state to itself.  Thus
+$\mathcal{F}$ is simultaneously the fixed locus of the ``add-9'' operator
+and the set of DR classes that are multiples of 3.
+\end{proposition}
+
+\begin{proof}
+$\mathrm{DR}(n) = 1+(n-1)\bmod 9$.  For $n=3$: $1+2=3$; for $n=6$: $1+5=6$;
+for $n=9$: $1+8=9$.  Since $\mathrm{DR}(n+9)=\mathrm{DR}(n)$ by
+Lemma~\ref{lem:dr9identity}, adding 9 is the identity on all of $S$, and in
+particular on $\mathcal{F}$.
+\end{proof}
+
+The interpretation $\mu$ assigns the label ``FLUX-active'' exactly to
+$\mathcal{F}$, making the Tesla FLUX states the semantic attractor of the
+computation: they are the states from which no transition escapes, and to
+which the cascade constants (whose DR sum reduces to 9) return.
+
+\subsection{Significance}
+
+The triple $\mathcal{C}=(\mathcal{A},\Phi,\mu)$ makes explicit what the
+digital root framework is computing and what it means.  The mathematical
+results --- twin prime exclusion, 37-field degeneracy, Pascal saturation,
+the bridge seed --- are properties of the algorithm $\mathcal{A}$.  The
+physical execution $\Phi$ is the actual digit-sum arithmetic.  The
+interpretation $\mu$ is the mapping of DR classes to their structural roles
+in the Tesla-37 landscape.  The identity $\Phi\circ T = H\circ\Phi$ is not
+a claim about hardware; it is the claim that this framework \emph{is a
+consistent computation} --- that the abstract transitions and their
+concrete realizations agree throughout.
+
+%──────────────────────────────────────────────────────────────────────────────
 \section{Conclusion and Open Questions}
 \label{sec:conclusion}
 %──────────────────────────────────────────────────────────────────────────────
@@ -741,6 +894,14 @@ class) and the Base Anchor satisfies $7117\equiv13\pmod{37}$ (cascade offset).
 The sum of all four primes equals the bridge seed $17$, and their consecutive
 sums produce the cascade offset 8 and the 123-fixed-point 12.  The total grid
 sum is $69$ with $\mathrm{DR}(69)=6\in\mathcal{F}$.
+
+\item (\S\ref{sec:triple}) The entire framework is an instance of the
+computation triple $\mathcal{C}=(\mathcal{A},\Phi,\mu)$.  The algorithm
+$\mathcal{A}$ is the DR and mod-37 transition; the physical realization
+$\Phi$ satisfies $\Phi\circ T=H\circ\Phi$; the interpretation $\mu$ assigns
+Tesla FLUX, twin-prime, and cascade roles to output states.  The Tesla FLUX
+class $\mathcal{F}=\{3,6,9\}$ is the unique $T$-invariant non-trivial subset
+of $S$, making it the semantic attractor of the computation.
 \end{enumerate}
 
 \subsection*{Open questions}
