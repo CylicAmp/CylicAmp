@@ -41,6 +41,44 @@ $\{3,6,9\}$, and that the product of element digital roots reduces through 19
 to 1.  The framework reveals 12 --- equal to $123 \bmod 37$ --- as a fixed
 point of the digit-sum operation, and identifies the Tesla FLUX class $\{3,6,9\}$
 as the structurally excluded zone for twin primes greater than 3.
+
+\medskip
+A compact formulation of the underlying computational reality is
+\[
+\boxed{\mathcal{C}=(\mathcal{A},\Phi,\mu)}
+\]
+where $\mathcal{C}$ is the complete computation and:
+$\mathcal{A}=(S,T,I,O)$ is the \textbf{algorithm as a mathematical structure}
+(states $S$, transition rule $T$, initialization $I$, output rule $O$);
+$\Phi$ is its \textbf{physical realization};
+and $\mu$ is the \textbf{interpretation} assigning meaning to the result.
+The formal computation is
+\[
+s_0=I(x)
+\;\longrightarrow\;
+s_{t+1}=T(s_t)
+\;\longrightarrow\;
+y=O(s_\tau),
+\]
+with $\tau$ the stopping time.  Physical execution satisfies
+$p_t=\Phi(s_t)$, $p_{t+1}=H(p_t)$,
+and the requirement that hardware genuinely implements the algorithm is
+\[
+\boxed{\Phi\circ T=H\circ\Phi.}
+\]
+The result is interpreted as $m=\mu(y)$, giving the complete chain
+\[
+\boxed{
+\text{Mathematical structure}
+\xrightarrow{\;\Phi\;}
+\text{physical execution}
+\xrightarrow{\;\mu\;}
+\text{interpreted result.}
+}
+\]
+The central identity $\Phi\circ T=H\circ\Phi$ asserts that abstract
+mathematical transition and physical evolution produce the same realized
+computation.
 \end{abstract}
 
 \tableofcontents
