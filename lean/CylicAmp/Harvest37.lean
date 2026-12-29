@@ -3,11 +3,14 @@ import Mathlib.Tactic
 
 namespace EGOR.Harvest37.Verified
 
+/-- The finite field with 37 elements. -/
 abbrev F37 := ZMod 37
 
+/-- The quadratic form Q(x,y) = x² - y² over F37. -/
 def Q37 (x y : F37) : F37 :=
   x * x - y * y
 
+/-- The linear operator T = [[35,22],[22,35]] acting on F37 × F37. -/
 def actT (v : F37 × F37) : F37 × F37 :=
   (35 * v.1 + 22 * v.2,
    22 * v.1 + 35 * v.2)
