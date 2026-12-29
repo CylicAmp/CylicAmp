@@ -132,27 +132,36 @@ theorem actT_pow36_id :
   funext v
   exact actT_pow36 v
 
+/-- Half-return on the entire state space. -/
+theorem actT_pow18_neg (v : F37 × F37) :
+    actT^[18] v = (-v.1, -v.2) := by
+  have h20 : (20 ^ 18 : F37) = -1 := by decide
+  have h13 : (13 ^ 18 : F37) = -1 := by decide
+  apply diag_injective
+  rw [actT_iter_diag, h20, h13]
+  apply Prod.ext
+  · dsimp [diag]
+    ring
+  · dsimp [diag]
+    ring
+
 /-- Maximal proper divisor witnesses (via eigenbasis, not full evaluation). -/
 theorem actT_exact_order_witness :
     actT^[18] (1, 1) ≠ (1, 1) ∧
     actT^[12] (1, 1) ≠ (1, 1) := by
-  have neg1_ne : (-(1 : F37)) ≠ 1 := by decide
   constructor
   · intro h
     rw [actT_pow18_neg] at h
-    exact neg1_ne (congr_arg Prod.fst h)
+    exact absurd (congr_arg Prod.fst h) (by decide)
   · intro h
     have hd := congr_arg diag h
     rw [actT_iter_diag] at hd
     have h12_20 : (20 ^ 12 : F37) = 26 := by decide
-    have h12_13 : (13 ^ 12 : F37) = 10 := by decide
-    have : diag ((1 : F37), 1) = ((1 : F37) + 1, (1 : F37) - 1) := rfl
-    rw [this, h12_20, h12_13] at hd
-    have h1 := congr_arg Prod.fst hd
-    simp only at h1
-    have : (26 : F37) * ((1 : F37) + 1) = (1 : F37) + 1 := h1
-    have : (25 : F37) * ((1 : F37) + 1) = 0 := by linarith
-    exact absurd this (by decide)
+    have hfst : 20 ^ 12 * (diag ((1 : F37), 1)).1 = (diag ((1 : F37), 1)).1 :=
+      congr_arg Prod.fst hd
+    have hd1 : (diag ((1 : F37), 1)).1 = (1 : F37) + 1 := rfl
+    rw [h12_20, hd1] at hfst
+    exact absurd hfst (by decide)
 
 /-- Function-level nonidentity at exponent 18. -/
 theorem actT_pow18_ne_id :
@@ -247,18 +256,5 @@ theorem quartic_subgroup_certificate :
     (31 ^ 2 : F37) = -1 ∧
     (6 ^ 2 : F37) = -1 := by
   decide
-
-/-- Half-return on the entire state space. -/
-theorem actT_pow18_neg (v : F37 × F37) :
-    actT^[18] v = (-v.1, -v.2) := by
-  have h20 : (20 ^ 18 : F37) = -1 := by decide
-  have h13 : (13 ^ 18 : F37) = -1 := by decide
-  apply diag_injective
-  rw [actT_iter_diag, h20, h13]
-  apply Prod.ext
-  · dsimp [diag]
-    ring
-  · dsimp [diag]
-    ring
 
 end EGOR.Harvest37.Verified
