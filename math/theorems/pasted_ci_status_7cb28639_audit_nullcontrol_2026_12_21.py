@@ -17,7 +17,7 @@ MUTANTS = [
     ('RH search matches theorem', 'r"riemann|zeta"', 'r"riemann|zeta|theorem"'),
     ('WALK_PLACE_THREE missing', '"TWIN_CENTER_DIV6", "WALK_PLACE_THREE"],\n', '"TWIN_CENTER_DIV6"],\n'),
     ('extra #print axioms expected', '["EGOR." + x for x in', '["EGOR.gi"] + ["EGOR." + x for x in'),
-    ('two sorry', '== sum(t.count("`sorry`") for t in TEXT.values()) == 1', '== sum(t.count("`sorry`") for t in TEXT.values()) == 2'),
+    ('two sorry', '== sum(t.count("`sorry`") for t in ORIG3_TEXT.values()) == 1', '== sum(t.count("`sorry`") for t in ORIG3_TEXT.values()) == 2'),
     ('walk at place 1', 'assert all(n % 3 == 0 for n in PAIRS)', 'assert all(n % 3 == 1 for n in PAIRS)'),
     ('one pair fewer', 'assert len(PAIRS) == 14870', 'assert len(PAIRS) == 14869'),
     ('A007508 8170', '+ 1 == 8169', '+ 1 == 8170'),

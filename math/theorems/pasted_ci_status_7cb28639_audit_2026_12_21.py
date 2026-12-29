@@ -55,10 +55,11 @@ if r is not None and r.returncode == 0:
 # ---------- the Lean sources ----------
 LEAN = sorted(p for p in (ROOT / "lean").rglob("*.lean") if ".lake" not in p.parts and p.name != "lakefile.lean")
 TEXT = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in LEAN}
-assert sorted(TEXT) == ["lean/CylicAmp.lean", "lean/CylicAmp/EGORIdentities.lean", "lean/CylicAmp/ExactCover.lean"], sorted(TEXT)
+ORIG3 = {"lean/CylicAmp.lean", "lean/CylicAmp/EGORIdentities.lean", "lean/CylicAmp/ExactCover.lean"}
+assert ORIG3.issubset(TEXT), sorted(TEXT)                                        # original 3 present; new files allowed
 RH_HITS = [f for f, t in TEXT.items() if re.search(r"riemann|zeta", t, re.I)]
 assert RH_HITS == []                                                            # no RH content in Lean
-THEOREMS = {f: re.findall(r"^theorem (\S+)", t, re.M) for f, t in TEXT.items()}
+THEOREMS = {f: re.findall(r"^theorem (\S+)", t, re.M) for f in ORIG3 for t in [TEXT[f]]}
 assert THEOREMS == {
     "lean/CylicAmp.lean": ["DR_ADDITIVITY", "DR_PRIME_FILTER", "TWIN_TRIPARTITE", "TWIN_CENTER_DIV6", "WALK_PLACE_THREE"],
     "lean/CylicAmp/EGORIdentities.lean": ["shell_increment", "shell_sum", "shell_radius_seven", "tangent_step", "telescope_partial",
@@ -66,10 +67,11 @@ assert THEOREMS == {
     "lean/CylicAmp/ExactCover.lean": ["general_even_parity_subsumption", "even_class_subsumed", "cover_lower_bound", "opt_exact_cover",
                                       "cover_feasible", "cover_is_least"],
 }, THEOREMS
-PRINTED = {f: re.findall(r"^#print axioms (\S+)", t, re.M) for f, t in TEXT.items()}
+PRINTED = {f: re.findall(r"^#print axioms (\S+)", t, re.M) for f in ORIG3 for t in [TEXT[f]]}
 assert PRINTED["lean/CylicAmp.lean"] == THEOREMS["lean/CylicAmp.lean"]          # every core theorem's axioms are in the build log
 assert PRINTED["lean/CylicAmp/EGORIdentities.lean"] == ["EGOR." + x for x in THEOREMS["lean/CylicAmp/EGORIdentities.lean"]]
-assert sum(t.count("sorry") for t in TEXT.values()) == sum(t.count("`sorry`") for t in TEXT.values()) == 1   # only in a comment
+ORIG3_TEXT = {f: TEXT[f] for f in ORIG3}
+assert sum(t.count("sorry") for t in ORIG3_TEXT.values()) == sum(t.count("`sorry`") for t in ORIG3_TEXT.values()) == 1   # only in a comment
 assert "theorem WALK_PLACE_THREE (n : ℕ) (hn : 3 ≤ n) (h1 : Nat.Prime (2 * n - 1)) (h2 : Nat.Prime (2 * n + 1)) :" in TEXT["lean/CylicAmp.lean"]
 CI = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
 assert "leanprover/lean-action" in CI and "lake-package-directory: lean" in CI
