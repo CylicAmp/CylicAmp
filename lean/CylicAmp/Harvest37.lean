@@ -7,11 +7,11 @@ namespace EGOR.Harvest37.Verified
 abbrev F37 := ZMod 37
 
 /-- The quadratic form Q(x,y) = x² - y² over F37. -/
-def Q37 (x y : F37) : F37 :=
+noncomputable def Q37 (x y : F37) : F37 :=
   x * x - y * y
 
 /-- The linear operator T = [[35,22],[22,35]] acting on F37 × F37. -/
-def actT (v : F37 × F37) : F37 × F37 :=
+noncomputable def actT (v : F37 × F37) : F37 × F37 :=
   (35 * v.1 + 22 * v.2,
    22 * v.1 + 35 * v.2)
 
@@ -42,11 +42,11 @@ theorem ord_eigenvalue_13 :
   decide
 
 /-- Diagonal coordinate transformation. -/
-def diag (v : F37 × F37) : F37 × F37 :=
+noncomputable def diag (v : F37 × F37) : F37 × F37 :=
   (v.1 + v.2, v.1 - v.2)
 
 /-- Inverse diagonal coordinate transformation. -/
-def undiag (v : F37 × F37) : F37 × F37 :=
+noncomputable def undiag (v : F37 × F37) : F37 × F37 :=
   (19 * (v.1 + v.2),
    19 * (v.1 - v.2))
 
@@ -132,11 +132,27 @@ theorem actT_pow36_id :
   funext v
   exact actT_pow36 v
 
-/-- Maximal proper divisor witnesses. -/
+/-- Maximal proper divisor witnesses (via eigenbasis, not full evaluation). -/
 theorem actT_exact_order_witness :
     actT^[18] (1, 1) ≠ (1, 1) ∧
     actT^[12] (1, 1) ≠ (1, 1) := by
-  decide
+  have neg1_ne : (-(1 : F37)) ≠ 1 := by decide
+  constructor
+  · intro h
+    rw [actT_pow18_neg] at h
+    exact neg1_ne (congr_arg Prod.fst h)
+  · intro h
+    have hd := congr_arg diag h
+    rw [actT_iter_diag] at hd
+    have h12_20 : (20 ^ 12 : F37) = 26 := by decide
+    have h12_13 : (13 ^ 12 : F37) = 10 := by decide
+    have : diag ((1 : F37), 1) = ((1 : F37) + 1, (1 : F37) - 1) := rfl
+    rw [this, h12_20, h12_13] at hd
+    have h1 := congr_arg Prod.fst hd
+    simp only at h1
+    have : (26 : F37) * ((1 : F37) + 1) = (1 : F37) + 1 := h1
+    have : (25 : F37) * ((1 : F37) + 1) = 0 := by linarith
+    exact absurd this (by decide)
 
 /-- Function-level nonidentity at exponent 18. -/
 theorem actT_pow18_ne_id :
