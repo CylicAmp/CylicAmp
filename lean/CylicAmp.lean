@@ -18,6 +18,7 @@ import Mathlib.Data.Nat.Digits
 import Mathlib.Tactic
 import CylicAmp.ExactCover
 import CylicAmp.EGORIdentities
+import CylicAmp.Harvest37
 
 -- ---------------------------------------------------------------------------
 -- Digital Root definition
