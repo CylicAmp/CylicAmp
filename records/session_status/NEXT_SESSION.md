@@ -1,8 +1,46 @@
-# Where the work stands -- read this first in a new session (updated 2026-12-26)
+# Where the work stands -- read this first in a new session (updated 2026-12-30)
 
 Everything below is on GitHub, branch claude/add-torus-animation-6Ey5Z. A session ending loses nothing
 that is listed here. The owner's messages are not stored (the recording was removed 2026-10-26); the owner's math lines are quoted in the
 files that check them and in owner_work/PROCESS.md.
+
+## State on 2026-12-29 / 2026-12-30 (read first)
+- 31 commits pushed 2026-12-29..30 (branch claude/add-torus-animation-6Ey5Z), all CI green (Lean + pytest).
+- Checks written (each a file under math/theorems/ with assertions, all PASS):
+
+  **2026-12-29:**
+  - **torus CRT777 lane 1** (c2f331ad): prime-even edge predicate
+  - **Shor hybrid RSL zeta spacing** (48a9decd): 218,451 assertions
+  - **repunit reciprocal CRT + cube unitary embedding + zeta phase correction** (39f09077)
+  - **EGOR research recovery continuation report** (55c29e07)
+  - **pseudoprime 561 register** (3adbaf44): Carmichael + Miller-Rabin
+  - **EGOR regeneration engine** (683c53ba): witness-preserving rule contraction
+  - **167 additive triple and generalized Fibonacci (1,6)** (e2876c9f)
+  - **167 DR period grid** (0bf3b198): equal row sums, mirror columns, trinity DRs
+  - **112 counting arrangement and micro Collatz cycle** (b6082684)
+  - **112 Lane 1 equilibrium** (9da7fa78): count+sum=14, two-level 7+7=14
+  - **zeta exposition** (0f964e51): all values verified, gamma_1+7 not a zero
+  - **gradient flow equilibrium** (a8aca8ec): F_{n+1}=(9/16)F_n, conserved total 5
+  - **Harvest37 Lean theorem** (7c3c9f07): T=[[35,22],[22,35]] over F37, order 36
+  - **exact nonzero orbit period** (62acc157): every v!=0 has period 36 (Lean)
+  - **polygon invariants and A094604 modular analysis** (4564421c)
+  - **Rule 30 boundary compression** (441823ed): A094604 through a(57)=137, binomial identities, IC orbit
+  - **HarvestQ extension field** (504669c9): all 11 claims RIGHT
+  - **digital root pair symmetry** (5bc383b8): all claims RIGHT
+
+  **2026-12-30:**
+  - **core seed matrix** (b9c552b6): 19 seeds, 76 residues, combinatorics all RIGHT
+  - **megaminx pentagonal face** (2fa0cc31): all arithmetic RIGHT, caveat recorded
+  - **unified number & sequence architecture** (51172587): all cross-links RIGHT
+  - **real state vs reference state formalism** (65dc77fc): all three rules RIGHT
+  - **Boolean gate verification** (4bda9da3): AND uniquely forced, all 32/80 RIGHT
+  - **Michael's Rules FARM** (4653759d): AND gate exhaustive, all PASS
+  - **EGOR standalone replay harness** (05cae646): 40/40 RIGHT — pseudoprime_farm (Carmichael [561,1105,1729], MR liars=10, Fermat PSPs [341,561,645]), circle_farm (lattice counts, error bounds), structural security (ZIP path traversal, symlink rejection, payload SHA256, 33 source hashes), GF(37) framework
+  - **1413 prime classification** (828bf04f): 44/44 RIGHT — regeneration polynomial N(a)=9*Phi_6(a), 3-adic valuation, universal factorization (primes ≡1 mod 6 + 3), reversal symmetry Phi_6(a)=Phi_6(1-a), inverse detector 4N-27=9(2a-1)², table verified (1413→13, 20313→48, 104013→108, 2000102013→14908), 3141 NOT in family (1393 not a perfect square). GF(37): 1413→7∈D7, 3141→33∈D7 (same orbit), 157→9∈SA_ST_A (anchor)
+
+- Lean: Harvest37.lean added (7c3c9f07..348595aa): matrix T=[[35,22],[22,35]] over F_37, actT_pow36_id (order divides 36), exact nonzero orbit period 36, witness proof. Build clean, lint clean, axiom audit: propext, Quot.sound only.
+- Pipeline runs clean (seed 246, same reference output).
+- "Umber Finch": mentioned by the owner — no context provided, asked what it is.
 
 ## State on 2026-12-26 (read first)
 - Commits pushed today (branch claude/add-torus-animation-6Ey5Z): 6f611643, f032304b, 8de74082, ed914b23, e3dc5e05, 681b07f2, 440ea9c7, 5bf7b9cf, e06e51f1, ec682bbe, a9bf0a04, a5e516a0, 9b0d04bf, 6cf6626e.
