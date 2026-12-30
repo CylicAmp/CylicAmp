@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "historical": [
+    {
+      "transitions": 0,
+      "assignments": 32,
+      "accepted": 1
+    },
+    {
+      "transitions": 1,
+      "assignments": 2048,
+      "accepted": 1
+    },
+    {
+      "transitions": 2,
+      "assignments": 131072,
+      "accepted": 1
+    }
+  ],
+  "union_checks": 1024,
+  "scope": "Formal Boolean predicates and finite set identities; not semantic transition validation"
+}
