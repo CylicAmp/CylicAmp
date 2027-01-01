@@ -1,0 +1,110 @@
+# EGOR — Pascal–Sierpiński–Collatz integration
+Date: 2026-12-25. Additive ledger extension to EGOR-WEL-20261223.
+Original EGOR framework: $M_3(x)=3x,\ H(x)=x/2,\ H^2M_3(x)=3x/4$.
+New bridge and proofs derived in this update. No previous file is overwritten.
+
+## 1. Definitions
+Use the existing Layer 4 convention: $T(n)=(3^{s}n+s)/2, s=n\bmod 2$, E=0, O=1. The classical unaccelerated map is denoted C; an OE block in T is three classical steps. Let $U=T^2$, with two consecutive parity symbols grouped into aligned blocks.
+Pascal parity $P(r,c)=\binom rc\bmod 2$ for $0\le c\le r<2^k$.
+Square-normalized density $D_k=\#\{(r,c):P(r,c)=1\}/4^k$. This denominator is the binary square capacity, not the triangular cell count.
+
+## 2. Operations
+| Block | Initial residue (mod 4) | $U(n)$ | Linear factor |
+|---|---:|---:|---:|
+| EE | 0 | $n/4$ | $1/4$ |
+| OE | 1 | $(3n+1)/4$ | $3/4$ |
+| EO | 2 | $(3n+2)/4$ | $3/4$ |
+| OO | 3 | $(9n+5)/4$ | $9/4$ |
+
+The restricted OE block satisfies $U(n)-1=$3/4$(n-1)$. If $n>1$, its exact initial run length is $\lfloor\nu_2(n-1)/2\rfloor$. If $n=1$, the OE block repeats indefinitely.
+Proof: after j OE blocks, $n_j=1+3^j(n-1)/4^j$. All j copies are possible exactly when $4^j\mid n-1$. Necessity follows from integrality of the final expression and gcd(3,4)=1; sufficiency follows by induction on the residues. The n=1 fixed point is the exceptional infinite run.
+
+## 3. Relationships — exact no-carry bridge
+Set $L_k=\{EE,EO,OE\}^k$. For a 2k parity word with bits s_0,...,s_(2k-1), define masks
+$u=\sum_{i=0}^{k-1}s_{2i}2^i$, $v=\sum_{i=0}^{k-1}s_{2i+1}2^i$.
+
+An aligned block is not OO iff the two corresponding bits are not simultaneously 1, so $w\in L_k\iff u\mathbin{\&}v=0$. Define $r=u+v, c=u$.
+This is a bijection from L_k to odd Pascal cells in rows 0,...,2^k-1.
+
+Proof: in characteristic 2,
+$(1+X)^r=\prod_{i:r_i=1}(1+X^{2^i})$.
+Thus $\binom rc$ is odd iff the binary digits of c are a subset of those of r. If u and v have no overlapping bits, r=u+v has no carry and c=u is a subset of r. Conversely, an odd Pascal cell gives u=c and v=r-c, subtraction without borrow, hence u&v=0. These are inverse maps.
+
+Layer 4 already proves that each parity word of length 2k specifies exactly one residue modulo $2^{2k}=4^k$. Recall the proof: lifting a residue from modulus $2^j$ to $2^{j+1}$ gives two j-step outputs differing by the odd factor $3^{a_j}$, hence exactly one lift realizes the next bit. Therefore L_k and the odd Pascal cells and their associated Collatz residues all have the same cardinality:
+$$
+|L_k|=3^k=\sum_{j=0}^k\binom{k}{j}2^j,\qquad
+D_k=\frac{3^k}{4^k},\qquad D_{k+1}=\frac34D_k.
+$$
+The actual triangular-cell density is $2\cdot3^k/(4^k+2^k)$, not exactly $$3/4$^k$.
+
+### Projection kernel
+In the ordered basis EE, EO, OE, OO, $Q=\operatorname{diag}(1,1,1,0)$.
+$Q^2=Q$, rank Q=tr Q=3. Its tensor power $Q^{\otimes k}$ has rank and trace $3^k$ on $4^k$ states. Thus its normalized trace is $D_k$. This is the exact finite projection analogue of Sierpiński geometric area, where three of four congruent subtriangles are retained at each subdivision.
+
+## 4. Proofs — restricted descent certificate
+For x positive and its next aligned block in {EE, EO, OE}, the table gives
+$$
+U(x)\le\frac{3x+2}{4},\quad
+U(x)-2\le\frac34(x-2).
+$$
+Iterating only on a prefix in L_k:
+$$
+T^{2k}(n)\le2+$3/4$^k(n-2).
+$$
+For n>=3, an allowed first block immediately yields a strict descent. If a trajectory has k successive allowed blocks with $$3/4$^k(n-2)<1$, its integer endpoint lies in {1,2}. If all future aligned blocks are allowed, it reaches the 1↔2 cycle. This is a conditional theorem, not an assertion that every trajectory satisfies the restriction. OO expands; e.g. T²(3)=8. Exact positive-integer orbit constraints, not regional frequency alone, are required for general closure.
+
+## 5. Separate pi branch — alternating Method of Exhaustion
+The uploaded video displays $4,20,56,120,220,364,560,\ldots$, coefficients $d_n=\binom{2n+2}{3}$.
+$$
+S_N=3+\frac23\sum_{n=1}^N\frac{(-1)^{n+1}}{\binom{2n+2}{3}}
+=3+\sum_{n=1}^N\frac{4(-1)^{n+1}}{(2n)(2n+1)(2n+2)}.
+$$
+Proof: $4/[(2n)(2n+1)(2n+2)]=2\int_0^1x^{2n-1}(1-x)^2\,dx$.
+The alternating geometric sum under the integral is x/(1+x²); interchange follows from absolute integrability of the termwise sum since the magnitudes are O(n^-3).
+Thus
+$$
+S_\infty-3=2\int_0^1\frac{x(1-x)^2}{1+x^2}dx
+=2\int_0^1\left(x-2+\frac2{1+x^2}\right)dx=\pi-3.
+$$
+The positive term magnitudes decrease to zero, hence adjacent partial sums bracket pi and
+$$
+|S_N-\pi|\le\frac{2}{3\binom{2N+4}{3}}.
+$$
+The successive magnitude ratio is $2n(2n+1)/[(2n+3)(2n+4)]\to1$, so this branch is not a fixed 3/4-contraction. Independent exact rational verification uses Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$, with alternating-series rational enclosures. The identity follows from the tangent addition rule (the tangent of 4 arctan(1/5) - arctan(1/239) is 1, and its angle lies in (0,pi/2)).
+
+## 6. Results
+| Claim ID | Classification | Result |
+|---|---|---|
+| EGOR-OP-001 | PROVEN (existing) | H²M₃ = 3/4 |
+| EGOR-COLLATZ-001 | PROVEN (existing) | Exact parity residue correspondence |
+| EGOR-COLLATZ-003 | PROVEN | OE error conjugacy and run exhaustion |
+| EGOR-PASCAL-001 | PROVEN | Pascal parity count 3^k and square-normalized contraction |
+| EGOR-PASCAL-002 | PROVEN | No-carry bijection between allowed parity words, residues and Pascal odd cells |
+| EGOR-PASCAL-003 | PROVEN | Tensor-projector normalized trace and Sierpiński area |
+| EGOR-COLLATZ-004 | PROVEN | Conditional multi-block bound and descent |
+| EGOR-PI-001 | PROVEN | Pascal reciprocal pi identity and rigorous alternating bounds |
+| EGOR-PASCAL-004 | EXECUTED / INPUT-SPECIFIC | 1,038,023 exact assertions, zero unexpected failures |
+| EGOR-COLLATZ-002 | OPEN (existing) | General closure; uniform control of remaining parity words |
+
+### Actual executed results
+- 1024 Pascal rows, 524800 cells checked against binary-support test; 59049 odd.
+- 8256 exact binomial coefficient parity checks.
+- 100000 positive two-step starting values; exact affine table.
+- 87380 residue-word injectivity checks across k=1,...,8; 9840 allowed words across those depths.
+- k=8: 65536 residue classes; 6561 allowed and corresponding Pascal cells.
+- 2355 exact partial-sum enclosures checked against independent exact rational pi enclosure.
+- At N=2355: 3.14159265357070081037983823763608996310654 < pi < 3.14159265360890998810331130818185114591011 (displayed decimals rounded; strict exact inequalities established for rational endpoints).
+- Interval width approximately 3.82091777234730705e-11.
+- Four deliberate negative/boundary controls passed.
+- All verification assertions: 1038023; unexpected failures: 0.
+
+## 7. Evidence and integration
+Sources:
+- EGOR Collatz Layer 4 Expanded Certificate, 2026-12-17, lines 1–40, https://chatgpt.com/library?file_id=libfile_be88f32a4f0c8191ba8a2f548a28af6e&account_id=personal
+- EGOR-WEL-20261223, ledger(1).json, https://chatgpt.com/library?file_id=libfile_2d75ddbf2e8081918cb4d7b791803e15&account_id=personal (existing IDs EGOR-OP-001, EGOR-COLLATZ-001 and EGOR-COLLATZ-002).
+- Uploaded video 1000040501.mp4, December 25, 2026; sampled frames 2.27–15.91 s; visual evidence only, audio not inspected. SHA-256 417637e047e4efbc185e1fb8636b846f667b965c6727e98a48cb59e15bd485b3.
+- Current conversation: user-provided 3/4 operator derivation, assistant-derived new bridge and verification.
+- Reproduce using Python standard library:
+  python3 EGOR_Pascal_Contraction_Verify.py > results.json
+The machine-readable delta contains all executed outputs and source references. Existing claim IDs retained, with new IDs appended; no historical claims or evidence overwritten.
+Next: use the existing exact Layer 4 prefix cutoff U(w) to study survivor words containing OO blocks and account for their affine contribution. The new density identity is not an orbit-wide universal bound.

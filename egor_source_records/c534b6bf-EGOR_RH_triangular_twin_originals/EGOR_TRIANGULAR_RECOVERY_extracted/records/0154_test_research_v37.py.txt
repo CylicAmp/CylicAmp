@@ -1,0 +1,82 @@
+import copy,json
+from fractions import Fraction
+from pathlib import Path
+import numpy as np
+import pytest
+from algebra_v36.sparse import Sparse
+from research_v37.experiments import check_sos,evaluate,features,candidates,sos_dataset
+from research_v37.quadratic import recover,evaluate as polynomial_value
+from research_v37.neural import Selector,metrics,quantize
+
+@pytest.mark.parametrize('m',range(2,34))
+def test_modular_period_oracle(m):
+    import math
+    q=m//math.gcd(m,3);P=q if q%2 else 2*q
+    assert evaluate({'domain':'triangular_period','a':m,'b':P})['label']==1
+    if P>1:assert evaluate({'domain':'triangular_period','a':m,'b':P-1})['label']==0
+
+def test_fixed_precision_counterexample():
+    r=evaluate({'domain':'summation_stagnation','a':11,'b':0})
+    assert r['label']==1 and r['evidence']['absolute_error']=='1'
+
+def test_sos_check_rejects_bad_identity_and_negative_weights():
+    c=sos_dataset(count=1)[0]['certificate'];assert check_sos(c)
+    bad=copy.deepcopy(c);bad['weights'][0][0]*=-1;assert not check_sos(bad)
+    bad=copy.deepcopy(c);bad['goal']=[];assert not check_sos(bad)
+    bad=copy.deepcopy(c);bad['weights'][0][1]=0;assert not check_sos(bad)
+
+def test_quadratic_recovery_without_supplied_squares():
+    # x^2 - 2xy + 2y^2 + 1
+    p=Sparse(2,{(2,0):Fraction(1),(1,1):Fraction(-2),(0,2):Fraction(2),(0,0):Fraction(1)})
+    r=recover(p,['x','y']);assert r['status']=='EXACT_SOS_CERTIFIED'
+    assert check_sos(r['certificate'])
+    bad=Sparse(2,{(2,0):Fraction(-1)})
+    assert recover(bad,['x','y'])['status']=='NOT_PSD'
+    assert polynomial_value(bad,[1,0])<0
+
+def test_zero_pivot_and_nonzero_column():
+    p=Sparse(1,{(1,):Fraction(1)})
+    assert recover(p,['x'])['status']=='NOT_PSD'
+    z=Sparse(1)
+    r=recover(z,['x']);assert check_sos(r['certificate'])
+
+def test_neural_updates_are_real_and_roundtrip(tmp_path):
+    x=np.zeros((16,16),dtype=np.float16);y=[0]*8+[1]*8
+    x[8:,0]=1
+    m=Selector(dtype='float16');before=[w.copy() for w in m.weights]
+    m.fit(x,y,epochs=2)
+    assert any(not np.array_equal(a,b) for a,b in zip(before,m.weights))
+    assert m.updates==2
+    p=tmp_path/'weights.npz';m.save(p);n=Selector.load(p)
+    assert np.array_equal(m.forward(x),n.forward(x))
+
+def test_calibration_can_reject_quantization():
+    m=Selector(dtype='float16');x=np.ones((8,16),dtype=np.float16)
+    q=quantize(m,x,budget=0,bits=4)
+    assert q['accepted']==(q['max_probability_difference']==0)
+
+def test_unique_data_and_features_do_not_include_labels():
+    cases=candidates(37,64);assert len({json.dumps(c,sort_keys=True) for c in cases})==64
+    assert all(len(features(c))==16 for c in cases)
+    assert all(set(c)=={'domain','a','b'} for c in cases)
+
+def test_sgd_gradient_against_finite_difference():
+    rng=np.random.default_rng(37);x=rng.uniform(-1,1,(8,16)).astype(np.float32);y=np.asarray([0,1]*4,dtype=np.float32)
+    m=Selector(dtype='float32');before=[w.copy() for w in m.weights];before_biases=[b.copy() for b in m.biases]
+    m.fit(x,y,epochs=1)
+    stepped=[w.copy() for w in m.weights]
+    m.weights=[w.copy() for w in before];m.biases=[b.copy() for b in before_biases]
+    # One batch and zero initial momentum: update equals -learning_rate*gradient.
+    for layer,index in [(0,(1,2)),(1,(4,3)),(2,(2,1)),(3,(1,0))]:
+        w=m.weights[layer];saved=float(w[index]);eps=.001
+        w[index]=saved+eps;plus=metrics(y,m.forward(x))['log_loss']
+        w[index]=saved-eps;minus=metrics(y,m.forward(x))['log_loss']
+        w[index]=saved
+        finite=(plus-minus)/(2*eps);observed=float((before[layer][index]-stepped[layer][index])/.035)
+        assert observed==pytest.approx(finite,abs=.00015)
+
+def test_independent_sos_checker_has_no_numpy_or_sympy():
+    import subprocess,sys
+    root=Path(__file__).resolve().parents[1];c=sos_dataset(count=1)[0]['certificate']
+    code="import json,sys;sys.path.insert(0,sys.argv[1]);from research_v37.sos_kernel import check_sos;assert check_sos(json.load(sys.stdin));assert 'sympy' not in sys.modules;assert 'numpy' not in sys.modules"
+    subprocess.run([sys.executable,'-I','-c',code,str(root)],input=json.dumps(c),text=True,check=True)

@@ -1,0 +1,1171 @@
+{
+  "claims": [
+    {
+      "claim_id": "C5xD5_77",
+      "internal_newness": "NEW_TO_EGOR",
+      "literature_note": "Query sampling cannot establish originality; the count follows from Burnside.",
+      "literature_source": null,
+      "literature_status": "LIMITED_SEARCH_NO_EXACT_MATCH",
+      "math_status": "PROVED",
+      "may_claim_first_discovery": false,
+      "public_originality": "UNDETERMINED"
+    },
+    {
+      "claim_id": "digit_value_C9xC3_29",
+      "internal_newness": "PREVIOUSLY_IN_EGOR",
+      "literature_note": "Burnside/necklace counting well known; specific simultaneous color shift count not verified as previously published.",
+      "literature_source": "https://en.wikipedia.org/wiki/Necklace_(combinatorics)",
+      "literature_status": "GENERAL_METHOD_PREVIOUSLY_KNOWN_EXACT_CLAIM_UNCHECKED",
+      "math_status": "PROVED",
+      "may_claim_first_discovery": false,
+      "public_originality": "UNDETERMINED"
+    },
+    {
+      "claim_id": "digit_value_C9xS3_19",
+      "internal_newness": "PREVIOUSLY_IN_EGOR",
+      "literature_note": "Specific 19-class calculation has not received a comprehensive publication check.",
+      "literature_source": "https://en.wikipedia.org/wiki/Necklace_(combinatorics)",
+      "literature_status": "GENERAL_METHOD_PREVIOUSLY_KNOWN_EXACT_CLAIM_UNCHECKED",
+      "math_status": "PROVED",
+      "may_claim_first_discovery": false,
+      "public_originality": "UNDETERMINED"
+    },
+    {
+      "claim_id": "fibonacci_cubic_correction",
+      "internal_newness": "PREVIOUSLY_IN_EGOR",
+      "literature_note": "(a+b)^3-a^3-b^3=3ab(a+b) is binomial algebra.",
+      "literature_source": null,
+      "literature_status": "ESTABLISHED_ELEMENTARY",
+      "math_status": "PROVED",
+      "may_claim_first_discovery": false,
+      "public_originality": "UNDETERMINED"
+    },
+    {
+      "claim_id": "langton_104_gain12",
+      "internal_newness": "PREVIOUSLY_IN_EGOR",
+      "literature_note": "Period 104 and +12 black cells are already used in this 2017 solution.",
+      "literature_source": "https://euler.stephan-brumme.com/349/",
+      "literature_status": "PRIOR_ART_FOUND",
+      "math_status": "PROVED",
+      "may_claim_first_discovery": false,
+      "public_originality": "UNDETERMINED"
+    },
+    {
+      "claim_id": "langton_34_mask_11_overlap",
+      "internal_newness": "PREVIOUSLY_IN_EGOR",
+      "literature_note": "Preprint studies finite highway seeds/parity; its 11-cell seed is not the same as 11 onset-black cells cleared.",
+      "literature_source": "https://doi.org/10.21203/rs.3.rs-10516269/v1",
+      "literature_status": "RELATED_PRIOR_ART_EXACT_CLAIM_UNCHECKED",
+      "math_status": "PROVED",
+      "may_claim_first_discovery": false,
+      "public_originality": "UNDETERMINED"
+    },
+    {
+      "claim_id": "orbit_difference_gauge",
+      "internal_newness": "NEW_TO_EGOR",
+      "literature_note": "Color-gauge quotient is a standard type of equivalence construction; this formulation new to Igor v0.22.",
+      "literature_source": "https://en.wikipedia.org/wiki/Necklace_(combinatorics)",
+      "literature_status": "GENERAL_METHOD_PREVIOUSLY_KNOWN_EXACT_CLAIM_UNCHECKED",
+      "math_status": "PROVED",
+      "may_claim_first_discovery": false,
+      "public_originality": "UNDETERMINED"
+    }
+  ],
+  "core_theorem": "Z_m^n/C_m diagonal shift is isomorphic to zero-sum adjacent differences; position rotation/reflection descend to difference necklace/bracelet symmetries",
+  "evidence_cutoff": "2026-10-09",
+  "interesting_counts": {
+    "dihedral_77_parameters": [
+      [
+        5,
+        5
+      ]
+    ],
+    "m5_n5_dihedral_proof": "(3225+625)/(2*5*5)=77",
+    "m9_C9_by_length": [
+      1,
+      5,
+      29,
+      185,
+      1313,
+      9865,
+      75921,
+      597965,
+      4783029
+    ],
+    "m9_D_by_length": [
+      1,
+      5,
+      19,
+      115,
+      697,
+      5135,
+      38325,
+      300805,
+      2394795
+    ]
+  },
+  "proof_limits": [
+    "The counts derive from established Burnside theory.",
+    "Search exhaustiveness covers stated grids only.",
+    "Online search is not an exhaustive novelty certificate.",
+    "Mathematical discovery in a codebase is not necessarily world-first."
+  ],
+  "records": [
+    {
+      "alphabet_size": 2,
+      "cyclic_classes": 1,
+      "dihedral_classes": 1,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1
+      },
+      "independent_difference_counts": [
+        1,
+        1
+      ],
+      "independent_word_counts": [
+        1,
+        1
+      ],
+      "length": 1,
+      "reflection_fixed_sum": 2,
+      "rotation_fixed_sum": 2
+    },
+    {
+      "alphabet_size": 2,
+      "cyclic_classes": 2,
+      "dihedral_classes": 2,
+      "dihedral_difference_orbit_sizes": {
+        "1": 2
+      },
+      "independent_difference_counts": [
+        2,
+        2
+      ],
+      "independent_word_counts": [
+        2,
+        2
+      ],
+      "length": 2,
+      "reflection_fixed_sum": 8,
+      "rotation_fixed_sum": 8
+    },
+    {
+      "alphabet_size": 2,
+      "cyclic_classes": 2,
+      "dihedral_classes": 2,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "3": 1
+      },
+      "independent_difference_counts": [
+        2,
+        2
+      ],
+      "independent_word_counts": [
+        2,
+        2
+      ],
+      "length": 3,
+      "reflection_fixed_sum": 12,
+      "rotation_fixed_sum": 12
+    },
+    {
+      "alphabet_size": 2,
+      "cyclic_classes": 4,
+      "dihedral_classes": 4,
+      "dihedral_difference_orbit_sizes": {
+        "1": 2,
+        "2": 1,
+        "4": 1
+      },
+      "independent_difference_counts": [
+        4,
+        4
+      ],
+      "independent_word_counts": [
+        4,
+        4
+      ],
+      "length": 4,
+      "reflection_fixed_sum": 32,
+      "rotation_fixed_sum": 32
+    },
+    {
+      "alphabet_size": 2,
+      "cyclic_classes": 4,
+      "dihedral_classes": 4,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "5": 3
+      },
+      "independent_difference_counts": [
+        4,
+        4
+      ],
+      "length": 5,
+      "reflection_fixed_sum": 40,
+      "rotation_fixed_sum": 40
+    },
+    {
+      "alphabet_size": 2,
+      "cyclic_classes": 8,
+      "dihedral_classes": 8,
+      "length": 6,
+      "reflection_fixed_sum": 96,
+      "rotation_fixed_sum": 96
+    },
+    {
+      "alphabet_size": 2,
+      "cyclic_classes": 10,
+      "dihedral_classes": 9,
+      "length": 7,
+      "reflection_fixed_sum": 112,
+      "rotation_fixed_sum": 140
+    },
+    {
+      "alphabet_size": 2,
+      "cyclic_classes": 20,
+      "dihedral_classes": 18,
+      "length": 8,
+      "reflection_fixed_sum": 256,
+      "rotation_fixed_sum": 320
+    },
+    {
+      "alphabet_size": 2,
+      "cyclic_classes": 30,
+      "dihedral_classes": 23,
+      "length": 9,
+      "reflection_fixed_sum": 288,
+      "rotation_fixed_sum": 540
+    },
+    {
+      "alphabet_size": 3,
+      "cyclic_classes": 1,
+      "dihedral_classes": 1,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1
+      },
+      "independent_difference_counts": [
+        1,
+        1
+      ],
+      "independent_word_counts": [
+        1,
+        1
+      ],
+      "length": 1,
+      "reflection_fixed_sum": 3,
+      "rotation_fixed_sum": 3
+    },
+    {
+      "alphabet_size": 3,
+      "cyclic_classes": 2,
+      "dihedral_classes": 2,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "2": 1
+      },
+      "independent_difference_counts": [
+        2,
+        2
+      ],
+      "independent_word_counts": [
+        2,
+        2
+      ],
+      "length": 2,
+      "reflection_fixed_sum": 12,
+      "rotation_fixed_sum": 12
+    },
+    {
+      "alphabet_size": 3,
+      "cyclic_classes": 5,
+      "dihedral_classes": 4,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "2": 1,
+        "3": 2
+      },
+      "independent_difference_counts": [
+        5,
+        4
+      ],
+      "independent_word_counts": [
+        5,
+        4
+      ],
+      "length": 3,
+      "reflection_fixed_sum": 27,
+      "rotation_fixed_sum": 45
+    },
+    {
+      "alphabet_size": 3,
+      "cyclic_classes": 8,
+      "dihedral_classes": 7,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "2": 1,
+        "4": 4,
+        "8": 1
+      },
+      "independent_difference_counts": [
+        8,
+        7
+      ],
+      "independent_word_counts": [
+        8,
+        7
+      ],
+      "length": 4,
+      "reflection_fixed_sum": 72,
+      "rotation_fixed_sum": 96
+    },
+    {
+      "alphabet_size": 3,
+      "cyclic_classes": 17,
+      "dihedral_classes": 13,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "5": 8,
+        "10": 4
+      },
+      "independent_difference_counts": [
+        17,
+        13
+      ],
+      "length": 5,
+      "reflection_fixed_sum": 135,
+      "rotation_fixed_sum": 255
+    },
+    {
+      "alphabet_size": 3,
+      "cyclic_classes": 46,
+      "dihedral_classes": 32,
+      "length": 6,
+      "reflection_fixed_sum": 324,
+      "rotation_fixed_sum": 828
+    },
+    {
+      "alphabet_size": 3,
+      "cyclic_classes": 105,
+      "dihedral_classes": 66,
+      "length": 7,
+      "reflection_fixed_sum": 567,
+      "rotation_fixed_sum": 2205
+    },
+    {
+      "alphabet_size": 3,
+      "cyclic_classes": 278,
+      "dihedral_classes": 166,
+      "length": 8,
+      "reflection_fixed_sum": 1296,
+      "rotation_fixed_sum": 6672
+    },
+    {
+      "alphabet_size": 3,
+      "cyclic_classes": 737,
+      "dihedral_classes": 409,
+      "length": 9,
+      "reflection_fixed_sum": 2187,
+      "rotation_fixed_sum": 19899
+    },
+    {
+      "alphabet_size": 4,
+      "cyclic_classes": 1,
+      "dihedral_classes": 1,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1
+      },
+      "independent_difference_counts": [
+        1,
+        1
+      ],
+      "independent_word_counts": [
+        1,
+        1
+      ],
+      "length": 1,
+      "reflection_fixed_sum": 4,
+      "rotation_fixed_sum": 4
+    },
+    {
+      "alphabet_size": 4,
+      "cyclic_classes": 3,
+      "dihedral_classes": 3,
+      "dihedral_difference_orbit_sizes": {
+        "1": 2,
+        "2": 1
+      },
+      "independent_difference_counts": [
+        3,
+        3
+      ],
+      "independent_word_counts": [
+        3,
+        3
+      ],
+      "length": 2,
+      "reflection_fixed_sum": 24,
+      "rotation_fixed_sum": 24
+    },
+    {
+      "alphabet_size": 4,
+      "cyclic_classes": 6,
+      "dihedral_classes": 5,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "3": 3,
+        "6": 1
+      },
+      "independent_difference_counts": [
+        6,
+        5
+      ],
+      "independent_word_counts": [
+        6,
+        5
+      ],
+      "length": 3,
+      "reflection_fixed_sum": 48,
+      "rotation_fixed_sum": 72
+    },
+    {
+      "alphabet_size": 4,
+      "cyclic_classes": 20,
+      "dihedral_classes": 16,
+      "dihedral_difference_orbit_sizes": {
+        "1": 2,
+        "2": 3,
+        "4": 8,
+        "8": 3
+      },
+      "independent_difference_counts": [
+        20,
+        16
+      ],
+      "independent_word_counts": [
+        20,
+        16
+      ],
+      "length": 4,
+      "reflection_fixed_sum": 192,
+      "rotation_fixed_sum": 320
+    },
+    {
+      "alphabet_size": 4,
+      "cyclic_classes": 52,
+      "dihedral_classes": 34,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "5": 15,
+        "10": 18
+      },
+      "independent_difference_counts": [
+        52,
+        34
+      ],
+      "length": 5,
+      "reflection_fixed_sum": 320,
+      "rotation_fixed_sum": 1040
+    },
+    {
+      "alphabet_size": 4,
+      "cyclic_classes": 178,
+      "dihedral_classes": 113,
+      "length": 6,
+      "reflection_fixed_sum": 1152,
+      "rotation_fixed_sum": 4272
+    },
+    {
+      "alphabet_size": 4,
+      "cyclic_classes": 586,
+      "dihedral_classes": 325,
+      "length": 7,
+      "reflection_fixed_sum": 1792,
+      "rotation_fixed_sum": 16408
+    },
+    {
+      "alphabet_size": 4,
+      "cyclic_classes": 2070,
+      "dihedral_classes": 1131,
+      "length": 8,
+      "reflection_fixed_sum": 6144,
+      "rotation_fixed_sum": 66240
+    },
+    {
+      "alphabet_size": 4,
+      "cyclic_classes": 7286,
+      "dihedral_classes": 3771,
+      "length": 9,
+      "reflection_fixed_sum": 9216,
+      "rotation_fixed_sum": 262296
+    },
+    {
+      "alphabet_size": 5,
+      "cyclic_classes": 1,
+      "dihedral_classes": 1,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1
+      },
+      "independent_difference_counts": [
+        1,
+        1
+      ],
+      "independent_word_counts": [
+        1,
+        1
+      ],
+      "length": 1,
+      "reflection_fixed_sum": 5,
+      "rotation_fixed_sum": 5
+    },
+    {
+      "alphabet_size": 5,
+      "cyclic_classes": 3,
+      "dihedral_classes": 3,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "2": 2
+      },
+      "independent_difference_counts": [
+        3,
+        3
+      ],
+      "independent_word_counts": [
+        3,
+        3
+      ],
+      "length": 2,
+      "reflection_fixed_sum": 30,
+      "rotation_fixed_sum": 30
+    },
+    {
+      "alphabet_size": 5,
+      "cyclic_classes": 9,
+      "dihedral_classes": 7,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "3": 4,
+        "6": 2
+      },
+      "independent_difference_counts": [
+        9,
+        7
+      ],
+      "independent_word_counts": [
+        9,
+        7
+      ],
+      "length": 3,
+      "reflection_fixed_sum": 75,
+      "rotation_fixed_sum": 135
+    },
+    {
+      "alphabet_size": 5,
+      "cyclic_classes": 33,
+      "dihedral_classes": 24,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "2": 2,
+        "4": 12,
+        "8": 9
+      },
+      "independent_difference_counts": [
+        33,
+        24
+      ],
+      "independent_word_counts": [
+        33,
+        24
+      ],
+      "length": 4,
+      "reflection_fixed_sum": 300,
+      "rotation_fixed_sum": 660
+    },
+    {
+      "alphabet_size": 5,
+      "cyclic_classes": 129,
+      "dihedral_classes": 77,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "2": 2,
+        "5": 24,
+        "10": 50
+      },
+      "independent_difference_counts": [
+        129,
+        77
+      ],
+      "length": 5,
+      "reflection_fixed_sum": 625,
+      "rotation_fixed_sum": 3225
+    },
+    {
+      "alphabet_size": 5,
+      "cyclic_classes": 527,
+      "dihedral_classes": 301,
+      "length": 6,
+      "reflection_fixed_sum": 2250,
+      "rotation_fixed_sum": 15810
+    },
+    {
+      "alphabet_size": 5,
+      "cyclic_classes": 2233,
+      "dihedral_classes": 1179,
+      "length": 7,
+      "reflection_fixed_sum": 4375,
+      "rotation_fixed_sum": 78155
+    },
+    {
+      "alphabet_size": 5,
+      "cyclic_classes": 9783,
+      "dihedral_classes": 5079,
+      "length": 8,
+      "reflection_fixed_sum": 15000,
+      "rotation_fixed_sum": 391320
+    },
+    {
+      "alphabet_size": 5,
+      "cyclic_classes": 43409,
+      "dihedral_classes": 22017,
+      "length": 9,
+      "reflection_fixed_sum": 28125,
+      "rotation_fixed_sum": 1953405
+    },
+    {
+      "alphabet_size": 6,
+      "cyclic_classes": 1,
+      "dihedral_classes": 1,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1
+      },
+      "independent_difference_counts": [
+        1,
+        1
+      ],
+      "independent_word_counts": [
+        1,
+        1
+      ],
+      "length": 1,
+      "reflection_fixed_sum": 6,
+      "rotation_fixed_sum": 6
+    },
+    {
+      "alphabet_size": 6,
+      "cyclic_classes": 4,
+      "dihedral_classes": 4,
+      "dihedral_difference_orbit_sizes": {
+        "1": 2,
+        "2": 2
+      },
+      "independent_difference_counts": [
+        4,
+        4
+      ],
+      "independent_word_counts": [
+        4,
+        4
+      ],
+      "length": 2,
+      "reflection_fixed_sum": 48,
+      "rotation_fixed_sum": 48
+    },
+    {
+      "alphabet_size": 6,
+      "cyclic_classes": 14,
+      "dihedral_classes": 10,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "2": 1,
+        "3": 5,
+        "6": 3
+      },
+      "independent_difference_counts": [
+        14,
+        10
+      ],
+      "independent_word_counts": [
+        14,
+        10
+      ],
+      "length": 3,
+      "reflection_fixed_sum": 108,
+      "rotation_fixed_sum": 252
+    },
+    {
+      "alphabet_size": 6,
+      "cyclic_classes": 58,
+      "dihedral_classes": 41,
+      "dihedral_difference_orbit_sizes": {
+        "1": 2,
+        "2": 3,
+        "4": 20,
+        "8": 16
+      },
+      "independent_difference_counts": [
+        58,
+        41
+      ],
+      "independent_word_counts": [
+        58,
+        41
+      ],
+      "length": 4,
+      "reflection_fixed_sum": 576,
+      "rotation_fixed_sum": 1392
+    },
+    {
+      "alphabet_size": 6,
+      "cyclic_classes": 260,
+      "dihedral_classes": 148,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "5": 35,
+        "10": 112
+      },
+      "independent_difference_counts": [
+        260,
+        148
+      ],
+      "length": 5,
+      "reflection_fixed_sum": 1080,
+      "rotation_fixed_sum": 7800
+    },
+    {
+      "alphabet_size": 6,
+      "cyclic_classes": 1316,
+      "dihedral_classes": 730,
+      "length": 6,
+      "reflection_fixed_sum": 5184,
+      "rotation_fixed_sum": 47376
+    },
+    {
+      "alphabet_size": 6,
+      "cyclic_classes": 6666,
+      "dihedral_classes": 3441,
+      "length": 7,
+      "reflection_fixed_sum": 9072,
+      "rotation_fixed_sum": 279972
+    },
+    {
+      "alphabet_size": 6,
+      "cyclic_classes": 35050,
+      "dihedral_classes": 17957,
+      "length": 8,
+      "reflection_fixed_sum": 41472,
+      "rotation_fixed_sum": 1682400
+    },
+    {
+      "alphabet_size": 6,
+      "cyclic_classes": 186650,
+      "dihedral_classes": 93973,
+      "length": 9,
+      "reflection_fixed_sum": 69984,
+      "rotation_fixed_sum": 10079100
+    },
+    {
+      "alphabet_size": 7,
+      "cyclic_classes": 1,
+      "dihedral_classes": 1,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1
+      },
+      "independent_difference_counts": [
+        1,
+        1
+      ],
+      "independent_word_counts": [
+        1,
+        1
+      ],
+      "length": 1,
+      "reflection_fixed_sum": 7,
+      "rotation_fixed_sum": 7
+    },
+    {
+      "alphabet_size": 7,
+      "cyclic_classes": 4,
+      "dihedral_classes": 4,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "2": 3
+      },
+      "independent_difference_counts": [
+        4,
+        4
+      ],
+      "independent_word_counts": [
+        4,
+        4
+      ],
+      "length": 2,
+      "reflection_fixed_sum": 56,
+      "rotation_fixed_sum": 56
+    },
+    {
+      "alphabet_size": 7,
+      "cyclic_classes": 17,
+      "dihedral_classes": 12,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "3": 6,
+        "6": 5
+      },
+      "independent_difference_counts": [
+        17,
+        12
+      ],
+      "independent_word_counts": [
+        17,
+        12
+      ],
+      "length": 3,
+      "reflection_fixed_sum": 147,
+      "rotation_fixed_sum": 357
+    },
+    {
+      "alphabet_size": 7,
+      "cyclic_classes": 88,
+      "dihedral_classes": 58,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "2": 3,
+        "4": 24,
+        "8": 30
+      },
+      "independent_difference_counts": [
+        88,
+        58
+      ],
+      "independent_word_counts": [
+        88,
+        58
+      ],
+      "length": 4,
+      "reflection_fixed_sum": 784,
+      "rotation_fixed_sum": 2464
+    },
+    {
+      "alphabet_size": 7,
+      "cyclic_classes": 481,
+      "dihedral_classes": 265,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "5": 48,
+        "10": 216
+      },
+      "independent_difference_counts": [
+        481,
+        265
+      ],
+      "length": 5,
+      "reflection_fixed_sum": 1715,
+      "rotation_fixed_sum": 16835
+    },
+    {
+      "alphabet_size": 7,
+      "cyclic_classes": 2812,
+      "dihedral_classes": 1504,
+      "length": 6,
+      "reflection_fixed_sum": 8232,
+      "rotation_fixed_sum": 118104
+    },
+    {
+      "alphabet_size": 7,
+      "cyclic_classes": 16813,
+      "dihedral_classes": 8578,
+      "length": 7,
+      "reflection_fixed_sum": 16807,
+      "rotation_fixed_sum": 823837
+    },
+    {
+      "alphabet_size": 7,
+      "cyclic_classes": 102988,
+      "dihedral_classes": 52180,
+      "length": 8,
+      "reflection_fixed_sum": 76832,
+      "rotation_fixed_sum": 5767328
+    },
+    {
+      "alphabet_size": 7,
+      "cyclic_classes": 640545,
+      "dihedral_classes": 321473,
+      "length": 9,
+      "reflection_fixed_sum": 151263,
+      "rotation_fixed_sum": 40354335
+    },
+    {
+      "alphabet_size": 8,
+      "cyclic_classes": 1,
+      "dihedral_classes": 1,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1
+      },
+      "independent_difference_counts": [
+        1,
+        1
+      ],
+      "independent_word_counts": [
+        1,
+        1
+      ],
+      "length": 1,
+      "reflection_fixed_sum": 8,
+      "rotation_fixed_sum": 8
+    },
+    {
+      "alphabet_size": 8,
+      "cyclic_classes": 5,
+      "dihedral_classes": 5,
+      "dihedral_difference_orbit_sizes": {
+        "1": 2,
+        "2": 3
+      },
+      "independent_difference_counts": [
+        5,
+        5
+      ],
+      "independent_word_counts": [
+        5,
+        5
+      ],
+      "length": 2,
+      "reflection_fixed_sum": 80,
+      "rotation_fixed_sum": 80
+    },
+    {
+      "alphabet_size": 8,
+      "cyclic_classes": 22,
+      "dihedral_classes": 15,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "3": 7,
+        "6": 7
+      },
+      "independent_difference_counts": [
+        22,
+        15
+      ],
+      "independent_word_counts": [
+        22,
+        15
+      ],
+      "length": 3,
+      "reflection_fixed_sum": 192,
+      "rotation_fixed_sum": 528
+    },
+    {
+      "alphabet_size": 8,
+      "cyclic_classes": 134,
+      "dihedral_classes": 87,
+      "dihedral_difference_orbit_sizes": {
+        "1": 2,
+        "2": 5,
+        "4": 35,
+        "8": 45
+      },
+      "independent_difference_counts": [
+        134,
+        87
+      ],
+      "independent_word_counts": [
+        134,
+        87
+      ],
+      "length": 4,
+      "reflection_fixed_sum": 1280,
+      "rotation_fixed_sum": 4288
+    },
+    {
+      "alphabet_size": 8,
+      "cyclic_classes": 820,
+      "dihedral_classes": 442,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "5": 63,
+        "10": 378
+      },
+      "independent_difference_counts": [
+        820,
+        442
+      ],
+      "length": 5,
+      "reflection_fixed_sum": 2560,
+      "rotation_fixed_sum": 32800
+    },
+    {
+      "alphabet_size": 8,
+      "cyclic_classes": 5486,
+      "dihedral_classes": 2903,
+      "length": 6,
+      "reflection_fixed_sum": 15360,
+      "rotation_fixed_sum": 263328
+    },
+    {
+      "alphabet_size": 8,
+      "cyclic_classes": 37450,
+      "dihedral_classes": 18981,
+      "length": 7,
+      "reflection_fixed_sum": 28672,
+      "rotation_fixed_sum": 2097200
+    },
+    {
+      "alphabet_size": 8,
+      "cyclic_classes": 262284,
+      "dihedral_classes": 132422,
+      "length": 8,
+      "reflection_fixed_sum": 163840,
+      "rotation_fixed_sum": 16786176
+    },
+    {
+      "alphabet_size": 8,
+      "cyclic_classes": 1864150,
+      "dihedral_classes": 934123,
+      "length": 9,
+      "reflection_fixed_sum": 294912,
+      "rotation_fixed_sum": 134218800
+    },
+    {
+      "alphabet_size": 9,
+      "cyclic_classes": 1,
+      "dihedral_classes": 1,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1
+      },
+      "independent_difference_counts": [
+        1,
+        1
+      ],
+      "independent_word_counts": [
+        1,
+        1
+      ],
+      "length": 1,
+      "reflection_fixed_sum": 9,
+      "rotation_fixed_sum": 9
+    },
+    {
+      "alphabet_size": 9,
+      "cyclic_classes": 5,
+      "dihedral_classes": 5,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "2": 4
+      },
+      "independent_difference_counts": [
+        5,
+        5
+      ],
+      "independent_word_counts": [
+        5,
+        5
+      ],
+      "length": 2,
+      "reflection_fixed_sum": 90,
+      "rotation_fixed_sum": 90
+    },
+    {
+      "alphabet_size": 9,
+      "cyclic_classes": 29,
+      "dihedral_classes": 19,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "2": 1,
+        "3": 8,
+        "6": 9
+      },
+      "independent_difference_counts": [
+        29,
+        19
+      ],
+      "independent_word_counts": [
+        29,
+        19
+      ],
+      "length": 3,
+      "reflection_fixed_sum": 243,
+      "rotation_fixed_sum": 783
+    },
+    {
+      "alphabet_size": 9,
+      "cyclic_classes": 185,
+      "dihedral_classes": 115,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "2": 4,
+        "4": 40,
+        "8": 70
+      },
+      "independent_difference_counts": [
+        185,
+        115
+      ],
+      "independent_word_counts": [
+        185,
+        115
+      ],
+      "length": 4,
+      "reflection_fixed_sum": 1620,
+      "rotation_fixed_sum": 6660
+    },
+    {
+      "alphabet_size": 9,
+      "cyclic_classes": 1313,
+      "dihedral_classes": 697,
+      "dihedral_difference_orbit_sizes": {
+        "1": 1,
+        "5": 80,
+        "10": 616
+      },
+      "independent_difference_counts": [
+        1313,
+        697
+      ],
+      "length": 5,
+      "reflection_fixed_sum": 3645,
+      "rotation_fixed_sum": 59085
+    },
+    {
+      "alphabet_size": 9,
+      "cyclic_classes": 9865,
+      "dihedral_classes": 5135,
+      "length": 6,
+      "reflection_fixed_sum": 21870,
+      "rotation_fixed_sum": 532710
+    },
+    {
+      "alphabet_size": 9,
+      "cyclic_classes": 75921,
+      "dihedral_classes": 38325,
+      "length": 7,
+      "reflection_fixed_sum": 45927,
+      "rotation_fixed_sum": 4783023
+    },
+    {
+      "alphabet_size": 9,
+      "cyclic_classes": 597965,
+      "dihedral_classes": 300805,
+      "length": 8,
+      "reflection_fixed_sum": 262440,
+      "rotation_fixed_sum": 43053480
+    },
+    {
+      "alphabet_size": 9,
+      "cyclic_classes": 4783029,
+      "dihedral_classes": 2394795,
+      "length": 9,
+      "reflection_fixed_sum": 531441,
+      "rotation_fixed_sum": 387425349
+    }
+  ],
+  "research_method": "fixed predeclared grid m=2..9, length=1..max_length",
+  "schema": "igor.novelty_gate.v22",
+  "source_sha256": "79c87fe78fb7dbe17d96495a335c08b272442b83daba76e3e93872991d96218f",
+  "status_explanation": {
+    "internal_newness": "not present in prior Egor release",
+    "literature_status": "specific sourced prior art vs related methods vs limited query",
+    "math_status": "proof/exhaustive finite data versus rejection",
+    "public_originality": "undetermined until documented comprehensive priority study"
+  }
+}

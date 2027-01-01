@@ -1,0 +1,8 @@
+{
+  "status": "VERIFIED_FINITE",
+  "schema": "egregore.research.v0.1",
+  "inputs": 4,
+  "typed_edges": 1774,
+  "payload_sha256": "9a3b513b44dcda032bdf4fdaab3c1b52d7cffe7b84a647fd83c7992be7f37542"
+}
+SAVED /mnt/data/egregore_audit.json /mnt/data/egregore_events.jsonl /mnt/data/egregore_edges.csv

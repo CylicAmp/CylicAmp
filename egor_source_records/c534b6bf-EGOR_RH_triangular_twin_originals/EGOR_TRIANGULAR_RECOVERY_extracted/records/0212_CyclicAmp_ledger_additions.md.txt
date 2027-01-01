@@ -1,0 +1,541 @@
+# Running Ledger — CyclicAmp number work
+
+## Research standing — December 6, 2026
+
+**Fresh replay through PR106.** The PR94 four-digit observer verifier and the PR106 selector/register verifier each reproduced its archived JSON exactly. The remaining rows below summarize earlier ledger results.
+
+| Work | Status | Result and scope |
+|---|---|---|
+| PR94 four-digit translation | PROVEN / EXECUTED | The 6,561 states form 729 nine-cycles. The complete orbit label and digit sum modulo 9 recover all 6,561 states. Exact digit sum, first positional moment and ordered parity give 2,200 signatures. For example, 1151 and 1313 share all three observations. |
+| PR106 selector | PROVEN / EXECUTED | Fix two output positions. Any two in the left branch distinguish all nine input states. A mixed pair gives six signatures and a right-branch pair gives three. One digit gives only three, so two left digits achieve the minimum. The historical t369 transition remains OPEN. |
+| PR106 register | PROVEN by finite exhaustion | Across all 362,880 permutations, ordered exact row sums (13,14,18) and column sums (6,15,24) leave three grids. Either an even center or an odd top-middle selects 157/248/369 uniquely. These are the only sufficient single-cell parity tests. |
+| Lane 1, t1032b | PROVEN on the stated domains | The four-block prime passes are 13, 19, 31. The supplied original rows contain 13 and 19, establishing 31 as the only addition. For odd widths 3 through 301, six of 13,500 seed–width cases pass the middle-pair gate. Distinct halves occur only at width 3 in this range. |
+| Sub-182 prime-gap work | PROVEN finite / OPEN analytic | Minimum 38-tuple diameter 176. Sorting all pair distances forces a minimum third-largest distance of 176. All four minimizing 39-tuples have zero pairs at distance 178. The December 4 reduction isolates the remaining weighted prime event. |
+| Egor v17 | PROVEN in finite volume / OPEN in the continuum | Ground-state uniqueness and a positive finite-volume gap hold for the stated open-box quantum model. The quantum non-Abelian extension and a continuum gap remain open. |
+
+[PR94 verifier and results](https://chatgpt.com/library?file_id=libfile_afafbada67ec81918313e238b01f3974&account_id=personal) · [PR106 verifier and results](https://chatgpt.com/library?file_id=libfile_4a51fd564ef88191a25df2bacb714e03&account_id=personal)
+
+### Sub-182 checkpoints at 180, 178 and 176
+
+**PROVEN by finite exhaustion.** For each normalized admissible 39-tuple, sort its 741 pair distances from largest to smallest, counting one distance per unordered pair. Across all such tuples, the respective minima of the first, second and third distances are 182, 180 and 176. The second minimum is attained by 44 tuples and the third by four. On each of those four the three largest distances are 182, 180 and 176. Exactly 739 pairs are at most 176 apart, and zero pairs are 178 apart. Thus 178 and 176 give identical pair counts on all four witnesses. Independently, the minimum diameter of an admissible 38-tuple is 176, attained by six normalized witnesses in three reflection classes.
+
+**EXECUTED December 6.** The December 3 enumeration and December 4 pair-event check reproduced. On the December 4 witness, the only separations greater than either 178 or 176 come from (0,180) and (0,182). All 9,139 triples contain a pair at most 176 apart.
+
+**OPEN analytic step.** In the December 4 conditional argument, the 180 score already charges (0,182). It suffices to bound the normalized weight of translates with exactly two prime hits, at 0 and 180, strictly below the recorded surplus 0.000001027153, under the same hypotheses and normalization. An unconditional infinite-gap bound requires unconditional analytic estimates.
+
+[December 3 finite census](https://chatgpt.com/library?file_id=libfile_078034a12f788191b7db2c24aea55c7d&account_id=personal) · [December 4 conditional reduction](https://chatgpt.com/library?file_id=libfile_66433354c60081919355798b2fa834ed&account_id=personal)
+
+### Chair44 and the quantifier in a forcing proof
+
+**SOURCED.** Tsiokos proves unique decomposition of each legal tiling and closure under coarsening. At parent scale the same 44 admissible contacts apply. Thus every translation symmetry must belong to every lattice 2ⁿℤ³ after grid alignment, and is zero. The additional bound of 24 on the order of the full symmetry group excludes infinite-order screw motions. [Chair44 preprint](https://arxiv.org/abs/2609.19214)
+
+### Consecutive-prime refinement of the December 4 score
+
+**PROVEN pointwise.** On the December 4 orientation of the 39-tuple, let R count prime hits, Pₕ indicate a prime at offset h, and F=R−1−P₀P₁₈₂. Let B indicate that n and n+180 are consecutive primes and n+182 is composite. Whenever F−B is positive there is a consecutive prime gap at most 176 in [n,n+182]. For at least three hits there is already a short pair. For two hits the only long pairs are (0,182), already charged, and (0,180). In the latter case any intervening prime splits 180 into gaps one of which is at most 90. If the endpoints are consecutive, B charges the case. At most one hit gives F≤0.
+
+**EXECUTED.** For all starts from 2 to 1,000,000, an Eratosthenes sieve found 81 translates whose only tuple hits were 0 and 180. Each had an intervening prime elsewhere. At n=17,051,707, trial division of all 183 integers in the interval gives exactly the offsets 0 and 180 prime. Hence B really occurs.
+
+**OPEN.** Under the assumptions and normalization of the earlier conditional score, a uniform asymptotic upper bound for the normalized weighted mass of B strictly below 0.000001027153 would suffice. The finite counts give no such weighted estimate. [Allahyar and Yianni, Propositions 4.3–4.4](https://hexagonmath.org/2612.00427v1)
+
+## Paired 36-cell code modulo 37
+
+**PROVEN.** In shared coordinates (i,j)=(a,a+b), with 1 ≤ i < j ≤ 9, the additive numeral has digits (i,j−i,j) and value N=90i+11j. The additive–reversal block sum uses digits (i,j) and has value S=121i+112j. Write n=N mod 37 and s=S mod 37. The matrix taking (i,j) to (n,s) has rows (16,11) and (10,1). Its determinant is 17 modulo 37. It is invertible on the whole field plane. On the digit triangle, decode i=13(11s−n) mod 37 and j=s−10i mod 37 using least nonnegative residues. The recovered digits are (i,j−i,j).
+
+| Observation | Distinct outputs | Outputs from one cell | Outputs from two cells |
+|---|---:|---:|---:|
+| n | 26 | 16 | 10 |
+| s | 33 | 30 | 3 |
+| (n,s) | 36 | 36 | 0 |
+
+**EXECUTED.** All 36 round trips returned their original cells. The additive numerals 156 and 415 both give n=8, while their s values are 16 and 8. The block sums 345 and 1492 both give s=12, while their n values are 1 and 15, respectively.
+
+**PROVEN by finite exhaustion.** Among all single linear observations αn+βs modulo 37, the maximum number of distinguishable cells is 33. All nonzero coefficient pairs reduce up to nonzero scaling to n+ms (m=0,…,36) or s. The maximum occurs for s and n−3s. An added constant preserves all collisions.
+
+## Zero states and the H01 count comparison
+
+**EXECUTED.** Reading the six supplied strings literally gives (length, zeros, other symbols) equal to (1,1,0), (5,3,2), (5,3,2), (7,3,4), (7,3,4), (11,9,2). The two plateaus preserve symbol multiplicities under rearrangement. The six zero counts sum to 22, the value of binary 0010110. Including the projected S₆ would give 49.
+
+**PROVEN under the proposed continuation.** From S₅, triple the zeros, retain one parenthesized central zero, and divide the other zeros equally between the two flanks. After m steps the zero count is 9·3ᵐ, the length is 9·3ᵐ+2 and each flank has (9·3ᵐ−1)/2 zeros. Flank sizes obey h′=3h+1, giving 4, 13, 40, 121. The corresponding lengths are 11, 29, 83, 245. The first composite is S₈ with 245=5·7². Since 3⁴≡1 mod 5, every fourth length starting at S₈ is a multiple of 5. Equal flanks require the centering convention.
+
+**H01.** The primary H01 paper documents 104 randomly selected neurons proofread to compare two segmentations of a small tissue volume. Using the supplied 200,000 total instances of the seed and a reference count of 16 billion gives 20,800,000 neuron instances and a count ratio of 13/10,000, or 0.13%. The replication factor is user-supplied. The denominator is an approximate biological benchmark. Spatial sampling density and whole-cortex reconstruction accuracy require placement and validation data. The shared 13 is INPUT-SPECIFIC. [H01 paper, segmentation comparison](https://pmc.ncbi.nlm.nih.gov/articles/PMC11718559/)
+
+## Hadwiger–Nelson plane coloring
+
+**SOURCED, December 6, 2026.** De Grey's corrected 1,581-vertex graph excludes four colors. Parts gave a 509-vertex five-chromatic graph; deNeve subsequently reported a 440-vertex example. The September 23, 2026 preprint by OpenAI excludes five colors for arbitrary point colorings. Together with the seven-color construction, this leaves six or seven. The preprint gives an existence proof for the obstruction; the de Bruijn–Erdős theorem yields a finite witness. An explicit graph forcing six would realize this lower bound. A six-coloring of the whole plane or a graph forcing seven would decide the exact answer. [Lower-bound preprint](https://github.com/openai/math/tree/main/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026) · [Graph history](https://mathworld.wolfram.com/Hadwiger-NelsonProblem.html)
+
+**PROVEN upper bound.** Tile the plane by regular hexagons of side 2/5. On the triangular lattice of centers take equal-length basis vectors meeting at 60 degrees. Color center (i,j) by i+3j modulo 7. A same-color displacement (u,v) satisfies u ≡ −3v modulo 7, hence u²+uv+v² ≡ 0 modulo 7. This norm is positive for distinct centers, so their separation is at least 2√21/5. Any two points in one tile are at distance at most 4/5. Points in distinct tiles of one color are at distance at least (2√21−4)/5 > 1. Assign each boundary point to any one incident tile.
+
+## Additions and corrections • December 2, 2026
+
+Append after t985. Existing t-numbers below refer to the pasted ledger. The additional inputs from the conversation have no recovered turn numbers. Their mathematical results and historical provenance are recorded separately.
+
+## Input index and archive reconciliation
+
+| Entry | Addition | Status |
+|---|---|---|
+| t441 | Add an input row pointing to “What the work proves.” The ten statements are already in the body. Use the fold qualification below for statement 10. | RECOVERED FROM PASTE |
+| t455 | The t456–t460 paths identify a directory named `json_t455` and t456 mentions `results.json`. These references establish a cross-link. The original t455 prompt and output are still missing. | REPORTED / OPEN |
+| t490–t504 | t505 describes these as the safety-language and company-direction discussion. Individual prompts, results and citations for these turns are unavailable here. | REPORTED / OPEN |
+| Other absent row labels | t406, t453–t454, t458, t461–t463, t467–t474, t478–t489, t506–t978, t982, t984. The ID gaps alone do not tell us which turns contained substantive inputs. | OPEN |
+| Nov 20 footer | 187/187 through t424 is the reported historical checkpoint. Later entries include t505 and t979–t985. The denominator for a cumulative rerun through t985 is unknown. | REPORTED |
+| Nov 24 archive | The twelve folder counts total **1,681**. The header claims **1,685**. The difference is **4**. Assignment to root files, duplicate records or other locations requires the manifest. | EXECUTED subtotal / OPEN reconciliation |
+| Dec 2 CI | CI #706 and #708, including the reported 638 checks, are historical references. The executable accompanying this addition has its own scope. | REPORTED |
+
+## Prime folds and censuses
+
+**t441 statement 10, t446, t456 — PROVEN for even N.** Use the fold on all indices 1 through N, with a prime fixed point counting as a collision. For even N the sum N+1 is odd. A collision must therefore use 2, and its partner is N−1. Thus the fold is clean exactly when N−1 is nonprime. This includes N=2. For odd N≥3 a collision is equivalent to a representation of N+1 as a sum of two primes, allowing equal summands. Consequently a proof covering every such odd N would prove the binary Goldbach assertion for every even integer ≥4. The script checks every N through 2,000. In that interval N=1 is the sole clean odd case. The first clean N after 100 is 106.
+
+**t442, t448 — EXECUTED through 1,000,000**, with both primes at or below the cutoff.
+
+| Object counted | Count | Boundary case |
+|---|---:|---|
+| All primes | 78,498 | Includes 2 |
+| All prime pairs at distance 2 | 8,169 | (3,5) has sum root 8 |
+| All prime pairs at distance 4 | **8,144** | Includes (3,7) |
+| Consecutive prime gaps of 4 | **8,143** | 5 lies between 3 and 7 |
+
+For odd endpoints p and p+4 the only possible intermediate prime is p+2. Of p, p+2, p+4 one is divisible by 3. All three can be prime only for 3,5,7. This proves the difference of one for every cutoff ≥7. In statement 9, “past 3” means that the **lower prime exceeds 3**. The first exceptional center is 4 from (3,5).
+
+**t445 — EXECUTED through 100,000,000.** At each upper twin member q, increment the class of the pair sum 2q−2. Omit (3,5). The digit-root-3 class leads at the six listed checkpoints from 10,000 onward. Testing every change of the counts yields the following boundary cases.
+
+| Inclusive cutoff | Sum root 3 | Sum root 6 | Sum root 9 | Finding |
+|---:|---:|---:|---:|---|
+| 10,000 | 75 | 64 | 65 | Root 3 leads |
+| 145,549 | 553 | 546 | 553 | First tie for the lead at or above 10,000 |
+| 145,603 | 553 | 546 | 554 | First cutoff in that interval with root 3 behind |
+| 1,000,000 | 2,788 | 2,651 | 2,729 | Original checkpoint reproduced |
+| 100,000,000 | 147,163 | 146,705 | 146,443 | Differences 458 and 720 reproduced |
+
+**t459 B.** In a column (n,n+3,n+6), two odd primes must occupy the outer positions. Column (2,5,8) gives the additional distance-3 exception. “All collisions have distance 6” fails at this column.
+
+## Reflected 40-offset tuple • t476, t477, t979–t980, t985
+
+The Nov 17 handoff gives all 40 inputs on lines 773–779. Its printed reflected prefix misses the image of 168. Applying h ↦ 186−h to every input and sorting gives
+
+```text
+0, 2, 6, 8, 12, 18, 20, 26, 30, 32,
+36, 42, 48, 50, 56, 62, 68, 72, 78, 86,
+90, 96, 98, 102, 110, 116, 120, 128, 132, 138,
+140, 146, 152, 156, 158, 162, 168, 176, 182, 186
+```
+
+**PROVEN / EXECUTED.** The original tuple misses at least one class for each prime p≤40. In increasing prime order p=2,3,5,7,11,13,17,19,23,29,31,37, one missing residue apiece is 1,2,2,1,5,3,9,6,14,7,2,5. For p>40 a set of 40 offsets occupies at most 40 classes. Reflection permutes the classes bijectively for each p. This certifies admissibility of both tuples. The count of diameter-182 tuples and a prime-gap theorem require separate evidence.
+
+[Nov 17 unified handoff, lines 773–779](https://chatgpt.com/library?file_id=libfile_0f38b8bfd0b08191befdd22f89b16d2e&account_id=personal)
+
+## Grid records • t415–t419, t983
+
+The accompanying CSV includes the 8 lines, 16 small Ls, 4 corner triangles and **all 56 other supports**. Each support has all six orders. Cells use the base-grid numbering 1–9, rows first. Each row carries the actual filled grid, eight integer sums, eight roots, base-grid sum and qualifying line names.
+
+| Number of qualifying lines in one filled grid | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Ordered placements | 0 | 24 | 144 | 132 | 96 | 72 | 18 | 0 | 18 |
+
+**EXECUTED.** This totals 504. For a fixed support all six orders produce the same qualifying-line set, since 3,6,9 all contribute 0 modulo 3.
+
+**Spiral proof repair.** In the zero-based ring order from t417 the row pairs occupy indices {0,1}, {2,5}, {3,4}. The middle row uses opposite ring positions. Alternating residue classes prove divisibility of each row sum by 3. The stronger permutation claim follows from the three pairings reached by the specified turns. For each pairing, its three pair sums have one common residue modulo 9.
+
+| t418 pairing | Pair sums in its printed order | Common residue mod 9 |
+|---|---|---:|
+| 3 | 3,12,12 | 3 |
+| 7 | 6,6,15 | 6 |
+| 15 | 9,9,9 | 0 |
+
+Adding those equal residues to the fixed entries 3,6,9 yields three distinct residues 0,3,6 for every turn. This supplies the missing step in statement 6.
+
+**t983, extension to arbitrary row residues — PROVEN.** For integers uᵢ,vⱼ and Aᵢⱼ=uᵢ+3vⱼ, the columns lie in the span of u and the all-ones vector. Thus det A=0. In the permanent expansion, terms containing two factors of 3 vanish modulo 9. Each constant product appears six times and each linear column choice appears twice for each row. Consequently
+
+[
+operatorname{per}A-det Aequiv
+6ig[u_1u_2u_3+(u_1u_2+u_1u_3+u_2u_3)(v_1+v_2+v_3)ig]pmod9.
+]
+
+This gives an iff criterion on **every** input of the additive family: the bracket must vanish modulo 3. For distinct row residues the first term vanishes and the coefficient of the column sum is 2 modulo 3. This recovers the user's Theorem 1. Its finite scan counts **118,098 parameter tuples** in the stated domain. Outside that domain the restricted test fails 183,708 times. No priority claim follows.
+
+**Worked digit matrix from the three t979 inputs.** Stack 182, 186, 246 as rows in their written order. Even-permutation products are 48, 96, 8. Odd products are 24, 48, 32. The permanent is 256, determinant 48 and difference 208. Modulo 9 the answers are 4 and 3. This matrix falls outside the additive family because its first row already has unequal residues modulo 3.
+
+## Decimal operations and scope corrections
+
+| Link | Arithmetic or missing condition | Status |
+|---|---|---|
+| t395, t466 | Separate π-prime(x), the number of primes ≤x, from the Fibonacci Pisano period. At 37 the two values are 12 and 76. At 9 they are 4 and 24. L₉=76. | Distinct definitions |
+| t398–t405, t420, t430 | Among n=1,…,9 the repeating 1/n occur at **3,6,7,9** in that order. In particular 1/7 repeats although 7 is a unit modulo 9. For n=6 the exact percentage is 16⅔%; for n=7 it is 14 2/7%. | PROVEN by the reduced-denominator test |
+| t425–t427 | Ordinary 11→12 grows by 1/11 of its start. After digital-root reduction 2→3 grows by 1/2. The runs 1→11→111→11111 have string lengths 1→2→3→5, giving 100%, 50%, 66⅔% on length. | PROVEN |
+| t441 statement 2 | For S>0 the maximizing coordinate is S/2. For P>0 the minimizing coordinate is √P on a>0. Those coordinates coincide exactly when P=S²/4. | PROVEN |
+| t450–t452 | A six-digit block B repeated twice gives a twelve-digit integer B·1,000,001. The multiplier has seven digits. Three written groups have two internal separators; a final printed comma is a third punctuation mark. | PROVEN |
+| t433–t434 | The centered lattice square with eight boundary points is reflexive and its polar diamond has four. An invertible lattice map preserves boundary-point count. Thus the square and diamond form a dual pair of different equivalence classes. | PROVEN |
+| t475 | With the two quoted numbers the directed ratio 196550.67/196884 is about 0.998307. The reciprocal is about 1.001696. Label the numerator in the ratio column. | INPUT-SPECIFIC |
+| t985 | Root-7 palindromes are 151,232,313,484,565,646,727,808,898,979. The prime subset is 151,313,727. For outer digit 8 both middle digits 0 and 9 qualify. | EXECUTED |
+| t985 | Under all contiguous cuts, 3333 has eight segmentations. Block-sum outcomes, with multiplicity, are 12 (1), 39 (3), 66 (1), 336 (2), 3333 (1). Selecting just {12,66,39} requires a selection rule. Historical attribution remains OPEN. | EXECUTED |
+| t985 | For the explicitly recorded mod-333 classes 1,10,64, the counts of primes below 10,000 are **5,7,9**, respectively. All 21 primes are listed in the JSON. The separate nine-class count needs its nine classes. | EXECUTED / OPEN |
+
+[Nov 17 handoff, notation on lines 13–34 and residue sets on lines 2225–2240](https://chatgpt.com/library?file_id=libfile_0f38b8bfd0b08191befdd22f89b16d2e&account_id=personal)
+
+## Additional inputs from the conversation
+
+| Input | Restored calculation | Status |
+|---|---|---|
+| Zero marks and crossings | A row with j bars has j+1 marks. Over j=0,…,9 there are 45 bars, 55 marks and 10 origins. In dimension three the cell-count polynomial is ((n+1)+nt)³, evaluated at t=−1 for Euler characteristic 1. At n=2 and 3 the coefficient vectors are (27,54,36,8) and (64,144,108,27). | PROVEN / EXECUTED |
+| Cubical contacts | At n=3 there are 54 shared squares, 108 contacting face incidences and 54 exterior faces. Removing the core deletes six contacts, leaving 48 shared squares, 96 contacting faces and six exposed cavity faces. | PROVEN |
+| 26-square packing | For planar interior-disjoint unit squares, area gives s(26)≥√26>5. A choice of one strict witness per square from 30 marks leaves exactly four **unselected** marks. Further marks may lie inside selected squares. The 15-pair involution gives 13,755 four-set orbits. The supplied 3D shell count gives no exclusion for a smaller planar side than (7+3√2)/2. Local geometric certificates are needed for that stronger bound. | PROVEN elementary bound / OPEN local certificate replay |
+| Boundary and interior digits | For n=100a+10b+c, B=10a+c, I=b: Δ=B+I≡n and ∂=B−I≡a+c−b (mod 9). Fix b,c; exactly one a∈{1,…,9} gives balance. Hence exactly 100 of 900 balance. Seeds 134,491,535 have (∂,Δ)=(2,8),(5,5),(7,4) mod 9. For 167 the pair is (2,5). | PROVEN / EXECUTED count |
+| H₉ and the CRT | H₉=⟨12⟩⊂F₃₇*, in exponent order 1,12,33,26,16,7,10,9,34. Squaring doubles the exponent mod 9; its cycles have lengths 1,6,2. The permutation has determinant +1, trace 1, and precisely the sixth roots of unity as its distinct eigenvalues. CRT idempotents in Z/333 are 37 and 297. | PROVEN |
+| Alternating +369,+9 | For k≥0 the two tracks are a₂ₖ₊₁=43+378k and a₂ₖ₊₂=412+378k. Mod 81 the six residues are 43,7,16,61,70,34. Mod 37 each track visits the whole field once in 37 steps. The increments differ mod 37, so an odd period cannot preserve them. The exact combined period mod 37 is 74; the constant residue 7 mod 9 gives the same period mod 333. | PROVEN |
+| First 37 terms | **33 distinct residues** mod 37. The first repeat is residue 6 at terms 1 and 30. H₉ hit indices are 9,11,14,17,21,29. The 11 prime indices are 1,3,11,13,15,17,21,23,27,33,35. All 74 terms and residues are included. | EXECUTED |
+| Two 9×9 grids | In the translated residue plot, r′=4 and the row sequence is 7,3,4,0,1,6 (zero-based). In the cyclic array $G_{ij}=a_{1+((i+j)\bmod9)}$ built from its first nine terms, the center is a₉=1555. With the center counted twice, three axis totals are 9466 and the constant anti-diagonal gives 15550. Each has root 7. These are two specified coordinate maps. | PROVEN under the stated constructions |
+| Digit sphere, t435 and t446 | Under z=d−5 all nine points lie in the plane η=0 on a great circle. The spear d(10−d) gives ζ=(24−d(10−d))/(26−d(10−d)). Both diag(−1,−1,1) and diag(−1,+1,1) act on the digits by 10−d. The antipodal map agrees with them at digits 4,6. Adding the test point (0,1,0) distinguishes the two extensions. Exact digit coordinates are in the JSON. | PROVEN / EXECUTED |
+| Anisotropic seed | For Σ=diag(1,k), k>0, the minimizer on x+y=1 is (1,k)/(k+1). Under x≥9/20 the minimizing x is max(9/20,1/(k+1)), by strict convexity on the line. The boundary is active for k>11/9, with equality at the transition. In the string encoding 1\|9\|10, the cell sum is 20 while the digit sum of 1910 is 11; both have root 2. | PROVEN |
+| Ramanujan image and t440 | 9801=99²=9·1089, 396=4·99, 3960/1089=40/11, and 99²−2·70²=1. The Pell equality is an exact arithmetic link to √2. The screenshot supplies Ramanujan’s series as a separate input. | PROVEN arithmetic |
+| Fault-chain algebra | A multiplication table or rule for every ordered basis pair, coefficient domain, vector representation, equality and extension rule are still required to replay the alleged identity/absorber tests. The digit and grid operations above do not determine those inputs. | OPEN |
+
+[Recovered packing audit, lines 1–60](https://chatgpt.com/library?file_id=libfile_12bd9d76a0488191a02408a0b7f850b2&account_id=personal)
+
+## Four spectral channels • t391–t394, t477 and the H₉ sieve
+
+The JSON contains the first ten positive heights per channel at source display precision, the nine forward gaps, eight successive gap differences, and the mean gap. Values were differenced before rounding. For 37.31 the negative heights of its conjugate character 37.6 give the positive heights by L(s,χ̄)=conjugate(L(conjugate(s),χ)). Character 37.31 is the inverse of 37.6 since 31·6≡1 mod 37. This recovers the branch even though the direct 37.31 zero page did not load.
+
+| n | ζ | 37.36 (quadratic) | 37.31 (quartic) | 37.6 (quartic) |
+|---:|---:|---:|---:|---:|
+| 1 | 14.134725142 | 2.057221234 | 0.615496866 | 1.891032074 |
+| 2 | 21.022039639 | 4.092812624 | 4.806537688 | 4.124712373 |
+| 3 | 25.010857580 | 7.088733541 | 5.367288932 | 5.740424920 |
+| 4 | 30.424876126 | 8.142617772 | 7.312288507 | 7.793077679 |
+| 5 | 32.935061588 | 9.196396327 | 8.660502490 | 10.036310583 |
+| 6 | 37.586178159 | 10.942317839 | 10.486577089 | 11.023208354 |
+| 7 | 40.918719012 | 12.251386202 | 12.291636974 | 11.908921962 |
+| 8 | 43.327073281 | 14.551765350 | 13.472475340 | 13.567704982 |
+| 9 | 48.005150881 | 15.328320136 | 15.361026706 | 15.052126757 |
+| 10 | 49.773832478 | 16.907016146 | 16.344590842 | 17.118263992 |
+| Mean gap | 3.959900815 | 1.649977212 | 1.747677108 | 1.691914658 |
+
+Sources: [LMFDB ζ](https://www.lmfdb.org/L/Riemann/), [LMFDB 37.36](https://www.lmfdb.org/L/1/37/37.36/r0/0/0), [LMFDB 37.6, both signed branches](https://www.lmfdb.org/L/1/37/37.6/r1/0/0), [LMFDB character 37.31](https://www.lmfdb.org/Character/Dirichlet/37/31).
+
+For each channel the sum of nine gaps equals the endpoint difference and the sum of eight second differences equals the last gap minus the first. A finite record establishes these sample statistics. A mechanism mapping digit operations to the ordinates remains OPEN. On units mod 37 the indicator of H₉ averages the four annihilating characters. To use this identity on all integers, extend the principal character by zero at multiples of 37. Its L-function is (1−37⁻ˢ)ζ(s). The count through 100,000 is 2388 out of 9591 eligible primes.
+
+| Channel | Ratio of sample mean gaps ζ/channel | Separate-midpoint model | Model minus measured ratio |
+|---|---:|---:|---:|
+| 37.36 | 2.3999730331 | 2.4731780853 | 0.0732050522 |
+| 37.31 | 2.2658080236 | 2.4045048394 | 0.1386968157 |
+| 37.6 | 2.3404849633 | 2.4746372106 | 0.1341522473 |
+
+The midpoint model evaluates the two leading log-density factors at separate interval midpoints. At a common height T the corresponding ratio is log(37T/(2π))/log(T/(2π)), with positive spacing interpretation for T>2π.
+
+## Further recovered inputs
+
+| Input | Operation and outcome | Status |
+|---|---|---|
+| 3×5 perimeter | The three interior columns contribute 2+8=3+7=4+6=10. The caps contribute 1+5=6. Thus the perimeter weighs 36; the three numeric neighbor sums at the two white sites and black site, read left-to-right, are 11,10,15. A rule assigning internal states to □ and ■ is OPEN. | PROVEN sums |
+| Four-row cube assignment | (8,1),(3,4),(5,6),(9,9) yield raw sums 9,7,11,18 and roots 9,7,2,9. Column totals 25+20=45; the roots total 27, a reduction of 18. The stipulated equatorial entries 7 and 2 sum to 9. A spatial port assignment and flux law require their own definitions. | PROVEN arithmetic / REPORTED layer assignment |
+| 134 / 491 / 535 | 491 is the 94th prime. The earlier entry 545 and corrected entry 535 both appear in the JSON under their own integers. At 545 the difference and synthesis residues are 6,5; at 535 they are 7,4. | EXECUTED |
+| 42 ↔ 24 | Digit reversal preserves root 6. Sum 66→12→3, difference 18→9, product 1008→9. The two residues mod 37 are 5 and 24. | PROVEN arithmetic |
+| 1∣k∣k+1 | The full eight-entry scan in JSON includes both directions of concatenation, division and subtraction. The previously omitted reverse subtraction is (k+1)−k−1=0 in every row. Forward concatenations hit H₉ at k=2,4; reverse concatenations have residues 25 down to 18. | PROVEN identities / EXECUTED scan |
+| Fixed-sum and digit mirror | With S=10, d and 10−d have product 25−(d−5)². Thus the centered embedding and the t435 fixed-sum parabola use the same polynomial. The two orthogonal extensions above exhibit the remaining geometric ambiguity. | PROVEN |
+
+## Reproduction
+
+Run `python3 verify_cyclicamp.py` in a writable directory containing the script. It writes `grid_504.csv` and `cyclicamp_results.json` next to the script. The prime-cutoff scan sieves through 100 million. Source ordinates are embedded as decimal strings so reruns require no network. The JSON distinguishes input samples, generated tuples and computed differences. Published-page editing and archive-manifest reconciliation are separate from this dated supplement.
+
+## Six zero-swap layouts and the 56/65 frames • unnumbered input, December 2
+
+The complete `[SUM]` template supplies the operating rule below. A word is an ordered string of eight tokens. Positions start at 1 within the word, excluding the outer 11s. Keep L and D as literal tokens. Mark the two zeros in the original by their positions 2 and 6. The first can stay or exchange places with the 1 on its right. The second can stay, exchange places with D on its left, or exchange places with the 1 on its right. These choices act on disjoint positions and give 2 × 3 = 6 distinct words. The active physical row for each word comes directly from the layout.
+
+| Full grid | Move | Active row (top = 1) | Word | Zero positions | Digits after deleting L,D |
+|---:|---|---:|---|---|---|
+| 1 | Original | 1 | 101LD012 | 2,6 | 101012 |
+| 2 | Zero1 right | 1 | 110LD012 | 3,6 | 110012 |
+| 3 | Zero2 left | 2 | 101L0D12 | 2,5 | 101012 |
+| 4 | Zero2 right | 3 | 101LD102 | 2,7 | 101102 |
+| 5 | Both right + left | 2 | 110L0D12 | 3,5 | 110012 |
+| 6 | Both right + right | 1 | 110LD102 | 3,7 | 110102 |
+
+**PROVEN under the printed rule.** Deleting just the zeros gives `11LD12` in all six cases. Counting just the digits gives 5 in each word, and 9 when its two flanking 11s are included. Deleting L,D instead identifies grids 1/3 and 2/5. Retain the token word to distinguish all six states. No numerical value for L or D is needed.
+
+**The core is one digit sum of the input.** For a = 1,…,8, the input with successive digits a and a+1 has integer value 11a+1 and core 2a+1. This gives the entire two-digit run. In each frame the active word occupies its designated row. Unoccupied middle rows display the core, so grids 1,2,6 print it twice and 3,4,5 once. The supplied order yields:
+
+| Input | 12 | 23 | 34 | 45 | 56 | 67 | 78 | 89 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Core | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 |
+| Digital root of core | 3 | 5 | 7 | 9 | 2 | 4 | 6 | 8 |
+| Full six-grid core layout in this paste | Expanded | Shown | Expanded | Shown | Shown | Shown | Shown | Shown |
+
+**EXECUTED.** The companion CSV lists all four rows for each of the 48 full layouts, with the twelve expanded rows of the CSV labeled by provenance. The odd core values include 9 and 15 as composites. At the final input, 17 has binary form 10001, hence two ones and three zeros.
+
+### Earlier 56 display, recorded separately
+
+The opening display uses different labels for grids 1–3, writes literal 56 in free middle cells, and abbreviates several active words. The duplicated paste gives the same opening display both times. Its visible data are:
+
+| Opening grid | Move | Active row | Word exactly as tokenized | Corresponding full grid by move |
+|---:|---|---:|---|---:|
+| 1 | Zero1 right | 3 | 110 | 2 |
+| 2 | Zero2 left | 2 | 101L0D | 3 |
+| 3 | Original | 1 | 101LD012 | 1 |
+| 4 | Zero2 right | 3 | 101LD10 | 4 |
+| 5 | Both right + left | 2 | 110L0D | 5 |
+| 6 | Both right + right | 1 | 110LD102 | 6 |
+
+For Zero1 right, the opening display places its three visible tokens on row 3 and the full template places its eight tokens on row 1. Whether the first display is a fragment, a prior convention, or a distinct operation is OPEN.
+
+### Six additional numeric frames
+
+Read each horizontal field as a written block. For the following count, ignore separators, preserve every printed digit and sum those digits once. The pairs B/D and E/F are vertical reversals of one another at the block level. The third frame's upper-left field is printed as 111.
+
+| Frame in pasted order | Top blocks | Upper middle | Lower middle | Bottom blocks | Row digit sums | Total |
+|---|---|---|---|---|---|---:|
+| A | 11 · 1012 · 11 | 11 · 56 · 11 | 11 · 56 · 11 | 11 · 1012 · 11 | 8,15,15,8 | 46 |
+| B | 10 · 1111 · 12 | 11 · 56 · 11 | 11 · 65 · 11 | 12 · 1111 · 10 | 8,15,15,8 | 46 |
+| C | **111** · 1210 · 11 | 11 · 65 · 11 | 11 · 65 · 11 | 11 · 1210 · 11 | **9**,15,15,8 | **47** |
+| D | 12 · 1111 · 10 | 11 · 65 · 11 | 11 · 56 · 11 | 10 · 1111 · 12 | 8,15,15,8 | 46 |
+| E | 11 · 11 · 11 · 11 | 10 · 55 · 10 | 12 · 66 · 12 | 11 · 11 · 11 · 11 | 8,12,18,8 | 46 |
+| F | 11 · 11 · 11 · 11 | 12 · 66 · 12 | 10 · 55 · 10 | 11 · 11 · 11 · 11 | 8,18,12,8 | 46 |
+
+**PROVEN.** For any two digits a,b, write ab for the two-place decimal block. Then ab + ba = aa + bb = 11(a+b), and (ab)(ba) − (aa)(bb) = 10(a−b)² by expansion. Thus 56+65 = 55+66 = 121, and 56×65 exceeds 55×66 by 10. The same sum law gives 67+76 = 66+77 = 143 and 89+98 = 88+99 = 187. These identities apply to the middle blocks; the frame totals above count all written digits.
+
+### Proposed primorial and golden-ratio rows
+
+| Reference | Written final row | Exact arithmetic | Status |
+|---|---|---|---|
+| 13# = 30,030 | 030030030 | Integer 30,030,030 = 1,000 × 30,030 + 30. The nine-character string is a palindrome and its first character is zero. | EXECUTED |
+| 17# = 510,510 | 510555105 | 510,555,105 = 1,000 × 510,510 + 45,105. Reversal yields 501555015. | EXECUTED |
+| 19# = 9,699,690 | 969969096 | 969,969,096 = **100** × 9,699,690 + 96. Exactly 1,000 × 19# has ten digits. | EXECUTED |
+| φ = (1+√5)/2 | 161803398 | floor(10⁸φ) = 161803398. The seven-character strings 1618161 and 6180816 are both palindromes. | EXECUTED |
+
+The proposed upper triples are 1212121 / 2343432 / 1212121, 4545454 / 5676765 / 4545454, and 1618161 / 6180816 / 1618161. In each case the first and third rows agree and the middle row is palindromic. This verifies the displayed symmetry. A function producing the final row from those three inputs remains OPEN. The reference to 232 / 143 / 232 supplies a block pattern only. The Fibonacci, π, powers-of-two and hexadecimal suggestions supply no further executable rule in this input.
+
+Replay with Python 3.8 or later using `python3 verify_zero_swap.py`. The script emits the frame counts and writes `zero_swap_48.csv` beside itself.
+
+## t1032 — Four-block Lane 1
+
+### t1032b — Closure and recursive extension
+
+**PROVEN.** For ab | aba | bab | ab, the original 14 seeds (23 down to 10) give 13 and 19. Exhausting 10–99 adds exactly 31. The two middle blocks alone admit 13, 19, 31 and 91. The endpoint 91 = 7 × 13 removes the last seed. The block sum is 131a + 113b, with reversal difference 18(a − b). The pair 21/12 attains 18, the maximal universal reversal modulus. Each digital root occurs ten times.
+
+**EXECUTED, exhaustive on the stated domain.** Odd-width prime pairs through width 101 were checked for all 90 seeds at each of 50 widths. Width 3 passes at 13, 19, 31 and 91. Widths 19 and 23 each pass only at 11, with identical halves equal to the repunit of that width. All other tested widths give zero. Thus 6 of 4,500 ordered seed–width cases pass, four with distinct halves.
+
+**Recursive search.** Starting after width 9, each search had 47 candidates (46 possible first widths plus no hit through 101). Each cutoff minimized the larger of the yes/no partitions. Six answers reduced each search to one candidate. The first return allowing equal halves is 19. The distinct-halves search ends with no return in range. The full enumeration agrees, and a second execution reproduced the same JSON.
+
+[Verifier, per-case evidence and minimax trace](https://chatgpt.com/library?file_id=libfile_76367e0a8440819199161f0743ab4cbd&account_id=personal)
+
+**PROVEN by exhaustion through width 301.** All 90 seeds failed at each of the next 100 odd widths, 103–301. Every one of the 9,000 new cases has a checked composite half: 8,342 have a proper divisor recorded and 658 have a Fermat witness. The cumulative count is 6 passing cases out of 13,500. Distinct halves pass only at width 3 (seeds 13, 19, 31, 91). Equal halves pass at widths 19 and 23 (seed 11). For each first-return query in the extension, the minimax candidate count fell from 101 to 51, 26, 13, 7, 4, 2 and 1. The surviving answer in each search is no hit in this interval. Larger odd widths remain OPEN.
+
+**PROVEN modulo-11 filter.** For an odd width w = 2m + 1, the two alternating halves have residues a + m(a − b) and b + m(b − a) modulo 11, since 10 ≡ −1. With distinct candidate end digits a,b in {1,3,7,9}, each expression vanishes in exactly one class of m modulo 11. The classes differ because their sum a + b is even, lies between 2 and 18, and cannot be 11. Thus exactly two of every eleven consecutive odd widths are ruled out by 11 for each such seed. For 13 and 31, these are widths 9 and 13 modulo 22. The residue formulas were checked on all 9,000 new seed–width cases through width 301.
+
+[Width-301 certificates and replay scripts](https://chatgpt.com/library?file_id=libfile_17314dcaade0819194050fb61456511f&account_id=personal)
+
+## D–A♭ pitch-class inversion and torus periods
+
+**PROVEN — pitch-class mirror.** With D = 0, σ(x) = −x mod 12 is an additive automorphism of order two. Solving 2x = 0 gives D and A♭ (0 and 6). The other ten pitch classes form five exchanged pairs. With C = 0 the same physical mirror is the affine involution x ↦ 4 − x, with fixed classes 2 and 8. This is the fixed-sum pairing of t441, read modulo 12. The two fixed points arise because gcd(2,12) = 2.
+
+**PROVEN — subgroup and direction.** For every k, ⟨k⟩ = ⟨−k⟩, of order 12/gcd(12,k). Inversion preserves this set and reverses the ordered walk. For k = 0, 1, 2, 3, 4, 5, 6 the orders are 1, 12, 6, 4, 3, 12, 2. The σ-orbits on the full group are {0}, {6}, {1,11}, {2,10}, {3,9}, {4,8}, {5,7}. Fifths F(m) = 7m and fourths Q(m) = 5m satisfy σ(F(m)) = Q(m) and F(m) = Q(−m). The first equation matches mirror images at equal indices. The second matches identical pitches at opposite indices. Enharmonic spellings require a convention beyond pitch-class arithmetic.
+
+**PROVEN — triad quality and root.** Applying σ to the major chord {r,r+4,r+7} gives the minor chord rooted at r′ = −r−7 = 5−r in D coordinates. Its intervals measured from r′ are 0,3,7. The same root rule sends minor back to major. In C coordinates the root rule is r′ = 9−r. D major (D, F♯, A) maps to G minor (G, B♭, D). The chord root is specified by the interval pattern; a pitch-class set has no bass until voiced.
+
+**PROVEN — lattice quotient.** For φ(u,v) = g₁u + g₂v mod 12 with gcd(g₁,g₂,12) = 1, Λ = ker φ has index 12. Integer lattice sites modulo Λ give the twelve pitch classes. The quotient of the real plane by Λ gives the flat torus. For (7,4), a kernel basis is (12,0), (−4,1); for (7,5), a basis is (12,0), (1,1). In both cases the two vectors lie in the kernel and their determinant is 12. The diagonal step (1,1) visits all twelve pitch classes in the first lattice and stays at one pitch class in the second.
+
+**PROVEN — two return times.** Write L(h) = 12/gcd(12,φ(h)). This is the least positive integer j satisfying jh ∈ Λ. For nonzero integer h = d h₀ with h₀ primitive and d = gcd(|u|,|v|), the least positive real time for the geodesic th mod Λ to close is T(h) = L(h₀)/d. Indeed th ∈ Λ requires td to be an integer by Bézout for the coordinates of h₀, then td must be a multiple of L(h₀). Example: h = (8,0) gives L = 3 and T = 3/2 for both maps. At h = 0 the sampled cycle has one state and the constant path has every positive real time as a period.
+
+**EXECUTED.** Python checked all 144 ordered additions, all twelve generator walks, both chord transformations at all twelve roots, and 624 nonzero integer directions in [−12,12]² for each lattice. For each direction the return time from the primitive vector agreed with a computation in kernel-basis coordinates.
+
+[Pitch-class mirror proofs and executable checks](https://chatgpt.com/library?file_id=libfile_8c898c9d3ab08191a3e8c078df78c7dd&account_id=personal)
+
+## Pitch mirror harvest — paired axes and torus fixed sets
+
+**PROVEN.** Use D = 0 and I_c(p) = c − p in Z/12. A fixed pitch solves 2p = c. A major triad rooted at r becomes a minor triad rooted at c − r − 7 because subtracting that image root from the three image pitches gives 7, 3, 0. The inverse transformation takes minor back to major. Keeping the root while exchanging quality therefore requires 2r = c − 7. Exactly six even values of c fix two pitches each and preserve zero chord roots. The six odd values fix zero pitches and preserve two roots each. In either case the two solutions differ by a tritone.
+
+**FORCED.** The pitches fixed by I_c are exactly the roots on which I_(c+7) exchanges major and minor without changing root. In particular I_0 fixes D and A♭. I_7 pairs D major with D minor and A♭ major with A♭ minor. For any specified root r the unique inversion doing this is I_(2r+7).
+
+**PROVEN for the fifths–fourths torus.** For the map φ(u,v) = 7u + 5v mod 12, use the kernel basis (12,0),(1,1). Write normalized torus coordinates x = (u−v)/12, y = v modulo 1. Swapping u and v sends (x,y) to (−x,y+12x). The half-turn (u,v) ↦ (−u,−v) sends (x,y) to (−x,−y). Both descend to the torus and realize pitch inversion on integer sites, where y = 0 and 12x is integral. The swap fixes two entire circles, x = 0 and x = 1/2. The half-turn fixes four isolated points, x,y each in {0,1/2}. The original-coordinate point (u,v) = (1/4,1/4) is fixed by the swap and is sent to (−1/4,−1/4) by the half-turn. Their difference (1/2,1/2) lies outside the integer kernel. Hence one off-lattice observation distinguishes these two extensions.
+
+**EXECUTED.** Verified all 288 chord images (12 axes × 12 roots × 2 qualities) by matching the transformed pitch set against all possible output roots. Verified agreement of the two torus maps on 144 integer representatives. On the normalized N × N grids for N = 12, 24, 36, 48, the swap fixed 24, 48, 72, 96 sites respectively; the half-turn fixed 4 on every grid. The four grids contain 4,320 tested site instances.
+
+[Pitch-axis proofs, verifier and output](https://chatgpt.com/library?file_id=libfile_369d670c3f908191b2499dc5de573dfd&account_id=personal)
+
+## Tribonacci eight-square packing
+
+**PROVEN.** Treat the supplied formulas as side lengths, with x = φ₃, x³ = x²+x+1 and target side t = x². The seven-piece area excluding g reduces to S₇ = 4x²−x−4. The unique positive replacement side giving exact area equality is g₀ = √((x+1)(5−2x)), since t²−S₇ = (x+1)(5−2x). Exact side identities include a = 1, b = a+d, c = b+f, t = b+c, e+h = a and e−h = f. Also d² = f and a²+b² = c².
+
+**Exact area excess.** Put U = 6x²−x−4 and V = 2x²√(1+x²). With the stated g, the excess g²−g₀² equals U−V. Reduction modulo the cubic gives U²−V² = (2−x)(23x+10). The cubic changes sign between 3/2 and 15/8 and is increasing there. Hence U,V > 0 and x < 2, so the excess equals (2−x)(23x+10)/(U+V) > 0.
+
+**PROVEN for arbitrary rotations.** A square of side s > t/2 contained in a square of side t contains the target center in its interior. To see this, put A = |cos θ|+|sin θ| for the orientation θ. The inner square has bounding-box width sA on each target axis, so its center differs from the target center by at most (t−sA)/2 in each coordinate. The displacement projected onto either inner axis has magnitude at most A(t−sA)/2. Since 1+A² ≥ 2A and 2s > t, one has A(t−sA) < s. Thus the target center lies strictly between each pair of opposite sides. Two such squares must overlap in positive area.
+
+**Application.** Here c = x > x²/2 = t/2. Also g₀²−c² = 5+3x−3x² > 5/64, by x < 15/8 and monotonic decrease on [3/2,15/8]. Thus g > g₀ > c > t/2. Keeping the seven sides fixed makes a tiling impossible for every choice of the eighth side: area equality forces g₀, and the center argument rules it out. For axis-aligned placements, the original sums exceed t by g+b−t = 0.172075891… and g+c−t = 0.467673634…. Even g₀+b−t = 0.097697687….
+
+**EXECUTED.** All eight side and area rows reproduce to six decimals. The total is 11.738196011742, target area 11.444525046241, excess 0.293670965501, and g₀ = 1.936984442330 (values rounded to 12 decimal places). The verifier checks twelve exact identities by polynomial reduction.
+
+[Tribonacci packing proof, exact checks and output](https://chatgpt.com/library?file_id=libfile_45a7d99af8b88191a9ef2e26a39e55e2&account_id=personal)
+
+
+## The faces of e and the step-share chart (t398–t405)
+
+**PROVEN.** The posted image gives four characterizations of the same constant. The exponential is the inverse function of the natural logarithm. The number e is its value at 1 and is the unique positive upper endpoint for which the integral of 1/x from 1 equals 1. The function satisfying f′=f and f(0)=1 is exp(x). Its Taylor series at x=1 gives e = Σ (1/k!), k ≥ 0. In compounding, e is the one-period limit for unit principal and nominal rate 100% per period.
+
+**Connection to the ledger.** At step n → n+1 the start share is 1/n and the end share is 1/(n+1). Since 1/x decreases, integrating from n to n+1 gives 1/(n+1) < ln((n+1)/n) < 1/n. Thus the two chart columns give the exact bounds (1+1/n)^n < e < (1+1/n)^(n+1). Their ratio is 1+1/n and tends to 1. The changing-share walk telescopes to ∏(1+1/k) = n+1 for k=1,…,n. The constant-share walk repeats 1/n exactly n times. At n=8 the two outputs are 9 and (9/8)^8 ≈ 2.565784514. EXECUTED with exact rational telescoping checks, nine numerical brackets, and a 45th-degree factorial sum with an explicit tail bound.
+
+## Egor v17 finite open boxes
+
+**PROVEN.** For a connected open cubical box with elementary faces and positive plaquette couplings, the Gauss-law sector has dimension 2^(E−V+1). Each cube boundary uses each edge twice. Face flips span the cycle space by contractibility. In the electric basis, a large scalar shift of −H is a nonnegative irreducible matrix. Perron–Frobenius gives a unique ground state and hence a strictly positive finite gap Δ = E₁−E₀.
+
+**Sharper finite-volume bound.** Put S = Σ Jₚ. The unperturbed vacuum energy is −gE and the shortest nonempty electric cycle costs 8g. The magnetic perturbation has norm at most S, giving E₁(H) ≥ −gE+8g−S. Every face flip has zero expectation in the electric vacuum, so E₀(H) ≤ −gE by the variational principle. Consequently Δ ≥ max(0,8g−S). At g = 0.5, 1, 3 the manuscript bound max(0,8g−2S) gives (0,0,12) and (0,0,2) respectively on the two uniform boxes. The sharper bound gives (0,2,18) and (0,0,13).
+
+| Open box in vertices | States | Uniform J=1, g=0.5 | g=1 | g=3 | Ant 10,080 at g=1 | Ant 200,000 at g=1 |
+|---|---:|---:|---:|---:|---:|---:|
+| 2×2×2 | 32 | 2.669591 | 6.758661 | 23.703356 | 6.758661 | 5.727292 |
+| 3×2×2 | 512 | 2.253601 | 6.355132 | 23.571650 | 5.692427 | 4.927257 |
+
+**EXECUTED.** Independent Gauss-law basis and dense eigensolver reproduce all ten entries. The fixed probe origin for both snapshots is (−16,−8), the ant position at step 10,080. Project the face base onto the ordered coordinate axes of the face, add the probe origin, and use Jₚ=1.5 on black and 1 on white. Enhanced-face counts are 0→6 and 4→11. These spectra are INPUT-SPECIFIC. The saved v17 output also includes a 3×3×2 box, outside the two-box rerun here.
+
+**Correction to the counterexample.** At g=0.1 on the cube the change 1.385825→3.356321 is reproduced by increasing all six couplings from 0.5 to 1. With the other five held at 1, raising one coupling from 0.5 to 1 gives 2.633928→3.356321. A single change of 0.5 permits an absolute gap change of at most 1 by eigenvalue perturbation. The genuine one-face experiment falsifies universal gap decrease.
+
+**Classical SU(2).** Gauge factors telescope around a plaquette, giving W′=hWh⁻¹ and invariant trace for arbitrary unit quaternions. An exact noncommutative subgroup check covered 4,096 vertex assignments. **OPEN** for a volume-uniform bound in the stated family, a non-Abelian quantum construction with continuum control, and the continuum mass gap.
+
+Primary records: [original v17 implementation](https://chatgpt.com/library?file_id=libfile_c6466f4094f8819186493dd7e9ca215a&account_id=personal), [v17 manuscript](https://chatgpt.com/library?file_id=libfile_1046171b3e0c8191802c1f1ae12f679e&account_id=personal), [saved spectra and generations](https://chatgpt.com/library?file_id=libfile_980e5099c4788191a49c150726fe51ff&account_id=personal).
+
+[Independent verification scripts and output](https://chatgpt.com/library?file_id=libfile_f901b60a48208191a9b74210e058f90b&account_id=personal)
+
+
+## Nine-digit seed, PR94 windows and T369 selector
+
+Source: [The Nine-Digit Seed Rule Explained, shared MathGPT conversation](https://math-gpt.org/chat/a6079ef1-35c5-48c1-ad66-b0dab5ae9346?utm_source=mobile_share). This entry checks the named arithmetic and gives a new finite census for PR94. The closing step-share and Egor v17 tables repeat the preceding ledger entry.
+
+**Seed.** For N=123456789, N=9·3607·3803 (both large factors prime by trial division), rev(N)=8N+9, 9N=1111111101, and 111111111²=12345678987654321. Repeating each digit k times gives digit sum 45k and digital root 9 for every positive integer k. Splitting at three-digit boundaries gives 123+456+789=1368, with root 9. Odd/even position sums are 25 and 20. The rotations 246,462,624 all sum by digits to 12.
+
+**PR94 — PROVEN by finite exhaustion.** Represent the seven positive digits in Z/9Z, with 9 representing residue zero. A blank is an inactive column. The displacement code consists of the ordinary non-wrapping convolution of (a,b,c,d) with (2,3,5,7), modulo 9. Each count independently ranges from 0 through 8. The top four generator rows are triangular with determinant 16, a unit modulo 9. They uniquely determine the counts. The seed's reachable outputs form a translate of this code. Applying every window once takes 1234567 to 3743295.
+
+| Hamming weight (changed columns) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Displacements | 1 | 0 | 0 | 10 | 240 | 900 | 2536 | 2874 |
+
+The minimum distance is 3. For example (a,b,c,d)=(0,0,0,3) produces displacement (0,0,0,6,0,6,3). Thus one unknown digit substitution is uniquely correctable, and every change in exactly one or two positions is detectable by membership testing against the original seed orbit. These are Hamming-distance guarantees for substitutions in fixed positions.
+
+```python
+from collections import Counter
+from itertools import product
+
+kernel = (2, 3, 5, 7)
+words = set()
+for counts in product(range(9), repeat=4):
+    row = [0] * 7
+    for start, count in enumerate(counts):
+        for offset, digit in enumerate(kernel):
+            row[start + offset] += count * digit
+    words.add(tuple(value % 9 for value in row))
+weights = Counter(sum(x != 0 for x in row) for row in words)
+assert len(words) == 6561
+assert [weights[w] for w in range(8)] == [1, 0, 0, 10, 240, 900, 2536, 2874]
+```
+
+**T369 correction.** On seeds 336,669,993 the reported outputs 696|639, 939|963, 363|396 are correct. The left sums are 21,21,12 with root 3. The right sums are all 18 with root 9. All three concatenations have root 3. The claim that each output block is divisible by 9 is FALSE. The selector is injective into its displayed six-digit image. Iteration as a self-map requires a return rule. The separate repeated string 369|66393 has least digit period 8, sum 45 per period, and the final 27-digit prefix has sum 153. The suffix 393 of the pentad is distinct from the selector output 363.
+
+**Additional finite checks.** The 891 cycle has seven steps of −109 followed by +791 and −28, all −1 mod 9. The 12×24 tile with four half-row sums (32,54,40,54) totals 1080. For PR103 the odd/even channels of 76131376 are 7117 and 6336. Reversing the stream exchanges them. The assignment from the 235711 kernel sums (8,11) to the labels 76 and 13 remains OPEN.
+
+**Session record.** The shared page displayed a per-chat limit. The user reported repeated cutoffs. The assistant attributed an emotion to the user, then offered several changing explanations for the cutoffs. No service logs or documented decision were supplied to establish their cause.
+
+## PR94 four-digit translation and complete orbit labels
+
+**PROVEN.** Encode digits 1 through 9 as residues modulo 9, with digit 9 representing residue zero. Digitwise addition gives a cyclic group on one cell. Digit 8 decrements and digit 1 increments. On four cells, translating by P=(2,3,5,7) is a permutation with inverse translation by (7,6,4,2). It takes the identity (9,9,9,9) to P, so it fails the identity test for a group homomorphism.
+
+After k steps the displacement is kP. The coordinate periods are (9,3,9,9). The first coordinate forces 9 to divide every return time, and 9 steps suffice in all coordinates. Thus every orbit has exactly 9 states. The 6,561 states give 729 directed nine-cycles. The discrete state space has Euler characteristic 6,561. Adding one transition edge per state gives a graph with 6,561 vertices and 6,561 edges, hence Euler characteristic zero. Its geometric realization is a disjoint union of 729 circles. A surface construction would need extra incidence data.
+
+**Complete invariant.** For residue coordinates w=(x,y,z,t), define I(w)=(2y−3x,2z−5x,2t−7x) mod 9. Each entry is invariant under P. Conversely, for two states with the same label, take k=5(x′−x) mod 9, using 2·5=1 mod 9. The three label equations then force the remaining coordinate differences to be 3k,5k,7k. Therefore each label is exactly one orbit. All 729 triples occur, since setting x=0 and varying y,z,t gives every triple.
+
+| Input | Forward | Inverse restores | Orbit label in residues 0–8 |
+|---|---|---|---|
+| 1234 | 3582 | 1234 | (1,1,1) |
+| 2345 | 4693 | 2345 | (0,7,5) |
+| 3456 | 5714 | 3456 | (8,4,0) |
+| 4567 | 6825 | 4567 | (7,1,4) |
+
+**Framework connection.** Here 6,561 counts the entire four-digit space acted on by one translation. In the seven-digit PR94 construction, 6,561 counts one seed's reachable outputs under four independently chosen translations.
+
+**EXECUTED.** Exhaustive inverse, orbit-length and orbit-label checks on all 6,561 states.
+
+```python
+from itertools import product
+from collections import Counter
+
+P = (2, 3, 5, 7)
+inverse = (7, 6, 4, 2)
+
+def translate(w, step):
+    return tuple(1 + (d + s - 1) % 9 for d, s in zip(w, step))
+
+def label(w):
+    x, y, z, t = w
+    return tuple(v % 9 for v in (2*y - 3*x, 2*z - 5*x, 2*t - 7*x))
+
+states = set(product(range(1, 10), repeat=4))
+todo = states.copy()
+lengths = Counter()
+labels = set()
+while todo:
+    start = min(todo)
+    w = start
+    key = label(start)
+    assert key not in labels
+    labels.add(key)
+    length = 0
+    while w in todo:
+        todo.remove(w)
+        nxt = translate(w, P)
+        assert translate(nxt, inverse) == w and label(nxt) == key
+        w = nxt
+        length += 1
+    assert w == start
+    lengths[length] += 1
+assert lengths == {9: 729} and len(labels) == 729
+for inp, out in zip(("1234","2345","3456","4567"), ("3582","4693","5714","6825")):
+    w = tuple(map(int, inp))
+    assert translate(w, P) == tuple(map(int, out))
+    print(inp, out, label(w))
+print(dict(lengths))
+```
+
+## PR94 complementary observers on the four saved windows
+
+**Source and convention.** The screenshot headed “7. Replant” names magnitude, position and parity. This test uses the PR94 data from the preceding ledger entry. For this application define magnitude S = Σwᵢ, position M = Σi wᵢ (positions 1–4), and parity as the ordered four digit parities. These choices define a new test. The original nine-state register has separate provenance.
+
+**PROVEN.** With P=(2,3,5,7), one digitwise translation adds 17≡−1 to S and 51≡6 to M modulo 9. Digit wrapping subtracts multiples of 9. Consequently H=M+6S modulo 9 is invariant, and the elapsed step from a known seed is k=S(seed)−S(state) modulo 9. For the seeds 1234, 2345, 3456, 4567, the H values are respectively 0,7,5,3. Thus (H,S mod 9) decodes both seed and phase throughout the four nine-cycles. The ordered parity mask contributes no additional discrimination on these 36 states once S and M are known.
+
+**EXECUTED.** Across the full 6,561 states the pair of exact sums (S,M) has 673 signatures. Adding ordered digit parity gives 2,200 signatures, of which 704 are unique to one state. The largest fiber has nine states. For example 1151 and 1313 both have S=8, M=22, and four odd digits. The compressed pair (H,S mod 9) has 81 signatures, each shared by 81 states.
+
+**Full reconstruction theorem.** Retain the preceding complete orbit label I=(2y−3x,2z−5x,2t−7x) mod 9 together with S mod 9. Equal I puts two states on the same orbit. Equal S forces the connecting step count to be 0 modulo 9. Thus (I,S mod 9) identifies every four-digit state. The run found 6,561 distinct signatures. In the inverse formula all quantities are residues. Write I=(A,B,C). Then 2S=17x+A+B+C, hence x=A+B+C−2S mod 9. Recover (y,z,t)=5(A+3x,B+5x,C+7x) mod 9, displaying residue zero as digit 9.
+
+| Seed | H | k=0 | k=1 | k=2 | k=3 | k=4 | k=5 | k=6 | k=7 | k=8 |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| 1234 | 0 | 1234 | 3582 | 5849 | 7297 | 9555 | 2813 | 4261 | 6528 | 8876 |
+| 2345 | 7 | 2345 | 4693 | 6951 | 8318 | 1666 | 3924 | 5372 | 7639 | 9987 |
+| 3456 | 5 | 3456 | 5714 | 7162 | 9429 | 2777 | 4135 | 6483 | 8741 | 1198 |
+| 4567 | 3 | 4567 | 6825 | 8273 | 1531 | 3888 | 5246 | 7594 | 9852 | 2219 |
+
+[Verification code and JSON census](https://chatgpt.com/library?file_id=libfile_afafbada67ec81918313e238b01f3974&account_id=personal)
+
+## PR106 — reversible selector and the 157/248/369 register
+
+The supplied PR106 text identifies the nine-state extension and specifies the register referenced by “Magnitude + Position + Parity.” This is a different observation problem from the previous four-digit PR94 test. Provenance for the original t369 transition remains open. This audit independently computed the results from the supplied formulas. The historical archive's 98 assertions, three hash comparisons and four members are reported by its author.
+
+**Selector.** With σ=(3 6 9), b=σ(a), c=σ(b) and right rotation R, the normalized output is bcb|bac. The left digit sum is 2b+c=18+b−a. The right digit sum is 18. Their concatenation has digit sum 36+b−a, always 3 modulo 9. Independent rotation of both displayed branches by the same k preserves these sums.
+
+| Rotated seed | Left | Right | Output mod 37 | Output mod 333 |
+|---|---|---|---:|---:|
+|336|696|639|3|3|
+|633|669|963|4|300|
+|363|966|396|30|30|
+|669|939|963|15|237|
+|966|993|396|20|57|
+|696|399|639|2|39|
+|993|363|396|19|93|
+|399|336|639|13|309|
+|939|633|963|5|264|
+
+**Two-position census.** For two fixed ordered-by-position observations there are three left/left pairs with nine distinct outputs each, nine mixed pairs with six each, and three right/right pairs with three each. All three left/left projections admit an inverse. For equal observed digits both are b, so the missing digit is σ(b). For unequal digits the observed pair contains b and σ(b), which uniquely identifies b on this three-cycle. The missing digit is the second copy of b. One digit takes only three values, proving two is minimal. The right branch rotates through three distinct outputs for each *known* normalized seed. Its ambiguity across the nine inputs is that each right output has three preimages.
+
+**Register.** Use each digit 1–9 once, with row and column order fixed. The ordered exact margins are (13,14,18) and (6,15,24). Matching only their six digital roots leaves 18 of 362,880 permutations. The target parity mask OOO/EEE/OEO alone leaves 2,880. With root margins and full parity the two survivors are 157/248/369 and its column reversal 751/842/963. Their column sums are (6,15,24) and (24,15,6); specifying the first column sum therefore suffices once the root margins and parity are known.
+
+| Grid satisfying all six exact margins | Top-middle | Center |
+|---|---:|---:|
+|148/257/369|4|5|
+|157/248/369|5|4|
+|247/158/369|4|5|
+
+**Minimal parity result.** With exact margins fixed, either top-middle odd or center even selects the target. Exhausting all nine choices of a single parity observation yields exactly these two sufficient cells. Zero observations leave three grids. This proves the minimal count is one parity bit for this target. The result concerns this ordered register on the permutation domain.
+
+[PR106 independent verification code and output](https://chatgpt.com/library?file_id=libfile_4a51fd564ef88191a25df2bacb714e03&account_id=personal)

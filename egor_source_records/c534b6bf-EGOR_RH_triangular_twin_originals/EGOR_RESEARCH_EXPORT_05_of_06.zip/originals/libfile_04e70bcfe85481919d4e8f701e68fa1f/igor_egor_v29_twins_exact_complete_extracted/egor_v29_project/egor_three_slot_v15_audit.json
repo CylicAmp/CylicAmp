@@ -1,0 +1,932 @@
+{
+  "classification": {
+    "already_balanced_by_remainder": {
+      "0": 9,
+      "1": 27,
+      "2": 27
+    },
+    "exact_three_slot_equal_count": 333,
+    "largest_transfer_count": 6,
+    "near_balanced_initial_count": 63,
+    "remainder_0": 333,
+    "remainder_1": 333,
+    "remainder_2": 333,
+    "transfer_histogram": {
+      "0": 63,
+      "1": 180,
+      "2": 246,
+      "3": 246,
+      "4": 186,
+      "5": 72,
+      "6": 6
+    }
+  },
+  "examples": {
+    "111": {
+      "record": {
+        "already_integer_balanced": true,
+        "digit_root": 3,
+        "digits": [
+          1,
+          1,
+          1
+        ],
+        "exact_equal_three_slots": true,
+        "final_energy3": 0,
+        "head_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 3,
+          "one_slot": 3,
+          "two_digit_decimal_representation": "21",
+          "two_slots": [
+            2,
+            1
+          ]
+        },
+        "initial_energy3": 0,
+        "input": "111",
+        "optimal_state": [
+          1,
+          1,
+          1
+        ],
+        "quotient": 1,
+        "remainder": 0,
+        "sum": 3,
+        "tail_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 3,
+          "one_slot": 3,
+          "two_digit_decimal_representation": "12",
+          "two_slots": [
+            1,
+            2
+          ]
+        },
+        "unit_transfers": 0
+      },
+      "transfer_path": [
+        {
+          "energy3": 0,
+          "operation": "initial",
+          "state": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "114": {
+      "record": {
+        "already_integer_balanced": false,
+        "digit_root": 6,
+        "digits": [
+          1,
+          1,
+          4
+        ],
+        "exact_equal_three_slots": true,
+        "final_energy3": 0,
+        "head_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 6,
+          "one_slot": 6,
+          "two_digit_decimal_representation": "24",
+          "two_slots": [
+            2,
+            4
+          ]
+        },
+        "initial_energy3": 18,
+        "input": "114",
+        "optimal_state": [
+          2,
+          2,
+          2
+        ],
+        "quotient": 2,
+        "remainder": 0,
+        "sum": 6,
+        "tail_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 6,
+          "one_slot": 6,
+          "two_digit_decimal_representation": "15",
+          "two_slots": [
+            1,
+            5
+          ]
+        },
+        "unit_transfers": 2
+      },
+      "transfer_path": [
+        {
+          "energy3": 18,
+          "operation": "initial",
+          "state": [
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "energy3": 6,
+          "energy3_delta": -12,
+          "from_index": 2,
+          "operation": "one_unit_transfer",
+          "state": [
+            2,
+            1,
+            3
+          ],
+          "to_index": 0
+        },
+        {
+          "energy3": 0,
+          "energy3_delta": -6,
+          "from_index": 2,
+          "operation": "one_unit_transfer",
+          "state": [
+            2,
+            2,
+            2
+          ],
+          "to_index": 1
+        }
+      ]
+    },
+    "121": {
+      "record": {
+        "already_integer_balanced": true,
+        "digit_root": 4,
+        "digits": [
+          1,
+          2,
+          1
+        ],
+        "exact_equal_three_slots": false,
+        "final_energy3": 2,
+        "head_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 4,
+          "one_slot": 4,
+          "two_digit_decimal_representation": "31",
+          "two_slots": [
+            3,
+            1
+          ]
+        },
+        "initial_energy3": 2,
+        "input": "121",
+        "optimal_state": [
+          1,
+          2,
+          1
+        ],
+        "quotient": 1,
+        "remainder": 1,
+        "sum": 4,
+        "tail_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 4,
+          "one_slot": 4,
+          "two_digit_decimal_representation": "13",
+          "two_slots": [
+            1,
+            3
+          ]
+        },
+        "unit_transfers": 0
+      },
+      "transfer_path": [
+        {
+          "energy3": 2,
+          "operation": "initial",
+          "state": [
+            1,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    "123": {
+      "record": {
+        "already_integer_balanced": false,
+        "digit_root": 6,
+        "digits": [
+          1,
+          2,
+          3
+        ],
+        "exact_equal_three_slots": true,
+        "final_energy3": 0,
+        "head_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 6,
+          "one_slot": 6,
+          "two_digit_decimal_representation": "33",
+          "two_slots": [
+            3,
+            3
+          ]
+        },
+        "initial_energy3": 6,
+        "input": "123",
+        "optimal_state": [
+          2,
+          2,
+          2
+        ],
+        "quotient": 2,
+        "remainder": 0,
+        "sum": 6,
+        "tail_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 6,
+          "one_slot": 6,
+          "two_digit_decimal_representation": "15",
+          "two_slots": [
+            1,
+            5
+          ]
+        },
+        "unit_transfers": 1
+      },
+      "transfer_path": [
+        {
+          "energy3": 6,
+          "operation": "initial",
+          "state": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "energy3": 0,
+          "energy3_delta": -6,
+          "from_index": 2,
+          "operation": "one_unit_transfer",
+          "state": [
+            2,
+            2,
+            2
+          ],
+          "to_index": 0
+        }
+      ]
+    },
+    "132": {
+      "record": {
+        "already_integer_balanced": false,
+        "digit_root": 6,
+        "digits": [
+          1,
+          3,
+          2
+        ],
+        "exact_equal_three_slots": true,
+        "final_energy3": 0,
+        "head_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 6,
+          "one_slot": 6,
+          "two_digit_decimal_representation": "42",
+          "two_slots": [
+            4,
+            2
+          ]
+        },
+        "initial_energy3": 6,
+        "input": "132",
+        "optimal_state": [
+          2,
+          2,
+          2
+        ],
+        "quotient": 2,
+        "remainder": 0,
+        "sum": 6,
+        "tail_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 6,
+          "one_slot": 6,
+          "two_digit_decimal_representation": "15",
+          "two_slots": [
+            1,
+            5
+          ]
+        },
+        "unit_transfers": 1
+      },
+      "transfer_path": [
+        {
+          "energy3": 6,
+          "operation": "initial",
+          "state": [
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "energy3": 0,
+          "energy3_delta": -6,
+          "from_index": 1,
+          "operation": "one_unit_transfer",
+          "state": [
+            2,
+            2,
+            2
+          ],
+          "to_index": 0
+        }
+      ]
+    },
+    "212": {
+      "record": {
+        "already_integer_balanced": true,
+        "digit_root": 5,
+        "digits": [
+          2,
+          1,
+          2
+        ],
+        "exact_equal_three_slots": false,
+        "final_energy3": 2,
+        "head_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 5,
+          "one_slot": 5,
+          "two_digit_decimal_representation": "32",
+          "two_slots": [
+            3,
+            2
+          ]
+        },
+        "initial_energy3": 2,
+        "input": "212",
+        "optimal_state": [
+          2,
+          1,
+          2
+        ],
+        "quotient": 1,
+        "remainder": 2,
+        "sum": 5,
+        "tail_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 5,
+          "one_slot": 5,
+          "two_digit_decimal_representation": "23",
+          "two_slots": [
+            2,
+            3
+          ]
+        },
+        "unit_transfers": 0
+      },
+      "transfer_path": [
+        {
+          "energy3": 2,
+          "operation": "initial",
+          "state": [
+            2,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "221": {
+      "record": {
+        "already_integer_balanced": true,
+        "digit_root": 5,
+        "digits": [
+          2,
+          2,
+          1
+        ],
+        "exact_equal_three_slots": false,
+        "final_energy3": 2,
+        "head_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 5,
+          "one_slot": 5,
+          "two_digit_decimal_representation": "41",
+          "two_slots": [
+            4,
+            1
+          ]
+        },
+        "initial_energy3": 2,
+        "input": "221",
+        "optimal_state": [
+          2,
+          2,
+          1
+        ],
+        "quotient": 1,
+        "remainder": 2,
+        "sum": 5,
+        "tail_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 5,
+          "one_slot": 5,
+          "two_digit_decimal_representation": "23",
+          "two_slots": [
+            2,
+            3
+          ]
+        },
+        "unit_transfers": 0
+      },
+      "transfer_path": [
+        {
+          "energy3": 2,
+          "operation": "initial",
+          "state": [
+            2,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    "222": {
+      "record": {
+        "already_integer_balanced": true,
+        "digit_root": 6,
+        "digits": [
+          2,
+          2,
+          2
+        ],
+        "exact_equal_three_slots": true,
+        "final_energy3": 0,
+        "head_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 6,
+          "one_slot": 6,
+          "two_digit_decimal_representation": "42",
+          "two_slots": [
+            4,
+            2
+          ]
+        },
+        "initial_energy3": 0,
+        "input": "222",
+        "optimal_state": [
+          2,
+          2,
+          2
+        ],
+        "quotient": 2,
+        "remainder": 0,
+        "sum": 6,
+        "tail_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 6,
+          "one_slot": 6,
+          "two_digit_decimal_representation": "24",
+          "two_slots": [
+            2,
+            4
+          ]
+        },
+        "unit_transfers": 0
+      },
+      "transfer_path": [
+        {
+          "energy3": 0,
+          "operation": "initial",
+          "state": [
+            2,
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    "313": {
+      "record": {
+        "already_integer_balanced": false,
+        "digit_root": 7,
+        "digits": [
+          3,
+          1,
+          3
+        ],
+        "exact_equal_three_slots": false,
+        "final_energy3": 2,
+        "head_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 7,
+          "one_slot": 7,
+          "two_digit_decimal_representation": "43",
+          "two_slots": [
+            4,
+            3
+          ]
+        },
+        "initial_energy3": 8,
+        "input": "313",
+        "optimal_state": [
+          2,
+          2,
+          3
+        ],
+        "quotient": 2,
+        "remainder": 1,
+        "sum": 7,
+        "tail_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 7,
+          "one_slot": 7,
+          "two_digit_decimal_representation": "34",
+          "two_slots": [
+            3,
+            4
+          ]
+        },
+        "unit_transfers": 1
+      },
+      "transfer_path": [
+        {
+          "energy3": 8,
+          "operation": "initial",
+          "state": [
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "energy3": 2,
+          "energy3_delta": -6,
+          "from_index": 0,
+          "operation": "one_unit_transfer",
+          "state": [
+            2,
+            2,
+            3
+          ],
+          "to_index": 1
+        }
+      ]
+    },
+    "555": {
+      "record": {
+        "already_integer_balanced": true,
+        "digit_root": 6,
+        "digits": [
+          5,
+          5,
+          5
+        ],
+        "exact_equal_three_slots": true,
+        "final_energy3": 0,
+        "head_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 6,
+          "one_slot": 15,
+          "two_digit_decimal_representation": null,
+          "two_slots": [
+            10,
+            5
+          ]
+        },
+        "initial_energy3": 0,
+        "input": "555",
+        "optimal_state": [
+          5,
+          5,
+          5
+        ],
+        "quotient": 5,
+        "remainder": 0,
+        "sum": 15,
+        "tail_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 6,
+          "one_slot": 15,
+          "two_digit_decimal_representation": null,
+          "two_slots": [
+            5,
+            10
+          ]
+        },
+        "unit_transfers": 0
+      },
+      "transfer_path": [
+        {
+          "energy3": 0,
+          "operation": "initial",
+          "state": [
+            5,
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    "735": {
+      "record": {
+        "already_integer_balanced": false,
+        "digit_root": 6,
+        "digits": [
+          7,
+          3,
+          5
+        ],
+        "exact_equal_three_slots": true,
+        "final_energy3": 0,
+        "head_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 6,
+          "one_slot": 15,
+          "two_digit_decimal_representation": null,
+          "two_slots": [
+            10,
+            5
+          ]
+        },
+        "initial_energy3": 24,
+        "input": "735",
+        "optimal_state": [
+          5,
+          5,
+          5
+        ],
+        "quotient": 5,
+        "remainder": 0,
+        "sum": 15,
+        "tail_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 6,
+          "one_slot": 15,
+          "two_digit_decimal_representation": "78",
+          "two_slots": [
+            7,
+            8
+          ]
+        },
+        "unit_transfers": 2
+      },
+      "transfer_path": [
+        {
+          "energy3": 24,
+          "operation": "initial",
+          "state": [
+            7,
+            3,
+            5
+          ]
+        },
+        {
+          "energy3": 6,
+          "energy3_delta": -18,
+          "from_index": 0,
+          "operation": "one_unit_transfer",
+          "state": [
+            6,
+            4,
+            5
+          ],
+          "to_index": 1
+        },
+        {
+          "energy3": 0,
+          "energy3_delta": -6,
+          "from_index": 0,
+          "operation": "one_unit_transfer",
+          "state": [
+            5,
+            5,
+            5
+          ],
+          "to_index": 1
+        }
+      ]
+    },
+    "999": {
+      "record": {
+        "already_integer_balanced": true,
+        "digit_root": 9,
+        "digits": [
+          9,
+          9,
+          9
+        ],
+        "exact_equal_three_slots": true,
+        "final_energy3": 0,
+        "head_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 9,
+          "one_slot": 27,
+          "two_digit_decimal_representation": null,
+          "two_slots": [
+            18,
+            9
+          ]
+        },
+        "initial_energy3": 0,
+        "input": "999",
+        "optimal_state": [
+          9,
+          9,
+          9
+        ],
+        "quotient": 9,
+        "remainder": 0,
+        "sum": 27,
+        "tail_fold_original": {
+          "conserves_sum": true,
+          "digital_root_of_total": 9,
+          "one_slot": 27,
+          "two_digit_decimal_representation": null,
+          "two_slots": [
+            9,
+            18
+          ]
+        },
+        "unit_transfers": 0
+      },
+      "transfer_path": [
+        {
+          "energy3": 0,
+          "operation": "initial",
+          "state": [
+            9,
+            9,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "input_domain": "001..999 inclusive, fixed-width 3-digit decimal strings",
+  "other_observations": {
+    "RL_RO_LO_LE_labels": "UNDEFINED_MAPPING",
+    "four_twos_fold": {
+      "input": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "paired": [
+        4,
+        4
+      ],
+      "total": 8
+    },
+    "parity_123": [
+      1,
+      0,
+      1
+    ],
+    "parity_1234": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "skipped_2_then_4_rule": "UNDEFINED_OPERATOR",
+    "two_plus_thirteen": {
+      "arithmetic": 15,
+      "digital_root": 6
+    }
+  },
+  "proved_formula": "Exact equality iff S mod 3 == 0; minimum 3*deviation-energy = r*(3-r); unit high->low with gap>=2 lowers energy by 2*(gap-1).",
+  "schema": "egor.three_slot.v15",
+  "user_exclusions": {
+    "counts_by_remainder": {
+      "0": 13,
+      "1": 5,
+      "2": 6
+    },
+    "distinct_count": 24,
+    "distinct_values": [
+      111,
+      121,
+      131,
+      141,
+      161,
+      171,
+      181,
+      191,
+      212,
+      222,
+      313,
+      333,
+      414,
+      444,
+      515,
+      555,
+      616,
+      666,
+      717,
+      777,
+      818,
+      888,
+      919,
+      999
+    ],
+    "proposed_rows": [
+      [
+        111,
+        121,
+        212
+      ],
+      [
+        222,
+        212,
+        121
+      ],
+      [
+        333,
+        313,
+        131
+      ],
+      [
+        444,
+        414,
+        141
+      ],
+      [
+        555,
+        515,
+        515
+      ],
+      [
+        666,
+        616,
+        161
+      ],
+      [
+        777,
+        717,
+        171
+      ],
+      [
+        888,
+        818,
+        181
+      ],
+      [
+        999,
+        919,
+        191
+      ]
+    ],
+    "status": "PROPOSED_ONLY__EXCLUSION_PREDICATE_UNDEFINED",
+    "warning": "No samples are excluded from the 999-input theorem audit."
+  },
+  "user_transforms_relative_to_123": [
+    {
+      "delta_from_123": 0,
+      "input": "123",
+      "sum": 6,
+      "sum_preserving_relative_to_123": true
+    },
+    {
+      "delta_from_123": 1,
+      "input": "313",
+      "sum": 7,
+      "sum_preserving_relative_to_123": false
+    },
+    {
+      "delta_from_123": -1,
+      "input": "212",
+      "sum": 5,
+      "sum_preserving_relative_to_123": false
+    },
+    {
+      "delta_from_123": 0,
+      "input": "114",
+      "sum": 6,
+      "sum_preserving_relative_to_123": true
+    },
+    {
+      "delta_from_123": -1,
+      "input": "221",
+      "sum": 5,
+      "sum_preserving_relative_to_123": false
+    },
+    {
+      "delta_from_123": 0,
+      "input": "132",
+      "sum": 6,
+      "sum_preserving_relative_to_123": true
+    },
+    {
+      "delta_from_123": 0,
+      "input": "222",
+      "sum": 6,
+      "sum_preserving_relative_to_123": true
+    }
+  ]
+}

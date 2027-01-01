@@ -1,0 +1,97 @@
+# EGOR v21 — Prime-pair sieve / modular orbit / recursive rule audit
+
+## Evidence terms
+
+- **PROVEN**: mathematical consequence with proof below.
+- **EXECUTED**: source or tests genuinely executed in this runtime.
+- **REPORTED**: user-provided claim or uninspected original data.
+- **INPUT-SPECIFIC**: depends on chosen digits, parameters, or sampling.
+- **OPEN**: proposed connection, insufficient definition or evidence.
+- **FAILED**: disconfirmed general claim with explicit counterexample.
+
+## Recovered and unresolved source audit
+
+**EXECUTED, original source unchanged**: `upstream/egor_capacity_twin.py`, recovered through user library, `twin_audit(limit=100000, triangular_n_max=30)` returned 1,224 twin pairs and mod-30 starts [11,17,29]. `upstream/egor_v20_m13.py` with v19/v18 legacy dependencies, and its original 19-test suite, also executed.
+
+**Not recovered**: `/tmp/twin_scan2_results.json` (a prior-session or machine-local temporary path); `adding_engine.py`; `test_adding_engine.py`. Their existing performance or verification cannot be asserted. The optional v21 `--scan-json PATH` accepts a JSON object without assuming its original schema, retains the SHA-256, and only estimates the variance intercept if an explicitly named `kappa_observations` array with `q`, `x`, `kappa` exists. This optional input format is **new**; not a reconstruction of the missing source.
+
+**REPORTED, NOT RERUN**: 4,930 moduli, 50,847,535 prime analyses, and a proposed empirical `kappa=(log(q)+c)/log(x)` law over datasets through 10^8 and 10^9. The counting convention and `kappa` definition were not provided. The established exact value `pi(10^9)=50,847,534`, one less than the reported analysis count, is not evidence that the scan is wrong: it may count a repeated or extra test; reconciliation remains OPEN.
+
+## 1. Finite independent prime-pair experiment (EXECUTED)
+
+The standard-library-only Eratosthenes sieve was run to **100,000,000 inclusive**, producing **5,761,455** primes. All integers up to 2,000 were independently compared with trial division. For d = 2, 4, 6, 8, pairs `p,p+d` were counted with both endpoints prime, `p+d<=10^8`. The primary modular comparison uses `p>37` to remove exceptions where an endpoint equals a prime divisor of the moduli.
+
+| Gap d | Number of pairs p>37 | All pairs (including small starts) |
+|---:|---:|---:|
+| 2 | 440,307 | 440,312 |
+| 4 | 440,253 | 440,258 |
+| 6 | 879,900 | 879,908 |
+| 8 | 439,903 | 439,908 |
+
+There are **334,180** consecutive-prime gaps exactly equal to 8, a strict subset of all `p,p+8` pairs. The first ten are `89,359,389,401,449,479,491,683,701,719`, agreeing with OEIS A031926. The OEIS sequence is **consecutive-prime** gap 8, not arbitrary prime-pair gap 8.
+
+These counts are finite computations and do not imply infinitude of any pairing type.
+
+## 2. Pair-admissible residue theorem (PROVEN)
+
+Let `q>=2`, `d>=1`, and
+
+`A(q,d) = {r mod q : gcd(r(r+d),q)=1}`.
+
+Let `rad(q)` denote the product of distinct prime factors of q. Then
+
+`|A(q,d)| = product_{ell^a || q} ell^(a-1) * (ell - nu_ell(d))`,
+
+where `nu_ell(d)=1` if `ell | d` and `nu_ell(d)=2` otherwise.
+
+**Proof:** For a prime `ell|q`, the residues 0 and `-d mod ell` are forbidden, coinciding exactly if `ell|d`. Each surviving mod-ell class lifts to `ell^(a-1)` classes mod `ell^a`. The Chinese remainder theorem multiplies counts for distinct prime powers. This exhausts the allowed classes.
+
+At q=333=3^2*37:
+
+| d | Admissible starts mod 333 | Observed occupied starts in the 10^8 scan |
+|---:|---:|---:|
+| 2 | 105 | 105 |
+| 4 | 105 | 105 |
+| 6 | 210 | 210 |
+| 8 | 105 | 105 |
+
+Prime pairs with starts `p>37` cannot inhabit forbidden residues. Every permissible class happened to be populated in this finite range; this does not establish infinitude in each class.
+
+## 3. Recursive candidate-rule learning (EXECUTED + PROVEN)
+
+Generated three hypotheses from a grammar of products over prime factors of q:
+
+- `ell-2` excluded factors always: **FAILED** at `(q,d)=(2,2)`, predicts 0 allowed classes instead of 1.
+- `ell-1` excluded factors always: **FAILED** at `(q,d)=(3,2)`, predicts 2 instead of 1.
+- Collision-aware `ell-1 if ell|d else ell-2`: **PROVEN** above and **EXECUTED** for all 1,996 `(q,d)` cases with `2<=q<=500` and `d in {2,4,6,8}`. Of these, 396 cases were used as initial tests (`q<=100`) and 1,600 held out (`101<=q<=500`).
+
+This constitutes symbolic candidate generation, counterexample rejection, and disjoint holdout validation, not a trained neural model or a proof of prime distribution.
+
+## 4. Spectral / variance diagnostics (EXECUTED)
+
+For each gap and modulus, the engine records every residue count, number of theoretically allowed classes, occupied classes, and the population variance of counts over allowed classes. At q=37 it additionally computes a discrete Fourier transform of the 37-element histogram. Parseval's identity is checked numerically by independent direct-time and Fourier-domain variance evaluations.
+
+The finite class-count variance is **NOT** asserted to be the user's undetermined `kappa` statistic. Montgomery pair correlation, GUE-level repulsion, and Riemann-zero statistics remain distinct research programs. No inferred spectral or causal relationship is claimed.
+
+## 5. Digit path and existing M=13 integration
+
+The source v20 grid `314131413 / 143414341 / 431343134` remains valid, with column sum 8 and total 888,888,888. Applying the original odd-column 1↔3 exchange reproduces the D grid, and the unchanged v20 regression suite passes all 19 tests. The joint modulus 333 is supported by v18's `(mod9,mod37)` CRT decomposition.
+
+The user-provided spine `[181,262,343,424,505]` has constant step `81` and constant digital root 1, by reduction modulo 9. This establishes its direct additive link to the existing root-preserving lattice, not to the prime-pair counting law.
+
+The digits `1,1,2,3,4,6,6` sum to `23`. `1309=7*11*17` is composite. The user's named “Michael Primes” category has no supplied membership test; it is **OPEN** as a formal sequence rather than silently replaced with an existing named prime sequence.
+
+## 6. Source links (not automatic experimental evidence)
+
+- https://mathworld.wolfram.com/k-TupleConjecture.html — Hardy–Littlewood asymptotic **conjecture**, not a theorem establishing the pair counts.
+- https://oeis.org/A031926 — lower consecutive prime gap-eight sequence, verified against the local first ten values.
+- https://www.fermatsearch.org/ — Fermat-number factor search; distinct objective from twin-prime counting.
+- https://mathworld.wolfram.com/PrimeCountingFunction.html — published pi(10^8) and pi(10^9) benchmarks.
+
+## 7. Further experiments left OPEN
+
+1. Recover the original 4,930-modulus JSON and determine schema, candidate range, how prime analyses are counted, and the precise definition of `kappa`.
+2. Determine whether the fitted constant `c` is common to twin, cousin, and sexy pairs, and test held-out `x`/`q` bins with error bars.
+3. Recover original adding-engine source and compare its sliding-window semantics with v18/v20 rather than inventing a substitute.
+4. Define the twelve-element / eight-prime-structure mapping and Michael-prime membership so formal tests can be written.
+5. Evaluate any claimed spectral relationship only after specifying an observable, prediction, and null baseline; keep random-matrix and Yang–Mills claims OPEN.

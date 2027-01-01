@@ -1,0 +1,451 @@
+{
+  "schema": "egor.zeom.integration.v30",
+  "operator_cases": [
+    {
+      "label": "SYNTHETIC v28 family",
+      "t": "0",
+      "precision": {
+        "selected": "float32",
+        "exact_input_rank": 33,
+        "exact_certificate": {
+          "status": "EXACT_VERIFIED",
+          "four_residual_squares": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "attempts": [
+          {
+            "format": "float16",
+            "accepted": false,
+            "finite_storage": true,
+            "matrix_rounding_relative_squared": "31/477731225600",
+            "pinv_rounding_relative_squared": "2086733739732442551338139647/70628697014881089072604410672054272",
+            "original_operator_penrose_relative_squared": [
+              "69782133/1681613914112000",
+              "541293466820033/18621682097806376960000",
+              "2386/88565492016525",
+              "2386/88565492016525"
+            ],
+            "computed_penrose_relative_squared": [
+              "5122/210201748125",
+              "23/7928133904",
+              "4096/297178374226667113",
+              "4096/297178374226667113"
+            ],
+            "condition_screen_squared": "2256451940535084232265708692087/360885185101335873108049920000",
+            "rounded_matrix_exact_rank": 34
+          },
+          {
+            "format": "float32",
+            "accepted": true,
+            "finite_storage": true,
+            "matrix_rounding_relative_squared": "333/17632999916039045120",
+            "pinv_rounding_relative_squared": "10498149062714490865934876057/18959246489875443930981182086364154961068032",
+            "original_operator_penrose_relative_squared": [
+              "7240573/8816499958019522560000",
+              "110341261903662765144749/268352111551820254312153020580757504000",
+              "35802/4755801369969702681725",
+              "35802/4755801369969702681725"
+            ],
+            "computed_penrose_relative_squared": [
+              "1025/14106399932992297636",
+              "32/931033415473779041",
+              "67101837649970176/21418225257527130321173483712593585",
+              "67101837649970176/21418225257527130321173483712593585"
+            ],
+            "condition_screen_squared": "2256451940535084232265708692087/24218594806580375326729379386490880000",
+            "rounded_matrix_exact_rank": 34
+          }
+        ],
+        "status": "FINITE_VALIDATED",
+        "condition_screen": "engineering policy, not universal error theorem"
+      }
+    },
+    {
+      "label": "SYNTHETIC v28 family",
+      "t": "1/8",
+      "precision": {
+        "selected": "float64",
+        "exact_input_rank": 34,
+        "exact_certificate": {
+          "status": "EXACT_VERIFIED",
+          "four_residual_squares": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "attempts": [
+          {
+            "format": "float16",
+            "accepted": false,
+            "finite_storage": true,
+            "matrix_rounding_relative_squared": "3/46920089600",
+            "pinv_rounding_relative_squared": "54113437030027801218975934847/2869388581164607537696032065450934272",
+            "original_operator_penrose_relative_squared": [
+              "9973103/240230858752000",
+              "4757415510804971/252137773769687040000000",
+              "321194/18250294700265",
+              "321194/18250294700265"
+            ],
+            "computed_penrose_relative_squared": [
+              "2561/105101002472",
+              "161/2254287366000",
+              "4096/306196480279955529",
+              "4096/306196480279955529"
+            ],
+            "condition_screen_squared": "8249065282746037886032761250783769/32474239814231486686895800320000",
+            "rounded_matrix_exact_rank": 34
+          },
+          {
+            "format": "float32",
+            "accepted": false,
+            "finite_storage": true,
+            "matrix_rounding_relative_squared": "1663/88165109531358003200",
+            "pinv_rounding_relative_squared": "269901832001100968551471618457/770245632226114435442471556879943386930348032",
+            "original_operator_penrose_relative_squared": [
+              "115950089/141064175250172805120000",
+              "19101163438090083142952289/54510879303729928100491324638311219200000",
+              "2521922/24499582931102728167025",
+              "2521922/24499582931102728167025"
+            ],
+            "computed_penrose_relative_squared": [
+              "1043/14106417525187066204",
+              "720928/37824520809727429985",
+              "10443395379111592960/22067262618621696082061639516961457",
+              "10443395379111592960/22067262618621696082061639516961457"
+            ],
+            "condition_screen_squared": "8249065282746037886032761250783769/2179309343196646104588700845846036480000",
+            "rounded_matrix_exact_rank": 34
+          },
+          {
+            "format": "float64",
+            "accepted": true,
+            "finite_storage": true,
+            "matrix_rounding_relative_squared": "211/4065898029388829372783767768612732928",
+            "pinv_rounding_relative_squared": "2893295340675560059697470241657/888032753222983955680070906213456963353196435706759753846751232",
+            "original_operator_penrose_relative_squared": [
+              "244417633/162635921175553174911350710744509317120000",
+              "236073076375432851045428390813617266170236609/72457388303312985323313335975305738136714247637581001134655318744524390400000",
+              "67841314/28246094910429462152554284644966545880225",
+              "67841314/28246094910429462152554284644966545880225"
+            ],
+            "computed_penrose_relative_squared": [
+              "1055/4065898029388829372891854159669625043",
+              "13893889/87217408640902457130027073230825077890",
+              "2909006851004806056110311407956992/114579773335390220569453691958313135789272325295364888607108131902193",
+              "2909006851004806056110311407956992/114579773335390220569453691958313135789272325295364888607108131902193"
+            ],
+            "condition_screen_squared": "8249065282746037886032761250783769/628143151740509169836394285627679340757693829868421120000",
+            "rounded_matrix_exact_rank": 34
+          }
+        ],
+        "status": "FINITE_VALIDATED",
+        "condition_screen": "engineering policy, not universal error theorem"
+      }
+    },
+    {
+      "label": "SYNTHETIC v28 family",
+      "t": "1/10000000000",
+      "precision": {
+        "selected": "mpmath:20dps",
+        "exact_input_rank": 34,
+        "exact_certificate": {
+          "status": "EXACT_VERIFIED",
+          "four_residual_squares": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "attempts": [
+          {
+            "format": "float16",
+            "accepted": false,
+            "finite_storage": false,
+            "rounded_matrix_exact_rank": 34
+          },
+          {
+            "format": "float32",
+            "accepted": false,
+            "finite_storage": true,
+            "matrix_rounding_relative_squared": "6351394415701081/336322782822400000000000268435456",
+            "pinv_rounding_relative_squared": "11738849777128737233657108034536685582850457/1173884977712873424255662957104842993882981182086364154961068032",
+            "original_operator_penrose_relative_squared": [
+              "107374182401104801788330078125/1345291131289600000000001073741824",
+              "211695930351523656590689/83076749736557242056998934351683513074008957645456670720000",
+              "13122/23779006870464356199025",
+              "13122/23779006870464356199025"
+            ],
+            "computed_penrose_relative_squared": [
+              "1125899906848273/14106399932992297636",
+              "1163213034777129297606275528751968887504928/57646075230342348800354572679663029601",
+              "67101837649970176/20773356271110594044950431993814792881",
+              "67101837649970176/20773356271110594044950431993814792881"
+            ],
+            "condition_screen_squared": "200968881000188237631374216532816531124358621408954928628110484805635697/34837517144850232200756876502106112000000000000000000000000",
+            "rounded_matrix_exact_rank": 34
+          },
+          {
+            "format": "float64",
+            "accepted": false,
+            "finite_storage": true,
+            "matrix_rounding_relative_squared": "10016914034656153/193876884402581618302639247273704910672534362390528",
+            "pinv_rounding_relative_squared": "7508536447780549178534459051206677482367133678457/1353397234740101057351353650802717186585721150247382447643419075172679660949471232",
+            "original_operator_penrose_relative_squared": [
+              "3103113871360000138334680977704161124515555190537561/92447702599802788878745673786976294838206464000000000000000000000000",
+              "19475440878585767746588380597661909847163616821866597384955220556298313130747/3510409722285239677174316983045647398776812753618032596229309742530168640346068615168000000000000000000000000",
+              "8301034831509091260649471328196868763522/2693757422726330221417619611048120147506866040629283025",
+              "8301034831509091260649471328196868763522/2693757422726330221417619611048120147506866040629283025"
+            ],
+            "computed_penrose_relative_squared": [
+              "73785491147728405777/2032946479393214229976317069916037609",
+              "1223259877358099047492140602678344316616961/132922799578491591856069682036324061230990434689475165314",
+              "3105781308216233128476070403223368931218150400/22915954024164081860723080637918857674333633869971607138336136308477",
+              "3105781308216233128476070403223368931218150400/22915954024164081860723080637918857674333633869971607138336136308477"
+            ],
+            "condition_screen_squared": "200968881000188237631374216532816531124358621408954928628110484805635697/10041230670851889373586591344769393307785249924579328000000000000000000000000",
+            "rounded_matrix_exact_rank": 34
+          },
+          {
+            "format": "mpmath:20dps",
+            "accepted": true,
+            "residual": "4.3511005161069828533e-13"
+          }
+        ],
+        "status": "FINITE_VALIDATED",
+        "reference_scope": "exact rational input certificate plus non-interval arithmetic validation"
+      }
+    }
+  ],
+  "rank_loss_counterexample": {
+    "input": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1000001/1000000"
+      ]
+    ],
+    "determinant": "1/1000000",
+    "precision": {
+      "selected": "float64",
+      "exact_input_rank": 2,
+      "exact_certificate": {
+        "status": "EXACT_VERIFIED",
+        "four_residual_squares": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "attempts": [
+        {
+          "format": "float16",
+          "accepted": false,
+          "finite_storage": false,
+          "rounded_matrix_exact_rank": 1
+        },
+        {
+          "format": "float32",
+          "accepted": false,
+          "finite_storage": true,
+          "matrix_rounding_relative_squared": "576081/1073742360871180435456",
+          "pinv_rounding_relative_squared": "0",
+          "original_operator_penrose_relative_squared": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "computed_penrose_relative_squared": [
+            "0",
+            "549393746521/256000128000064",
+            "576081/256576081",
+            "576081/256576081"
+          ],
+          "condition_screen_squared": "16000016000012000004000001/70368744177664000000000000",
+          "rounded_matrix_exact_rank": 2
+        },
+        {
+          "format": "float64",
+          "accepted": true,
+          "finite_storage": true,
+          "matrix_rounding_relative_squared": "4787503/2829578647441621491655046899727626928128",
+          "pinv_rounding_relative_squared": "0",
+          "original_operator_penrose_relative_squared": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "computed_penrose_relative_squared": [
+            "0",
+            "499375422225/73787013188344800627176941551616",
+            "33512521/4951760156734156439585512521",
+            "33512521/4951760156734156439585512521"
+          ],
+          "condition_screen_squared": "16000016000012000004000001/20282409603651670423947251286016000000000000",
+          "rounded_matrix_exact_rank": 2
+        }
+      ],
+      "status": "FINITE_VALIDATED",
+      "condition_screen": "engineering policy, not universal error theorem"
+    }
+  },
+  "recursive_summary": {
+    "rounds": 24,
+    "proof_certificates": 16,
+    "finite_verified": 6,
+    "rejected": 1,
+    "execution_failures": 0,
+    "new_to_internal_ledger": 20,
+    "previously_known_reconfirmed": 2
+  },
+  "observed_integer_streams": [
+    {
+      "path": "$.cross_experiment_generalizations.triangular_triad_minimal_period.independently_tested_moduli",
+      "file": "v30_packed_results/3b26d4b0d9524a0c8c876217.bin",
+      "count": 249,
+      "offset": 2,
+      "width": 8,
+      "payload_bytes": 249,
+      "header_bytes": 34,
+      "total_bytes": 284,
+      "roundtrip": "EXACT_VERIFIED",
+      "scope": "observed list only"
+    },
+    {
+      "path": "$.parameter_search_ranges.ant_holdout_cycles",
+      "file": "v30_packed_results/2099de4ef01ef2bf177a2f67.bin",
+      "count": 5,
+      "offset": 18,
+      "width": 9,
+      "payload_bytes": 6,
+      "header_bytes": 33,
+      "total_bytes": 40,
+      "roundtrip": "EXACT_VERIFIED",
+      "scope": "observed list only"
+    },
+    {
+      "path": "$.parameter_search_ranges.balancing_base",
+      "file": "v30_packed_results/ace5b79d93658383dd8db997.bin",
+      "count": 2,
+      "offset": 3,
+      "width": 4,
+      "payload_bytes": 1,
+      "header_bytes": 32,
+      "total_bytes": 34,
+      "roundtrip": "EXACT_VERIFIED",
+      "scope": "observed list only"
+    },
+    {
+      "path": "$.parameter_search_ranges.counterexample_moduli",
+      "file": "v30_packed_results/01d5da6162eb42d2bbdb4a56.bin",
+      "count": 2,
+      "offset": 3,
+      "width": 5,
+      "payload_bytes": 2,
+      "header_bytes": 32,
+      "total_bytes": 35,
+      "roundtrip": "EXACT_VERIFIED",
+      "scope": "observed list only"
+    },
+    {
+      "path": "$.parameter_search_ranges.cyclic_blocks_base",
+      "file": "v30_packed_results/d05d8c563b58d4582a4e5173.bin",
+      "count": 2,
+      "offset": 3,
+      "width": 4,
+      "payload_bytes": 1,
+      "header_bytes": 32,
+      "total_bytes": 34,
+      "roundtrip": "EXACT_VERIFIED",
+      "scope": "observed list only"
+    },
+    {
+      "path": "$.parameter_search_ranges.cyclic_blocks_width",
+      "file": "v30_packed_results/e5688add8995fe495c58d268.bin",
+      "count": 2,
+      "offset": 1,
+      "width": 2,
+      "payload_bytes": 1,
+      "header_bytes": 32,
+      "total_bytes": 34,
+      "roundtrip": "EXACT_VERIFIED",
+      "scope": "observed list only"
+    },
+    {
+      "path": "$.parameter_search_ranges.fibonacci_cubic",
+      "file": "v30_packed_results/e4dba16579338a633a2bf813.bin",
+      "count": 2,
+      "offset": 2,
+      "width": 6,
+      "payload_bytes": 2,
+      "header_bytes": 32,
+      "total_bytes": 35,
+      "roundtrip": "EXACT_VERIFIED",
+      "scope": "observed list only"
+    },
+    {
+      "path": "$.parameter_search_ranges.triangular_modular",
+      "file": "v30_packed_results/c92e02abef42030e92871d70.bin",
+      "count": 2,
+      "offset": 2,
+      "width": 6,
+      "payload_bytes": 2,
+      "header_bytes": 32,
+      "total_bytes": 35,
+      "roundtrip": "EXACT_VERIFIED",
+      "scope": "observed list only"
+    },
+    {
+      "path": "$.rounds[19].counterexamples[0].blocks",
+      "file": "v30_packed_results/08b036cf465ae9ea6c2ad79d.bin",
+      "count": 3,
+      "offset": 0,
+      "width": 1,
+      "payload_bytes": 1,
+      "header_bytes": 32,
+      "total_bytes": 34,
+      "roundtrip": "EXACT_VERIFIED",
+      "scope": "observed list only"
+    }
+  ],
+  "operator_input_contract": {
+    "matrix": "nested arrays of integer or decimal/rational strings",
+    "provenance": "required",
+    "scope": "required: synthetic or supplied_actual"
+  },
+  "verified": [
+    "rational rank factorization and all four Penrose equations for tested operators",
+    "observed integer list roundtrips"
+  ],
+  "finite": [
+    "candidate arithmetic residuals",
+    "recursive search outputs"
+  ],
+  "rejected": [
+    "FP16 preserves rank in the supplied cancellation counterexample"
+  ],
+  "undefined": [
+    "actual ZEOM matrix entries and uncertainty budget",
+    "model weights/workload",
+    "accuracy of any physical interpretation"
+  ],
+  "limitations": [
+    "No external originality claim.",
+    "Exact stored-input rank is not measurement-level rank.",
+    "Nonzero uncertainty can lift a nullspace; no unconditional rank robustness claimed.",
+    "General precision adapter is opt-in; historical modules unchanged.",
+    "BF16 backend not available."
+  ]
+}

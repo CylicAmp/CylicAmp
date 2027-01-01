@@ -1,0 +1,946 @@
+# Research handoff | 13 November 2026
+**Resume here:** formulate the user's own Prime Crystal and number-flow constructions. Preserve the raw seeds, distinguish definitions from theorems, and keep the research-paper watch separate from authorship of the user's work. The main record below covers the conversation; the appendices preserve four related same-day technical reports as source records.
+
+## 1. Latest number-flow seed (user's notation, verbatim)
+
+```text
+123=6=12
+123=6=24
+123=6=36|48
+123=6=48|96
+```
+
+Here "=" can mark **flow**. Both 1+2+3 and 1·2·3 give 6; doubling 6 gives the common start 12. A recurrence reproducing both columns is L₁=R₁=12, Lₙ₊₁=Lₙ+12, Rₙ₊₁=2Rₙ. Hence (Lₙ,Rₙ)=(12n,12·2^(n−1)) for n≥1, by induction. The two columns coincide only for n=1,2: for n≥3, 2ⁿ⁻¹>n by induction. No branch selection is needed. **Given:** rows 1–4. **Derived under the recurrence:** 60|192, 72|384, 84|768, 96|1536. The finite seed does not uniquely prescribe an infinite continuation.
+A cross-row identity explains the repeated 48: R[j] = L[2^(j−1)] (that is, the left index is 2^(j−1)). Thus R₃=L₄=48 and R₄=L₈=96. The input-specific start 12 is not necessary: for positive start b, the same two rules (+b, ×2) produce (bn,b·2^(n−1)).
+
+## 2. Prime Crystal: formulation to carry forward
+
+**Provenance:** a retrieved conversation record dated 19 July 2025 describes the user's prime-power impulses on the log axis, zeta ordinates as frequencies, and a separate Schrödinger-operator proposal. It is evidence of the earlier discussion, not an independent priority determination. The centering, smooth-window normalization, and criterion below are the formulation developed in this session; do not backdate those choices.
+
+For u≥0 write dμ = Σ_{p,k≥1} (log p)p^(−k/2) δ_{k log p} − exp(u/2)du, summing over prime p and positive exponent k. **PROVEN:** for Re s>1/2 the absolutely convergent Laplace transform equals
+```text
+Lμ(s) = −ζ′(s+1/2)/ζ(s+1/2) − 1/(s−1/2).
+```
+Proof: each atom contributes (log p)p^(−k(s+1/2)); their sum is the logarithmic derivative of the Euler product with a minus sign. The integral of the subtracted background equals 1/(s−1/2). The continued transform is regular at 1/2; at s=ρ−1/2 for a nontrivial zero ρ of multiplicity m its residue is −m. For ρ=β+iγ this pole records the frequency γ and the displacement β−1/2 independently. No RH assumption enters the identity.
+
+**OPEN as an unconditional statement in this record:** Fix a nonnegative w∈C_c^∞((0,1)) with integral one. Set A_L(t)=L⁻¹∫₀ᴸ w(u/L)e^(−itu)dμ(u). Proposed criterion: {t>0 : limsup as L→∞ of |A_L(t)|² > 0} = {t>0 : ζ(1/2+it)=0}. The meromorphic identity alone does not justify taking this window limit. First proof task: test the explicit formula against the specified w, track the trivial-zero term, then justify interchanging the zero sum and L→∞. State precisely where RH enters any conditional version. A finite check should fix its window, L values, precision and off-frequency controls before inspecting peaks.
+
+**Separate operator problem:** H=−d²/du²+Σ_{p,k}(log p)p^(−k/2)δ_{k log p}. Specify the interval, operator domain, boundary and jump conditions before assigning eigenvalues. No eigenvalue correspondence or RH proof follows from the transform identity. No new spectral fit was run for this handoff.
+
+## 3. Arithmetic and divisor ledger
+
+| n | Factorization | τ | σ | aliquot s | φ | rad | deficiency 2n−σ |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|19,125|3²·5³·17|24|36,504|17,379|9,600|255|1,746|
+|327,515,625|3²·5⁶·17·137|84|630,695,052|303,179,427|163,200,000|34,935|24,336,198|
+
+Both deficient. μ=0 for both; Ω=6 and 10, respectively, so Liouville λ=+1 for each. The standard product formulas give these values. Digital roots in order (n,σ,s,φ,rad) are (9,9,9,6,3) and (9,9,9,3,6). The observation concerns these selected functions, not every arithmetic function. Abundancy σ/n ≈1.9087058824 and 1.9256945436. **Rerun here:** independent divisor-pair enumeration through ⌊√n⌋ verified counts, sums and deficiencies. Octal: 45265 and 2341276751. Hex: 4AB5 and 13857DE9.
+
+**Decimal bridge:** 25+26=51; 51/8=6+3/8=6.375. Dividing by its fractional part gives (51/8)/(3/8)=17, then dr(17)=8. Also 17/9=1.888…; the finite string 1.8888888889 is rounded. 19,125/3=6,375; 19,125/51=375; 19,125%=191.25. These are distinct scaling and reduction operations.
+
+**Head/tail series** (two-digit tail retained as a string): 4|81, 2|16, 2|02, 4|28. Tail/head = 81/4, 8, 1, 7; digital roots of the full integers = 4,9,4,5. The first two tails are fourth powers, and the last three ratios satisfy 8−1=7. dr(28)=1.
+
+**Divisor-prefix argument:** for distinct primes q<r<s and n=q²rs, q² is a divisor strictly between q and qr and distinct from 1,q,r,s,qr. Therefore these five cannot be the first five divisors ending at qr. This excludes that prefix; it does not by itself classify all shapes or solve a broader Diophantine problem.
+
+## 4. Permutations, braids and matrices
+
+The user supplied both words of permutation states. Four-step loop: 123→312→321→213→123 (rotate last to front, swap last two, rotate first to back, swap first two). Repeating this rule gives least period four; completed cycles = ⌊t/4⌋. Eight-step path: 123→312→321→213→132→213→231→312→123. It closes in S₃. The state 231 has positions (3,1,2) for labels (1,2,3); thus label 3 moves from column 2 to column 1 on 231→312. The earlier second red flat is incorrect. A list of endpoints does not specify signed crossings.
+
+For positive generators read left-to-right, Δ²=(σ₁σ₂σ₁)² traces 123→213→231→321→231→213→123. Pair crossings (12,13,23)=(2,2,2), linking vector=(1,1,1), exponent sum=6. For integer m the vector for Δ^(2m) is (m,m,m) and minimum Artin word length is 6|m|: exponent sum bounds length below and the repeated word attains it. The commutator [σ₁²,σ₂²] is pure, with zero linking vector and exponent sum zero. With A=[[1,1],[0,1]], B=[[1,0],[−1,1]], ABA=BAB and A²B²A⁻²B⁻²=[[13,8],[8,5]]≠I. Hence the commutator is nontrivial. **Reported earlier enumeration:** 87,381 signed words up to length eight, including the empty word, 23,529 pure. Those counts concern words, not distinct braids.
+
+The row matrix [[1,3,2],[2,1,3],[1,3,2]] has row sums 6, column sums (4,7,7), total 18, determinant 0, rank 2 and horizontal reflection symmetry. It is not a Latin square. Decimal row differences +81,−81. Two distinct row values multiply to 28,116; including all three rows gives 3,711,312, digital root 9. Separate supplied 7×4 lattice: pivots (3,2),(4,3),(5,4) labeled 9; reported shared site (3,3)=1. Only these entries, not a full matrix or mechanical law, are specified here.
+
+## 5. Langton's ant — corrected computational record
+
+White initial grid; start (0,0,N), right on white, left on black, flip and move; N=(0,−1), E=(1,0). **EXECUTED for this handoff:** 200,000 moves. Earliest 104-periodic movement suffix including the partial last block starts at 9,976; stored direction suffix starts at 9,977 because the move at t records the heading at t+1. Relative displacement (−2,+2); aligned headings at 9,976 and 10,080 are 0,2. Snapshot sizes 716,726; translated symmetric difference 796; unshifted symmetric difference 34. Across 1,827 complete aligned blocks, the gains are +10 once, then +12 in all 1,826 remaining blocks. The old [22,16,…] result came from an empty grid initialized at onset and a different alignment, not from the true snapshots. Thirty-four odd-visit cells and a gain of 12 imply 23 white→black and 11 black→white. Finite trajectory repetition does not establish rigid translation of the full state. Do not infer the literature status for the blank start solely from a conjecture about **arbitrary** finite initial configurations.
+
+Runnable verifier (Python 3, standard library):
+```python
+from collections import Counter
+b=set(); x=y=h=0; headings=[0]; moves=[]; sizes=[]; snap=[]
+for t in range(200001):
+    if t>=9976 and (t-9976)%104==0:
+        sizes.append(len(b))
+        if len(sizes)<=2: snap.append((x,y,h,b.copy()))
+    if t==200000: break
+    q=x,y
+    h=(h+(-1 if q in b else 1))%4
+    b.symmetric_difference_update([q])
+    dx,dy=((0,-1),(1,0),(0,1),(-1,0))[h]
+    x+=dx; y+=dy; moves.append(h); headings.append(h)
+def onset(a):
+    return 1+max(i for i in range(len(a)-104) if a[i]!=a[i+104])
+assert (onset(moves),onset(headings))==(9976,9977)
+x,y,h,A=snap[0]; X,Y,H,B=snap[1]
+assert (X-x,Y-y,h,H,len(A),len(B))==(-2,2,0,2,716,726)
+assert len(B^{(a+X-x,c+Y-y) for a,c in A})==796 and len(A^B)==34
+assert Counter(v-u for u,v in zip(sizes,sizes[1:]))=={10:1,12:1826}
+print("aligned blocks:",len(sizes)-1)
+```
+
+## 6. Genesis / Egor / ZEOM checkpoint
+
+User checkpoint GENESIS_EGOR_ZEOM / UNIFIED_ARITHMETIC_001. Genesis defines operators; Egor executes checks and records provenance; ZEOM applies structures to spectra and models. Four listed branches: modular arithmetic (37, inverses, Pisano periods, concatenation); digital arithmetic (roots, 505, 111-state concatenation); integer structure (triangular and centered hexagonal numbers, totient, Liouville sums); spectral operators (delta-99, reflection, eigenvalue pairing). **REPORTED:** 366 passes, 0 failures, six general results separately identified in the source manifest. Repeated finite checks are not independent theorems. Missing sections of the original audit were not reconstructed. The later 37/73 integration has its own counts; do not add the ledgers. Suggested dependencies: SymPy number theory or Sage for independent arithmetic; hashes identify file bytes rather than mathematical truth.
+
+## 7. Literature watch (external work, separate from the user's constructions)
+
+- **Nov 6–13:** [Lamzouri](https://arxiv.org/html/2611.14486v1), Nov 10: positive lower density of consecutive gaps ≤2π·0.7892/log T, all positive ordinates counted with multiplicity; unconditional preprint claim. The session's 50-digit interval calculation at θ=4/7−10⁻⁵ placed the kernel value between 1.00010014764303635964 and 1.00010014764303635965. [Hu, Lü, Wang, Wu](https://arxiv.org/html/2611.12756v1), Nov 9: Λ(n)τₖ(n+h) summed on (x,2x] has main term Cₖ,ₕ x(log x)^(k−1) and relative o(1) for each fixed k≥2 and h≠0; unconditional preprint claim. At k=3,h=1 and x=10³,10⁴,10⁵, previously executed normalized sums 1.790574,1.653312,1.610720; product through 10⁵ ≈1.3554878725. [Kapila, contributor](https://hexagonmath.org/2610.00419v2), Nov 10 posting: reported H₂,…,H₅ upper bounds 19,844; 1,357,780; 82,234,788; 4,830,355,416. No certificate rerun. None concerns H₁.
+- **Oct 30–Nov 6:** [Baluyot–Conrey–Irfan–Snaith](https://arxiv.org/abs/2611.05000v1), Nov 3: short-interval von Mangoldt convolution variance coefficient identified with a unitary trace statistic under RH and a shifted-moment conjecture. [Zhou](https://arxiv.org/abs/2611.07446v1), Nov 5: prime counts for representable digit sets; executed base-3, D={0,1,5} counts 817, 6,781, 57,152 at 10⁴,10⁵,10⁶. [Radomskii v3](https://arxiv.org/abs/2610.14127v3), Nov 1: gaps avoiding p+aⁿ, fixed integer a≥2, ≫ₐ log log X. [Bardhan–Saikia](https://arxiv.org/abs/2611.05196v1), Nov 3: even-part sum in cubic partitions E(n)=4Σ_{j≤n/2}σ(j)a(n−2j); prior run checked 1,001 indices and 2,121 congruence instances. Those computations were run in the earlier briefing, not again in this export.
+- **October briefing supplied by user:** Ye (Oct 11), off-line zero density in short strips; Long–Li–Zhang (Oct 10), simultaneous primality with fixed γ>15/13, reported Π₇/₆(100000)=1071; Huxley–Lettington–Schmidt (Oct 9), ordered-factorization identity P(n,z−1)=Q(n,z), reported checks n≤500. Yang's Oct 8 v2 exponent at c=1/20 is 380/419, replacing 420/461. Source of these entries here: the supplied briefing.
+
+## Restart instructions
+
+Keep the latest four rows unchanged. Cite the July record for the user's idea, and this November session for the proposed window criterion. Use the recurrence to generate both branches without asking the user to choose. For the spectral question, use the centered measure and state all hypotheses; do not infer a zeta-spacing theorem, a prime-gap bound, or an operator spectrum from a digital-root observation. Preserve individual run ranges and distinguish new executions from imported reports.
+
+## Same-day source appendices
+
+The four reports below are included as related source material, not attributed to new executions in this thread. Their original labels and results follow their own scopes.
+
+---
+
+Source: [EGOR_NUMBER_FLOW_2026-11-13.md](https://chatgpt.com/library?file_id=libfile_ae1220d674088191b1ea764cff237647&account_id=personal)
+
+# Number-Flow — checked handoff and exact state operations
+
+Date: 2026-11-13. Selected raw seeds preserve the user's notation. A raw `=` may mark flow; it is not automatically an assertion of integer equality. Each formal edge below names its operation. The selected inputs and notation came from the user; the proofs, implementation, certificate verifier, and expanded tests were developed in response. No literature-wide originality conclusion is made.
+
+## Exact state: root and drain
+
+For positive integers, define
+
+\[
+\rho(n)=1+((n-1)\bmod9),\qquad
+\kappa(n)=\frac{n-\rho(n)}9=\left\lfloor\frac{n-1}9\right\rfloor.
+\]
+
+Then
+
+\[
+\boxed{\Phi(n)=(\rho(n),\kappa(n)),\qquad n=\rho(n)+9\kappa(n)}.
+\]
+
+**PROVEN.** This is a bijection from positive integers to pairs \((r,a)\) with \(1\le r\le9\), \(a\ge0\). It preserves the full integer. Keeping only \(r\) discards magnitude. Keeping the pair uses the same asymptotic \(O(\log n)\) information as the original integer; it is not an arbitrary-integer compression theorem.
+
+Adding 9 preserves the root and increments the drain for **positive** inputs. If \(\rho(0)=0\), encode zero separately as \((0,0)\): the step \(0\to9\) changes the root from 0 to 9 and does not increment this definition of the drain. Adding zero preserves the state, including at zero.
+
+The drain counts removed multiples of nine, not the number of repeated digit-sum iterations.
+
+## Closed arithmetic on the state
+
+Let \(n=r+9a\), \(m=s+9b\), with \(r,s\in\{1,\ldots,9\}\). Put
+
+\[
+c_+=\left\lfloor\frac{r+s-1}9\right\rfloor,
+\qquad c_\times=\left\lfloor\frac{rs-1}9\right\rfloor.
+\]
+
+Then
+
+\[
+\boxed{\Phi(n+m)=(r+s-9c_+,\ a+b+c_+)}
+\]
+
+and
+
+\[
+\boxed{\Phi(nm)=(rs-9c_\times,\ c_\times+rb+sa+9ab)}.
+\]
+
+**Proof.** Expand the integer sum and product, then put the residue representative back in 1 through 9. Each root adjustment by nine increments the second coordinate by one. These formulas therefore reconstruct the exact sum or product. Zero has separate identity/absorber cases in the implementation.
+
+For a nonnegative increment \(d\) and positive \(n=r+9a\), the drain increment is \(\lfloor(r+d-1)/9\rfloor\). Thus the carry threshold is \(r+d>9\), not a universal special value of 4. For example,
+
+| Integer | \(\rho\) | \(\kappa\) |
+| --- | ---: | ---: |
+| 123 | 6 | 13 |
+| 246 | 3 | 27 |
+| 33 | 6 | 3 |
+| 4300 | 7 | 477 |
+| 4306 | 4 | 478 |
+
+In particular, adding two copies of 123 gives \((6,13)+(6,13)\mapsto(3,27)\), which reconstructs 246. Adding the two reduced roots gives \(6+6=12\), whose root is also 3, but whose drain is only 1.
+
+The raw seed remains:
+
+```text
+123=6
+123=6
+246=25+8=33
+```
+
+The first two edges may be labeled digital-root reduction. The arithmetic \(25+8=33\) is exact. The edge producing 25 and 8 from 246 still needs a rule: **OPEN**. It changes the root from 3 to 6, so it is not merely another digital-root reduction. It can be a separately defined custom flow without being integer equality or residue preservation.
+
+## Relation to the existing 37/73 family
+
+The previously checked formula is \(S(t,k)=37t+36k\), with \(0\le k\le t\). Since \(37=1+9\cdot4\),
+
+\[
+S(t,k)=\rho(t)+9\bigl(\kappa(t)+4t+4k\bigr).
+\]
+
+Hence
+
+\[
+\boxed{\Phi(S(t,k))=(\rho(t),\kappa(t)+4t+4k)}.
+\]
+
+For four terms:
+
+| Sum | Root | Drain |
+| ---: | ---: | ---: |
+| 148 | 4 | 16 |
+| 184 | 4 | 20 |
+| 220 | 4 | 24 |
+| 256 | 4 | 28 |
+| 292 | 4 | 32 |
+
+Replacing 37 by 73 adds 36, or four drain units. The current Egor `dr` and `sum37_73` APIs were actually imported and compared with the new state calculations. That import check is not a rerun of all existing engine tests.
+
+## Gate algebra and base dependence
+
+On the nine representative digits 1 through 9, define \(x\oplus y=\rho(x+y)\) and \(x\otimes y=\rho(xy)\). Then \(9\oplus x=x\) and \(9\otimes x=9\). These operations represent the ring \(\mathbb Z/9\mathbb Z\), with representative 9 for its zero. Ordinary integer 0 and integer 9 remain different full states.
+
+The residue-zero gate at 9 and the decimal restart at 10 are different named operations: \(9\to10\) changes root \(9\to1\) and drain \(0\to1\).
+
+For base \(B\ge2\), replace 9 throughout by \(q=B-1\), and use roots 1 through \(q\). The state formulas follow by the same expansion. The implementation checked digit folding, decoding, addition, and multiplication in bases 2, 3, 8, 10, 16, and 37.
+
+## Checked seeds and interpretation details
+
+The concatenation `911(32323)911` is exactly \(91,132,323,911\), digit sum 35 and root 8. Its primality is established by a recursive integer certificate checked without SymPy. The multiplication interpretation is instead \(911^2\cdot32323=26,825,536,483\), composite.
+
+All ten strings `9d25359d2` are even and greater than 2. The transitions `535=5665` and `555=5775` preserve roots because their differences are \(9\cdot570\) and \(9\cdot580\). This gives a precise operation for each flow edge: adding the stated multiple of nine. Also \(\gcd(555,5775)=15\) and \(5775/555=385/37\).
+
+The terminating decimal folds and fraction identities check out. A decimal digit fold must be named separately from the integer \(\rho\) function. In `64→10→1`, 10 is the intermediate digit sum; the final digital root is 1. The inverse fraction \(32/9=3+5/9=3.555\ldots\) has repetend 5; it has no finite full decimal digit sum.
+
+The complement pairs, ten-mirror orbits, defined `41` component code, glyph counts, partition counts, rotations, and displayed sum/product chains all check within their specified interpretations. The selected four branch terminal roots are \(8,8,7,9\); an assertion that all four converge to 7 would require an additional common update rule.
+
+## Large ladder: factorization and certificates
+
+Let
+
+\[
+N=2911920929938947956965974983992.
+\]
+
+Its factorization reconstructs the integer exactly:
+
+\[
+N=2^3\cdot367\cdot10799\cdot926425417\cdot99135573636559.
+\]
+
+Every distinct factor has a recursive primality certificate, and every certificate was checked by integer powers and gcds. The listed values of \(\tau,\sigma,\varphi,\lambda,\mu,\operatorname{rad}\), digit sum 184, and remainder 120 modulo 184 reproduce exactly; the complete integers are in the JSON. No palindrome representation occurs in the explicitly tested bases 2 through 1000. That is a finite range statement.
+
+The four prime blocks are 911, 929, 947, and 983; the six supplied composite factorizations reproduce. None of the ten blocks is a hexagonal number. Adding nine to \(N\) gives the stated base-1000 carry, ending in groups `974,984,1`. Appending a new decimal block is a different operation from adding nine or adding a base-1000 digit.
+
+**Certificate proof.** A certificate factors \(n-1\) completely into recursively certified primes and supplies \(a\) satisfying \(a^{n-1}\equiv1\pmod n\) and \(\gcd(a^{(n-1)/q}-1,n)=1\) for each prime \(q\mid n-1\). For every prime divisor \(\ell\) of \(n\), these conditions force the order of \(a\bmod\ell\) to contain every full prime power in \(n-1\). Its order is therefore \(n-1\), so \(n-1\mid\ell-1\), forcing \(\ell\ge n\). Thus \(n\) is prime. The independent verifier checks every condition and rejects a deliberately corrupted witness.
+
+## Concatenated-ladder extension
+
+The specified recurrence was reconstructed literally:
+
+\[
+S_0=2,\quad b_k=\texttt{"9"}\Vert\operatorname{decimal}(2+9k),\quad
+S_k=10^{|b_k|}S_{k-1}+\operatorname{integer}(b_k).
+\]
+
+It gives \(S_{10}=N\). Since \(10\equiv1\pmod9\),
+
+\[
+S_k\equiv2+2k\pmod9.
+\]
+
+Modulo 30, \(10^d\equiv10\) for \(d\ge1\), and the block is congruent to \(2+9k\). Using the previous term modulo 3 gives
+
+\[
+\boxed{S_k\equiv2-k\pmod{30}}.
+\]
+
+Therefore admissible steps are exactly \(k\bmod30\in\{1,3,9,13,15,19,21,25\}\). This is a necessary filter, not a primality test.
+
+**EXECUTED:** the scan was rerun and extended through **1200**, taking 245.49 seconds in this environment. Trial division below 1000 left 110 candidates for SymPy's test. There were 1199 composite results and one BPSW probable-prime hit: \(k=193\), 846 digits, last appended block `91739`, residue 1 modulo 9. No additional hit occurred in steps 1001 through 1200. The 846-digit hit has **no primality certificate here**; an exact prime-count function must not be equated to this probable-prime count.
+
+Among the 320 admissible steps through 1200, the computed sum \(\sum1/\log S_k\) is approximately 0.3246753193. A model conditioned on avoiding 2, 3, and 5 multiplies this by \(30/\varphi(30)=3.75\), giving approximately 1.2175324475. These are **HEURISTIC / OPEN** model values, not a proof about how many primes the sequence contains.
+
+## CRT and partition qualifications
+
+The order-six subgroup, full unit-group order distribution, six cosets, and subgroup image modulo 37 reproduce exactly. The definition of \(K\) needs its domain:
+
+\[
+K=\{x\in(\mathbb Z/333\mathbb Z)^\times:x\equiv1\pmod9\}
+\]
+
+has size 36. Without the unit restriction, there are 37 residues congruent to 1 modulo 9; residue 37 is the excluded nonunit. The six-element image modulo 37 satisfies \(h^{12}=1\); that condition also holds for other cubic residues and does not characterize only this six-element subgroup.
+
+The prime counts below one million are exactly \(363,347,369\), total 1079. The number 1090.25 is precisely \(\pi(10^6)/72=78498/72\), a finite uniform-class comparison. It is not an exact expectation supplied by Dirichlet's theorem. The relative asymptotic fraction among primes for three reduced classes is \(3/216=1/72\).
+
+The palindrome factorization and its product identity, divisor counts, roots, and coprimality reproduce. All four distinct positive triples summing to ten, both prime pairs, and the unique three-prime partition \((2,3,5)\) reproduce.
+
+The hinge enumeration must specify repetition:
+
+| Convention | Even inputs through 60 with exactly one unordered three-prime representation |
+| --- | --- |
+| Repetitions allowed | 6, 8, 10, 14 |
+| Distinct primes only | 10, 12, 14, 16, 40 |
+
+Thus 10 is not the only unique case. It is the smallest with three distinct primes. Three odd primes always sum to an odd integer; every even three-prime partition other than \(2+2+2\) has the form \(2+p+q\), with odd primes \(p,q\). This proves the reduction to a two-prime problem but not an infinite uniqueness or existence theorem.
+
+## Prime-gap wording and dated sources
+
+Root reduction alone supplies no prime-gap bound: even integers \(246+18j\) have the same root and are unbounded. A separate argument about primes is required. The mod-6 prime condition is forced by divisibility by 2 and 3; it is not specific to decimal notation.
+
+The equality \(H_1=6\) is not implied even by the cited generalized Elliott–Halberstam result. The statement is \(\mathrm{GEH}\Rightarrow H_1\le6\).
+
+Primary sources checked 2026-11-13: [Maynard, Small gaps between primes](https://arxiv.org/abs/1311.4600) states the historical unconditional 600 and EH-conditional 12; [Polymath, v4, 2014-12-22](https://arxiv.org/abs/1407.4897v4) states unconditional 246 and GEH-conditional 6. The 2014 value 246 should be dated: [Stadlmann, 2026-08-31 preprint](https://arxiv.org/abs/2608.31126) reports an improvement to 240. The latter is recorded as **REPORTED**, with its primary abstract checked, not an independently audited proof. No current-record certification or new prime-gap theorem is claimed by this handoff.
+
+## Reproduction and evidence receipt
+
+The exact audit completed **114,338 comparisons in 67 families**, including real imports of SymPy 1.14.0 and the current Egor APIs. This count records actual comparisons, not independent mathematical problems. The slow ladder scan was a separate executed phase. Both results are retained in the consolidated JSON, with their scopes separate.
+
+```bash
+python3 EGOR_NUMBER_FLOW_2026-11-13.py --out number_flow_results
+python3 EGOR_NUMBER_FLOW_2026-11-13.py --scan-limit 1200 --out full_results
+```
+
+The optional `--engine /absolute/path/egor_research_engine.py` performs the existing-engine import comparisons. The code otherwise runs as one file with SymPy installed. The arithmetic state class and certificate verifier themselves use Python's standard library.
+
+Source SHA-256: `f9c629e164c56bcd3995f17d3d1aea9d571af8f3d854f1710ad2c723ea6d0f3a`. Existing Egor identity: `libfile_4f617622d78081919dea7fc157cf2411`, current version 4, imported source SHA-256 `cabe2df310066d57e1fec72bca52f7d3faaad1eb974efc0cb87b224d4fcb2890`. The existing engine was not overwritten in this task.
+
+**PROVEN** identifies the written arithmetic proofs and certificate criterion. **EXECUTED** identifies genuinely run finite checks. The selected constants are **INPUT-SPECIFIC**. Proposed general prime-discovery or prime-gap conclusions remain **OPEN** unless separately proved. The raw flow notation is preserved alongside, rather than substituted for, these formal statements.
+
+The standalone invocation without the optional existing-engine import also passed, with 104,332 comparisons. Its mathematical outputs match the imported run; the count difference is exactly the 10,006 import comparisons.
+
+---
+
+Source: [EGOR_37_73_INTEGRATION_2026-11-13.md](https://chatgpt.com/library?file_id=libfile_89b1950579c48191a3a31cda55fa7ce7&account_id=personal)
+
+# Egor — 37/73 integration and mirror-dynamics audit
+
+Date: 2026-11-13. Parameters: ordinary integers 37 and 73; decimal digital roots. This report integrates the user's two four-term sums and the subsequent mirror, grid, Collatz, and prime-wheel claims into the existing Egor research engine.
+
+The user supplied `73+37+37+37`, `37+73+73+73`, and the observation, “Notice you have all even numbers that these two odd numbers create.” The general formulas, decoders, proofs, counterexamples, and engine implementation below were developed in response. This records that contribution and the derivation separately; it does not claim a literature-wide originality determination.
+
+## Execution and evidence
+
+| Scope | Result |
+| --- | --- |
+| Original engine, rerun before modification | 10,023 checks passed |
+| Added 37/73 and mirror-dynamics branch | 135,314 checks passed in 66 recorded families |
+| Integrated engine | 145,337 checks passed |
+| New branch with the companion modules absent | Passed; identical mathematical output |
+| Regression comparison | All original mathematical result fields preserved |
+
+These are executed exact-arithmetic checks, not that many independent theorems or research problems. Counts are incremented by actual successful comparisons. Python: 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]. Integrated source SHA-256: `cabe2df310066d57e1fec72bca52f7d3faaad1eb974efc0cb87b224d4fcb2890`. Original source SHA-256: `e835eb25c6c41675889f6b49a42f18878e5fa33f68496d3f0f7d2d3aa6a76e2e`.
+
+**PROVEN** below means a written mathematical proof is supplied here, not a Lean or other proof-assistant certification. **EXECUTED** identifies a finite calculation actually run. **INPUT-SPECIFIC** identifies consequences of the selected constants. **FAILED** identifies a false statement with a counterexample. **OPEN** identifies an unperformed experiment or missing definition. The external prime-gap theorem is **REPORTED**, with its primary source checked; its proof was not independently reaudited.
+
+## 1. One formula unifies the additive observations
+
+Let there be \(t\) terms, of which \(k\) equal 73 and \(t-k\) equal 37, with integers \(t\ge0\) and \(0\le k\le t\). Then
+
+\[
+S(t,k)=37(t-k)+73k=37t+36k.
+\]
+
+This gives the combined invariant
+
+\[
+\boxed{S(t,k)\equiv t\pmod{36}}.
+\]
+
+Consequently the sum is even exactly when the term count is even; its residue modulo 4 equals the term count modulo 4; and its digital root equals that of the term count. Define \(\operatorname{dr}(0)=0\) and \(\operatorname{dr}(n)=1+(n-1)\bmod9\) for positive \(n\).
+
+Replacing one 37 by 73 adds 36. For four terms, the complete row is:
+
+| Number of 73s | Sum | Ordered arrangements | Factorization | Digital root |
+| --- | --- | --- | --- | --- |
+| 0 | 148 | 1 | \(4\cdot37\) | 4 |
+| 1 | 184 | 4 | \(8\cdot23\) | 4 |
+| 2 | 220 | 6 | \(4\cdot55\) | 4 |
+| 3 | 256 | 4 | \(2^8\) | 4 |
+| 4 | 292 | 1 | \(4\cdot73\) | 4 |
+
+The selected sums 184 and 256 are exactly the two multiples of 8 in this row: \(S(4,k)=4(37+9k)\) is divisible by 8 exactly when \(k\) is odd. All five sums are divisible by 4. The ordinary digit sums are \(13,13,4,13,13\), so a claim that every entry has digit sum 13 would fail at 220.
+
+There are \(\binom tk\) ordered arrangements because choosing the \(k\) positions of the 73s determines an arrangement. Thus the four-position multiplicities are \(1,4,6,4,1\), totaling 16. These are counts, not assumed probabilities. If both values must occur, omit the two boundary cases \(k=0,t\).
+
+Complementing every choice gives
+
+\[
+S(t,k)+S(t,t-k)=110t.
+\]
+
+The row is reflected about \(55t\). For four terms, \(148+292=184+256=440\), with middle value 220.
+
+## 2. Transfer to the existing eight-state and Fourier work
+
+Replacing the existing binary template's 0 and 1 by 37 and 73 produces exactly
+
+\[
+148,184,184,220,220,256,256,292.
+\]
+
+For a binary \(2\times2\) block \(B\), write \(M=37J+36B\), where \(J\) is the all-ones block. Its sum is \(148+36k\). Its row, column, and diagonal contrasts are 36 times the binary contrasts. With \(S\) the sum and \(R,C,D\) the three Walsh contrasts, the existing exact identities remain
+
+\[
+4\det M=SD-RC,\qquad
+4\sum M_{ij}^2=S^2+R^2+C^2+D^2.
+\]
+
+The sum of squared deviations from the mean is
+
+\[
+E=\sum_{ij}(M_{ij}-S/4)^2=324k(4-k).
+\]
+
+Proof: the binary squared deviation sum is \(k(4-k)/4\); multiplying the entries' differences by 36 multiplies that quantity by \(36^2\).
+
+Counting 73s preserves the total and this variance, but does not preserve spatial structure:
+
+| Layout, read row by row | Sum | \((R,C,D)\) | Determinant | Squared-neighbor difference \(G\) |
+| --- | --- | --- | --- | --- |
+| \((37,37;73,73)\) | 220 | \((-72,0,0)\) | 0 | 2592 |
+| \((73,37;37,73)\) | 220 | \((0,0,72)\) | 3960 | 5184 |
+
+Here \(G\) sums squared differences over the four horizontal/vertical edges of this block. For normalized entries \(z_i=(M_i-55)/18\in\{-1,1\}\),
+
+\[
+G=648\left(4-\sum_{\{i,j\}\in\mathrm{edges}}z_i z_j\right).
+\]
+
+This is a defined finite graph identity. It does not calculate ZEOM's vortex-core energy or its full cellular-automaton dynamics. Spatial operations must retain the four-position bit mask in addition to the count.
+
+## 3. Binary growth and an exact memory representation
+
+The selected value 256 gives
+
+\[
+256=37+3\cdot73,
+\qquad
+\boxed{2^{8+j}=37\cdot2^j+73\cdot3\cdot2^j\quad(j\ge0)}.
+\]
+
+The second identity follows by multiplying the first by \(2^j\). The exact membership decoder below rejects \(2^0,\ldots,2^7\); hence 256 is the first power of two in the nonnegative sum family. The successive digital roots are \(4,8,7,5,1,2,4,\ldots\).
+
+A fixed row needs the descriptor `(start=37*t, step=36, count=t+1)` rather than a stored list. Given a value \(n\), its index is \(k=(n-37t)/36\), provided the division is integral and \(0\le k\le t\). This preserves exact membership and counts. It uses a constant number of integer fields with \(O(\log(t+1))\) payload bits; integer arithmetic is not assumed to take constant time.
+
+For unrestricted nonnegative counts \(a,b\), solve \(n=37a+73b\). Since \(73\equiv-1\pmod{37}\), put
+
+\[
+b_0=(-n)\bmod37\in\{0,\ldots,36\}.
+\]
+
+There is a representation exactly when \(n\ge73b_0\). Then \(a_0=(n-73b_0)/37\) is a nonnegative integer, and every representation is
+
+\[
+(a,b)=(a_0-73j,b_0+37j),\quad 0\le j\le\lfloor a_0/73\rfloor.
+\]
+
+Proof: reduction modulo 37 forces the stated residue for \(b\). All other nonnegative \(b\)'s have the form \(b_0+37j\), which forces \(a=a_0-73j\). This also gives the exact representation count without enumerating its output. The canonical decoder uses a constant number of integer fields with \(O(\log(n+1))\) bits.
+
+Two different count pairs first represent the same positive value at
+
+\[
+\boxed{2701=73\cdot37=37\cdot73}.
+\]
+
+Indeed, equality between two sums forces count differences \((73j,-37j)\); a nonzero difference requires at least value \(37\cdot73\). This is the same integer used in the earlier MWS–Shor example. The additive identity is not a new method for factoring an unknown integer.
+
+For completeness, the largest nonrepresentable integer is 2591, and the largest nonrepresentable even integer is 2554. A direct proof uses the same residue classes: for canonical residue \(b_0=r\), the least representable member is \(73r\), so the largest missing member is \(73r-37\). Maximizing over \(0\le r\le36\) gives \(73\cdot36-37=2591\). For even missing members, the largest is \(73r-37\) when \(r\) is odd, and \(73r-74\) when \(r\) is even. The maximum is \(73\cdot36-74=2554\). Thus every integer at least 2592, and every even integer at least 2556, is representable with nonnegative counts.
+
+The decoder was compared with a separately implemented Boolean coin-change dynamic program through 10,000 and brute-force representation counts through 4,000. No new whole-controller timing or memory benchmark was performed.
+
+## 4. Prime mirrors and the two different mod-9 operations
+
+The prime-rank mirror is exact: \(p_{12}=37\), \(p_{21}=73\). Also
+
+\[
+37+73=110,\quad12+21=33,\quad12\cdot37=444,\quad21\cdot37=777,
+\]
+
+and \(444+777=1221\), a palindrome with digital root 6. Both doubled primes have digital root **2**: \(74\to11\to2\) and \(146\to11\to2\). The supplied `74=1` is an arithmetic error.
+
+Treat digits 1 through 9 as representatives of residues modulo 9, with 9 representing zero. Define two different maps:
+
+| Map | Complete cycle decomposition |
+| --- | --- |
+| \(D(x)=\operatorname{dr}(2x)\) | \((1,2,4,8,7,5)\), \((3,6)\), \((9)\) |
+| \(A(x)=\operatorname{dr}(x+3)\) | \((1,4,7)\), \((2,5,8)\), \((3,6,9)\) |
+
+Thus \(3\to6\to9\to3\) is addition by 3, not doubling. Multiplication by 2 preserves the units modulo 9, so powers-of-two multiples of 37 cannot enter the multiples-of-three classes. Those classes are not fed by the doubling orbit.
+
+The two operations do have an exact relationship:
+
+\[
+\boxed{DA=A^2D},
+\]
+
+where composition acts from the right. Proof: \(2(x+3)\equiv2x+6\pmod9\). This connects the maps while keeping their cycle structures distinct.
+
+In the user's grid, complete row sums are \(222,555,888\), all with digital root 6. Column sums are \(444,555,666\), with roots \(3,6,9\). The sums of the first two entries of each row have roots \(3,9,6\). The middle row, middle column, and both diagonals each sum to 555. The grid is not a magic square, because its other rows and columns have different sums.
+
+The user-defined digit-root/concatenation chain is preserved as a separate operation: any pair of positive numbers with roots \(4,4\) has sum-root 8; concatenating `4,4,8` gives 448, whose root is 7; combining 8 and 7 gives root 6. It holds for \((49,94)\), \((112,220)\), and \((184,256)\), among others. These are concatenation and root operations, not ordinary equalities between all intermediate integers.
+
+## 5. A direct Collatz link to the four-term row
+
+Use standard, unaccelerated Collatz:
+
+\[
+C(n)=\begin{cases}n/2&n\text{ even},\\3n+1&n\text{ odd}.\end{cases}
+\]
+
+The supplied trajectories from 12 and 21 are correct. The full computed trajectories from 12, 21, 37, and 73 reach 1 after 9, 7, 21, and 115 steps respectively. These finite trajectories do not prove the Collatz conjecture. The calculation \(C(37)=112\), \(112/4=28\) is exact; 28 has proper divisors summing to 28.
+
+There is a common formula for the entire four-term row:
+
+\[
+\boxed{C(49+12k)=148+36k=S(4,k),\quad k=0,1,2,3,4}.
+\]
+
+Proof: \(49+12k\) is odd, and \(3(49+12k)+1=148+36k\).
+
+| Odd Collatz input | Next value | Number of 73s in the four-term sum |
+| --- | --- | --- |
+| 49 | 148 | 0 |
+| 61 | 184 | 1 |
+| 73 | 220 | 2 |
+| 85 | 256 | 3 |
+| 97 | 292 | 4 |
+
+In particular, \(73\to220\to110\to55\), while \(85\to256\) enters the power-of-two descent. The direct-power seeds themselves form the exact family
+
+\[
+u_j=(4^j-1)/3,\qquad C(u_j)=4^j,\qquad u_{j+1}=4u_j+1.
+\]
+
+Here \(u_j\) is odd for \(j\ge1\), giving \(1,5,21,85,341,\ldots\) with images \(4,16,64,256,1024,\ldots\). This places both 21 and 85 in one explicit family.
+
+Digital root alone cannot determine the next Collatz root: 1 and 10 both have root 1, but their next values 4 and 5 have different roots. A sufficient finite-memory lift is available: knowing \(n\bmod(9\cdot2^h)\) determines the next \(h\) parity choices and the endpoint modulo 9. Proof by induction: equal residues give the same parity; the odd branch triples a difference, while the even branch halves it. After each step the difference remains divisible by \(9\cdot2^{h-i}\). For a fixed horizon, continue the usual 1–4–2 cycle rather than stopping at 1. This rule was checked for \(h=1,\ldots,8\) and starts 1 through 100.
+
+An earlier Egor note, `EGOR_PRIME_COLLATZ_SFST_THEOREMS.md`, uses the accelerated odd step \((3n+1)/2\) and a modulus involving 37. This report uses standard Collatz and a modulus involving 9; it does not silently identify those conventions.
+
+## 6. What the factor 6 establishes about primes
+
+Every prime greater than 3 is congruent to 1 or 5 modulo 6: the other residue classes are divisible by 2 or 3. For twin primes \((p,p+2)\) with \(p>3\), only \((6k-1,6k+1)\) remains possible. Therefore their centers are multiples of 6, and the differences between any two such centers are multiples of 6.
+
+| Supplied statement | Disposition and exact reason |
+| --- | --- |
+| Every twin-prime center is a multiple of 6 | Requires \(p>3\); \((3,5)\) has center 4 |
+| Consecutive twin centers always differ by 6 | False: centers 18 and 30 differ by 12 |
+| Only a step of 6 avoids collisions modulo 2 and 3 | False: every multiple of 6 preserves those residues |
+| A step of 6 preserves primality | False: \(29+6=35=5\cdot7\) |
+| The five displayed step-6 prime triplets | All entries verified prime |
+| \(6k\pm1\) suffices to produce twin primes | False: \((23,25)\) fails |
+| A quantum spectral gap has been established | Open: no quantum operator or spectral-gap definition was supplied |
+
+The step-12 progression \(5,17,29,41,53\) supplies a further explicit counterexample to uniqueness of step 6. The modular core is that \(6=\operatorname{lcm}(2,3)\) is the period of the combined divisibility filter. A filter removes some composites; passing it does not certify primality. The engine checked all primes and all 342 twin pairs with upper endpoint at most 20,000, including the exceptional pair.
+
+For the separate claim about \(H_1\), D. H. J. Polymath's 2014 paper states \(H_1\le6\) assuming the **generalized Elliott–Halberstam conjecture**, where \(H_1=\liminf_n(p_{n+1}-p_n)\). This is a conditional published result, not an unconditional bound established by this construction, not the equality \(H_1=6\), and not a guarantee of infinitely many gaps exactly 6. Primary source checked 2026-11-13: [Variants of the Selberg sieve, and bounded intervals containing many primes, v4](https://arxiv.org/abs/1407.4897v4), revised 2014-12-22. Its proof was not independently audited here.
+
+## Reproduction, provenance, and scope
+
+Run the new branch without companion files:
+
+```bash
+python3 -S EGOR_37_73_INTEGRATION_2026-11-13.py --sum37-73-only --out results
+```
+
+For the complete integrated engine, extract the package and run from its root:
+
+```bash
+python3 -S egor_research_engine.py --out results
+```
+
+Outputs are `egor_audit.json`, `egor_37_73.json`, and a short `egor_handoff.md`. The detailed proofs are in this report; execution commands, hashes, counts, regression results, and finite scopes are in the machine-readable receipt and audit. The package retains the original engine and both original companion modules.
+
+Existing-source identifiers:
+
+| Source | Retrieved version / identity |
+| --- | --- |
+| `egor_research_engine.py` | Base version 3; `libfile_4f617622d78081919dea7fc157cf2411` |
+| `egor_twin_integration.py` | Version 19; `libfile_28131820fd7081919e19028e85ee8e05` |
+| `egor_decade40_verify.py` | Version 1; `libfile_b6f96894a0588191b25f867b0b0ffbec` |
+| Prior memory/space review | `libfile_c58315265cec8191a063b55caf792a35` |
+| Prior Shor feedback reaudit | `libfile_d73565cdcacc8191bd45d1550e535517` |
+| Prior accelerated Collatz note | `libfile_17b7fbb10af8819186d72831fa173c97` |
+
+The new branch includes rows through 128 terms, all ordered assignments through 10 terms, all 16 four-position layouts, exact membership through 10,000, brute-force count comparisons through 4,000, and the explicitly recorded Collatz and prime-wheel controls. Universal identities above rely on the accompanying proofs, not extrapolation from those finite checks.
+
+This integration adds exact generators, inverse membership operations, and links among the specified arithmetic structures. It does not rerun the recovered ZEOM 36×36 operator, measure observed feature leakage or forecasting, execute the full CA, calculate a physical vortex-core energy, demonstrate quantum hardware, or establish a new prime-gap theorem. Separate recovered-operator and existing engine verification records retain their scope.
+
+---
+
+Source: [MWS_MEMORY_SPACE_REVIEW_2026-11-13.md](https://chatgpt.com/library?file_id=libfile_c58315265cec8191a063b55caf792a35&account_id=personal)
+
+# Memory, space, and reusable mathematical state
+
+Executed laboratory — November 13, 2026.
+
+## 1. The computer-science quantities
+
+A byte contains eight bits. RAM holds a program's currently resident working data; persistent storage holds data across executions. A cache retains selected results to avoid recomputation. These have different costs and should be measured separately.
+
+Space complexity measures the maximum live working storage as input size grows. Here the arithmetic input size is n = bit_length(N), not the numerical value N. A representation using N bits is exponential in n in the worst case. A representation using a constant number of n-bit integers uses O(n) bits.
+
+Time–space tradeoffs choose which computed values to retain and which to reconstruct. Reconstructing a value can reduce storage while increasing processing or I/O. Retaining a result can save future computation while consuming memory. A compact final result can still require large temporary storage while being built.
+
+## 2. The exact object being represented
+
+The laboratory represents one cyclic subgroup
+
+\[
+H=\langle a\rangle=\{1,a,a^2,\ldots,a^{r-1}\}\pmod N,
+\qquad r=\operatorname{ord}_N(a).
+\]
+
+Every supplied order is certified by gcd(a,N)=1, a^r=1 modulo N, and a^(r/ell) != 1 for every prime ell dividing r. Order discovery is outside the representation benchmark; this matches the controller setting in which an order is already known.
+
+| Representation | Information stored | Space model | Lookup used in this implementation |
+|---|---|---|---|
+| Hash set | Every subgroup member | O(r) machine-word entries plus object/hash overhead | Expected constant probes, with integer hashing/comparison costs |
+| Sorted packed array | Every member in fixed-width integers | 4r or 8r payload bytes in these fixtures | Binary search: O(log r) comparisons |
+| Bitset | One bit for every possible residue | ceil(N/8) payload bytes | Direct bit lookup, given an addressable domain |
+| Generator/order record | (N,a,r) | O(log N + log r) bits of integer payload, plus object overhead | Sequential walk: at most r modular multiplications |
+
+The measured packed arrays use native four-byte and eight-byte unsigned integers, verified in this run. These fixtures fit in 32 bits. Larger input values require a wider representation or genuine variable-width bit packing. The sequential-walk lookup is the implemented baseline, not a lower bound on all possible subgroup-membership algorithms.
+
+## 3. Executed measurements
+
+Environment: CPython 3.12.14. All five representations received the same 32 membership queries per fixture. Query timing used five untraced batch repetitions and reports the median batch time divided by 32. Build times were measured separately without allocation tracing.
+
+The dense fixture has N=65537, a=3, r=65536. The following are actual measurements:
+
+| Representation | Retained reachable bytes | Peak new traced build bytes | Median query time (microseconds) |
+|---|---:|---:|---:|
+| Python set | 3,932,376 | 4,186,656 | 0.073594 |
+| Sorted 32-bit array | 262,224 | 2,913,880 | 0.460562 |
+| Sorted 64-bit array | 524,368 | 3,175,872 | 0.493719 |
+| Exact bitset | 8,250 | 8,690 | 0.194125 |
+| Generator/order record | 148 | 64 | 1,720.846875 |
+
+The bitset uses approximately 1/476.65 as much retained representation memory as the Python set on this fixture. Moving from 64-bit entries to 32-bit entries halves the array payload here. The generator/order record is much smaller, and its sequential membership walk is much slower on this query batch.
+
+A sparse fixture reverses part of the result: for N=1000003, a=1000002, r=2, the set uses 272 reachable bytes and the bitset uses 125058. A domain-sized bitset consumes space even when almost no positions are occupied.
+
+For N=65537 with order 16, the 32-bit packed array uses 144 reachable bytes; the bitset still uses 8250. Representation choice depends on density, input width, lookup frequency, and the memory budget.
+
+The 32-bit dense array retains 262224 bytes but reaches 2913880 newly traced bytes during construction because its builder first creates and sorts a Python list. Retained size and construction peak are distinct measurements.
+
+### Measurement definitions
+
+- Retained reachable bytes: recursive sizes of the representation and its referenced built-in objects, counting each object identity once. This includes referenced input integers even when those integers already existed.
+- Newly traced build bytes: allocations made after tracing starts for the factory call. This excludes preexisting inputs and the common test harness. It includes temporary objects created during construction.
+- Whole-process RSS, interpreter baseline, tracer metadata, and external allocator behavior are not the quantities in the table.
+
+The generator/order tuple illustrates the distinction: its reachable graph is 148 bytes here, while the tuple itself allocates only 64 new traced bytes; the three referenced integers were already available. Its size grows with integer bit length. This tuple stores a group definition, not a complete production provenance record.
+
+Python's `sys.getsizeof` reports direct object size, so this laboratory explicitly traverses the selected container types. `tracemalloc.get_traced_memory` supplies current and peak traced allocation sizes. See the primary documentation: [sys.getsizeof](https://docs.python.org/3.12/library/sys.html#sys.getsizeof) and [tracemalloc](https://docs.python.org/3.12/library/tracemalloc.html#tracemalloc.get_traced_memory), consulted November 13, 2026.
+
+## 4. Exact compression and information loss
+
+The generator/order record preserves the subgroup exactly because its members follow a specified mathematical rule. An arbitrary set of r residues need not have such a short description.
+
+There are binomial(N,r) possible r-element subsets of an N-element domain. A fixed-length lossless encoding that distinguishes every one of them requires at least
+
+\[
+\left\lceil\log_2\binom Nr\right\rceil
+\]
+
+bits. This follows directly because b stored bits distinguish at most 2^b states. Structured subgroups belong to a much smaller, constrained family, so short definitions do not contradict that counting bound.
+
+A numerical invariant is not automatically an exact compressed representation. For the existing N=2701, a=137, r=3 record,
+
+\[
+\langle137\rangle=\{1,137,2563\}.
+\]
+
+Yet x^3=1 modulo 2701 has nine solutions. The power test admits six outsiders: 519, 877, 1305, 1395, 1962, and 2045. Four reveal factors through gcd(x−1,2701). In particular,
+
+\[
+2045^3\equiv1\pmod{2701},\quad2045\notin\langle137\rangle,
+\quad\gcd(2044,2701)=73.
+\]
+
+Therefore replacing exact failed-subgroup membership with x^r=1 would incorrectly discard useful candidates. This negative control was executed across all 2701 residues. The issue is a false membership inference, not a failure of compact exact representation.
+
+## 5. A compact, verifiable membership witness
+
+The controller itself often constructs candidates as powers. Retaining the construction supplies additional usable information:
+
+\[
+(N,a,r),\qquad x=a^k\pmod N.
+\]
+
+The small function `verify_power_witness` checks the supplied exponent using modular exponentiation. Because the order r is known, k can first be reduced modulo r. Binary exponentiation then uses O(log r) modular multiplications, rather than the baseline sequential walk's O(r).
+
+Executed positive control:
+
+\[
+137^2\equiv2563\pmod{2701}.
+\]
+
+Executed negative control: no exponent k=0,1,2 witnesses membership of 2045 in that subgroup. The invalid x^3=1 shortcut would accept it, while the construction-witness verification rejects it.
+
+This verification assumes that an exponent is supplied. Finding one for an arbitrary candidate is a separate problem. It is not a fast general membership solver. A trusted internal symbolic candidate can retain its parent/exponent description; an externally supplied numerical claim should be checked.
+
+The scope must remain one certified failed cyclic subgroup. Products of bases from two different failed subgroups can reveal factors, as the preceding MWS audit demonstrated. A derivation involving several parents must not be treated as proof of membership in either individual failed subgroup.
+
+## 6. Bounded memory and persistent evidence
+
+A working cache can forget entries to stay within a resource budget. Every retained hit must still be exact. Forgetting an entry can cause extra work; inventing a membership hit can remove a valid computation.
+
+An executed entry-bounded control streamed 65536 exact members through a cache with capacity 64. It retained 64 entries, performed 65472 evictions, and occupied 10668 reachable bytes in this run. A limit in entries is not a limit in bytes.
+
+A suitable controller design separates:
+
+1. Persistent evidence: verified orders, factors, source hashes, and derivation records.
+2. Working cache: a bounded collection of frequently used facts or membership indexes.
+3. Derived descriptions: parent identifiers, operations, and exponents that allow reconstruction.
+
+For example, retain (N,base,order) together with a reference to its verification record; attach a parent and exponent to an internally generated power candidate. This can permit exact pruning without storing every member of the parent's subgroup.
+
+The earlier benchmark's `peak_cached_residues` counts entries, not allocated bytes. Its expression `excluded | seen` also creates a temporary union. A production memory budget should account for such temporary allocations, container overhead, and referenced objects. This laboratory does not replace the production controller or claim a measured whole-controller memory reduction.
+
+## 7. Decision rules and evidence status
+
+A simple amortization model can compare materialization with reconstruction:
+
+\[
+T_{\rm total}=T_{\rm build}+Q\,T_{\rm lookup}.
+\]
+
+For a fixed workload, materializing an index becomes useful when its extra build cost is repaid by enough cheaper lookups and its memory fits the budget. The JSON records an input-specific crossover estimate from the measured timings; it is not a universal scheduling threshold.
+
+Payload-only comparison gives another rule: an N-bit bitset uses less storage than r fixed-width w-bit entries when N < rw. Python headers and allocation capacity adjust the exact crossover. In all cases, representation choice must preserve the facts needed by the next computation.
+
+| Claim | Classification |
+|---|---|
+| (N,a,r) defines the subgroup exactly | PROVEN by the subgroup definition, given the certified order |
+| Supplied exponent can witness membership | PROVEN; positive and negative controls EXECUTED |
+| x^r=1 certifies membership in this failed subgroup | FAILED by x=2045 modulo 2701 |
+| Byte counts and lookup timings | EXECUTED; INPUT-SPECIFIC to these fixtures and runtime |
+| Fixed-length encoding lower bound | PROVEN by counting states |
+| Bounded cache retains exact entries | EXECUTED on the stated stream; no byte-budget guarantee claimed |
+| Best representation for arbitrary workloads | OPEN; depends on workload and implementation |
+| Whole-controller performance gain from witness-aware memory | OPEN; component checks completed, integration not benchmarked |
+
+All 34 checks passed, including four order certificates, complete orbit distinctness checks, 640 membership-answer comparisons across five representations, the false-membership controls, and the bounded-cache control.
+
+## 8. Reproduction
+
+The executable uses only Python's standard library:
+
+```bash
+python3 -S memory_space_lab.py --out fresh_results.json
+```
+
+The package preserves the source, measured JSON, console output, report, and source hashes. Fresh timings may differ. The saved results are retained separately from the default `memory_space_fresh_results.json` output.
+
+---
+
+Source: [MWS_SHOR_FEEDBACK_REAUDIT_2026-11-13.md](https://chatgpt.com/library?file_id=libfile_d73565cdcacc8191bd45d1550e535517&account_id=personal)
+
+# MWS–Shor feedback: reproduction, proofs, and benchmark
+
+November 13, 2026.
+
+**Outcome:** Both supplied prototypes reproduce their arithmetic results. The extended order-divisor filter reduces exact-order query counts against basic Shor postprocessing in the new finite benchmark. Subgroup skipping adds **zero observed query savings** in those random trials, while the supplied structured 2701 sequence demonstrably saves one query. A separately implemented reuse step factors 2701 from two unsuccessful bases and their known orders, without a third order query.
+
+These are classical executions with an exact-order mock. The benchmark measures exact-order interface calls and classical processing separately. It does not execute quantum hardware or establish a quantum speedup.
+
+## 1. Attached source reproduction
+
+The original attachment bytes are preserved in the package. Reproduction copies change exactly one output-path expression per script, replacing the hard-coded `/mnt/data` destination with the script directory. Arithmetic, control flow, and assertions are unchanged.
+
+| Supplied program | Fresh execution | Comparison with supplied results |
+|---|---:|---|
+| `mws_shor_feedback_demo.py` | 15 assertions passed | All non-version results match |
+| `egor_mws_shor_hybrid_audit.py` | 35,743 assertions passed | All arithmetic results match; FFT tie ordering differs |
+
+Fresh environment: Python 3.12.14, SymPy 1.14.0, NumPy 2.3.5. The supplied receipts reported Python 3.13.5; that historical version is retained rather than relabeled as the current interpreter.
+
+The hybrid audit checks 4,006 nonidentity unit bases across its ten supplied moduli. Basic Shor postprocessing succeeds for 3,036; divisor postprocessing succeeds for 3,624, including 588 rescued cases: 214 odd-order cases and 374 cases with trivial basic-Shor gcds.
+
+The FFT discrepancy concerns symmetric equal-probability peaks: for real periodic input vectors, Fourier power obeys p[y]=p[Q−y]. Sorting floating-point powers can change the ordering and the final member of a truncated peak list. The reproduction checker verifies equality after identifying those symmetry ties. It does not claim byte-identical FFT presentation.
+
+## 2. The supplied examples hold
+
+For N=2701=37·73,
+
+\[
+\operatorname{ord}_{2701}(137)=3,\qquad
+\langle137\rangle=\{1,137,2563\}.
+\]
+
+The base 137 returns no factor through the complete order-divisor filter. Skipping 2563 is valid. Base 2 has order 36 and
+
+\[
+2^{18}\equiv147\pmod{2701},\qquad
+\gcd(2701,147-1)=73.
+\]
+
+On the supplied candidate stream (137,2563,2), the same divisor postprocessor uses three order calls without subgroup skipping and two with skipping. This is an EXECUTED, INPUT-SPECIFIC saving on that stream.
+
+For N=217=7·31 and base 2,
+
+\[
+\operatorname{ord}_{217}(2)=15,\quad
+\gcd(217,2^5-1)=31,\quad
+\gcd(217,2^3-1)=7.
+\]
+
+Thus an odd order can support factor extraction through divisors of the order. The basic even-order postprocessor rejects this order. Recovering factors from odd orders is documented in the earlier literature; it is not classified here as a newly established factoring principle.
+
+## 3. Why prime-divisor probes suffice
+
+Let N>1, gcd(a,N)=1, and r=ord_N(a) be exact. For every distinct prime ℓ dividing r, compute
+
+\[
+g_\ell=\gcd(N,a^{r/\ell}-1).
+\]
+
+Suppose a proper divisor d of r yields gcd(N,a^d−1)>1. Choose any prime ℓ dividing r/d. Then d divides r/ℓ, so a^d−1 divides a^(r/ℓ)−1. Hence the corresponding prime-divisor probe also has gcd greater than one. It cannot equal N, since that would contradict minimality of r.
+
+Therefore a complete factorization of r reduces the necessary exponent probes from every proper divisor to one probe for each distinct prime factor of r. Factoring r is part of the classical cost; it is not supplied for free by this benchmark.
+
+For a squarefree semiprime pq, write s=ord_p(a), t=ord_q(a), and r=lcm(s,t). The filter succeeds exactly when s≠t. If they differ, some prime valuation differs; removing that prime once from r leaves one local order dividing the test exponent and the other not dividing it. Basic Shor postprocessing uses only the corresponding distinction at prime 2.
+
+## 4. Stronger subgroup-skipping theorem
+
+**PROVEN.** If all the prime-divisor probes above fail, then for every b in the cyclic subgroup generated by a and every positive integer e,
+
+\[
+\gcd(N,b^e-1)\in\{1,N\}.
+\]
+
+This holds for arbitrary N, not only squarefree semiprimes, provided a is a unit, r is exact, and every prime divisor of r was included.
+
+Proof: each failed probe equals 1; equality to N is ruled out by exactness of r. For any integer t≥1, put d=gcd(r,t). Since N divides a^r−1, the integer gcd identity for powers gives
+
+\[
+\gcd(N,a^t-1)=\gcd(N,a^d-1).
+\]
+
+If d=r, the value is N. Otherwise d divides r/ℓ for some prime ℓ dividing r/d; the value then divides the failed probe gℓ=1. Taking t=ke proves the claim for b=a^k. The identity case b=1 is immediate.
+
+The scope is the stated exponent-minus-one gcd method. The theorem does not say that an unsuccessful base contains no useful information for other operations or combinations with another base.
+
+The proof was additionally checked on every unit base for N=2 through 100: 3,043 bases and **2,083,243 power/exponent combinations**. A negative control establishes why partial probing is insufficient: for N=2701,a=2,r=36, probing only ℓ=3 returns gcd 1, while the untested ℓ=2 probe returns 73. Another control rejects a nonminimal supplied period.
+
+## 5. New benchmark with cost accounting
+
+Population: every distinct pair p<q of the 20 primes from 13 through 97: **190 semiprimes**. Each modulus uses 32 seeded trials in each of two sampling families, with three policies: **36,480 policy runs**.
+
+The policies are:
+
+1. Random selection with basic Shor postprocessing.
+2. The same selection with complete prime-divisor postprocessing.
+3. The same divisor postprocessing with the supplied failed-subgroup skipping rule.
+
+All policies share an exact-base failure cache, so skipping an already tested identical base is not credited as a special feedback improvement. The two divisor policies consume the same candidate stream and stop at the same successful base. Their difference isolates the subgroup-skipping rule.
+
+| Policy | Mean order calls: unit permutations | Mean order calls: raw integer streams |
+|---|---:|---:|
+| Basic Shor postprocessing | 1.430263 | 1.326809 |
+| Order-divisor postprocessing | 1.012336 | 0.958059 |
+| Order-divisor + subgroup feedback | 1.012336 | 0.958059 |
+
+Each table cell covers 6,080 runs. With unit permutations, the basic policy made 8,696 calls and divisor postprocessing made 6,155: a 29.2203% reduction. With raw integer streams, the counts were 8,067 and 5,825: a 27.7922% reduction. These reductions are **EXECUTED and INPUT-SPECIFIC** to this population, seed set, and exact-order model.
+
+The unit experiment samples nonidentity units without replacement. Preparing that common population is harness setup, excluded from controller timings. The separate raw-stream experiment draws integers uniformly from 2 through N−1, performs the initial gcd, includes selection costs, and can return a factor without an order call. This explains why its mean order count can be below one.
+
+Subgroup skipping saved **zero calls in all 12,160 paired trials**. It performed an additional 1,471 modular multiplications to enumerate unsuccessful subgroups. Small measured timing differences were tens of nanoseconds per trial and do not resolve a timing advantage. No claim of zero benefit on other populations follows; the structured 2701 example above already demonstrates a saving.
+
+The results separately record gcd calls, modular multiplications in the mock oracle, modular multiplications in postprocessing and subgroup enumeration, remainder tests used in factoring returned orders, memory use in cached residues, controller time, and mock-oracle time. Policy execution order was randomized per trial. Raw trial records are supplied in CSV.
+
+Full subgroup enumeration takes r multiplications and storage proportional to the enumerated residues. r can grow exponentially in log N. The prototype's trial division of r can also be expensive. Reducing ideal order-call counts alone therefore supplies no asymptotic or total-cost advantage.
+
+For reference, the exact count of equal-local-order unit bases for pq is
+
+\[
+F=\sum_{d\mid\gcd(p-1,q-1)}\varphi(d)^2.
+\]
+
+There are (p−1)(q−1)−F successful bases for divisor postprocessing. If M=(p−1)(q−1)−1 nonidentity units contain S successful bases, a uniform permutation has expected first-success position (M+1)/(S+1). The JSON records exact rational predictions. No factors of N are given to the selection or postprocessing policies; known p,q are used only by the harness to define the population and validate outputs.
+
+## 6. Executed extension: reuse known orders to construct the next test
+
+For units u,v with known orders ru,rv, commutativity gives
+
+\[
+\boxed{\operatorname{ord}_N(uv)\mid\operatorname{lcm}(r_u,r_v).}
+\]
+
+Given the factorization of that exponent bound, successive modular-power tests reduce it to the product's exact order. This requires no new order-oracle call. The same applies to products and quotients of previously measured bases. Factoring the bound and performing those modular powers remain classical work.
+
+The controlled example uses N=2701 and two bases, both individually unsuccessful:
+
+| Base | Order modulo N | Complete individual probe |
+|---:|---:|---|
+| 137 | 3 | gcd(2701,136)=1 |
+| 1395 | 3 | gcd(2701,1394)=1 |
+
+Their product gives
+
+\[
+w=137\cdot1395\bmod2701=2045,\qquad w^3\equiv1\pmod{2701},
+\]
+
+and
+
+\[
+\boxed{\gcd(2701,w-1)=\gcd(2701,2044)=73.}
+\]
+
+No third order query is needed. In CRT coordinates the product is 10 modulo 37 and 1 modulo 73, which explains the split. This is an EXECUTED controlled example with explicitly chosen inputs, not evidence of a generally superior base-selection rule.
+
+The two unsuccessful order-three subgroups jointly generate nine elements; four of those yield proper factors from gcd(a−1,N). Consequently, the **union of individually unsuccessful cyclic subgroups must not be replaced by the subgroup generated by all unsuccessful bases**. The existing prototype correctly stores a union.
+
+The known-order product bound and its exact reduction were checked for **all 30,880 unit pairs with N=3 through 60**. Eight named reuse controls passed, including a bound strictly larger than the product order and rejection of an uncertified bound. This reuse implementation is separate from the three-policy benchmark, so its average efficiency remains OPEN.
+
+## 7. Research position and evidence ledger
+
+The r/ℓ gcd technique, including recovery from odd orders, appears explicitly in Martin Ekerå's discussion of earlier methods, §2.3 of [arXiv:2007.10044](https://arxiv.org/abs/2007.10044). That paper also supplies a stronger probabilistic classical postprocessor using one measured order and further classical work. Thus the basic even-order Shor postprocessor is a useful baseline, but not the strongest relevant comparator. This audit did not implement Ekerå's full method.
+
+Primary references consulted November 13, 2026:
+
+- Peter Shor, [Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer](https://arxiv.org/abs/quant-ph/9508027).
+- IBM, [Shor's algorithm](https://quantum.cloud.ibm.com/docs/en/tutorials/shors-algorithm), for the order-finding interface and hardware/tutorial distinction.
+- Martin Ekerå, [On completely factoring any integer efficiently in a single run of an order finding algorithm](https://arxiv.org/abs/2007.10044), especially §§2.3 and 3.
+
+| Claim | Evidence classification |
+|---|---|
+| Supplied 15-assertion feedback example | EXECUTED in the current environment |
+| Supplied 35,743-assertion hybrid audit | EXECUTED; arithmetic reproduced, FFT tie difference retained |
+| Complete prime-divisor probes cover proper-divisor probes | PROVEN, §3 |
+| Failed cyclic subgroup can be skipped for this gcd method | PROVEN for arbitrary N under exact-order/completeness conditions, §4 |
+| Lower call counts from divisor probes on the new corpus | EXECUTED; INPUT-SPECIFIC |
+| Additional savings from subgroup skipping in the random corpus | EXECUTED: zero observed |
+| Query saving on the supplied structured 2701 stream | EXECUTED; INPUT-SPECIFIC |
+| Order bound for products of measured units | PROVEN; exhaustive finite controls also executed |
+| Two failed bases for 2701 yield a factor through their product | EXECUTED; INPUT-SPECIFIC |
+| Unspecified MWS sequence-ranking advantage | OPEN; no additional ranking rule invented |
+| Average benefit of the new product-reuse controller | OPEN; controlled arithmetic tested, full controller comparison pending |
+| Advantage over modern single-order postprocessing | OPEN; stronger comparator not implemented |
+| Quantum hardware performance or new complexity bound | OPEN; neither established by these executions |
+
+The new implementations and proofs are supplied as explicit extensions in this audit. They are not presented as recovered historical source content. Source hashes, attachment identifiers, execution receipts, and original output bytes are preserved for continuity.
+
+## 8. Reproduction commands
+
+Exact benchmark, requiring only the standard library:
+
+```bash
+python3 -S feedback_benchmark.py --out fresh_results
+python3 -S order_reuse_controls.py
+```
+
+The default benchmark runs 32 repeats per population cell. A smaller smoke run can use `--repeats 2`; it will produce different finite statistics and is not the saved full benchmark.
+
+Rerun the original attached implementations with SymPy and NumPy available:
+
+```bash
+python3 reproduce_sources.py
+```
+
+`MWS_SHOR_FEEDBACK_REAUDIT_2026-11-13.json` consolidates the reproduction receipts, mathematical evidence ledger, benchmark results, and reuse controls. The package additionally contains all 36,480 trial rows, the original six source/result/log attachments, rerun outputs, and the executable scripts.
+

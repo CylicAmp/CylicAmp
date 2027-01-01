@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Egor / MWS: exact SU(3) weight, 37/73 and related arithmetic audit.
+
+Standard library only. Reconstructs weights by Gelfand--Tsetlin patterns,
+independently of the closed-form dimension and distinct-weight formulas.
+"""
+from __future__ import annotations
+import json
+import math
+from collections import Counter
+from pathlib import Path
+
+checks=0
+
+def check(statement, message):
+    global checks
+    checks+=1
+    if not statement:
+        raise AssertionError(f"Check {checks}: {message}")
+
+def weights_gt(p, q):
+    """GL(3) lifts of SU(3) weights; fixed sum p+2q removes ambiguity.
+
+    GT array: top (p+q, q, 0), middle (a,b), bottom z,
+    with p+q >= a >= q >= b >= 0 and a >= z >= b.
+    """
+    c=Counter()
+    for a in range(q,p+q+1):
+        for b in range(q+1):
+            for z in range(b,a+1):
+                weight=(z, a+b-z, p+2*q-a-b)
+                c[weight]+=1
+    return c
+
+def dimension(p,q):
+    return (p+1)*(q+1)*(p+q+2)//2
+
+def weight_number(p,q):
+    numerator=p*p+q*q+4*p*q+3*p+3*q+2
+    assert numerator % 2 == 0
+    return numerator//2
+
+def casimir3(p,q):
+    """Return 3*C2 as an exact integer."""
+    return p*p+p*q+q*q+3*p+3*q
+
+def H(n): return 3*n*(n-1)+1
+
+def S(n): return 6*n*(n-1)+1
+
+def is_prime(n):
+    if n < 2: return False
+    for d in range(2, math.isqrt(n)+1):
+        if n % d == 0: return False
+    return True
+
+def liouville_prefix(N):
+    # Independent sieve of Omega, number of prime factors with multiplicity
+    spf=list(range(N+1))
+    for p in range(2,math.isqrt(N)+1):
+        if spf[p]==p:
+            for multiple in range(p*p,N+1,p):
+                if spf[multiple]==multiple:
+                    spf[multiple]=p
+    omega=[0]*(N+1)
+    for n in range(2,N+1):
+        omega[n]=1+omega[n//spf[n]]
+    return sum(1 if omega[n]%2==0 else -1 for n in range(1,N+1))
+
+cases=[]
+for p,q in [(1,0),(1,1),(2,2),(3,3),(6,3)]:
+    wt=weights_gt(p,q)
+    hist=dict(sorted(Counter(wt.values()).items()))
+    check(len(wt)==weight_number(p,q),f"count {(p,q)}")
+    check(sum(wt.values())==dimension(p,q),f"dimension {(p,q)}")
+    check(len(wt) == dimension(p,q)-(dimension(p-1,q-1) if p*q else 0),
+          f"dimension difference {(p,q)}")
+    cases.append({'dynkin':[p,q], 'dimension':dimension(p,q),
+                  'distinct_weights':len(wt), 'multiplicities':hist,
+                  'quadratic_casimir':f'{casimir3(p,q)}/3'})
+
+expectations={
+    (1,0): (3,3,{1:3},4),
+    (1,1): (8,7,{1:6,2:1},9),
+    (2,2): (27,19,{1:12,2:6,3:1},24),
+    (3,3): (64,37,{1:18,2:12,3:6,4:1},45),
+    (6,3): (154,73,{1:27,2:21,3:15,4:10},90),
+}
+for case in cases:
+    p,q=case['dynkin']; exp=expectations[(p,q)]
+    check(case['dimension']==exp[0] and case['distinct_weights']==exp[1], 'table count')
+    check(case['multiplicities']==exp[2], 'table multiplicity')
+    check(casimir3(p,q)==exp[3], 'table Casimir')
+
+# Broad independent GT versus polynomial checks
+for p in range(13):
+    for q in range(13):
+        w=weights_gt(p,q)
+        check(len(w)==weight_number(p,q),f'GT count for {(p,q)}')
+        check(sum(w.values())==dimension(p,q),f'GT dim for {(p,q)}')
+        check(weight_number(p,q)==weight_number(q,p),f'conjugation invariance {(p,q)}')
+
+# Analytic formulas for diagonal/2p,p families; tested on 0<=p<=200
+for p in range(201):
+    check(weight_number(p,p)==H(p+1),f'diagonal centered hexagon {p}')
+    check(2*(weight_number(2*p,p)-S(p+1)) == p*(p-3),f'star discrepancy {p}')
+    check(3*(casimir3(2*p,p)-2*casimir3(p,p)) == 3*p*(p-3),
+          f'3C2 discrepancy {p}')
+    check(weight_number(2*p,p)-2*weight_number(p,p)+1 == p*(p-3)//2,
+          f'doubling count {p}')
+
+# Global uniqueness of 37 and 73 among p>=q>=0, not just bounded samples:
+# N(p,0)=(p+1)(p+2)/2, increasing in p, hence N<=73 implies p<=10.
+solutions={str(target):[] for target in (37,73)}
+for p in range(11):
+    for q in range(p+1):
+        for target in (37,73):
+            if weight_number(p,q)==target:
+                solutions[str(target)].append([p,q])
+check(solutions=={'37':[[3,3]],'73':[[6,3]]},'complete classification')
+check(weight_number(11,0)>73,'uniqueness p bound')
+
+# Complete representation classification for the three hexadecimal/star reversal pairs
+# under p>=q. The bound follows from increasing W(p,0) = (p+1)(p+2)/2.
+polygon_pairs=[]
+for n in (4,12,37):
+    entries={}
+    for target in (H(n),S(n)):
+        lim=0
+        while weight_number(lim,0)<=target:
+            lim+=1
+        matches=[[p,q] for p in range(lim) for q in range(p+1)
+                 if weight_number(p,q)==target]
+        # Check GT multiplicities for all found matches, independently.
+        for p,q in matches:
+            wt=weights_gt(p,q)
+            check(len(wt)==target and sum(wt.values())==dimension(p,q),
+                  f'extended pair SU3 {n},{target},{p},{q}')
+        entries[str(target)]={'representations':matches,'max_p':lim-1}
+    polygon_pairs.append({'index':n,'H':H(n),'S':S(n),'weight_representations':entries})
+check(polygon_pairs[0]['weight_representations']['37']['representations']==[[3,3]],
+      'H4 uniqueness')
+check(polygon_pairs[0]['weight_representations']['73']['representations']==[[6,3]],
+      'S4 uniqueness')
+check(polygon_pairs[1]['weight_representations']['397']['representations']==[[11,11],[23,2]],
+      'H12 representations')
+check(polygon_pairs[1]['weight_representations']['793']['representations']==[],
+      'S12 nonrepresentation')
+check(polygon_pairs[2]['weight_representations']['3997']['representations']==[[36,36],[47,26]],
+      'H37 representations')
+check(polygon_pairs[2]['weight_representations']['7993']['representations']==[[108,9]],
+      'S37 representations')
+
+check(H(4)==37 and S(4)==73,'index four figurates')
+check(H(12)==397 and S(12)==793,'index 12 figurates')
+check(37*73==2701,'product')
+check(73*74//2==2701,'triangular 73')
+check(37*38//2==703==19*37,'triangular 37')
+check(is_prime(37) and is_prime(73),'primes')
+check(liouville_prefix(703)==-23,'Liouville L(703)')
+check(liouville_prefix(2701)==-49,'Liouville L(2701)')
+check(39*41==13*123,'39/123=13/41')
+check(pow(10,5,41)==1 and all(pow(10,k,41)!=1 for k in range(1,5)),
+      'order of 10 mod 41')
+check(11111==41*271,'repunit R5')
+check(111111==3*7*11*13*37,'repunit R6')
+check(11111111==11*73*101*137,'repunit R8')
+check((2*35)//5+35==49, '2x/5 + x=49 at x=35')
+check(4*(4/3)*(.5)==8/3, 'plaquette coefficient dimensionless')
+
+result={
+ 'label':'Egor_SU3_37_73_integrated', 'status':'PASS', 'assertions':checks,
+ 'representations':cases,
+ 'unique_nonnegative_dynkin_solutions_p_ge_q':solutions,
+ 'polygon_reversal_pair_representation_classification':polygon_pairs,
+ 'identities':{
+   'weight_count':'(p^2+q^2+4*p*q+3*p+3*q+2)/2',
+   'dimension':'(p+1)*(q+1)*(p+q+2)/2',
+   'C2':'(p^2+p*q+q^2+3*p+3*q)/3',
+   'weight_2p_p_minus_star':'p*(p-3)/2',
+   'C2_2p_p_minus_twice_C2_p_p':'p*(p-3)/3',
+   'diagonal_weight_count':'H_(p+1)=3p(p+1)+1',
+ },
+ 'checks':{'Liouville_L703':-23,'Liouville_L2701':-49,
+           'repunits':[11111,111111,11111111],
+           'prime_product':2701,
+           'fraction':'39/123=13/41'},
+ 'notes':['GT enumeration independently counts multiplicities',
+          '37 and 73 are distinct-weight counts, not representation dimensions',
+          'IRREP (6,3) weight diagram is not itself a star-shaped polygon',
+          'Given MWS framework/pipeline program source files were not available for executing its 51/52 assertions'],
+}
+path=Path('/mnt/data/egor_su3_37_73_integrated_audit.json')
+path.write_text(json.dumps(result,indent=2)+'\n')
+print(f'PASS: {checks} exact assertions')
+for r in cases:
+    print(r)
+print('Uniqueness:',solutions)
+print('Hex/star representation pairs:',polygon_pairs)
+print('Liouville:',liouville_prefix(703),liouville_prefix(2701))
+print('JSON:',path)

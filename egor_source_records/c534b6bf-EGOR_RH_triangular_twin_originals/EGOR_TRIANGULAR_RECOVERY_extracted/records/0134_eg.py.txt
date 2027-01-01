@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""E-G command entry point. Existing historical files retain their original names."""
+import argparse,json,subprocess,sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+
+def main():
+    ap=argparse.ArgumentParser(prog='E-G');ap.add_argument('command',choices=('research','validate','summary','score','inventory','primes','substrate'));ap.add_argument('--domain',choices=('triangular_period','cyclic_integrality','twin_obstruction','summation_stagnation'));ap.add_argument('--a',type=int);ap.add_argument('--b',type=int)
+    args=ap.parse_args()
+    if args.command=='substrate':
+        from substrate_v41.run import run
+        run()
+    elif args.command=='primes':
+        from prime_v40.run import run
+        run()
+    elif args.command=='research':
+        subprocess.run([sys.executable,'-m','research_v37.run_recursive'],cwd=ROOT,check=True)
+        from research_v37.run import run
+        run()
+        subprocess.run([sys.executable,'-m','research_v37.quadratic'],cwd=ROOT,check=True)
+        from research_v37.validate_results import run as validate
+        validate()
+        from research_v37.refinement import run as refine
+        refine()
+        from research_v37.final_validation import run as final_validate
+        final_validate()
+    elif args.command=='validate':
+        from research_v37.validate_results import run
+        run()
+        from research_v37.final_validation import run as final_validate
+        final_validate()
+    elif args.command=='inventory':
+        from research_v37.inventory import inventory
+        out=inventory();print(json.dumps(out['topic_module_counts'],indent=2))
+    elif args.command=='summary':print((ROOT/'research_v37/results/report.json').read_text())
+    else:
+        if args.domain is None or args.a is None or args.b is None:ap.error('score requires --domain --a --b')
+        if not -30<=args.a<=2400 or not -30<=args.b<=4800:ap.error('parameter envelope exceeded')
+        if args.domain=='triangular_period' and not(args.a>=2 and args.b>=1):ap.error('modulus >=2 and positive proposed period required')
+        if args.domain=='cyclic_integrality' and not(2<=args.a<=2000 and 1<=args.b<=12):ap.error('base 2..2000 and width 1..12')
+        if args.domain=='twin_obstruction':
+            from research_v37.experiments import PRIMES
+            if args.a not in PRIMES or not 0<=args.b<args.a:ap.error('supported prime and residue required')
+        if args.domain=='summation_stagnation' and not(-15<=args.a<=15 and -30<=args.b<=15):ap.error('supported binary16 exponent envelope required')
+        from research_v37.neural import Selector
+        from research_v37.experiments import features,evaluate
+        from research_v37.refinement import features_v2
+        case={'domain':args.domain,'a':args.a,'b':args.b}
+        ref=ROOT/'research_v37/results/refinement_report.json'
+        refined=ref.exists() and json.loads(ref.read_text())['accepted_by_validation']
+        model=Selector.load(ROOT/'research_v37/results'/('selector_refined_weights.npz' if refined else 'selector_weights.npz'))
+        vector=features_v2(case) if refined else features(case)
+        p=float(model.forward([vector])[0]);result=evaluate(case)
+        print(json.dumps({'model_score':p,'model_decision':int(p>=.5),'checked_result':result,'prediction_matches_checker':int(p>=.5)==result['label'],'model_may_override_checker':False},indent=2))
+if __name__=='__main__':main()

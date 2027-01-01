@@ -1,0 +1,12 @@
+EGOR v0.10 RELEASE: 2026-10-09
+Validated mathematical claims:
+- 3x3 spectrum: zero and (3 +/- sqrt(33))/2.
+- 121->112->211 cycle: all numbers root 4, pairwise sums root 8.
+- Orbit mean: 37*(sum of three digits), e.g. 148 for 121.
+- 112/211 and 121/211 decimal periods: 30, not 210.
+- 37-digit A/B is not exactly 7/4; odd-length subsequence approaches 7/4,
+  even-length A/B equals 4/7; combined length-by-length sequence does not converge.
+- 37-digit modulo999 residues (A,B)=(2,1) and digital roots (2,1).
+- Decimal-product roots use explicitly scaled integer cents only.
+- Original grid 121/212/121 is distinct from number orbit 121/112/211.
+No claims regarding prime infinitude, RH, or Collatz conjecture.

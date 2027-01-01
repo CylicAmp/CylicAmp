@@ -1,0 +1,44 @@
+{
+  "date_utc": "2026-10-13T00:21:35.200428+00:00",
+  "experiment": {
+    "doubling_level_counts": [
+      20931,
+      185,
+      6,
+      1,
+      0,
+      0
+    ],
+    "four_level_witness_k": 42280,
+    "limit": 3000000,
+    "six_multiplier_four_level_witness_indices": [
+      2,
+      703
+    ],
+    "twin_pairs": 20931
+  },
+  "external_originality_established": false,
+  "new_file_list": [
+    "EGOR_V30_TWIN_FRONTIER_THEOREM.md",
+    "README_EGOR_V30.md",
+    "egor_v30.py",
+    "igor_twin_frontier_v30.py",
+    "igor_twin_frontier_v30_audit.json",
+    "igor_twin_frontier_v30_correlations.csv",
+    "igor_twin_frontier_v30_multipliers.csv",
+    "test_igor_twin_frontier_v30.py"
+  ],
+  "not_claimed": [
+    "infinitely_many_twins",
+    "world_first_result"
+  ],
+  "parent_files_verified_unchanged": 311,
+  "schema": "egor.v30.validation",
+  "source_archive": "igor_egor_v28_wheel_zeom_boundaries_complete.zip",
+  "source_sha256": "1d5db3c1993f72d9b41feaf04fbba2e02f8675ae5a10e6faedcd62be806754e5",
+  "test_suite": {
+    "failures": 0,
+    "passed": 591
+  },
+  "total_package_file_count": 321
+}

@@ -1,0 +1,90 @@
+{
+  "id": "EGOR_PRIME_PAIR_CUMULATIVE_MOD9_V1",
+  "module_version": "1.0.0",
+  "date": "2026-10-28",
+  "research_program": "Genesis / Egregorian (Egor)",
+  "new_branch": "Computational number theory / modular prime-index accumulation",
+  "integration_policy": "Append-only; preserve original data, naming, and unresolved results",
+  "source_math_notation": {
+    "dash": "separator unless explicitly identified as subtraction",
+    "equals": "equality must follow stated arithmetic rules",
+    "ordinary_sum_vs_root": "digit sum s(n) distinct from digital root rho(n)",
+    "zero_vs_nine": "positive root 9 is the representative of residue 0 mod 9; rho(0)=0"
+  },
+  "connections": [
+    {
+      "branch": "Genesis / digit-root collapse and 9x9 arithmetic",
+      "relation": "Theorem GPP-T1 is the existing digital-root additive congruence; new module defines prime-index blocks and two accumulation layers",
+      "status": "PROVED"
+    },
+    {
+      "branch": "Genesis / 100 prime digit sums and doubled operator T_ds(n)=2s(n)",
+      "relation": "sum s(p_n)=1111 and sum 2s(p_n)=2222; prime sum=24133, index sum=5050, dr total=5",
+      "status": "VERIFIED_FINITE_EXACT"
+    },
+    {
+      "branch": "Genesis / rotation 123 to 234 to ... to 912",
+      "relation": "Separate 9-cycle, not equivalent to mod-9 prefix summation; contrast with 50-state 243-order operator",
+      "status": "DEFINITIONALLY_SEPARATE"
+    },
+    {
+      "branch": "Egor / verification gate",
+      "relation": "Row ledger and independent prime algorithms; finite checks cannot establish novelty or a universal prime law",
+      "status": "VERIFIED_FINITE_EXACT"
+    },
+    {
+      "branch": "ZEOM / 36x36 spectral operator",
+      "relation": "A new 50x50 invertible triangular mod-9 operator is available; an explicit dimension-changing, property-preserving bridge remains unspecified",
+      "status": "UNDEFINED"
+    },
+    {
+      "branch": "Modular 11/37 and emirp research",
+      "relation": "sum of coupled blocks is 0 mod 11 and the weighted double sum is 0 mod 37 for this sample; causation/generality not claimed",
+      "status": "VERIFIED_FINITE_EXACT"
+    },
+    {
+      "branch": "Lattice/glyph and 3-6-9 visual representation",
+      "relation": "Possible visual channels: raw block B, collapsed D, running R, repeated prefix levels L^r D; no physical/frequency mapping defined",
+      "status": "PROVISIONAL"
+    },
+    {
+      "branch": "Prime digit reversal / emirp research",
+      "relation": "Replacing each prime value by its digit reversal preserves every digital-root block and every iterated running-root state, regardless of whether reversed values remain prime. Therefore primality and emirp conditions require independent checks.",
+      "status": "PROVED"
+    },
+    {
+      "branch": "Riemann zeros, L-functions and prime gap studies",
+      "relation": "The ordered residue-weighted prime-pair statistic can be compared with null controls, prime-gap covariates or Dirichlet characters, but no relation to zeros or conjecture is established.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "branch": "Finite difference / operator spectral branch",
+      "relation": "The 50x50 cumulative-summation matrix has complex spectrum {1} and full mod-9 matrix order 243. Distinguish Jordan structure from mod-9 cycle and from Hermitian ZEOM operator.",
+      "status": "PROVED"
+    }
+  ],
+  "novelty_gate": {
+    "mathematical_additive_digital_root_law": "KNOWN_GENERAL_IDENTITY",
+    "ordered_prime_index_50_block_statistic": "NEW_DATA_CONSTRUCTION_WITHIN_CURRENT_MODULE",
+    "scientific_novelty_or_distribution_law": "NOT_ESTABLISHED"
+  },
+  "related_existing_files_reviewed": [
+    "genesis_egor_zeom_ledger.csv",
+    "genesis_phase17_joint_residue.json"
+  ],
+  "full_corpus_imported": false,
+  "namespace_collisions": [
+    {
+      "token": "T",
+      "issue": "Older Genesis ledger uses T(37)=703, while the prime-digit-sum branch uses 2s(37)=20. These are distinct operators, not the same function.",
+      "resolution": "Use T_ds(n)=2s(n) in this new module; preserve older T as T_legacy until its exact definition is loaded.",
+      "status": "SEPARATE_OPERATORS"
+    },
+    {
+      "token": "inverse of 2 mod 37",
+      "issue": "Old verification ledger records actual=1 for this claim. The inverse itself is 19, whereas 2*19 mod37=1. The stored value may denote the check rather than the inverse.",
+      "resolution": "Require explicit witness field inverse=19 and verification field (2*19)%37=1.",
+      "status": "REVIEW_LEGACY_LABEL"
+    }
+  ]
+}

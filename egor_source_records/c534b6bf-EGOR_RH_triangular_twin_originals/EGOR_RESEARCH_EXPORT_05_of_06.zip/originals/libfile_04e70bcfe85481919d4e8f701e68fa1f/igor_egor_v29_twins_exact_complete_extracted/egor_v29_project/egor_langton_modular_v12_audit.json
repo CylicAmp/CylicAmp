@@ -1,0 +1,274 @@
+{
+  "black_at_first_cycle_end": 726,
+  "black_at_onset": 716,
+  "boundary_modular_residues": [
+    {
+      "invariant_diff_minus_time": 1,
+      "k": 0,
+      "step": 9976,
+      "time_root": 4,
+      "x": -14,
+      "x_minus_y": -4,
+      "x_minus_y_residue": 5,
+      "x_plus_y": -24,
+      "x_plus_y_residue": 3,
+      "y": -10
+    },
+    {
+      "invariant_diff_minus_time": 1,
+      "k": 1,
+      "step": 10080,
+      "time_root": 9,
+      "x": -16,
+      "x_minus_y": -8,
+      "x_minus_y_residue": 1,
+      "x_plus_y": -24,
+      "x_plus_y_residue": 3,
+      "y": -8
+    },
+    {
+      "invariant_diff_minus_time": 1,
+      "k": 2,
+      "step": 10184,
+      "time_root": 5,
+      "x": -18,
+      "x_minus_y": -12,
+      "x_minus_y_residue": 6,
+      "x_plus_y": -24,
+      "x_plus_y_residue": 3,
+      "y": -6
+    },
+    {
+      "invariant_diff_minus_time": 1,
+      "k": 3,
+      "step": 10288,
+      "time_root": 1,
+      "x": -20,
+      "x_minus_y": -16,
+      "x_minus_y_residue": 2,
+      "x_plus_y": -24,
+      "x_plus_y_residue": 3,
+      "y": -4
+    },
+    {
+      "invariant_diff_minus_time": 1,
+      "k": 4,
+      "step": 10392,
+      "time_root": 6,
+      "x": -22,
+      "x_minus_y": -20,
+      "x_minus_y_residue": 7,
+      "x_plus_y": -24,
+      "x_plus_y_residue": 3,
+      "y": -2
+    },
+    {
+      "invariant_diff_minus_time": 1,
+      "k": 5,
+      "step": 10496,
+      "time_root": 2,
+      "x": -24,
+      "x_minus_y": -24,
+      "x_minus_y_residue": 3,
+      "x_plus_y": -24,
+      "x_plus_y_residue": 3,
+      "y": 0
+    },
+    {
+      "invariant_diff_minus_time": 1,
+      "k": 6,
+      "step": 10600,
+      "time_root": 7,
+      "x": -26,
+      "x_minus_y": -28,
+      "x_minus_y_residue": 8,
+      "x_plus_y": -24,
+      "x_plus_y_residue": 3,
+      "y": 2
+    },
+    {
+      "invariant_diff_minus_time": 1,
+      "k": 7,
+      "step": 10704,
+      "time_root": 3,
+      "x": -28,
+      "x_minus_y": -32,
+      "x_minus_y_residue": 4,
+      "x_plus_y": -24,
+      "x_plus_y_residue": 3,
+      "y": 4
+    },
+    {
+      "invariant_diff_minus_time": 1,
+      "k": 8,
+      "step": 10808,
+      "time_root": 8,
+      "x": -30,
+      "x_minus_y": -36,
+      "x_minus_y_residue": 0,
+      "x_plus_y": -24,
+      "x_plus_y_residue": 3,
+      "y": 6
+    },
+    {
+      "invariant_diff_minus_time": 1,
+      "k": 9,
+      "step": 10912,
+      "time_root": 4,
+      "x": -32,
+      "x_minus_y": -40,
+      "x_minus_y_residue": 5,
+      "x_plus_y": -24,
+      "x_plus_y_residue": 3,
+      "y": 8
+    }
+  ],
+  "coordinate_difference_step_mod9": 5,
+  "coordinate_sum_invariant_at_cycle_boundaries": -24,
+  "cycle_displacement": [
+    -2,
+    2
+  ],
+  "cycle_gain_counts": {
+    "10": 1,
+    "12": 1826
+  },
+  "cycle_movement_minimal_proper_periods": [],
+  "cycle_total_operations": 104,
+  "evidence_grade": "VERIFIED_FINITE",
+  "first_cycle_cell_changes": {
+    "distinct_visited": 41,
+    "gross_black_to_white": 47,
+    "gross_white_to_black": 57,
+    "net_black_to_white": 12,
+    "net_gain": 10,
+    "net_white_to_black": 22,
+    "visits_histogram": {
+      "1": 14,
+      "2": 1,
+      "3": 18,
+      "4": 6,
+      "5": 2
+    }
+  },
+  "full_cycles": 1827,
+  "hypotheses": {
+    "four_congruent_quadrants": "REJECTED_BY_26_STEP_DISPLACEMENTS",
+    "periodic_movement_for_all_future_steps": "NOT_PROVED",
+    "whole_grid_rigidly_translates_each_cycle": "REJECTED_BY_SNAPSHOT"
+  },
+  "last_ant": [
+    -3672,
+    3644,
+    0
+  ],
+  "last_black": 22640,
+  "manhattan_norm": 4,
+  "model": "Langton left on black/right on white; flip then move; x east, y south",
+  "net_odd_cells_per_cycle": {
+    "34": 1827
+  },
+  "onset_coords": [
+    -14,
+    -10
+  ],
+  "onset_heading": 9977,
+  "onset_moves": 9976,
+  "period": 104,
+  "period_root": 5,
+  "period_step_mod9": 5,
+  "remainder_gain": 2,
+  "remaining_moves": 16,
+  "schema": "egor.langton.modular.v12",
+  "snapshot_symmetric_difference": 796,
+  "source_sha256": "43c68608cf6f9b8bc21103309b3454956bf30ce7fb94f1d71a3fc823cf959460",
+  "squared_euclidean_norm": 8,
+  "steady_cycle_cell_changes": {
+    "distinct_visited": 41,
+    "gross_black_to_white": 46,
+    "gross_white_to_black": 58,
+    "net_black_to_white": 11,
+    "net_gain": 12,
+    "net_white_to_black": 23,
+    "visits_histogram": {
+      "1": 14,
+      "2": 1,
+      "3": 18,
+      "4": 6,
+      "5": 2
+    }
+  },
+  "steady_cycle_count": 1826,
+  "steps": 200000,
+  "subblocks_26": [
+    {
+      "counts": {
+        "(-1, 0)": 8,
+        "(0, -1)": 6,
+        "(0, 1)": 7,
+        "(1, 0)": 5
+      },
+      "displacement": [
+        -3,
+        1
+      ],
+      "end_heading": 2,
+      "end_step": 10002,
+      "index": 1,
+      "start_heading": 0,
+      "start_step": 9976
+    },
+    {
+      "counts": {
+        "(-1, 0)": 6,
+        "(0, -1)": 5,
+        "(0, 1)": 8,
+        "(1, 0)": 7
+      },
+      "displacement": [
+        1,
+        3
+      ],
+      "end_heading": 0,
+      "end_step": 10028,
+      "index": 2,
+      "start_heading": 2,
+      "start_step": 10002
+    },
+    {
+      "counts": {
+        "(-1, 0)": 6,
+        "(0, -1)": 6,
+        "(0, 1)": 7,
+        "(1, 0)": 7
+      },
+      "displacement": [
+        1,
+        1
+      ],
+      "end_heading": 0,
+      "end_step": 10054,
+      "index": 3,
+      "start_heading": 0,
+      "start_step": 10028
+    },
+    {
+      "counts": {
+        "(-1, 0)": 7,
+        "(0, -1)": 8,
+        "(0, 1)": 5,
+        "(1, 0)": 6
+      },
+      "displacement": [
+        -1,
+        -3
+      ],
+      "end_heading": 2,
+      "end_step": 10080,
+      "index": 4,
+      "start_heading": 0,
+      "start_step": 10054
+    }
+  ],
+  "time_and_diff_same_mod9_increment": true
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "egor.integrated.v0.11",
+  "sha256": "d1a7f964391ccd222d78bd3b19fff7f0c40d0228f50edd960e104e33ceff25c1",
+  "payload": {
+    "schema": "egor.integrated.v0.11",
+    "project": "Egor (Egregore)",
+    "upstream_v10_status": {
+      "status": "PASS",
+      "previous_edges": 11121,
+      "new_edges": 64,
+      "total_edges": 11185,
+      "upstream_release_verified": true
+    },
+    "new_components": {
+      "unordered_distinct_pairs": 45,
+      "pair_root_distribution": {
+        "1": 10,
+        "4": 10,
+        "7": 10,
+        "9": 15
+      },
+      "discovery_tested": 44,
+      "proven_modular_obstructions": 8,
+      "rejected_candidates": 36,
+      "safe_learning_iterations": 3,
+      "finite_twin_candidates_checked": 2500,
+      "matching_twin_pairs": 271,
+      "parallel_status": "PASS"
+    },
+    "mathematical_disposition": {
+      "modular_obstructions": "PROVEN_IDENTITIES",
+      "finite_prime_search": "FINITE_VERIFIED",
+      "observed_performance": "ENVIRONMENT_DEPENDENT",
+      "infinitely_many_twin_primes": "UNPROVED",
+      "autonomous_model_weight_learning": "NOT_IMPLEMENTED"
+    },
+    "codebase_policy": "No original source module overwritten; learning writes separate config."
+  }
+}

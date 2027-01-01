@@ -1,0 +1,278 @@
+{
+  "hypotheses": [
+    {
+      "finite_checks": 200,
+      "grade": "PROVED_BY_RECURRENCE",
+      "hypothesis": "Fibonacci triple folds into two equal integer slots",
+      "survived": true
+    },
+    {
+      "counterexample": "(1,1,2): total 4 not divisible by 3",
+      "grade": "REJECTED",
+      "hypothesis": "Every Fibonacci triple balances to three equal integer slots",
+      "survived": false
+    },
+    {
+      "finite_checks": 200,
+      "grade": "PROVED_MODULAR_PERIOD",
+      "hypothesis": "Three-slot equality exactly when n+2 is divisible by 4",
+      "survived": true
+    },
+    {
+      "finite_checks": 200,
+      "grade": "PROVED_BY_TELESCOPING",
+      "hypothesis": "Fibonacci squares tile exact area Fn*F(n+1)",
+      "survived": true
+    },
+    {
+      "counterexample": "1^3+1^3=2 != 2^3=8",
+      "grade": "REJECTED",
+      "hypothesis": "Fibonacci cubes are additive under linear folding",
+      "survived": false
+    },
+    {
+      "finite_checks": 200,
+      "grade": "PROVED_BINOMIAL_AND_MOD8",
+      "hypothesis": "Cubic defect is 3abc and follows 6 classes modulo 24",
+      "survived": true
+    },
+    {
+      "finite_checks": 200,
+      "grade": "PROVED_BASE_10_BLOCK_IDENTITY",
+      "hypothesis": "Decimal three-block cyclic mean is exact even for multi-digit Fibonacci slots",
+      "survived": true
+    },
+    {
+      "grade": "UNDETERMINED_FROM_VIDEO",
+      "hypothesis": "Video pixels prove exact Fibonacci side lengths or volume conservation",
+      "survived": null
+    }
+  ],
+  "logic": {
+    "base10": "cyclic mean=((10^(2w)+10^w+1)/3)(a+b+c)",
+    "cube": "(a+b)^3-a^3-b^3=3ab(a+b)",
+    "mod24": "for n mod 6 = 1,2,3,4,5,0: 6,18,18,0,0,0",
+    "square": "sum_(k=1)^n F_k^2=F_n F_(n+1)",
+    "three_slot": "3 | 2F_(n+2) iff 4 | (n+2)",
+    "two_slot": "(a,b,a+b) -> (a+b,a+b)"
+  },
+  "mod24_residue_sequence_n1_to_12": [
+    6,
+    18,
+    18,
+    0,
+    0,
+    0,
+    6,
+    18,
+    18,
+    0,
+    0,
+    0
+  ],
+  "n_tested": 200,
+  "sample_n": [
+    {
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "cube_defect": 6,
+      "cube_defect_mod24": 6,
+      "cube_mod24_rule": 6,
+      "cyclic_factor": 37,
+      "cyclic_mean": 148,
+      "cyclic_width": 1,
+      "index_n": 1,
+      "linear_defect": 0,
+      "square_defect": 2,
+      "three_slot_condition": false,
+      "three_slot_exact": false,
+      "total": 4,
+      "two_slot_fold": [
+        2,
+        2
+      ]
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "c": 3,
+      "cube_defect": 18,
+      "cube_defect_mod24": 18,
+      "cube_mod24_rule": 18,
+      "cyclic_factor": 37,
+      "cyclic_mean": 222,
+      "cyclic_width": 1,
+      "index_n": 2,
+      "linear_defect": 0,
+      "square_defect": 4,
+      "three_slot_condition": true,
+      "three_slot_exact": true,
+      "total": 6,
+      "two_slot_fold": [
+        3,
+        3
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "c": 5,
+      "cube_defect": 90,
+      "cube_defect_mod24": 18,
+      "cube_mod24_rule": 18,
+      "cyclic_factor": 37,
+      "cyclic_mean": 370,
+      "cyclic_width": 1,
+      "index_n": 3,
+      "linear_defect": 0,
+      "square_defect": 12,
+      "three_slot_condition": false,
+      "three_slot_exact": false,
+      "total": 10,
+      "two_slot_fold": [
+        5,
+        5
+      ]
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "c": 8,
+      "cube_defect": 360,
+      "cube_defect_mod24": 0,
+      "cube_mod24_rule": 0,
+      "cyclic_factor": 37,
+      "cyclic_mean": 592,
+      "cyclic_width": 1,
+      "index_n": 4,
+      "linear_defect": 0,
+      "square_defect": 30,
+      "three_slot_condition": false,
+      "three_slot_exact": false,
+      "total": 16,
+      "two_slot_fold": [
+        8,
+        8
+      ]
+    },
+    {
+      "a": 5,
+      "b": 8,
+      "c": 13,
+      "cube_defect": 1560,
+      "cube_defect_mod24": 0,
+      "cube_mod24_rule": 0,
+      "cyclic_factor": 3367,
+      "cyclic_mean": 87542,
+      "cyclic_width": 2,
+      "index_n": 5,
+      "linear_defect": 0,
+      "square_defect": 80,
+      "three_slot_condition": false,
+      "three_slot_exact": false,
+      "total": 26,
+      "two_slot_fold": [
+        13,
+        13
+      ]
+    },
+    {
+      "a": 8,
+      "b": 13,
+      "c": 21,
+      "cube_defect": 6552,
+      "cube_defect_mod24": 0,
+      "cube_mod24_rule": 0,
+      "cyclic_factor": 3367,
+      "cyclic_mean": 141414,
+      "cyclic_width": 2,
+      "index_n": 6,
+      "linear_defect": 0,
+      "square_defect": 208,
+      "three_slot_condition": true,
+      "three_slot_exact": true,
+      "total": 42,
+      "two_slot_fold": [
+        21,
+        21
+      ]
+    },
+    {
+      "a": 55,
+      "b": 89,
+      "c": 144,
+      "cube_defect": 2114640,
+      "cube_defect_mod24": 0,
+      "cube_mod24_rule": 0,
+      "cyclic_factor": 333667,
+      "cyclic_mean": 96096096,
+      "cyclic_width": 3,
+      "index_n": 10,
+      "linear_defect": 0,
+      "square_defect": 9790,
+      "three_slot_condition": true,
+      "three_slot_exact": true,
+      "total": 288,
+      "two_slot_fold": [
+        144,
+        144
+      ]
+    },
+    {
+      "a": 6765,
+      "b": 10946,
+      "c": 17711,
+      "cube_defect": 3934482178770,
+      "cube_defect_mod24": 18,
+      "cube_mod24_rule": 18,
+      "cyclic_factor": 3333366667,
+      "cyclic_mean": 118074514078474,
+      "cyclic_width": 5,
+      "index_n": 20,
+      "linear_defect": 0,
+      "square_defect": 148099380,
+      "three_slot_condition": false,
+      "three_slot_exact": false,
+      "total": 35422,
+      "two_slot_fold": [
+        17711,
+        17711
+      ]
+    },
+    {
+      "a": 24157817,
+      "b": 39088169,
+      "c": 63245986,
+      "cube_defect": 179166676091386287056934,
+      "cube_defect_mod24": 6,
+      "cube_mod24_rule": 6,
+      "cyclic_factor": 3333333366666667,
+      "cyclic_mean": 421639910883065775497324,
+      "cyclic_width": 8,
+      "index_n": 37,
+      "linear_defect": 0,
+      "square_defect": 1888569667134146,
+      "three_slot_condition": false,
+      "three_slot_exact": false,
+      "total": 126491972,
+      "two_slot_fold": [
+        63245986,
+        63245986
+      ]
+    }
+  ],
+  "schema": "igor.fibonacci.geometry.v1",
+  "source": {
+    "bytes": 30954060,
+    "file_included_in_zip": false,
+    "sha256": "ef9d7d360f78ccdd641663598afa4436754298dedbf7e1c60090349735ad55e5",
+    "user_uploaded_clip_title": "Fibonacci: From curves to cubes and back to curves",
+    "video_file": "d3528f49-5690-4dee-9d82-b907db5d6b58-1_all_131318.mp4",
+    "visual_observation": "Colored squares, 3D blocks, and spiral arcs; no numeric dimension labels verified"
+  },
+  "square_identity_verified_through_n": 200,
+  "status": "PASS",
+  "three_slot_equal_count": 50,
+  "two_slot_successes": 200
+}

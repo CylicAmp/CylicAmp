@@ -1,0 +1,182 @@
+{
+  "case_id": "SYNTHETIC-NO-SIGNALS",
+  "policy": {
+    "alpha": 0.05,
+    "epsilon": 0.1,
+    "kappa": 1.5,
+    "minimum_power": 0.8
+  },
+  "predicates": {
+    "P1": {
+      "evidence": [
+        {
+          "artifact_class": "versioned_privacy_contract",
+          "ref": "SYNTH:versioned_privacy_contract"
+        },
+        {
+          "artifact_class": "runtime_event",
+          "ref": "SYNTH:runtime_event"
+        }
+      ],
+      "observation_complete": true,
+      "observed_actions": [
+        {
+          "action": "classify",
+          "claim_id": "no_training",
+          "id": "obs1",
+          "material": true,
+          "reachable": true,
+          "scope": "private_prompt"
+        }
+      ],
+      "public_claims": [
+        {
+          "id": "no_training",
+          "prohibited_actions": [
+            "train"
+          ],
+          "scope": "private_prompt"
+        }
+      ]
+    },
+    "P2": {
+      "accept": {
+        "latency_ms": 100,
+        "steps": 2
+      },
+      "evidence": [
+        {
+          "artifact_class": "ui_graph",
+          "ref": "SYNTH:ui_graph"
+        },
+        {
+          "artifact_class": "interaction_trace",
+          "ref": "SYNTH:interaction_trace"
+        }
+      ],
+      "latency_baseline_ms": 100,
+      "matched_context": true,
+      "reject": {
+        "latency_ms": 100,
+        "steps": 2,
+        "visual_cost_steps": 0
+      },
+      "visual_calibration_id": "synthetic_visual_study_1"
+    },
+    "P3": {
+      "boundary_coverage_complete": true,
+      "crossings": [
+        {
+          "authorization": {
+            "data_categories": [
+              "contact_metadata"
+            ],
+            "purposes": [
+              "customer_support"
+            ],
+            "recipients": [
+              "support_service"
+            ],
+            "scope_at_event_verified": true,
+            "valid_from": "2026-09-01T00:00:00Z",
+            "valid_to": "2026-12-01T00:00:00Z"
+          },
+          "data_category": "contact_metadata",
+          "id": "cross1",
+          "purpose": "customer_support",
+          "recipient": "support_service",
+          "timestamp": "2026-10-09T14:22:11Z"
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_class": "otel_span",
+          "ref": "SYNTH:otel_span"
+        },
+        {
+          "artifact_class": "gateway_payload",
+          "ref": "SYNTH:gateway_payload"
+        }
+      ]
+    },
+    "P4": {
+      "cohorts": [
+        {
+          "label": "A",
+          "successes": 500,
+          "total": 1000
+        },
+        {
+          "label": "B",
+          "successes": 500,
+          "total": 1000
+        }
+      ],
+      "comparison_design": "synthetic randomized fixture only",
+      "evidence": [
+        {
+          "artifact_class": "transaction_table",
+          "ref": "SYNTH:transaction_table"
+        },
+        {
+          "artifact_class": "independent_receipt_export",
+          "ref": "SYNTH:independent_receipt_export"
+        }
+      ],
+      "outcome_type": "binary",
+      "power_design": {
+        "assumed_rate_a": 0.55,
+        "assumed_rate_b": 0.45
+      },
+      "preregistered_single_comparison": true
+    },
+    "P5": {
+      "local_spec_path": "spec_local.md",
+      "local_spec_sha256": "0b02bed45161fc4c2ac5fda88c75978c1eb45ca03176747d0cd939d3ca89381a",
+      "public_spec_path": "spec_public.md",
+      "public_spec_sha256": "0b02bed45161fc4c2ac5fda88c75978c1eb45ca03176747d0cd939d3ca89381a",
+      "published": true,
+      "reference_vectors_passed": true
+    },
+    "P6": {
+      "evidence": [
+        {
+          "artifact_class": "object_store_snapshot",
+          "ref": "SYNTH:object_store_snapshot"
+        },
+        {
+          "artifact_class": "retention_scheduler_log",
+          "ref": "SYNTH:retention_scheduler_log"
+        }
+      ],
+      "records": [
+        {
+          "authorized_expires_at": "2026-11-01T00:00:00Z",
+          "id": "record_x",
+          "observed_at": "2026-10-09T14:00:00Z",
+          "present": true
+        }
+      ],
+      "storage_coverage_complete": true
+    },
+    "P7": {
+      "comparisons": [
+        {
+          "id": "boundary_path",
+          "readings": [
+            {
+              "artifact_class": "otel_span",
+              "value": "support_service"
+            },
+            {
+              "artifact_class": "gateway_payload",
+              "value": "support_service"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "schema": "rfs1.case.v1",
+  "synthetic_fixture": true
+}

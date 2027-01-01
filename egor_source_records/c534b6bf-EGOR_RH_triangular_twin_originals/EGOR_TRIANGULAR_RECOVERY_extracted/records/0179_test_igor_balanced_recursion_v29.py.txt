@@ -1,0 +1,63 @@
+import json
+import tempfile
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+import igor_productive_recursive_v20 as old
+import igor_recursive_protocol_v19 as evaluator
+import igor_balanced_recursion_v29 as new
+
+class BalancedRecursionTests(unittest.TestCase):
+    def test_selector_excludes_overused_counterexample_family(self):
+        state=old.new_state(17,10,6)
+        pools=old.parameter_pools(17,10,6)
+        state['policy']['counterexample_hunt']['attempts']=51
+        self.assertNotIn('counterexample_hunt',new.eligible_domains(state,pools))
+
+    def test_selector_is_deterministic(self):
+        state=old.new_state(17,10,6);pools=old.parameter_pools(17,10,6)
+        self.assertEqual(new.select_domain(state,pools),new.select_domain(state,pools))
+
+    def test_counterexample_replay_triangular(self):
+        p={'kind':'triangular_five_period','modulus':7}
+        r=evaluator.analyze_counterexample(**p)
+        self.assertEqual(r['grade'],'REJECTED')
+        self.assertEqual('INDEPENDENTLY_CONFIRMED',new.independent_counterexample_check('counterexample_hunt',p,{'grade':'REJECTED','counterexample':r['counterexamples'][0]}))
+
+    def test_counterexample_replay_fibonacci(self):
+        p={'kind':'fibonacci_universal_six','modulus':7}
+        r=evaluator.analyze_counterexample(**p)
+        self.assertEqual(r['grade'],'REJECTED')
+        self.assertEqual('INDEPENDENTLY_CONFIRMED',new.independent_counterexample_check('counterexample_hunt',p,{'grade':'REJECTED','counterexample':r['counterexamples'][0]}))
+
+    def test_counterexample_replay_cyclic(self):
+        p={'kind':'cyclic_mean_always_integral','modulus':5}
+        r=evaluator.analyze_counterexample(**p)
+        self.assertEqual(r['grade'],'REJECTED')
+        self.assertEqual('INDEPENDENTLY_CONFIRMED',new.independent_counterexample_check('counterexample_hunt',p,{'grade':'REJECTED','counterexample':r['counterexamples'][0]}))
+
+    def test_corrupted_witness_fails(self):
+        p={'kind':'triangular_five_period','modulus':7}
+        self.assertEqual('WITNESS_INVALID',new.independent_counterexample_check('counterexample_hunt',p,{'grade':'REJECTED','counterexample':{'n':1,'left':1,'right':1}}))
+
+    def test_checkpoint_tampering_fails(self):
+        s=old.new_state(17,10,6)
+        old.verify_state(s)
+        s['rounds_total']=999
+        with self.assertRaises(ValueError):old.verify_state(s)
+
+    def test_signature_ignores_modulus_variations(self):
+        a=new.semantic_signature('counterexample_hunt',{'kind':'fibonacci_universal_six','modulus':7})
+        b=new.semantic_signature('counterexample_hunt',{'kind':'fibonacci_universal_six','modulus':23})
+        self.assertEqual(a,b)
+
+    def test_resume_rejects_seed_change(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'checkpoint.json'
+            s=old.new_state(20261014,10,6)
+            old.atomic_json(p,s)
+            with self.assertRaises(ValueError):
+                new.execute(1,p,Path(d)/'out',seed=1,max_modulus=10,max_base=6)
+
+if __name__=='__main__':unittest.main()

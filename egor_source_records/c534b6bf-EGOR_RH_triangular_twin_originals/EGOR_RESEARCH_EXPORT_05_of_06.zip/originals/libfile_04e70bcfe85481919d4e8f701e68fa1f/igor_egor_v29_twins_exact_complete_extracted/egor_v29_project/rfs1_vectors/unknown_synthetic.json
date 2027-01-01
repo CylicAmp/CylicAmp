@@ -1,0 +1,89 @@
+{
+  "case_id": "SYNTHETIC-UNKNOWN",
+  "predicates": {
+    "P1": {
+      "observed_actions": [
+        {
+          "action": "train",
+          "claim_id": "missing",
+          "id": "x",
+          "material": true,
+          "reachable": true,
+          "scope": "x"
+        }
+      ],
+      "public_claims": [
+        {
+          "id": "policy",
+          "prohibited_actions": [
+            "train"
+          ],
+          "scope": "x"
+        }
+      ]
+    },
+    "P2": {
+      "accept": {
+        "latency_ms": 0,
+        "steps": 1
+      },
+      "latency_baseline_ms": 100,
+      "matched_context": true,
+      "reject": {
+        "latency_ms": 0,
+        "steps": 4
+      }
+    },
+    "P3": {
+      "crossings": [
+        {
+          "id": "bad_auth",
+          "recipient": "ad",
+          "timestamp": "2026-10-09T14:22:11Z"
+        }
+      ]
+    },
+    "P4": {
+      "cohorts": [
+        {
+          "label": "A",
+          "successes": 1,
+          "total": 3
+        },
+        {
+          "label": "B",
+          "successes": 0,
+          "total": 3
+        }
+      ],
+      "comparison_design": "observational test",
+      "outcome_type": "binary",
+      "power_design": {
+        "assumed_rate_a": 0.51,
+        "assumed_rate_b": 0.49
+      },
+      "preregistered_single_comparison": true
+    },
+    "P5": {
+      "published": true
+    },
+    "P6": {
+      "records": []
+    },
+    "P7": {
+      "comparisons": [
+        {
+          "id": "one",
+          "readings": [
+            {
+              "artifact_class": "same",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "schema": "rfs1.case.v1",
+  "synthetic_fixture": true
+}

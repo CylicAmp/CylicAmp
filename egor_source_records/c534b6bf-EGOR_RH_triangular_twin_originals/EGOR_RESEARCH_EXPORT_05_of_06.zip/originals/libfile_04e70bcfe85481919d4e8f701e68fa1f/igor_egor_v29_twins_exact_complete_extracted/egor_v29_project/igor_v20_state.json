@@ -1,0 +1,841 @@
+{
+  "claim_registry": {
+    "balancing_complements:6": {
+      "grade": "FINITE_VERIFIED",
+      "hypothesis": "greedy minimal transfers and complement symmetry for slots in base 6",
+      "proof_type": "target_set_complement_bijection",
+      "round": 30
+    },
+    "balancing_complements:7": {
+      "grade": "FINITE_VERIFIED",
+      "hypothesis": "greedy minimal transfers and complement symmetry for slots in base 7",
+      "proof_type": "target_set_complement_bijection",
+      "round": 26
+    },
+    "counterexample_hunt:cyclic_mean_always_integral:10": {
+      "grade": "PROVED",
+      "hypothesis": "three-block cyclic average is integral for all blocks in base 10",
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "round": 4
+    },
+    "counterexample_hunt:cyclic_mean_always_integral:16": {
+      "grade": "PROVED",
+      "hypothesis": "three-block cyclic average is integral for all blocks in base 16",
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "round": 20
+    },
+    "cyclic_blocks:11:3": {
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (1331^2+1331+1)*(a+b+c)",
+      "proof_type": "place_value_expansion",
+      "round": 7
+    },
+    "cyclic_blocks:12:3": {
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (1728^2+1728+1)*(a+b+c)",
+      "proof_type": "place_value_expansion",
+      "round": 13
+    },
+    "cyclic_blocks:3:2": {
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (9^2+9+1)*(a+b+c)",
+      "proof_type": "place_value_expansion",
+      "round": 16
+    },
+    "cyclic_blocks:4:2": {
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (16^2+16+1)*(a+b+c)",
+      "proof_type": "place_value_expansion",
+      "round": 29
+    },
+    "cyclic_blocks:4:3": {
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (64^2+64+1)*(a+b+c)",
+      "proof_type": "place_value_expansion",
+      "round": 33
+    },
+    "cyclic_blocks:5:3": {
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (125^2+125+1)*(a+b+c)",
+      "proof_type": "place_value_expansion",
+      "round": 6
+    },
+    "cyclic_blocks:7:3": {
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (343^2+343+1)*(a+b+c)",
+      "proof_type": "place_value_expansion",
+      "round": 34
+    },
+    "cyclic_blocks:8:3": {
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (512^2+512+1)*(a+b+c)",
+      "proof_type": "place_value_expansion",
+      "round": 19
+    },
+    "cyclic_blocks:9:2": {
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (81^2+81+1)*(a+b+c)",
+      "proof_type": "place_value_expansion",
+      "round": 22
+    },
+    "fibonacci_cubic:12": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 12 has minimal period 6",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 1
+    },
+    "fibonacci_cubic:21": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 21 has minimal period 16",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 21
+    },
+    "fibonacci_cubic:23": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 23 has minimal period 48",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 12
+    },
+    "fibonacci_cubic:26": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 26 has minimal period 28",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 27
+    },
+    "fibonacci_cubic:28": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 28 has minimal period 48",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 32
+    },
+    "fibonacci_cubic:3": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 3 has minimal period 1",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 18
+    },
+    "fibonacci_cubic:30": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 30 has minimal period 20",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 14
+    },
+    "fibonacci_cubic:7": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 7 has minimal period 16",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 36
+    },
+    "fibonacci_cubic:9": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 9 has minimal period 8",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 10
+    },
+    "triangular_modular:11": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 11 has minimal positive period 11",
+      "proof_type": "polynomial_difference",
+      "round": 28
+    },
+    "triangular_modular:14": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 14 has minimal positive period 28",
+      "proof_type": "polynomial_difference",
+      "round": 31
+    },
+    "triangular_modular:16": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 16 has minimal positive period 32",
+      "proof_type": "polynomial_difference",
+      "round": 3
+    },
+    "triangular_modular:17": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 17 has minimal positive period 17",
+      "proof_type": "polynomial_difference",
+      "round": 17
+    },
+    "triangular_modular:18": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 18 has minimal positive period 12",
+      "proof_type": "polynomial_difference",
+      "round": 9
+    },
+    "triangular_modular:22": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 22 has minimal positive period 44",
+      "proof_type": "polynomial_difference",
+      "round": 11
+    },
+    "triangular_modular:31": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 31 has minimal positive period 31",
+      "proof_type": "polynomial_difference",
+      "round": 15
+    },
+    "triangular_modular:35": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 35 has minimal positive period 35",
+      "proof_type": "polynomial_difference",
+      "round": 23
+    },
+    "triangular_modular:7": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 7 has minimal positive period 7",
+      "proof_type": "polynomial_difference",
+      "round": 35
+    }
+  },
+  "content_sha256": "12830fc4408a65f54f4e71cc69a6476d34553539cac522a287bbf29cc092ef3d",
+  "created_utc": "2026-10-09T20:23:15.745752+00:00",
+  "cursors": {
+    "ant_parity_mask": 2,
+    "balancing_complements": 3,
+    "counterexample_hunt": 4,
+    "cyclic_blocks": 9,
+    "fibonacci_cubic": 9,
+    "triangular_modular": 9
+  },
+  "generation_runs": 2,
+  "history_chain_sha256": "587c50edba369c71b288ca357ba1ba46b7dfd7d36b7493551755c35dab004883",
+  "limitations": [
+    "Finite parameter pools; explicit stop on exhaustion. No promise of infinite novelty.",
+    "Fixed-size in-memory/persistent summaries; evicted events cannot be reconstructed.",
+    "A v19 proof certificate is not independent peer review or literature novelty.",
+    "Finite ant tests do not prove infinite Langton highway permanence.",
+    "No model weight training and no automatic source rewriting.",
+    "Host termination or loss of power can stop the process; resume from last checkpoint."
+  ],
+  "master_seed": 20261009,
+  "max_base": 12,
+  "max_modulus": 35,
+  "policy": {
+    "ant_parity_mask": {
+      "attempts": 2,
+      "errors": 1,
+      "finite_verified": 1,
+      "new_to_ledger": 0,
+      "proof_claims": 0,
+      "refuted": 0
+    },
+    "balancing_complements": {
+      "attempts": 3,
+      "errors": 0,
+      "finite_verified": 3,
+      "new_to_ledger": 2,
+      "proof_claims": 0,
+      "refuted": 0
+    },
+    "counterexample_hunt": {
+      "attempts": 4,
+      "errors": 0,
+      "finite_verified": 0,
+      "new_to_ledger": 2,
+      "proof_claims": 2,
+      "refuted": 2
+    },
+    "cyclic_blocks": {
+      "attempts": 9,
+      "errors": 0,
+      "finite_verified": 0,
+      "new_to_ledger": 9,
+      "proof_claims": 9,
+      "refuted": 0
+    },
+    "fibonacci_cubic": {
+      "attempts": 9,
+      "errors": 0,
+      "finite_verified": 0,
+      "new_to_ledger": 9,
+      "proof_claims": 9,
+      "refuted": 0
+    },
+    "triangular_modular": {
+      "attempts": 9,
+      "errors": 0,
+      "finite_verified": 0,
+      "new_to_ledger": 9,
+      "proof_claims": 9,
+      "refuted": 0
+    }
+  },
+  "recent_events": [
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 506.89,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:12",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 12
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "54d6dff7582fd6b1cba032409a128f00dc1a32d73ad71f26948b74eae7d9b062",
+      "round": 1
+    },
+    {
+      "counterexample": null,
+      "domain": "balancing_complements",
+      "elapsed_ms": 485.08,
+      "error": null,
+      "grade": "FINITE_VERIFIED",
+      "key": "balancing_complements:10",
+      "novelty": "PREVIOUSLY_KNOWN",
+      "parameters": {
+        "base": 10
+      },
+      "proof_type": "target_set_complement_bijection",
+      "result_sha256": "989847133544e581f0fa76d54978d80f82cd606bbf8dfc68f0a276504ed41799",
+      "round": 2
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 488.34,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:16",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 16
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "e227ff1c7510279fbcf9c502be7baa6ac364d9dae42cc305455f9dd21fc44c83",
+      "round": 3
+    },
+    {
+      "counterexample": null,
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 531.51,
+      "error": null,
+      "grade": "PROVED",
+      "key": "counterexample_hunt:cyclic_mean_always_integral:10",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "kind": "cyclic_mean_always_integral",
+        "modulus": 10
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "bb2d6351852f9e5f54dc50ce2a4165413d6a3e617c5e7d6c7a181504d8123691",
+      "round": 4
+    },
+    {
+      "counterexample": null,
+      "domain": "ant_parity_mask",
+      "elapsed_ms": 521.28,
+      "error": null,
+      "grade": "FINITE_VERIFIED",
+      "key": "ant_parity_mask:104",
+      "novelty": "PREVIOUSLY_KNOWN",
+      "parameters": {
+        "holdout_cycles": 18
+      },
+      "proof_type": "finite_mask_geometry",
+      "result_sha256": "a1edc0e986bd4010ce950916fb8ab31cc97f97b6a225110318386b5fe687a688",
+      "round": 5
+    },
+    {
+      "counterexample": null,
+      "domain": "cyclic_blocks",
+      "elapsed_ms": 557.65,
+      "error": null,
+      "grade": "PROVED",
+      "key": "cyclic_blocks:5:3",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "base": 5,
+        "width": 3
+      },
+      "proof_type": "place_value_expansion",
+      "result_sha256": "3078bbe0efc024df095744a892c120cdcda8f49352694a4bcd1d3f6d48b165c3",
+      "round": 6
+    },
+    {
+      "counterexample": null,
+      "domain": "cyclic_blocks",
+      "elapsed_ms": 529.02,
+      "error": null,
+      "grade": "PROVED",
+      "key": "cyclic_blocks:11:3",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "base": 11,
+        "width": 3
+      },
+      "proof_type": "place_value_expansion",
+      "result_sha256": "0eaad5c02c711b3ac96ce4699f2d0afeed7f79cdd8233eb7a0f1de6757fa38db",
+      "round": 7
+    },
+    {
+      "counterexample": {
+        "base": 33,
+        "blocks": [
+          1,
+          0,
+          0
+        ],
+        "orbit_sum": 1123,
+        "remainder_mod3": 1
+      },
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 513.42,
+      "error": null,
+      "grade": "REJECTED",
+      "key": "counterexample_hunt:cyclic_mean_always_integral:33",
+      "novelty": "NOT_ADMITTED",
+      "parameters": {
+        "kind": "cyclic_mean_always_integral",
+        "modulus": 33
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "5a10a05d44125fdbd480663f14b6692fdcd1596eca2ce50027c4e1703b0748ed",
+      "round": 8
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 551.54,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:18",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 18
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "6acfe2c00faf30ffebe56e37d4d0663eff6cfc9bb534fecaa9ed83ac5f58b79d",
+      "round": 9
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 500.85,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:9",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 9
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "5f7fa3aaefdaaaafcd566368dc6790a500848370e101740791e41dd2c47540fb",
+      "round": 10
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 504.94,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:22",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 22
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "39881f850064fc0dcf3a1bbbf3e3587765a22f524efdb9e4082096d3f7c0ea93",
+      "round": 11
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 503.29,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:23",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 23
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "ff11b260f719188c403a4ea04e63f3acbe27f4a232f2b5a5b2d034c2ec414e67",
+      "round": 12
+    },
+    {
+      "counterexample": null,
+      "domain": "cyclic_blocks",
+      "elapsed_ms": 526.89,
+      "error": null,
+      "grade": "PROVED",
+      "key": "cyclic_blocks:12:3",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "base": 12,
+        "width": 3
+      },
+      "proof_type": "place_value_expansion",
+      "result_sha256": "27617cb6c8b63e9edc38d580b354994d268cac64f2c49e945e6f925c391e31d7",
+      "round": 13
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 529.68,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:30",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 30
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "6959f92bc76e3e700df1cd0d49af97d37b66e2be6b4aae76944f7d85fe2b8196",
+      "round": 14
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 465.59,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:31",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 31
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "735e8baf14b1253d5295b9af64da9b28efc920d9ff3bfe6981916e1bb6237c12",
+      "round": 15
+    },
+    {
+      "counterexample": null,
+      "domain": "cyclic_blocks",
+      "elapsed_ms": 502.12,
+      "error": null,
+      "grade": "PROVED",
+      "key": "cyclic_blocks:3:2",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "base": 3,
+        "width": 2
+      },
+      "proof_type": "place_value_expansion",
+      "result_sha256": "4a16b73372791219f7b88a3ffa05f4e8845e06a92ec04963b47ea72470864654",
+      "round": 16
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 513.45,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:17",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 17
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "cc77e0ebf2815bb0519ab8dc8a93f60460ca91ac3fa25d904c4cce82087406ac",
+      "round": 17
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 543.37,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:3",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 3
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "2da7c69dc9b8bfc9a2c3b767d64e1e2e0140bd1e57605b39b84400a320bbf6e1",
+      "round": 18
+    },
+    {
+      "counterexample": null,
+      "domain": "cyclic_blocks",
+      "elapsed_ms": 504.07,
+      "error": null,
+      "grade": "PROVED",
+      "key": "cyclic_blocks:8:3",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "base": 8,
+        "width": 3
+      },
+      "proof_type": "place_value_expansion",
+      "result_sha256": "bdb221fa0af787c1660a7f3614561fd03e3569d6cff12d7ef900b0bcbb1f81a0",
+      "round": 19
+    },
+    {
+      "counterexample": null,
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 506.14,
+      "error": null,
+      "grade": "PROVED",
+      "key": "counterexample_hunt:cyclic_mean_always_integral:16",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "kind": "cyclic_mean_always_integral",
+        "modulus": 16
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "969602263c1000c92c0b1bb6ac9fe7ccd8a8a93f07a351010edd48b3103c31a5",
+      "round": 20
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 488.28,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:21",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 21
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "7d9fd7edfb5fcbcd1962d18a73df67d249786315c36d7659d9212ca8e871509b",
+      "round": 21
+    },
+    {
+      "counterexample": null,
+      "domain": "cyclic_blocks",
+      "elapsed_ms": 587.83,
+      "error": null,
+      "grade": "PROVED",
+      "key": "cyclic_blocks:9:2",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "base": 9,
+        "width": 2
+      },
+      "proof_type": "place_value_expansion",
+      "result_sha256": "7c3e99bdec2bfdba94cde06dcfd277fa032224288f49a2089162482b63dc1d20",
+      "round": 22
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 529.62,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:35",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 35
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "12b0a277c02725c4aa10b7a157218910085d5b47178827ca59a1f7c88beffbf7",
+      "round": 23
+    },
+    {
+      "counterexample": {
+        "left": 0,
+        "n": 1,
+        "right": 24
+      },
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 496.47,
+      "error": null,
+      "grade": "REJECTED",
+      "key": "counterexample_hunt:fibonacci_universal_six:34",
+      "novelty": "NOT_ADMITTED",
+      "parameters": {
+        "kind": "fibonacci_universal_six",
+        "modulus": 34
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "c7f719786549b9a857fe9f2c8d0445b36490d41b2eda876eaebae4abace2adeb",
+      "round": 24
+    },
+    {
+      "counterexample": null,
+      "domain": "ant_parity_mask",
+      "elapsed_ms": 577.61,
+      "error": "MemoryError: ",
+      "grade": "EXECUTION_FAILURE",
+      "key": "ant_parity_mask:ERROR",
+      "novelty": "NOT_ADMITTED",
+      "parameters": {
+        "holdout_cycles": 400
+      },
+      "proof_type": null,
+      "result_sha256": "7d65eed791f99cdac4ae1110a6a327963a03cf653f7f00c4b1d15c7f6ac42b12",
+      "round": 25
+    },
+    {
+      "counterexample": null,
+      "domain": "balancing_complements",
+      "elapsed_ms": 481.77,
+      "error": null,
+      "grade": "FINITE_VERIFIED",
+      "key": "balancing_complements:7",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "base": 7
+      },
+      "proof_type": "target_set_complement_bijection",
+      "result_sha256": "041959dbf6228e5b3a01c57bd556384449693abd1c79a9286effc87e50e65b6f",
+      "round": 26
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 502.2,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:26",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 26
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "421e377837cbbaf6314c48e6304460a918a40b60274f8fbd0c34e1eb61bf4ca8",
+      "round": 27
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 537.38,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:11",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 11
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "b16571309fecd53732e1b4eccc4dfba986c7e19d18eb1fd358c33afeef56f3e8",
+      "round": 28
+    },
+    {
+      "counterexample": null,
+      "domain": "cyclic_blocks",
+      "elapsed_ms": 501.66,
+      "error": null,
+      "grade": "PROVED",
+      "key": "cyclic_blocks:4:2",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "base": 4,
+        "width": 2
+      },
+      "proof_type": "place_value_expansion",
+      "result_sha256": "9976ba9b6f07e7a7bb60d892405d37ef26875c4ee2a36e2ab5f20ea802b66a26",
+      "round": 29
+    },
+    {
+      "counterexample": null,
+      "domain": "balancing_complements",
+      "elapsed_ms": 489.65,
+      "error": null,
+      "grade": "FINITE_VERIFIED",
+      "key": "balancing_complements:6",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "base": 6
+      },
+      "proof_type": "target_set_complement_bijection",
+      "result_sha256": "54ef07b1e8761fcc7d976c709a5e54b6db2caea2e87a62976806adbb9d445e8c",
+      "round": 30
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 524.83,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:14",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 14
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "e72b69009204a3cab8a30d44d17d69bff98506039565589f253352c5fb469628",
+      "round": 31
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 548.67,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:28",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 28
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "b63554d8d6b0c9361f28a13d2e6bceb3bfbd17ae9153af8aae5d9b029889d6fa",
+      "round": 32
+    },
+    {
+      "counterexample": null,
+      "domain": "cyclic_blocks",
+      "elapsed_ms": 500.16,
+      "error": null,
+      "grade": "PROVED",
+      "key": "cyclic_blocks:4:3",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "base": 4,
+        "width": 3
+      },
+      "proof_type": "place_value_expansion",
+      "result_sha256": "4bdfc0dc8ee4a253f09f7055e108c37e8a8eac9bc68768184cfc173c8f99ead6",
+      "round": 33
+    },
+    {
+      "counterexample": null,
+      "domain": "cyclic_blocks",
+      "elapsed_ms": 533.68,
+      "error": null,
+      "grade": "PROVED",
+      "key": "cyclic_blocks:7:3",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "base": 7,
+        "width": 3
+      },
+      "proof_type": "place_value_expansion",
+      "result_sha256": "7691cba183e83435ccd2e7abfc21cc843a592981ad2d70aeaf4967abd8b75c8d",
+      "round": 34
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 492.53,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:7",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 7
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "869d0eeb118136615fc19f376448f60292e101f0bf5e32fe557fba43b28b79ff",
+      "round": 35
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 583.95,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:7",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 7
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "45750cf319be398aaf1489695f0562b4627d70d901999f59cd0246eb17405e8b",
+      "round": 36
+    }
+  ],
+  "rounds_total": 36,
+  "schema": "igor.productive-recursion.v20",
+  "totals": {
+    "errors": 1,
+    "finite_verified": 4,
+    "new_to_ledger": 31,
+    "previously_known": 2,
+    "proof_claims": 29,
+    "refuted": 2
+  }
+}

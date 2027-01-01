@@ -1,0 +1,3521 @@
+{
+  "schema": "egor.twin_fold.v0.4",
+  "created_utc": "2026-10-08T22:07:54.722799+00:00",
+  "sha256": "ce9d28ab7a149996a9def972b1ec90ad6116719ada5ea7fb5152f026135446c6",
+  "payload": {
+    "schema": "egor.twin_fold.v0.4",
+    "source": "twin_midpoints_99_annotated.csv",
+    "row_count": 99,
+    "interpretations": {
+      "primary": "digitwise_endpoint_sums_then_digital_roots_then_pair_sum",
+      "secondary": [
+        "exact_additive_fold",
+        "exact_multiplicative_fold"
+      ],
+      "information_loss": "digital roots are not injective and do not establish primality"
+    },
+    "theorems": {
+      "sum_identity": "(m-1)+(m+1)=2m",
+      "product_identity": "(m-1)(m+1)=m*m-1",
+      "digit_additivity": "DR(a+b)=DR(DR(a)+DR(b)) for positive a,b",
+      "ordinary_sum_root": "DR(12k)=DR(3k), varies with k modulo 3",
+      "ordinary_product_root": "DR(36k*k-1)=8",
+      "ordinary_digit_pairs_by_k_mod_3": {
+        "0": [
+          8,
+          1
+        ],
+        "1": [
+          5,
+          7
+        ],
+        "2": [
+          2,
+          4
+        ]
+      }
+    },
+    "statistics": {
+      "digit_fold_root_counts": {
+        "3": 35,
+        "6": 33,
+        "8": 1,
+        "9": 30
+      },
+      "ordinary_digit_pair_counts": {
+        "2,4": 33,
+        "5,7": 35,
+        "8,1": 30
+      },
+      "ordinary_product_root8_count": 98,
+      "additive_equals_digitfold_count": 99
+    },
+    "records": [
+      {
+        "index": 1,
+        "left_prime": 3,
+        "middle": 4,
+        "right_prime": 5,
+        "source_number": "3|5",
+        "additive": {
+          "exact_sum": 8,
+          "digital_root": 8
+        },
+        "multiplicative": {
+          "exact_product": 15,
+          "digital_root": 6
+        },
+        "digit_fold": {
+          "left_digit_sum": 3,
+          "left_root": 3,
+          "right_digit_sum": 5,
+          "right_root": 5,
+          "pair_of_roots": [
+            3,
+            5
+          ],
+          "unreduced_sum_of_digit_sums": 8,
+          "sum_of_roots": 8,
+          "folded_root": 8
+        },
+        "center_by_threes": {
+          "quotient": 1,
+          "remainder": 1
+        },
+        "center_by_sixes": null,
+        "k_mod_3": null,
+        "classification": "exceptional_(3,5)"
+      },
+      {
+        "index": 2,
+        "left_prime": 5,
+        "middle": 6,
+        "right_prime": 7,
+        "source_number": "5|7",
+        "additive": {
+          "exact_sum": 12,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 35,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 5,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 12,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 2,
+          "remainder": 0
+        },
+        "center_by_sixes": 1,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 3,
+        "left_prime": 11,
+        "middle": 12,
+        "right_prime": 13,
+        "source_number": "11|13",
+        "additive": {
+          "exact_sum": 24,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 143,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 2,
+          "left_root": 2,
+          "right_digit_sum": 4,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 6,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 4,
+          "remainder": 0
+        },
+        "center_by_sixes": 2,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 4,
+        "left_prime": 17,
+        "middle": 18,
+        "right_prime": 19,
+        "source_number": "17|19",
+        "additive": {
+          "exact_sum": 36,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 323,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 8,
+          "left_root": 8,
+          "right_digit_sum": 10,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 18,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 6,
+          "remainder": 0
+        },
+        "center_by_sixes": 3,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 5,
+        "left_prime": 29,
+        "middle": 30,
+        "right_prime": 31,
+        "source_number": "29|31",
+        "additive": {
+          "exact_sum": 60,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 899,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 4,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 15,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 10,
+          "remainder": 0
+        },
+        "center_by_sixes": 5,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 6,
+        "left_prime": 41,
+        "middle": 42,
+        "right_prime": 43,
+        "source_number": "41|43",
+        "additive": {
+          "exact_sum": 84,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 1763,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 5,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 12,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 14,
+          "remainder": 0
+        },
+        "center_by_sixes": 7,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 7,
+        "left_prime": 59,
+        "middle": 60,
+        "right_prime": 61,
+        "source_number": "59|61",
+        "additive": {
+          "exact_sum": 120,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 3599,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 21,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 20,
+          "remainder": 0
+        },
+        "center_by_sixes": 10,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 8,
+        "left_prime": 71,
+        "middle": 72,
+        "right_prime": 73,
+        "source_number": "71|73",
+        "additive": {
+          "exact_sum": 144,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 5183,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 8,
+          "left_root": 8,
+          "right_digit_sum": 10,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 18,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 24,
+          "remainder": 0
+        },
+        "center_by_sixes": 12,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 9,
+        "left_prime": 101,
+        "middle": 102,
+        "right_prime": 103,
+        "source_number": "101|103",
+        "additive": {
+          "exact_sum": 204,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 10403,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 2,
+          "left_root": 2,
+          "right_digit_sum": 4,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 6,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 34,
+          "remainder": 0
+        },
+        "center_by_sixes": 17,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 10,
+        "left_prime": 107,
+        "middle": 108,
+        "right_prime": 109,
+        "source_number": "107|109",
+        "additive": {
+          "exact_sum": 216,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 11663,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 8,
+          "left_root": 8,
+          "right_digit_sum": 10,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 18,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 36,
+          "remainder": 0
+        },
+        "center_by_sixes": 18,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 11,
+        "left_prime": 137,
+        "middle": 138,
+        "right_prime": 139,
+        "source_number": "137|139",
+        "additive": {
+          "exact_sum": 276,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 19043,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 46,
+          "remainder": 0
+        },
+        "center_by_sixes": 23,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 12,
+        "left_prime": 149,
+        "middle": 150,
+        "right_prime": 151,
+        "source_number": "149|151",
+        "additive": {
+          "exact_sum": 300,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 22499,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 21,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 50,
+          "remainder": 0
+        },
+        "center_by_sixes": 25,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 13,
+        "left_prime": 179,
+        "middle": 180,
+        "right_prime": 181,
+        "source_number": "179|181",
+        "additive": {
+          "exact_sum": 360,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 32399,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 10,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 27,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 60,
+          "remainder": 0
+        },
+        "center_by_sixes": 30,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 14,
+        "left_prime": 191,
+        "middle": 192,
+        "right_prime": 193,
+        "source_number": "191|193",
+        "additive": {
+          "exact_sum": 384,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 36863,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 64,
+          "remainder": 0
+        },
+        "center_by_sixes": 32,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 15,
+        "left_prime": 197,
+        "middle": 198,
+        "right_prime": 199,
+        "source_number": "197|199",
+        "additive": {
+          "exact_sum": 396,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 39203,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 36,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 66,
+          "remainder": 0
+        },
+        "center_by_sixes": 33,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 16,
+        "left_prime": 227,
+        "middle": 228,
+        "right_prime": 229,
+        "source_number": "227|229",
+        "additive": {
+          "exact_sum": 456,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 51983,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 76,
+          "remainder": 0
+        },
+        "center_by_sixes": 38,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 17,
+        "left_prime": 239,
+        "middle": 240,
+        "right_prime": 241,
+        "source_number": "239|241",
+        "additive": {
+          "exact_sum": 480,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 57599,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 21,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 80,
+          "remainder": 0
+        },
+        "center_by_sixes": 40,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 18,
+        "left_prime": 269,
+        "middle": 270,
+        "right_prime": 271,
+        "source_number": "269|271",
+        "additive": {
+          "exact_sum": 540,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 72899,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 10,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 27,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 90,
+          "remainder": 0
+        },
+        "center_by_sixes": 45,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 19,
+        "left_prime": 281,
+        "middle": 282,
+        "right_prime": 283,
+        "source_number": "281|283",
+        "additive": {
+          "exact_sum": 564,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 79523,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 94,
+          "remainder": 0
+        },
+        "center_by_sixes": 47,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 20,
+        "left_prime": 311,
+        "middle": 312,
+        "right_prime": 313,
+        "source_number": "311|313",
+        "additive": {
+          "exact_sum": 624,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 97343,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 5,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 12,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 104,
+          "remainder": 0
+        },
+        "center_by_sixes": 52,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 21,
+        "left_prime": 347,
+        "middle": 348,
+        "right_prime": 349,
+        "source_number": "347|349",
+        "additive": {
+          "exact_sum": 696,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 121103,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 16,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 30,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 116,
+          "remainder": 0
+        },
+        "center_by_sixes": 58,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 22,
+        "left_prime": 419,
+        "middle": 420,
+        "right_prime": 421,
+        "source_number": "419|421",
+        "additive": {
+          "exact_sum": 840,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 176399,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 21,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 140,
+          "remainder": 0
+        },
+        "center_by_sixes": 70,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 23,
+        "left_prime": 431,
+        "middle": 432,
+        "right_prime": 433,
+        "source_number": "431|433",
+        "additive": {
+          "exact_sum": 864,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 186623,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 8,
+          "left_root": 8,
+          "right_digit_sum": 10,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 18,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 144,
+          "remainder": 0
+        },
+        "center_by_sixes": 72,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 24,
+        "left_prime": 461,
+        "middle": 462,
+        "right_prime": 463,
+        "source_number": "461|463",
+        "additive": {
+          "exact_sum": 924,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 213443,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 154,
+          "remainder": 0
+        },
+        "center_by_sixes": 77,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 25,
+        "left_prime": 521,
+        "middle": 522,
+        "right_prime": 523,
+        "source_number": "521|523",
+        "additive": {
+          "exact_sum": 1044,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 272483,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 8,
+          "left_root": 8,
+          "right_digit_sum": 10,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 18,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 174,
+          "remainder": 0
+        },
+        "center_by_sixes": 87,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 26,
+        "left_prime": 569,
+        "middle": 570,
+        "right_prime": 571,
+        "source_number": "569|571",
+        "additive": {
+          "exact_sum": 1140,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 324899,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 20,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 33,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 190,
+          "remainder": 0
+        },
+        "center_by_sixes": 95,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 27,
+        "left_prime": 599,
+        "middle": 600,
+        "right_prime": 601,
+        "source_number": "599|601",
+        "additive": {
+          "exact_sum": 1200,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 359999,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 23,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 30,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 200,
+          "remainder": 0
+        },
+        "center_by_sixes": 100,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 28,
+        "left_prime": 617,
+        "middle": 618,
+        "right_prime": 619,
+        "source_number": "617|619",
+        "additive": {
+          "exact_sum": 1236,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 381923,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 16,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 30,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 206,
+          "remainder": 0
+        },
+        "center_by_sixes": 103,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 29,
+        "left_prime": 641,
+        "middle": 642,
+        "right_prime": 643,
+        "source_number": "641|643",
+        "additive": {
+          "exact_sum": 1284,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 412163,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 214,
+          "remainder": 0
+        },
+        "center_by_sixes": 107,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 30,
+        "left_prime": 659,
+        "middle": 660,
+        "right_prime": 661,
+        "source_number": "659|661",
+        "additive": {
+          "exact_sum": 1320,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 435599,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 20,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 33,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 220,
+          "remainder": 0
+        },
+        "center_by_sixes": 110,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 31,
+        "left_prime": 809,
+        "middle": 810,
+        "right_prime": 811,
+        "source_number": "809|811",
+        "additive": {
+          "exact_sum": 1620,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 656099,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 10,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 27,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 270,
+          "remainder": 0
+        },
+        "center_by_sixes": 135,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 32,
+        "left_prime": 821,
+        "middle": 822,
+        "right_prime": 823,
+        "source_number": "821|823",
+        "additive": {
+          "exact_sum": 1644,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 675683,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 274,
+          "remainder": 0
+        },
+        "center_by_sixes": 137,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 33,
+        "left_prime": 827,
+        "middle": 828,
+        "right_prime": 829,
+        "source_number": "827|829",
+        "additive": {
+          "exact_sum": 1656,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 685583,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 36,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 276,
+          "remainder": 0
+        },
+        "center_by_sixes": 138,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 34,
+        "left_prime": 857,
+        "middle": 858,
+        "right_prime": 859,
+        "source_number": "857|859",
+        "additive": {
+          "exact_sum": 1716,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 736163,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 20,
+          "left_root": 2,
+          "right_digit_sum": 22,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 42,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 286,
+          "remainder": 0
+        },
+        "center_by_sixes": 143,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 35,
+        "left_prime": 881,
+        "middle": 882,
+        "right_prime": 883,
+        "source_number": "881|883",
+        "additive": {
+          "exact_sum": 1764,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 777923,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 36,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 294,
+          "remainder": 0
+        },
+        "center_by_sixes": 147,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 36,
+        "left_prime": 1019,
+        "middle": 1020,
+        "right_prime": 1021,
+        "source_number": "1019|1021",
+        "additive": {
+          "exact_sum": 2040,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 1040399,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 4,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 15,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 340,
+          "remainder": 0
+        },
+        "center_by_sixes": 170,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 37,
+        "left_prime": 1031,
+        "middle": 1032,
+        "right_prime": 1033,
+        "source_number": "1031|1033",
+        "additive": {
+          "exact_sum": 2064,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 1065023,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 5,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 12,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 344,
+          "remainder": 0
+        },
+        "center_by_sixes": 172,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 38,
+        "left_prime": 1049,
+        "middle": 1050,
+        "right_prime": 1051,
+        "source_number": "1049|1051",
+        "additive": {
+          "exact_sum": 2100,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 1102499,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 21,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 350,
+          "remainder": 0
+        },
+        "center_by_sixes": 175,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 39,
+        "left_prime": 1061,
+        "middle": 1062,
+        "right_prime": 1063,
+        "source_number": "1061|1063",
+        "additive": {
+          "exact_sum": 2124,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 1127843,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 8,
+          "left_root": 8,
+          "right_digit_sum": 10,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 18,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 354,
+          "remainder": 0
+        },
+        "center_by_sixes": 177,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 40,
+        "left_prime": 1091,
+        "middle": 1092,
+        "right_prime": 1093,
+        "source_number": "1091|1093",
+        "additive": {
+          "exact_sum": 2184,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 1192463,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 364,
+          "remainder": 0
+        },
+        "center_by_sixes": 182,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 41,
+        "left_prime": 1151,
+        "middle": 1152,
+        "right_prime": 1153,
+        "source_number": "1151|1153",
+        "additive": {
+          "exact_sum": 2304,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 1327103,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 8,
+          "left_root": 8,
+          "right_digit_sum": 10,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 18,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 384,
+          "remainder": 0
+        },
+        "center_by_sixes": 192,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 42,
+        "left_prime": 1229,
+        "middle": 1230,
+        "right_prime": 1231,
+        "source_number": "1229|1231",
+        "additive": {
+          "exact_sum": 2460,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 1512899,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 21,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 410,
+          "remainder": 0
+        },
+        "center_by_sixes": 205,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 43,
+        "left_prime": 1277,
+        "middle": 1278,
+        "right_prime": 1279,
+        "source_number": "1277|1279",
+        "additive": {
+          "exact_sum": 2556,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 1633283,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 36,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 426,
+          "remainder": 0
+        },
+        "center_by_sixes": 213,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 44,
+        "left_prime": 1289,
+        "middle": 1290,
+        "right_prime": 1291,
+        "source_number": "1289|1291",
+        "additive": {
+          "exact_sum": 2580,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 1664099,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 20,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 33,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 430,
+          "remainder": 0
+        },
+        "center_by_sixes": 215,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 45,
+        "left_prime": 1301,
+        "middle": 1302,
+        "right_prime": 1303,
+        "source_number": "1301|1303",
+        "additive": {
+          "exact_sum": 2604,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 1695203,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 5,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 12,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 434,
+          "remainder": 0
+        },
+        "center_by_sixes": 217,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 46,
+        "left_prime": 1319,
+        "middle": 1320,
+        "right_prime": 1321,
+        "source_number": "1319|1321",
+        "additive": {
+          "exact_sum": 2640,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 1742399,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 21,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 440,
+          "remainder": 0
+        },
+        "center_by_sixes": 220,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 47,
+        "left_prime": 1427,
+        "middle": 1428,
+        "right_prime": 1429,
+        "source_number": "1427|1429",
+        "additive": {
+          "exact_sum": 2856,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 2039183,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 16,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 30,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 476,
+          "remainder": 0
+        },
+        "center_by_sixes": 238,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 48,
+        "left_prime": 1451,
+        "middle": 1452,
+        "right_prime": 1453,
+        "source_number": "1451|1453",
+        "additive": {
+          "exact_sum": 2904,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 2108303,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 484,
+          "remainder": 0
+        },
+        "center_by_sixes": 242,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 49,
+        "left_prime": 1481,
+        "middle": 1482,
+        "right_prime": 1483,
+        "source_number": "1481|1483",
+        "additive": {
+          "exact_sum": 2964,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 2196323,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 16,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 30,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 494,
+          "remainder": 0
+        },
+        "center_by_sixes": 247,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 50,
+        "left_prime": 1487,
+        "middle": 1488,
+        "right_prime": 1489,
+        "source_number": "1487|1489",
+        "additive": {
+          "exact_sum": 2976,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 2214143,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 20,
+          "left_root": 2,
+          "right_digit_sum": 22,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 42,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 496,
+          "remainder": 0
+        },
+        "center_by_sixes": 248,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 51,
+        "left_prime": 1607,
+        "middle": 1608,
+        "right_prime": 1609,
+        "source_number": "1607|1609",
+        "additive": {
+          "exact_sum": 3216,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 2585663,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 16,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 30,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 536,
+          "remainder": 0
+        },
+        "center_by_sixes": 268,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 52,
+        "left_prime": 1619,
+        "middle": 1620,
+        "right_prime": 1621,
+        "source_number": "1619|1621",
+        "additive": {
+          "exact_sum": 3240,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 2624399,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 10,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 27,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 540,
+          "remainder": 0
+        },
+        "center_by_sixes": 270,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 53,
+        "left_prime": 1667,
+        "middle": 1668,
+        "right_prime": 1669,
+        "source_number": "1667|1669",
+        "additive": {
+          "exact_sum": 3336,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 2782223,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 20,
+          "left_root": 2,
+          "right_digit_sum": 22,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 42,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 556,
+          "remainder": 0
+        },
+        "center_by_sixes": 278,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 54,
+        "left_prime": 1697,
+        "middle": 1698,
+        "right_prime": 1699,
+        "source_number": "1697|1699",
+        "additive": {
+          "exact_sum": 3396,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 2883203,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 23,
+          "left_root": 5,
+          "right_digit_sum": 25,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 48,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 566,
+          "remainder": 0
+        },
+        "center_by_sixes": 283,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 55,
+        "left_prime": 1721,
+        "middle": 1722,
+        "right_prime": 1723,
+        "source_number": "1721|1723",
+        "additive": {
+          "exact_sum": 3444,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 2965283,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 574,
+          "remainder": 0
+        },
+        "center_by_sixes": 287,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 56,
+        "left_prime": 1787,
+        "middle": 1788,
+        "right_prime": 1789,
+        "source_number": "1787|1789",
+        "additive": {
+          "exact_sum": 3576,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 3196943,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 23,
+          "left_root": 5,
+          "right_digit_sum": 25,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 48,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 596,
+          "remainder": 0
+        },
+        "center_by_sixes": 298,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 57,
+        "left_prime": 1871,
+        "middle": 1872,
+        "right_prime": 1873,
+        "source_number": "1871|1873",
+        "additive": {
+          "exact_sum": 3744,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 3504383,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 36,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 624,
+          "remainder": 0
+        },
+        "center_by_sixes": 312,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 58,
+        "left_prime": 1877,
+        "middle": 1878,
+        "right_prime": 1879,
+        "source_number": "1877|1879",
+        "additive": {
+          "exact_sum": 3756,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 3526883,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 23,
+          "left_root": 5,
+          "right_digit_sum": 25,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 48,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 626,
+          "remainder": 0
+        },
+        "center_by_sixes": 313,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 59,
+        "left_prime": 1931,
+        "middle": 1932,
+        "right_prime": 1933,
+        "source_number": "1931|1933",
+        "additive": {
+          "exact_sum": 3864,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 3732623,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 16,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 30,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 644,
+          "remainder": 0
+        },
+        "center_by_sixes": 322,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 60,
+        "left_prime": 1949,
+        "middle": 1950,
+        "right_prime": 1951,
+        "source_number": "1949|1951",
+        "additive": {
+          "exact_sum": 3900,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 3802499,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 23,
+          "left_root": 5,
+          "right_digit_sum": 16,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 39,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 650,
+          "remainder": 0
+        },
+        "center_by_sixes": 325,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 61,
+        "left_prime": 1997,
+        "middle": 1998,
+        "right_prime": 1999,
+        "source_number": "1997|1999",
+        "additive": {
+          "exact_sum": 3996,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 3992003,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 26,
+          "left_root": 8,
+          "right_digit_sum": 28,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 54,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 666,
+          "remainder": 0
+        },
+        "center_by_sixes": 333,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 62,
+        "left_prime": 2027,
+        "middle": 2028,
+        "right_prime": 2029,
+        "source_number": "2027|2029",
+        "additive": {
+          "exact_sum": 4056,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 4112783,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 676,
+          "remainder": 0
+        },
+        "center_by_sixes": 338,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 63,
+        "left_prime": 2081,
+        "middle": 2082,
+        "right_prime": 2083,
+        "source_number": "2081|2083",
+        "additive": {
+          "exact_sum": 4164,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 4334723,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 694,
+          "remainder": 0
+        },
+        "center_by_sixes": 347,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 64,
+        "left_prime": 2087,
+        "middle": 2088,
+        "right_prime": 2089,
+        "source_number": "2087|2089",
+        "additive": {
+          "exact_sum": 4176,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 4359743,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 36,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 696,
+          "remainder": 0
+        },
+        "center_by_sixes": 348,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 65,
+        "left_prime": 2111,
+        "middle": 2112,
+        "right_prime": 2113,
+        "source_number": "2111|2113",
+        "additive": {
+          "exact_sum": 4224,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 4460543,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 5,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 12,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 704,
+          "remainder": 0
+        },
+        "center_by_sixes": 352,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 66,
+        "left_prime": 2129,
+        "middle": 2130,
+        "right_prime": 2131,
+        "source_number": "2129|2131",
+        "additive": {
+          "exact_sum": 4260,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 4536899,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 21,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 710,
+          "remainder": 0
+        },
+        "center_by_sixes": 355,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 67,
+        "left_prime": 2141,
+        "middle": 2142,
+        "right_prime": 2143,
+        "source_number": "2141|2143",
+        "additive": {
+          "exact_sum": 4284,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 4588163,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 8,
+          "left_root": 8,
+          "right_digit_sum": 10,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 18,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 714,
+          "remainder": 0
+        },
+        "center_by_sixes": 357,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 68,
+        "left_prime": 2237,
+        "middle": 2238,
+        "right_prime": 2239,
+        "source_number": "2237|2239",
+        "additive": {
+          "exact_sum": 4476,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 5008643,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 16,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 30,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 746,
+          "remainder": 0
+        },
+        "center_by_sixes": 373,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 69,
+        "left_prime": 2267,
+        "middle": 2268,
+        "right_prime": 2269,
+        "source_number": "2267|2269",
+        "additive": {
+          "exact_sum": 4536,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 5143823,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 36,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 756,
+          "remainder": 0
+        },
+        "center_by_sixes": 378,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 70,
+        "left_prime": 2309,
+        "middle": 2310,
+        "right_prime": 2311,
+        "source_number": "2309|2311",
+        "additive": {
+          "exact_sum": 4620,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 5336099,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 21,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 770,
+          "remainder": 0
+        },
+        "center_by_sixes": 385,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 71,
+        "left_prime": 2339,
+        "middle": 2340,
+        "right_prime": 2341,
+        "source_number": "2339|2341",
+        "additive": {
+          "exact_sum": 4680,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 5475599,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 10,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 27,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 780,
+          "remainder": 0
+        },
+        "center_by_sixes": 390,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 72,
+        "left_prime": 2381,
+        "middle": 2382,
+        "right_prime": 2383,
+        "source_number": "2381|2383",
+        "additive": {
+          "exact_sum": 4764,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 5673923,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 16,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 30,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 794,
+          "remainder": 0
+        },
+        "center_by_sixes": 397,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 73,
+        "left_prime": 2549,
+        "middle": 2550,
+        "right_prime": 2551,
+        "source_number": "2549|2551",
+        "additive": {
+          "exact_sum": 5100,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 6502499,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 20,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 33,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 850,
+          "remainder": 0
+        },
+        "center_by_sixes": 425,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 74,
+        "left_prime": 2591,
+        "middle": 2592,
+        "right_prime": 2593,
+        "source_number": "2591|2593",
+        "additive": {
+          "exact_sum": 5184,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 6718463,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 36,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 864,
+          "remainder": 0
+        },
+        "center_by_sixes": 432,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 75,
+        "left_prime": 2657,
+        "middle": 2658,
+        "right_prime": 2659,
+        "source_number": "2657|2659",
+        "additive": {
+          "exact_sum": 5316,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 7064963,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 20,
+          "left_root": 2,
+          "right_digit_sum": 22,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 42,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 886,
+          "remainder": 0
+        },
+        "center_by_sixes": 443,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 76,
+        "left_prime": 2687,
+        "middle": 2688,
+        "right_prime": 2689,
+        "source_number": "2687|2689",
+        "additive": {
+          "exact_sum": 5376,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 7225343,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 23,
+          "left_root": 5,
+          "right_digit_sum": 25,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 48,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 896,
+          "remainder": 0
+        },
+        "center_by_sixes": 448,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 77,
+        "left_prime": 2711,
+        "middle": 2712,
+        "right_prime": 2713,
+        "source_number": "2711|2713",
+        "additive": {
+          "exact_sum": 5424,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 7354943,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 904,
+          "remainder": 0
+        },
+        "center_by_sixes": 452,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 78,
+        "left_prime": 2729,
+        "middle": 2730,
+        "right_prime": 2731,
+        "source_number": "2729|2731",
+        "additive": {
+          "exact_sum": 5460,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 7452899,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 20,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 33,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 910,
+          "remainder": 0
+        },
+        "center_by_sixes": 455,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 79,
+        "left_prime": 2789,
+        "middle": 2790,
+        "right_prime": 2791,
+        "source_number": "2789|2791",
+        "additive": {
+          "exact_sum": 5580,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 7784099,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 26,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 45,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 930,
+          "remainder": 0
+        },
+        "center_by_sixes": 465,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 80,
+        "left_prime": 2801,
+        "middle": 2802,
+        "right_prime": 2803,
+        "source_number": "2801|2803",
+        "additive": {
+          "exact_sum": 5604,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 7851203,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 934,
+          "remainder": 0
+        },
+        "center_by_sixes": 467,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 81,
+        "left_prime": 2969,
+        "middle": 2970,
+        "right_prime": 2971,
+        "source_number": "2969|2971",
+        "additive": {
+          "exact_sum": 5940,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 8820899,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 26,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 45,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 990,
+          "remainder": 0
+        },
+        "center_by_sixes": 495,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 82,
+        "left_prime": 2999,
+        "middle": 3000,
+        "right_prime": 3001,
+        "source_number": "2999|3001",
+        "additive": {
+          "exact_sum": 6000,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 8999999,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 29,
+          "left_root": 2,
+          "right_digit_sum": 4,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 33,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 1000,
+          "remainder": 0
+        },
+        "center_by_sixes": 500,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 83,
+        "left_prime": 3119,
+        "middle": 3120,
+        "right_prime": 3121,
+        "source_number": "3119|3121",
+        "additive": {
+          "exact_sum": 6240,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 9734399,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 21,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 1040,
+          "remainder": 0
+        },
+        "center_by_sixes": 520,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 84,
+        "left_prime": 3167,
+        "middle": 3168,
+        "right_prime": 3169,
+        "source_number": "3167|3169",
+        "additive": {
+          "exact_sum": 6336,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 10036223,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 36,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 1056,
+          "remainder": 0
+        },
+        "center_by_sixes": 528,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 85,
+        "left_prime": 3251,
+        "middle": 3252,
+        "right_prime": 3253,
+        "source_number": "3251|3253",
+        "additive": {
+          "exact_sum": 6504,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 10575503,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 11,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 24,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 1084,
+          "remainder": 0
+        },
+        "center_by_sixes": 542,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 86,
+        "left_prime": 3257,
+        "middle": 3258,
+        "right_prime": 3259,
+        "source_number": "3257|3259",
+        "additive": {
+          "exact_sum": 6516,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 10614563,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 36,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 1086,
+          "remainder": 0
+        },
+        "center_by_sixes": 543,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 87,
+        "left_prime": 3299,
+        "middle": 3300,
+        "right_prime": 3301,
+        "source_number": "3299|3301",
+        "additive": {
+          "exact_sum": 6600,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 10889999,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 23,
+          "left_root": 5,
+          "right_digit_sum": 7,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 30,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 1100,
+          "remainder": 0
+        },
+        "center_by_sixes": 550,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 88,
+        "left_prime": 3329,
+        "middle": 3330,
+        "right_prime": 3331,
+        "source_number": "3329|3331",
+        "additive": {
+          "exact_sum": 6660,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 11088899,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 10,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 27,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 1110,
+          "remainder": 0
+        },
+        "center_by_sixes": 555,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 89,
+        "left_prime": 3359,
+        "middle": 3360,
+        "right_prime": 3361,
+        "source_number": "3359|3361",
+        "additive": {
+          "exact_sum": 6720,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 11289599,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 20,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 33,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 1120,
+          "remainder": 0
+        },
+        "center_by_sixes": 560,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 90,
+        "left_prime": 3371,
+        "middle": 3372,
+        "right_prime": 3373,
+        "source_number": "3371|3373",
+        "additive": {
+          "exact_sum": 6744,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 11370383,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 16,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 30,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 1124,
+          "remainder": 0
+        },
+        "center_by_sixes": 562,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 91,
+        "left_prime": 3389,
+        "middle": 3390,
+        "right_prime": 3391,
+        "source_number": "3389|3391",
+        "additive": {
+          "exact_sum": 6780,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 11492099,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 23,
+          "left_root": 5,
+          "right_digit_sum": 16,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 39,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 1130,
+          "remainder": 0
+        },
+        "center_by_sixes": 565,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 92,
+        "left_prime": 3461,
+        "middle": 3462,
+        "right_prime": 3463,
+        "source_number": "3461|3463",
+        "additive": {
+          "exact_sum": 6924,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 11985443,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 14,
+          "left_root": 5,
+          "right_digit_sum": 16,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 30,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 1154,
+          "remainder": 0
+        },
+        "center_by_sixes": 577,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 93,
+        "left_prime": 3467,
+        "middle": 3468,
+        "right_prime": 3469,
+        "source_number": "3467|3469",
+        "additive": {
+          "exact_sum": 6936,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 12027023,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 20,
+          "left_root": 2,
+          "right_digit_sum": 22,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 42,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 1156,
+          "remainder": 0
+        },
+        "center_by_sixes": 578,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 94,
+        "left_prime": 3527,
+        "middle": 3528,
+        "right_prime": 3529,
+        "source_number": "3527|3529",
+        "additive": {
+          "exact_sum": 7056,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 12446783,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 36,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 1176,
+          "remainder": 0
+        },
+        "center_by_sixes": 588,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 95,
+        "left_prime": 3539,
+        "middle": 3540,
+        "right_prime": 3541,
+        "source_number": "3539|3541",
+        "additive": {
+          "exact_sum": 7080,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 12531599,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 20,
+          "left_root": 2,
+          "right_digit_sum": 13,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 33,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 1180,
+          "remainder": 0
+        },
+        "center_by_sixes": 590,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 96,
+        "left_prime": 3557,
+        "middle": 3558,
+        "right_prime": 3559,
+        "source_number": "3557|3559",
+        "additive": {
+          "exact_sum": 7116,
+          "digital_root": 6
+        },
+        "multiplicative": {
+          "exact_product": 12659363,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 20,
+          "left_root": 2,
+          "right_digit_sum": 22,
+          "right_root": 4,
+          "pair_of_roots": [
+            2,
+            4
+          ],
+          "unreduced_sum_of_digit_sums": 42,
+          "sum_of_roots": 6,
+          "folded_root": 6
+        },
+        "center_by_threes": {
+          "quotient": 1186,
+          "remainder": 0
+        },
+        "center_by_sixes": 593,
+        "k_mod_3": 2,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 97,
+        "left_prime": 3581,
+        "middle": 3582,
+        "right_prime": 3583,
+        "source_number": "3581|3583",
+        "additive": {
+          "exact_sum": 7164,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 12830723,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 36,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 1194,
+          "remainder": 0
+        },
+        "center_by_sixes": 597,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 98,
+        "left_prime": 3671,
+        "middle": 3672,
+        "right_prime": 3673,
+        "source_number": "3671|3673",
+        "additive": {
+          "exact_sum": 7344,
+          "digital_root": 9
+        },
+        "multiplicative": {
+          "exact_product": 13483583,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 17,
+          "left_root": 8,
+          "right_digit_sum": 19,
+          "right_root": 1,
+          "pair_of_roots": [
+            8,
+            1
+          ],
+          "unreduced_sum_of_digit_sums": 36,
+          "sum_of_roots": 9,
+          "folded_root": 9
+        },
+        "center_by_threes": {
+          "quotient": 1224,
+          "remainder": 0
+        },
+        "center_by_sixes": 612,
+        "k_mod_3": 0,
+        "classification": "6k_pm_1"
+      },
+      {
+        "index": 99,
+        "left_prime": 3767,
+        "middle": 3768,
+        "right_prime": 3769,
+        "source_number": "3767|3769",
+        "additive": {
+          "exact_sum": 7536,
+          "digital_root": 3
+        },
+        "multiplicative": {
+          "exact_product": 14197823,
+          "digital_root": 8
+        },
+        "digit_fold": {
+          "left_digit_sum": 23,
+          "left_root": 5,
+          "right_digit_sum": 25,
+          "right_root": 7,
+          "pair_of_roots": [
+            5,
+            7
+          ],
+          "unreduced_sum_of_digit_sums": 48,
+          "sum_of_roots": 12,
+          "folded_root": 3
+        },
+        "center_by_threes": {
+          "quotient": 1256,
+          "remainder": 0
+        },
+        "center_by_sixes": 628,
+        "k_mod_3": 1,
+        "classification": "6k_pm_1"
+      }
+    ]
+  }
+}

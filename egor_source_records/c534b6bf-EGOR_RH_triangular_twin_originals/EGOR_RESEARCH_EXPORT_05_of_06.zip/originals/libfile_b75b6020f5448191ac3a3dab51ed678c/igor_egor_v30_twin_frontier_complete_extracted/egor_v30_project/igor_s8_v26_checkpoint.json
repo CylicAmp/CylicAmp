@@ -1,0 +1,89 @@
+{
+  "chain": "6f4721be34e4975a896ab27d1afdb4e09767c66e27f52de242f8a1f0217fb6fc",
+  "content_sha256": "47810133c84ace24173826d82955b1b42e8ba388496c9583d025d0cc3e18f45a",
+  "counter": 20,
+  "recent": [
+    {
+      "id": "claim:f2ea1946495c0bb75a498f1b7f859231db6d1e5db5e2146c8fca8ae7e47d3c4d",
+      "index": 1
+    },
+    {
+      "id": "claim:1f8c40469cec2922fae2bd7c3f3d1502a29492f794efd72b3ac14ba24e999149",
+      "index": 2
+    },
+    {
+      "id": "claim:6bfbc8dd57dc3d06751fe83e016577a105ad6208907aab7cd6c1012d1137dd10",
+      "index": 3
+    },
+    {
+      "id": "claim:6f2d80849078e1feb0b9f6f16516cf72d698ddb07d2594ad0b7b0772c265cf6a",
+      "index": 4
+    },
+    {
+      "id": "claim:c0e5f757aefa102e4190eebad3f644cdbcc9933289c43aa30257738b6ab3f43a",
+      "index": 5
+    },
+    {
+      "id": "claim:8a194d87708a0bdbb44390de9adc0fc33c46f3011e372d5c29febfaaff10892c",
+      "index": 6
+    },
+    {
+      "id": "claim:656db3288d22588322dee8f89091ffcc9326f8b32b37af75d24676086f5e91de",
+      "index": 7
+    },
+    {
+      "id": "claim:14db57d99fdb1b9e6817f773f82b926edc25002f8520689c1797fde5000d23a7",
+      "index": 8
+    },
+    {
+      "id": "claim:e7f8f1fd13356cbb35ea21355239690c010028a71c4ee4e2f088188d16ed4f54",
+      "index": 9
+    },
+    {
+      "id": "claim:46a04e959576f0591144a46bc4ed2734e3e441465e86cd7afda088b66e3e3607",
+      "index": 10
+    },
+    {
+      "id": "claim:053322928f4e31a02057d71536eadd646609639f8bfd77f74450ea267aa0ae71",
+      "index": 11
+    },
+    {
+      "id": "claim:fd3f66f8d04d758b35c1b22f2835d9147f4926455eac3b28e794a032a6cce327",
+      "index": 12
+    },
+    {
+      "id": "claim:c996023d70cecb08f10b83d8da784f2ab52fecb9986b6746b403415c4ddb630f",
+      "index": 13
+    },
+    {
+      "id": "claim:7b603ee63741c49ca9c231ab73c5bfa29809bd94abcfd751fbbe02c177ac91b5",
+      "index": 14
+    },
+    {
+      "id": "claim:b626696682c8b9ee42b391ded61a67e10beea34345dd2168779758155bcc2258",
+      "index": 15
+    },
+    {
+      "id": "claim:6966ebf588a174431099c2e173eb070cb34df420a8508fb25560ee2ef651e4cc",
+      "index": 16
+    },
+    {
+      "id": "claim:66a5f8261f00bd7a9deb663293f9defb9c91625b75e283ede90b9f5df0bdc6ed",
+      "index": 17
+    },
+    {
+      "id": "claim:460b07e2e9643f2d18aa664616f8181bb9989d2fb17151c1600750157a79a76c",
+      "index": 18
+    },
+    {
+      "id": "claim:210420128ccbfa6907a8728701ba5b3e2361822782c9bc2f09f7ef9554b7649b",
+      "index": 19
+    },
+    {
+      "id": "claim:942008d0c229d67db49f945de032be8dade57241f08ffac34f3a4b9c2d92246a",
+      "index": 20
+    }
+  ],
+  "recent_max": 24,
+  "schema": "igor.checkpoint.v25"
+}

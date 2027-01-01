@@ -1,0 +1,24 @@
+control_4 principal residual 6.439e-15  vector 369 residual 9.368e-17
+control_offline_left principal residual 2.512e-14  vector 369 residual 8.178e-15
+control_offline_right principal residual 5.410e-15  vector 369 residual 2.790e-15
+zero_1 principal residual 7.851e-15  vector 369 residual 4.052e-15
+zero_2 principal residual 4.150e-15  vector 369 residual 1.249e-14
+zero_3 principal residual 2.934e-14  vector 369 residual 2.030e-14
+zero_4 principal residual 3.603e-14  vector 369 residual 3.164e-14
+zero_5 principal residual 4.444e-14  vector 369 residual 3.864e-14
+zero_6 principal residual 5.854e-14  vector 369 residual 2.043e-14
+zero_7 principal residual 7.039e-14  vector 369 residual 3.270e-14
+zero_8 principal residual 5.458e-14  vector 369 residual 4.295e-14
+zero_9 principal residual 4.893e-14  vector 369 residual 4.402e-14
+zero_10 principal residual 6.788e-14  vector 369 residual 4.887e-14
+zero_11 principal residual 1.883e-14  vector 369 residual 2.688e-14
+zero_12 principal residual 5.879e-14  vector 369 residual 4.467e-14
+zero_13 principal residual 5.792e-14  vector 369 residual 6.774e-14
+zero_14 principal residual 2.129e-14  vector 369 residual 9.470e-14
+zero_15 principal residual 9.684e-14  vector 369 residual 3.789e-14
+zero_16 principal residual 1.091e-14  vector 369 residual 7.821e-14
+zero_17 principal residual 7.069e-14  vector 369 residual 6.325e-14
+zero_18 principal residual 8.529e-14  vector 369 residual 5.376e-14
+zero_19 principal residual 7.151e-14  vector 369 residual 8.440e-14
+zero_20 principal residual 1.432e-13  vector 369 residual 6.442e-14
+PASS: all integer and numerical checks

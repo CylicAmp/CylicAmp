@@ -1,0 +1,57 @@
+{
+  "task": "scale",
+  "status": "PASS",
+  "limit": 2500,
+  "reference_count": 271,
+  "wheel_benchmarks": [
+    {
+      "wheel": [],
+      "matches_reference": true,
+      "excluded": 0,
+      "twin_pairs": 271,
+      "seconds": 0.002773846000081903
+    },
+    {
+      "wheel": [
+        5
+      ],
+      "matches_reference": true,
+      "excluded": 999,
+      "twin_pairs": 271,
+      "seconds": 0.0030317340001602133
+    },
+    {
+      "wheel": [
+        5,
+        7
+      ],
+      "matches_reference": true,
+      "excluded": 1428,
+      "twin_pairs": 271,
+      "seconds": 0.002804681999805325
+    },
+    {
+      "wheel": [
+        5,
+        7,
+        11
+      ],
+      "matches_reference": true,
+      "excluded": 1622,
+      "twin_pairs": 271,
+      "seconds": 0.002519453000104477
+    },
+    {
+      "wheel": [
+        5,
+        7,
+        11,
+        13
+      ],
+      "matches_reference": true,
+      "excluded": 1757,
+      "twin_pairs": 271,
+      "seconds": 0.0024322720000782283
+    }
+  ]
+}

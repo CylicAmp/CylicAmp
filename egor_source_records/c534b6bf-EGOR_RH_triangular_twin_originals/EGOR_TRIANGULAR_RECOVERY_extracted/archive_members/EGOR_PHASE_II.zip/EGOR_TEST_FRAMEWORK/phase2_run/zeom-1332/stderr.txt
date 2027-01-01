@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/tmp68m6rnn5/work/verify.py", line 27, in <module>
+    assert np.allclose(np.fft.ifft(h,norm='ortho').real,w,rtol=1e-10,atol=1e-8)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,67 @@
+{
+  "balanced_v29_rounds": 63,
+  "checkpoint_sha256": "a143419bca6803c73e12b3b44e5c663c7cffcaca1eea6df9932dff1ab1a9c629",
+  "checkpoint_status": "VERIFIED_SHA256",
+  "exploration_distribution": {
+    "ant_parity_mask": 5,
+    "balancing_complements": 10,
+    "counterexample_hunt": 51,
+    "cyclic_blocks": 19,
+    "fibonacci_cubic": 18,
+    "triangular_modular": 20
+  },
+  "external_novelty_verified": 0,
+  "generation_reports": {
+    "balanced": [
+      "generation_001.json",
+      "generation_002.json",
+      "generation_003.json",
+      "generation_004.json"
+    ],
+    "original": [
+      "generation_01.json",
+      "generation_02.json",
+      "generation_03.json"
+    ]
+  },
+  "hypotheses_rechecked": 39,
+  "initial_v22_rounds": 60,
+  "master_seed": 20261014,
+  "precision_policy": {
+    "floating_point": "time diagnostics and selection heuristics only, not universal proof",
+    "mathematical_integers": "exact Python integers; no forced 32- or 64-bit word",
+    "max_tested_base": 12,
+    "max_tested_modulus": 35,
+    "unsigned_bits_for_base": 4,
+    "unsigned_bits_for_modulus": 6
+  },
+  "protocol_description": "stack-safe, evidence-graded, novelty-gated and fairness-corrected finite recursive exploration",
+  "recheck_failures": [],
+  "rounds_total": 123,
+  "schema": "egor.recursive_audit.v29",
+  "synthetic_or_real_data": "preprogrammed mathematical tests; finite Langton simulations; no live external systems",
+  "total_grades": {
+    "errors": 0,
+    "finite_verified": 15,
+    "new_to_ledger": 74,
+    "previously_known": 10,
+    "proof_claims": 69,
+    "refuted": 39
+  },
+  "v22_grades": {
+    "FINITE_VERIFIED": 6,
+    "PROVED": 15,
+    "REJECTED": 39
+  },
+  "v29_grades": {
+    "FINITE_VERIFIED": 9,
+    "PROVED": 54
+  },
+  "warnings": [
+    "Proof labels are inherited evaluator certificates, not external mathematical peer review.",
+    "Infinite recurrence cannot be guaranteed on finite hardware; this code stops at exhaustion or operator/host interruption.",
+    "No world-first novelty established.",
+    "Earlier rejected cases were re-evaluated from saved keys, not original witness bytes.",
+    "An interrupted generation was recovered from bounded recent-event checkpoint window."
+  ]
+}

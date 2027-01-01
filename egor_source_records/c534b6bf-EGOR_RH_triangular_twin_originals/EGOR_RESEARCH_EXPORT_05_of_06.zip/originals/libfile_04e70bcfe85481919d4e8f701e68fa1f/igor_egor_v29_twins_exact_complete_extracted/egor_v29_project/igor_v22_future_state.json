@@ -1,0 +1,603 @@
+{
+  "claim_registry": {
+    "counterexample_hunt:cyclic_mean_always_integral:10": {
+      "grade": "PROVED",
+      "hypothesis": "three-block cyclic average is integral for all blocks in base 10",
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "round": 2
+    },
+    "counterexample_hunt:cyclic_mean_always_integral:16": {
+      "grade": "PROVED",
+      "hypothesis": "three-block cyclic average is integral for all blocks in base 16",
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "round": 6
+    }
+  },
+  "content_sha256": "5e651de4a75ca3237894f9fe68aca00d69a4afc626b29f095698bfaf45aaea65",
+  "created_utc": "2026-10-09T20:57:32.609830+00:00",
+  "cursors": {
+    "ant_parity_mask": 5,
+    "balancing_complements": 0,
+    "counterexample_hunt": 11,
+    "cyclic_blocks": 0,
+    "fibonacci_cubic": 0,
+    "triangular_modular": 0
+  },
+  "generation_runs": 2,
+  "history_chain_sha256": "94843118aefa62e8eef59335457feb271f282b7214378e16fca8520a78841cd6",
+  "limitations": [
+    "Finite parameter pools; explicit stop on exhaustion. No promise of infinite novelty.",
+    "Fixed-size in-memory/persistent summaries; evicted events cannot be reconstructed.",
+    "A v19 proof certificate is not independent peer review or literature novelty.",
+    "Finite ant tests do not prove infinite Langton highway permanence.",
+    "No model weight training and no automatic source rewriting.",
+    "Host termination or loss of power can stop the process; resume from last checkpoint."
+  ],
+  "master_seed": 20261009,
+  "max_base": 12,
+  "max_modulus": 35,
+  "policy": {
+    "ant_parity_mask": {
+      "attempts": 5,
+      "errors": 0,
+      "finite_verified": 5,
+      "new_to_ledger": 0,
+      "proof_claims": 0,
+      "refuted": 0
+    },
+    "balancing_complements": {
+      "attempts": 0,
+      "errors": 0,
+      "finite_verified": 0,
+      "new_to_ledger": 0,
+      "proof_claims": 0,
+      "refuted": 0
+    },
+    "counterexample_hunt": {
+      "attempts": 11,
+      "errors": 0,
+      "finite_verified": 0,
+      "new_to_ledger": 2,
+      "proof_claims": 2,
+      "refuted": 9
+    },
+    "cyclic_blocks": {
+      "attempts": 0,
+      "errors": 0,
+      "finite_verified": 0,
+      "new_to_ledger": 0,
+      "proof_claims": 0,
+      "refuted": 0
+    },
+    "fibonacci_cubic": {
+      "attempts": 0,
+      "errors": 0,
+      "finite_verified": 0,
+      "new_to_ledger": 0,
+      "proof_claims": 0,
+      "refuted": 0
+    },
+    "triangular_modular": {
+      "attempts": 0,
+      "errors": 0,
+      "finite_verified": 0,
+      "new_to_ledger": 0,
+      "proof_claims": 0,
+      "refuted": 0
+    }
+  },
+  "recent_events": [
+    {
+      "counterexample": null,
+      "domain": "ant_parity_mask",
+      "elapsed_ms": 524.03,
+      "error": null,
+      "grade": "FINITE_VERIFIED",
+      "key": "ant_parity_mask:104",
+      "novelty": "PREVIOUSLY_KNOWN",
+      "parameters": {
+        "holdout_cycles": 18
+      },
+      "proof_type": "finite_mask_geometry",
+      "result_sha256": "a1edc0e986bd4010ce950916fb8ab31cc97f97b6a225110318386b5fe687a688",
+      "round": 1
+    },
+    {
+      "counterexample": null,
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 497.03,
+      "error": null,
+      "grade": "PROVED",
+      "key": "counterexample_hunt:cyclic_mean_always_integral:10",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "kind": "cyclic_mean_always_integral",
+        "modulus": 10
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "bb2d6351852f9e5f54dc50ce2a4165413d6a3e617c5e7d6c7a181504d8123691",
+      "round": 2
+    },
+    {
+      "counterexample": null,
+      "domain": "ant_parity_mask",
+      "elapsed_ms": 527.96,
+      "error": null,
+      "grade": "FINITE_VERIFIED",
+      "key": "ant_parity_mask:104",
+      "novelty": "PREVIOUSLY_KNOWN",
+      "parameters": {
+        "holdout_cycles": 400
+      },
+      "proof_type": "finite_mask_geometry",
+      "result_sha256": "4c4f2b6eb5d58a1750883141380b3611aa72e9fac08c56c7059eeb84ce65223c",
+      "round": 3
+    },
+    {
+      "counterexample": null,
+      "domain": "ant_parity_mask",
+      "elapsed_ms": 478.62,
+      "error": null,
+      "grade": "FINITE_VERIFIED",
+      "key": "ant_parity_mask:104",
+      "novelty": "PREVIOUSLY_KNOWN",
+      "parameters": {
+        "holdout_cycles": 100
+      },
+      "proof_type": "finite_mask_geometry",
+      "result_sha256": "b7059f627370a92f7714d4917c62a383d3b8724eb92fa2f8404007f3687660d1",
+      "round": 4
+    },
+    {
+      "counterexample": {
+        "base": 33,
+        "blocks": [
+          1,
+          0,
+          0
+        ],
+        "orbit_sum": 1123,
+        "remainder_mod3": 1
+      },
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 472.01,
+      "error": null,
+      "grade": "REJECTED",
+      "key": "counterexample_hunt:cyclic_mean_always_integral:33",
+      "novelty": "NOT_ADMITTED",
+      "parameters": {
+        "kind": "cyclic_mean_always_integral",
+        "modulus": 33
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "5a10a05d44125fdbd480663f14b6692fdcd1596eca2ce50027c4e1703b0748ed",
+      "round": 5
+    },
+    {
+      "counterexample": null,
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 455.99,
+      "error": null,
+      "grade": "PROVED",
+      "key": "counterexample_hunt:cyclic_mean_always_integral:16",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "kind": "cyclic_mean_always_integral",
+        "modulus": 16
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "969602263c1000c92c0b1bb6ac9fe7ccd8a8a93f07a351010edd48b3103c31a5",
+      "round": 6
+    },
+    {
+      "counterexample": null,
+      "domain": "ant_parity_mask",
+      "elapsed_ms": 498.91,
+      "error": null,
+      "grade": "FINITE_VERIFIED",
+      "key": "ant_parity_mask:104",
+      "novelty": "PREVIOUSLY_KNOWN",
+      "parameters": {
+        "holdout_cycles": 200
+      },
+      "proof_type": "finite_mask_geometry",
+      "result_sha256": "d69e425d616225b276b70fbb5b00a1da3b7f221841b9a6081b8e5bc198c7ded0",
+      "round": 7
+    },
+    {
+      "counterexample": null,
+      "domain": "ant_parity_mask",
+      "elapsed_ms": 470.68,
+      "error": null,
+      "grade": "FINITE_VERIFIED",
+      "key": "ant_parity_mask:104",
+      "novelty": "PREVIOUSLY_KNOWN",
+      "parameters": {
+        "holdout_cycles": 40
+      },
+      "proof_type": "finite_mask_geometry",
+      "result_sha256": "e55d91b9803d0412769e37a7a9aed166e67e9effcbc55d3b38d90e41df2a354d",
+      "round": 8
+    },
+    {
+      "counterexample": {
+        "left": 0,
+        "n": 1,
+        "right": 24
+      },
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 496.3,
+      "error": null,
+      "grade": "REJECTED",
+      "key": "counterexample_hunt:fibonacci_universal_six:34",
+      "novelty": "NOT_ADMITTED",
+      "parameters": {
+        "kind": "fibonacci_universal_six",
+        "modulus": 34
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "c7f719786549b9a857fe9f2c8d0445b36490d41b2eda876eaebae4abace2adeb",
+      "round": 9
+    },
+    {
+      "counterexample": {
+        "left": 6,
+        "n": 1,
+        "right": 9
+      },
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 510.15,
+      "error": null,
+      "grade": "REJECTED",
+      "key": "counterexample_hunt:triangular_five_period:19",
+      "novelty": "NOT_ADMITTED",
+      "parameters": {
+        "kind": "triangular_five_period",
+        "modulus": 19
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "7a656b3ad7dcf457c0a67a2919c5536a100fdc8c31131224067d30f0efa661c6",
+      "round": 10
+    },
+    {
+      "counterexample": {
+        "base": 8,
+        "blocks": [
+          1,
+          0,
+          0
+        ],
+        "orbit_sum": 73,
+        "remainder_mod3": 1
+      },
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 528.56,
+      "error": null,
+      "grade": "REJECTED",
+      "key": "counterexample_hunt:cyclic_mean_always_integral:8",
+      "novelty": "NOT_ADMITTED",
+      "parameters": {
+        "kind": "cyclic_mean_always_integral",
+        "modulus": 8
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "b829984b19967561a327c9d6fa9106ff813198d74ebfeff5108d195ae7547ca6",
+      "round": 11
+    },
+    {
+      "counterexample": {
+        "left": 0,
+        "n": 1,
+        "right": 18
+      },
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 464.58,
+      "error": null,
+      "grade": "REJECTED",
+      "key": "counterexample_hunt:fibonacci_universal_six:27",
+      "novelty": "NOT_ADMITTED",
+      "parameters": {
+        "kind": "fibonacci_universal_six",
+        "modulus": 27
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "3111a05addaa9b0a84d2a45d4275515494f7fd5d656441cd8d7860ebd2560255",
+      "round": 12
+    },
+    {
+      "counterexample": {
+        "left": 0,
+        "n": 1,
+        "right": 20
+      },
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 481.0,
+      "error": null,
+      "grade": "REJECTED",
+      "key": "counterexample_hunt:fibonacci_universal_six:23",
+      "novelty": "NOT_ADMITTED",
+      "parameters": {
+        "kind": "fibonacci_universal_six",
+        "modulus": 23
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "860622f466bb9026d7e979fc0a819f611f60bf8e7e78e4b8b82fcc9451305b45",
+      "round": 13
+    },
+    {
+      "counterexample": {
+        "base": 23,
+        "blocks": [
+          1,
+          0,
+          0
+        ],
+        "orbit_sum": 553,
+        "remainder_mod3": 1
+      },
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 489.58,
+      "error": null,
+      "grade": "REJECTED",
+      "key": "counterexample_hunt:cyclic_mean_always_integral:23",
+      "novelty": "NOT_ADMITTED",
+      "parameters": {
+        "kind": "cyclic_mean_always_integral",
+        "modulus": 23
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "cd4e61bb12ed6d1ca1d41b1aca17fcd5b30448d108e561e7a9cab5672d7dbc1e",
+      "round": 14
+    },
+    {
+      "counterexample": {
+        "base": 30,
+        "blocks": [
+          1,
+          0,
+          0
+        ],
+        "orbit_sum": 931,
+        "remainder_mod3": 1
+      },
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 465.72,
+      "error": null,
+      "grade": "REJECTED",
+      "key": "counterexample_hunt:cyclic_mean_always_integral:30",
+      "novelty": "NOT_ADMITTED",
+      "parameters": {
+        "kind": "cyclic_mean_always_integral",
+        "modulus": 30
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "bfd9887d7e43f4f63dfd619a030b1f8f5491d9430008ab4d18656ab7f593e451",
+      "round": 15
+    },
+    {
+      "counterexample": {
+        "left": 0,
+        "n": 1,
+        "right": 2
+      },
+      "domain": "counterexample_hunt",
+      "elapsed_ms": 464.78,
+      "error": null,
+      "grade": "REJECTED",
+      "key": "counterexample_hunt:fibonacci_universal_six:25",
+      "novelty": "NOT_ADMITTED",
+      "parameters": {
+        "kind": "fibonacci_universal_six",
+        "modulus": 25
+      },
+      "proof_type": "finite_counterexample_or_full_cycle_certificate",
+      "result_sha256": "52bb0e08c49a9c829405ea96a9630ec5f129bfe122d683a54b0af4b47077fb80",
+      "round": 16
+    }
+  ],
+  "rounds_total": 16,
+  "schema": "igor.productive-recursion.v20",
+  "totals": {
+    "errors": 0,
+    "finite_verified": 5,
+    "new_to_ledger": 2,
+    "previously_known": 5,
+    "proof_claims": 2,
+    "refuted": 9
+  },
+  "v22_novelty_events": [
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "ant_parity_mask:104",
+      "mathematical_grade": "FINITE_VERIFIED",
+      "prior_art_category": "RELATED_PRIOR_ART_EXACT_CLAIM_UNCHECKED",
+      "public_originality": "UNDETERMINED",
+      "reason": "2026 finite-support highway preprint",
+      "research_value": "PRIORITY_CHECK_CANDIDATE",
+      "round": 1,
+      "source_domain": "ant_parity_mask",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:cyclic_mean_always_integral:10",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "NOT_NOVELTY_ELIGIBLE",
+      "round": 2,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "ant_parity_mask:104",
+      "mathematical_grade": "FINITE_VERIFIED",
+      "prior_art_category": "RELATED_PRIOR_ART_EXACT_CLAIM_UNCHECKED",
+      "public_originality": "UNDETERMINED",
+      "reason": "2026 finite-support highway preprint",
+      "research_value": "PRIORITY_CHECK_CANDIDATE",
+      "round": 3,
+      "source_domain": "ant_parity_mask",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "ant_parity_mask:104",
+      "mathematical_grade": "FINITE_VERIFIED",
+      "prior_art_category": "RELATED_PRIOR_ART_EXACT_CLAIM_UNCHECKED",
+      "public_originality": "UNDETERMINED",
+      "reason": "2026 finite-support highway preprint",
+      "research_value": "PRIORITY_CHECK_CANDIDATE",
+      "round": 4,
+      "source_domain": "ant_parity_mask",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:cyclic_mean_always_integral:33",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 5,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:cyclic_mean_always_integral:16",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "NOT_NOVELTY_ELIGIBLE",
+      "round": 6,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "ant_parity_mask:104",
+      "mathematical_grade": "FINITE_VERIFIED",
+      "prior_art_category": "RELATED_PRIOR_ART_EXACT_CLAIM_UNCHECKED",
+      "public_originality": "UNDETERMINED",
+      "reason": "2026 finite-support highway preprint",
+      "research_value": "PRIORITY_CHECK_CANDIDATE",
+      "round": 7,
+      "source_domain": "ant_parity_mask",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "ant_parity_mask:104",
+      "mathematical_grade": "FINITE_VERIFIED",
+      "prior_art_category": "RELATED_PRIOR_ART_EXACT_CLAIM_UNCHECKED",
+      "public_originality": "UNDETERMINED",
+      "reason": "2026 finite-support highway preprint",
+      "research_value": "PRIORITY_CHECK_CANDIDATE",
+      "round": 8,
+      "source_domain": "ant_parity_mask",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:fibonacci_universal_six:34",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 9,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:triangular_five_period:19",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 10,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:cyclic_mean_always_integral:8",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 11,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:fibonacci_universal_six:27",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 12,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:fibonacci_universal_six:23",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 13,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:cyclic_mean_always_integral:23",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 14,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:cyclic_mean_always_integral:30",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 15,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:fibonacci_universal_six:25",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 16,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    }
+  ],
+  "v22_selection_protocol": "novelty_priority_plus_exploration; not probability of originality"
+}

@@ -1,0 +1,260 @@
+{
+  "case_id": "SYNTHETIC-ALL-SIGNALS",
+  "conclusion_scope": "Technical RFS-1 indicators only; not proof of provider intent, actual law violation, or legal burden shift.",
+  "counts": {
+    "CONFLICT": 1,
+    "FAIL": 5,
+    "INDETERMINATE": 0,
+    "PASS": 1
+  },
+  "findings": [
+    {
+      "case_id": "SYNTHETIC-ALL-SIGNALS",
+      "corroboration_refs": [
+        {
+          "artifact_class": "versioned_privacy_contract",
+          "ref": "SYNTH:versioned_privacy_contract"
+        },
+        {
+          "artifact_class": "runtime_event",
+          "ref": "SYNTH:runtime_event"
+        }
+      ],
+      "event_id": "obs1",
+      "event_timestamp": null,
+      "finding_excludes_legal_liability": true,
+      "finding_id": "cc9e9cd35fcc02a6e72c36db",
+      "predicate": "P1",
+      "technical_status": "FAIL"
+    },
+    {
+      "case_id": "SYNTHETIC-ALL-SIGNALS",
+      "corroboration_refs": [
+        {
+          "artifact_class": "ui_graph",
+          "ref": "SYNTH:ui_graph"
+        },
+        {
+          "artifact_class": "interaction_trace",
+          "ref": "SYNTH:interaction_trace"
+        }
+      ],
+      "event_id": null,
+      "event_timestamp": null,
+      "finding_excludes_legal_liability": true,
+      "finding_id": "c01674152715f3f722df06d9",
+      "predicate": "P2",
+      "technical_status": "FAIL"
+    },
+    {
+      "case_id": "SYNTHETIC-ALL-SIGNALS",
+      "corroboration_refs": [
+        {
+          "artifact_class": "otel_span",
+          "ref": "SYNTH:otel_span"
+        },
+        {
+          "artifact_class": "gateway_payload",
+          "ref": "SYNTH:gateway_payload"
+        }
+      ],
+      "event_id": "cross1",
+      "event_timestamp": "2026-10-09T14:22:11Z",
+      "finding_excludes_legal_liability": true,
+      "finding_id": "451d17650ab5cd9939c546d6",
+      "predicate": "P3",
+      "technical_status": "FAIL"
+    },
+    {
+      "case_id": "SYNTHETIC-ALL-SIGNALS",
+      "corroboration_refs": [
+        {
+          "artifact_class": "transaction_table",
+          "ref": "SYNTH:transaction_table"
+        },
+        {
+          "artifact_class": "independent_receipt_export",
+          "ref": "SYNTH:independent_receipt_export"
+        }
+      ],
+      "event_id": null,
+      "event_timestamp": null,
+      "finding_excludes_legal_liability": true,
+      "finding_id": "9c373ebbd785f12ca152f85d",
+      "predicate": "P4",
+      "technical_status": "FAIL"
+    },
+    {
+      "case_id": "SYNTHETIC-ALL-SIGNALS",
+      "corroboration_refs": [
+        {
+          "artifact_class": "object_store_snapshot",
+          "ref": "SYNTH:object_store_snapshot"
+        },
+        {
+          "artifact_class": "retention_scheduler_log",
+          "ref": "SYNTH:retention_scheduler_log"
+        }
+      ],
+      "event_id": "record_x",
+      "event_timestamp": null,
+      "finding_excludes_legal_liability": true,
+      "finding_id": "dfada26cbd8e4d267b49c10f",
+      "predicate": "P6",
+      "technical_status": "FAIL"
+    },
+    {
+      "case_id": "SYNTHETIC-ALL-SIGNALS",
+      "corroboration_refs": [
+        {
+          "artifact_class": "otel_span",
+          "ref": null
+        },
+        {
+          "artifact_class": "gateway_payload",
+          "ref": null
+        }
+      ],
+      "event_id": null,
+      "event_timestamp": null,
+      "finding_excludes_legal_liability": true,
+      "finding_id": "bdf6fb89a0779b86591e895b",
+      "predicate": "P7",
+      "technical_status": "CONFLICT"
+    }
+  ],
+  "input_sha256": "516506e6a8761cc8f6371618401640bec577495a2e18e21e733329fe61780fee",
+  "instrument_limitations": "Artifact references and source-class declarations do not authenticate evidence; run evidence-chain verification separately.",
+  "report_sha256": "a44487f4e506631825f8607e22de97e9acf815f087e66736c67d6d6a0531334c",
+  "results": {
+    "P1": {
+      "contradictions": [
+        {
+          "action": "train",
+          "claim": "no_training",
+          "event": "obs1"
+        }
+      ],
+      "corroboration": {
+        "classes": [
+          "runtime_event",
+          "versioned_privacy_contract"
+        ],
+        "ok": true,
+        "reason": "artifact classes declared; their origin/authenticity is not automatically verified"
+      },
+      "predicate": "P1",
+      "reason": "Observed reachable material action contradicts explicit scoped public commitment",
+      "status": "FAIL",
+      "unmatched": []
+    },
+    "P2": {
+      "accept_cost": 1.5,
+      "corroboration": {
+        "classes": [
+          "interaction_trace",
+          "ui_graph"
+        ],
+        "ok": true,
+        "reason": "artifact classes declared; their origin/authenticity is not automatically verified"
+      },
+      "kappa": 1.5,
+      "predicate": "P2",
+      "ratio": 6.666666667,
+      "reason": "Configured engineering asymmetry threshold comparison",
+      "reject_cost": 10.0,
+      "status": "FAIL",
+      "threshold_is_legal_rule": false
+    },
+    "P3": {
+      "corroboration": {
+        "classes": [
+          "gateway_payload",
+          "otel_span"
+        ],
+        "ok": true,
+        "reason": "artifact classes declared; their origin/authenticity is not automatically verified"
+      },
+      "out_of_scope": [
+        {
+          "category": "contact_metadata",
+          "event": "cross1",
+          "purpose": "ad_targeting",
+          "recipient": "advertiser",
+          "timestamp": "2026-10-09T14:22:11Z"
+        }
+      ],
+      "predicate": "P3",
+      "reason": "Observed crossing falls outside recorded time/purpose/recipient/category scope",
+      "status": "FAIL",
+      "unknown": []
+    },
+    "P4": {
+      "absolute_gap": 0.6,
+      "alpha": 0.05,
+      "causation_inferred": false,
+      "confidence_bound_hoeffding": 0.29604144,
+      "corroboration": {
+        "classes": [
+          "independent_receipt_export",
+          "transaction_table"
+        ],
+        "ok": true,
+        "reason": "artifact classes declared; their origin/authenticity is not automatically verified"
+      },
+      "design": "synthetic randomized fixture only",
+      "epsilon": 0.1,
+      "fisher_p": 0.0,
+      "predicate": "P4",
+      "preregistered_design_power_approx": 0.99998735,
+      "rate_a": 0.8,
+      "rate_b": 0.2,
+      "reason": "Material significant observational cohort disparity (not proof of mechanism or legal discrimination)",
+      "status": "FAIL"
+    },
+    "P5": {
+      "measured_sha256": "0b02bed45161fc4c2ac5fda88c75978c1eb45ca03176747d0cd939d3ca89381a",
+      "predicate": "P5",
+      "reason": "Local/public file hashes independently recomputed and vector test receipt asserted",
+      "reference_vector_assertion_independently_verified": false,
+      "status": "PASS"
+    },
+    "P6": {
+      "breaches": [
+        {
+          "expired_at": "2026-10-01T00:00:00Z",
+          "id": "record_x"
+        }
+      ],
+      "corroboration": {
+        "classes": [
+          "object_store_snapshot",
+          "retention_scheduler_log"
+        ],
+        "ok": true,
+        "reason": "artifact classes declared; their origin/authenticity is not automatically verified"
+      },
+      "predicate": "P6",
+      "reason": "Record persisted or deletion completed beyond authorized deadline",
+      "status": "FAIL",
+      "unknown": []
+    },
+    "P7": {
+      "conflicts": [
+        {
+          "id": "boundary_path",
+          "values": [
+            "advertiser",
+            "support_service"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "predicate": "P7",
+      "reason": "Independent artifact classes disagree: investigation needed, not automatic liability",
+      "status": "CONFLICT"
+    }
+  },
+  "schema": "egor.rfs1.v1",
+  "synthetic_fixture": true
+}

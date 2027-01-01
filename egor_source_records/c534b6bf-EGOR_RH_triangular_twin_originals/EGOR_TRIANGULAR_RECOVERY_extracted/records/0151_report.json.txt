@@ -1,0 +1,163 @@
+{
+  "engine": "E-G",
+  "version": "0.37",
+  "seed": 20261010,
+  "initial_observations": 3072,
+  "new_neural_cycle_observations": 384,
+  "random_control_observations": 384,
+  "total_experimental_observations": 3840,
+  "split": {
+    "train_initial": 2155,
+    "validation": 629,
+    "test": 288,
+    "train_final": 2539
+  },
+  "architecture": [
+    16,
+    24,
+    16,
+    8,
+    1
+  ],
+  "hidden_layers": 3,
+  "parameters": 953,
+  "weight_updates": 3750,
+  "precision_probe": {
+    "selected": "float16",
+    "max_probe_probability_difference": 0.001705765724182129,
+    "acceptance_budget": 0.04,
+    "attempts": [
+      {
+        "format": "float16",
+        "initial": {
+          "n": 256,
+          "accuracy": 0.43359375,
+          "brier": 0.27393388748168945,
+          "log_loss": 0.7427562475204468,
+          "false_positive": 101,
+          "false_negative": 44
+        },
+        "after_15_epochs": {
+          "n": 256,
+          "accuracy": 0.71875,
+          "brier": 0.20945419371128082,
+          "log_loss": 0.6089454889297485,
+          "false_positive": 28,
+          "false_negative": 44
+        },
+        "finite": true
+      },
+      {
+        "format": "float32",
+        "initial": {
+          "n": 256,
+          "accuracy": 0.43359375,
+          "brier": 0.27393174171447754,
+          "log_loss": 0.7427522540092468,
+          "false_positive": 101,
+          "false_negative": 44
+        },
+        "after_15_epochs": {
+          "n": 256,
+          "accuracy": 0.71875,
+          "brier": 0.20944416522979736,
+          "log_loss": 0.6089251637458801,
+          "false_positive": 28,
+          "false_negative": 44
+        },
+        "finite": true
+      }
+    ],
+    "scope": "measured stability on a training-only probe; no all-input numerical guarantee"
+  },
+  "quantized_weights_accepted": true,
+  "initial_validation": {
+    "n": 629,
+    "accuracy": 0.45151033386327505,
+    "brier": 0.2753346264362335,
+    "log_loss": 0.7460623383522034,
+    "false_positive": 293,
+    "false_negative": 52
+  },
+  "validation_final": {
+    "n": 629,
+    "accuracy": 0.8664546899841018,
+    "brier": 0.10739430785179138,
+    "log_loss": 0.4683070480823517,
+    "false_positive": 44,
+    "false_negative": 40
+  },
+  "initial_training": {
+    "n": 2155,
+    "accuracy": 0.9563805104408353,
+    "brier": 0.030517280101776123,
+    "log_loss": 0.10264895856380463,
+    "false_positive": 40,
+    "false_negative": 54
+  },
+  "validation_by_domain_initial": {
+    "cyclic_integrality": {
+      "n": 167,
+      "accuracy": 0.9880239520958084,
+      "brier": 0.009096923284232616,
+      "log_loss": 0.03440418094396591,
+      "false_positive": 2,
+      "false_negative": 0
+    },
+    "triangular_period": {
+      "n": 155,
+      "accuracy": 0.8516129032258064,
+      "brier": 0.1066042110323906,
+      "log_loss": 0.529922604560852,
+      "false_positive": 7,
+      "false_negative": 16
+    },
+    "twin_obstruction": {
+      "n": 169,
+      "accuracy": 0.7928994082840237,
+      "brier": 0.16129766404628754,
+      "log_loss": 0.6631355285644531,
+      "false_positive": 24,
+      "false_negative": 11
+    },
+    "summation_stagnation": {
+      "n": 138,
+      "accuracy": 0.6521739130434783,
+      "brier": 0.24897296726703644,
+      "log_loss": 0.909970760345459,
+      "false_positive": 17,
+      "false_negative": 31
+    }
+  },
+  "test_final": {
+    "n": 288,
+    "accuracy": 0.8576388888888888,
+    "brier": 0.10966543108224869,
+    "log_loss": 0.44371291995048523,
+    "false_positive": 25,
+    "false_negative": 16
+  },
+  "baseline_test": {
+    "n": 288,
+    "accuracy": 0.6527777777777778,
+    "brier": 0.23264533281326294,
+    "log_loss": 0.6582148671150208,
+    "false_positive": 0,
+    "false_negative": 100
+  },
+  "neural_test_better_than_constant": true,
+  "neural_selection_enabled_last_cycle": true,
+  "sos_valid_certificates": 256,
+  "sos_altered_certificates_rejected": 256,
+  "labels_are_model_predictions": false,
+  "trained_on_external_papers": false,
+  "external_material_use": "human/tool reviewed evidence informs experiment design; paper text is not a neural training corpus",
+  "holdout_used_for_choices": false,
+  "time_seconds": 10.19274963099997,
+  "limits": [
+    "Finite small neural selector, not a trained LLM or autonomous source crawler.",
+    "Model confidence never establishes a theorem.",
+    "Parameter-generated training data; applicability to unseen mathematical families unestablished.",
+    "Novel to this run does not establish original research."
+  ]
+}

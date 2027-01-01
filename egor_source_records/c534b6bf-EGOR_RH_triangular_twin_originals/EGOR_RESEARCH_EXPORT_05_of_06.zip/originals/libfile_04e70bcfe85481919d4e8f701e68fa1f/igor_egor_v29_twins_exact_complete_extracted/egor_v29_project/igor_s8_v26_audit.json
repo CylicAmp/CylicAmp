@@ -1,0 +1,483 @@
+{
+  "checkpoint": {
+    "filename": "igor_s8_v26_checkpoint.json",
+    "hash_chain_sha256": "6f4721be34e4975a896ab27d1afdb4e09767c66e27f52de242f8a1f0217fb6fc",
+    "total_commits": 20
+  },
+  "events": [
+    {
+      "claim": "Providers deliberately make agreements long in order to keep them unread",
+      "depth": 0,
+      "detail": "Length and low readership demonstrate an effect, not purpose; cannot infer specific actors' motives from these studies.",
+      "evidence": [
+        "mcdonald_cranor_2008",
+        "obar_oeldorf_hirsch_2018"
+      ],
+      "evidence_sha256": "d404dd9ac573ed058744df4cd80cb8249c0247953f6c97cd01ee5f8fc4a2e289",
+      "grade": "OPEN",
+      "handler": "intent",
+      "id": "S8.intent",
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": null,
+      "priority": 99,
+      "question": "Does document length establish intentional concealment?",
+      "round": 1,
+      "source_urls": [
+        "https://lorrie.cranor.org/pubs/readingPolicyCost-authorDraft.pdf",
+        "https://www.tandfonline.com/doi/abs/10.1080/1369118x.2018.1486870"
+      ]
+    },
+    {
+      "claim": "API inputs are never persistently stored as a general default policy",
+      "depth": 0,
+      "detail": "The published API documentation allows up to 30 days of default abuse monitoring logs and some persistent application state. ZDR requires eligibility/approval and has exceptions.",
+      "evidence": [
+        "openai_api_data_controls"
+      ],
+      "evidence_sha256": "fe52db2c551bb83dd2cd8283040b883002cb488b251300574aeb10d72ced8952",
+      "grade": "REFUTED",
+      "handler": "api",
+      "id": "S8.api",
+      "metrics": {
+        "default_max_abuse_log_days": 30
+      },
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": null,
+      "priority": 98,
+      "question": "Does the API page actually promise no storage?",
+      "round": 2,
+      "source_urls": [
+        "https://developers.openai.com/api/docs/guides/your-data"
+      ]
+    },
+    {
+      "claim": "Different API and consumer disclosures prove intentional exploitation by audience",
+      "depth": 1,
+      "detail": "Documentation supports difference in stated terms; intent requires comparable product terms, incentives, temporal controls and design evidence.",
+      "evidence": [
+        "openai_api_data_controls",
+        "ftc_dark_patterns_2022"
+      ],
+      "evidence_sha256": "93532e1bb228181da1f60b026c38a89b5fd2bc3edc6a486bcd1d058a7533904c",
+      "grade": "OPEN",
+      "handler": "api_comparison",
+      "id": "S8.api.comparison",
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": "S8.api",
+      "priority": 91,
+      "question": "Does API wording alone prove audience-targeted manipulation?",
+      "round": 3,
+      "source_urls": [
+        "https://developers.openai.com/api/docs/guides/your-data",
+        "https://www.ftc.gov/reports/bringing-dark-patterns-light"
+      ]
+    },
+    {
+      "claim": "Disclosure is the only safe harbor under a general FTC steering doctrine",
+      "depth": 0,
+      "detail": "FTC guidance covers deceptive interfaces, timing, informed choice and underlying conduct; disclosure alone is not a universal safe harbor.",
+      "evidence": [
+        "ftc_2010",
+        "ftc_dark_patterns_2022"
+      ],
+      "evidence_sha256": "7a071851454dcbb0fdcef43181223ba8e0debc1a238989a8668a00e21a11257f",
+      "grade": "REFUTED",
+      "handler": "ftc",
+      "id": "S8.ftc",
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": null,
+      "priority": 91,
+      "question": "Does FTC policy make disclosure the only safe harbor?",
+      "round": 4,
+      "source_urls": [
+        "https://search.ftc.gov/news-events/news/press-releases/2010/12/ftc-staff-issues-privacy-report-offers-framework-consumers-businesses-policymakers",
+        "https://www.ftc.gov/reports/bringing-dark-patterns-light"
+      ]
+    },
+    {
+      "claim": "2008 model estimated 244 annual reading hours and $781 billion national opportunity cost",
+      "depth": 0,
+      "detail": "Conditional model using 2008-era website-use and time-value inputs; not observed reading behavior.",
+      "evidence": [
+        "mcdonald_cranor_2008"
+      ],
+      "evidence_sha256": "a33c6f2a602e56e811617498c1abfc8ddddc1a0d4d5f8542553237b6d28e8669",
+      "grade": "SUPPORTED",
+      "handler": "burden",
+      "id": "S8.burden",
+      "metrics": {
+        "daily_minutes": 40.10958904,
+        "historical_2008_usd": 781000000000
+      },
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": null,
+      "priority": 90,
+      "question": "How large was modeled privacy-policy reading burden?",
+      "round": 5,
+      "source_urls": [
+        "https://lorrie.cranor.org/pubs/readingPolicyCost-authorDraft.pdf"
+      ]
+    },
+    {
+      "claim": "In the NameDrop experiment (N=543), approximately 74% quick-joined and 98% missed planted TOS gotchas",
+      "depth": 0,
+      "detail": "Rates belong to one experimental sample and different measured outcomes (PP quick join; TOS gotchas).",
+      "evidence": [
+        "obar_oeldorf_hirsch_2018"
+      ],
+      "evidence_sha256": "64eb8565fb737b6129a88ef350d9197a13f5d5199c65a99170a19256bb1de9bf",
+      "grade": "SUPPORTED",
+      "handler": "missing",
+      "id": "S8.missing",
+      "metrics": {
+        "PP_quick_join_approx": 0.74,
+        "TOS_missed_gotchas_approx": 0.98,
+        "sample_n": 543
+      },
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": null,
+      "priority": 90,
+      "question": "What fraction missed planted clauses in the experimental sample?",
+      "round": 6,
+      "source_urls": [
+        "https://www.tandfonline.com/doi/abs/10.1080/1369118x.2018.1486870"
+      ]
+    },
+    {
+      "claim": "2% is the general privacy-policy comprehension rate",
+      "depth": 1,
+      "detail": "Approximately 2% noticed planted clauses in the NameDrop experiment; this is neither a standardized comprehension score nor an estimate for everyone.",
+      "evidence": [
+        "obar_oeldorf_hirsch_2018"
+      ],
+      "evidence_sha256": "5b43162bc9829d17df6fb97daae13e47fba7441f8fb16361510f719e15fdb8d7",
+      "grade": "REFUTED",
+      "handler": "denominator",
+      "id": "S8.missing.denominator",
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": "S8.missing",
+      "priority": 96,
+      "question": "Is 2% the overall comprehension rate?",
+      "round": 7,
+      "source_urls": [
+        "https://www.tandfonline.com/doi/abs/10.1080/1369118x.2018.1486870"
+      ]
+    },
+    {
+      "claim": "At least ~72% and at most ~74% of NameDrop participants were both PP quick-joiners and TOS gotcha-missers",
+      "depth": 1,
+      "detail": "Fr\u00e9chet bounds for two approximately reported marginals in the same experimental sample; not a causal association. Approximate inputs imply approximate bounds.",
+      "evidence": [
+        "obar_oeldorf_hirsch_2018"
+      ],
+      "evidence_sha256": "fb2e378f10c96431e3350ed8305e44445441223c9fed7529885af804bc95de07",
+      "grade": "MODEL_DERIVED",
+      "handler": "intersection",
+      "id": "S8.missing.intersection",
+      "metrics": {
+        "lower_fraction_approx": 0.72,
+        "upper_fraction_approx": 0.74
+      },
+      "novelty": "NEW_TO_EGOR_APPLICATION_OF_KNOWN_MATH",
+      "parent": "S8.missing",
+      "priority": 87,
+      "question": "What joint-rate bounds follow from the two sample percentages?",
+      "round": 8,
+      "source_urls": [
+        "https://www.tandfonline.com/doi/abs/10.1080/1369118x.2018.1486870"
+      ]
+    },
+    {
+      "claim": "Reported marginals cannot even establish the sign of association between skipping PP and missing TOS gotchas",
+      "depth": 2,
+      "detail": "All negative, zero and positive covariance tables are compatible with the approximate marginal proportions. It would be an error to infer individual causal pathways from these two percentages.",
+      "evidence": [
+        "obar_oeldorf_hirsch_2018"
+      ],
+      "evidence_sha256": "ac399ab041c297725559d6c8f131c2ee29a5240fe1aea06d04baaa9b2a89f621",
+      "grade": "MODEL_DERIVED",
+      "handler": "association",
+      "id": "S8.missing.association",
+      "metrics": {
+        "covariance_max_approx": 0.0148,
+        "covariance_min_approx": -0.0052,
+        "joint_if_independent": 0.7252,
+        "joint_max_approx": 0.74,
+        "joint_min_approx": 0.72
+      },
+      "novelty": "NEW_TO_EGOR_APPLICATION_OF_KNOWN_MATH",
+      "parent": "S8.missing.intersection",
+      "priority": 94,
+      "question": "Can the sign of association be inferred from the marginals?",
+      "round": 9,
+      "source_urls": [
+        "https://www.tandfonline.com/doi/abs/10.1080/1369118x.2018.1486870"
+      ]
+    },
+    {
+      "claim": "API data are not used for model training by default, absent opt-in",
+      "depth": 1,
+      "detail": "Distinct from data storage and abuse-monitoring retention.",
+      "evidence": [
+        "openai_api_data_controls"
+      ],
+      "evidence_sha256": "e08c40e9f794839c0ec417fae3015a8cb7f992d93d01ca8d7e6560ccf7db78a2",
+      "grade": "SUPPORTED",
+      "handler": "api_training",
+      "id": "S8.api.training",
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": "S8.api",
+      "priority": 86,
+      "question": "Is the API used for training by default?",
+      "round": 10,
+      "source_urls": [
+        "https://developers.openai.com/api/docs/guides/your-data"
+      ]
+    },
+    {
+      "claim": "Observed 73-second average is ~3.8%-4.2% of estimated full PP reading time",
+      "depth": 1,
+      "detail": "Ratio of times, NOT comprehension or fraction of text read. Rates based on NameDrop non-quick-join subset.",
+      "evidence": [
+        "obar_oeldorf_hirsch_2018"
+      ],
+      "evidence_sha256": "6052d7c9a9ee74a6adbba597c01de1d3ad82991ca88de062e7e054134f17d0d5",
+      "grade": "MODEL_DERIVED",
+      "handler": "reading",
+      "id": "S8.missing.reading",
+      "metrics": {
+        "time_ratio_max_pct": 4.195402,
+        "time_ratio_min_pct": 3.802083
+      },
+      "novelty": "NEW_TO_EGOR_APPLICATION_OF_KNOWN_MATH",
+      "parent": "S8.missing",
+      "priority": 83,
+      "question": "How does 73 seconds compare to 29-32 minutes?",
+      "round": 11,
+      "source_urls": [
+        "https://www.tandfonline.com/doi/abs/10.1080/1369118x.2018.1486870"
+      ]
+    },
+    {
+      "claim": "Length reflects malicious hiding rather than legal coverage, product complexity, risk management, or accumulated amendments",
+      "depth": 1,
+      "detail": "Several causal models predict lengthy notices and low readership; these two observables do not distinguish among the models.",
+      "evidence": [
+        "mcdonald_cranor_2008",
+        "ftc_2010"
+      ],
+      "evidence_sha256": "489f813abd66689ac5c5137aac77ffbf40a6f994f2b90e1699a78daa22505be4",
+      "grade": "OPEN",
+      "handler": "alternatives",
+      "id": "S8.intent.alternatives",
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": "S8.intent",
+      "priority": 82,
+      "question": "Which hypotheses also predict long unread notices?",
+      "round": 12,
+      "source_urls": [
+        "https://lorrie.cranor.org/pubs/readingPolicyCost-authorDraft.pdf",
+        "https://search.ftc.gov/news-events/news/press-releases/2010/12/ftc-staff-issues-privacy-report-offers-framework-consumers-businesses-policymakers"
+      ]
+    },
+    {
+      "claim": "Long policies and low readership do not identify the causal motive of the author",
+      "depth": 2,
+      "detail": "Observational equivalence: a deliberate-obscuring model and a complexity/legal-risk model can both produce long notices with low reading rates. Only evidence distinguishing them permits causal attribution.",
+      "evidence": [
+        "mcdonald_cranor_2008",
+        "ftc_2010"
+      ],
+      "evidence_sha256": "92acbdcd9b19deebbfd9fa2979c06834ace8dc8df2fe274f3b1c77412754dc35",
+      "grade": "MODEL_DERIVED",
+      "handler": "identifiability",
+      "id": "S8.intent.identifiability",
+      "metrics": {
+        "equivalent_models_conceptual": 2,
+        "identified_motive": false
+      },
+      "novelty": "NEW_TO_EGOR_APPLICATION_OF_KNOWN_MATH",
+      "parent": "S8.intent.alternatives",
+      "priority": 95,
+      "question": "Does the same observed behavior identify provider motive?",
+      "round": 13,
+      "source_urls": [
+        "https://lorrie.cranor.org/pubs/readingPolicyCost-authorDraft.pdf",
+        "https://search.ftc.gov/news-events/news/press-releases/2010/12/ftc-staff-issues-privacy-report-offers-framework-consumers-businesses-policymakers"
+      ]
+    },
+    {
+      "claim": "Randomize equivalent disclosures into long/short/layered formats",
+      "depth": 2,
+      "detail": "Pre-register measures: reading/attention, recall of material terms, retention of choices, and actual data-sharing settings. Hold underlying terms constant. Format effects do not establish original author intent.",
+      "evidence": [
+        "ftc_2010",
+        "ftc_dark_patterns_2022"
+      ],
+      "evidence_sha256": "a46b66d9c6d35b0869506dbbb2787fb8a8c182ed4ae9ab479a0418f6a09be758",
+      "grade": "TEST_DESIGN",
+      "handler": "intent_test",
+      "id": "S8.intent.test",
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": "S8.intent.alternatives",
+      "priority": 88,
+      "question": "Which experiment can separate effects of length from intent?",
+      "round": 14,
+      "source_urls": [
+        "https://search.ftc.gov/news-events/news/press-releases/2010/12/ftc-staff-issues-privacy-report-offers-framework-consumers-businesses-policymakers",
+        "https://www.ftc.gov/reports/bringing-dark-patterns-light"
+      ]
+    },
+    {
+      "claim": "244 annual hours / $781B can be reported as current measurements",
+      "depth": 1,
+      "detail": "They are modeled estimates from the 2008 study, not automatically applicable to 2026.",
+      "evidence": [
+        "mcdonald_cranor_2008"
+      ],
+      "evidence_sha256": "1a4b782dc2bc7279de1f052001b4dbcad60c5dea333412c11a406199751ebb88",
+      "grade": "CORRECTED",
+      "handler": "burden_scope",
+      "id": "S8.burden.scope",
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": "S8.burden",
+      "priority": 82,
+      "question": "May 2008 modeled costs be presented as present-day measurements?",
+      "round": 15,
+      "source_urls": [
+        "https://lorrie.cranor.org/pubs/readingPolicyCost-authorDraft.pdf"
+      ]
+    },
+    {
+      "claim": "244 reading hours means no human can possibly read any notice",
+      "depth": 1,
+      "detail": "The point estimate equals about 40.11 minutes/day under its model. A substantial burden is not a logical impossibility for every individual.",
+      "evidence": [
+        "mcdonald_cranor_2008"
+      ],
+      "evidence_sha256": "c72248bb0ca8eca947081f878dffe8dba0a7b4ef0af0c861d6bc8aa94b25b0a4",
+      "grade": "CORRECTED",
+      "handler": "burden_mechanism",
+      "id": "S8.burden.mechanism",
+      "metrics": {
+        "modeled_daily_minutes": 40.10958904
+      },
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": "S8.burden",
+      "priority": 81,
+      "question": "Does 244 hours prove time literally does not exist?",
+      "round": 16,
+      "source_urls": [
+        "https://lorrie.cranor.org/pubs/readingPolicyCost-authorDraft.pdf"
+      ]
+    },
+    {
+      "claim": "Audit gap between interface promise, actual settings and measured processing behavior",
+      "depth": 1,
+      "detail": "Record exact product/version/date, enrollment defaults, user choices, collection/retention behavior, and policy text. Legal assessment requires applicable facts/law.",
+      "evidence": [
+        "ftc_dark_patterns_2022"
+      ],
+      "evidence_sha256": "fd578881c10f0833002d1567c911ba891b7affed9a588475c1036e6515d2d507",
+      "grade": "TEST_DESIGN",
+      "handler": "ftc_operational",
+      "id": "S8.ftc.operational",
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": "S8.ftc",
+      "priority": 76,
+      "question": "Which measurable features would test an actual disclosure gap?",
+      "round": 17,
+      "source_urls": [
+        "https://www.ftc.gov/reports/bringing-dark-patterns-light"
+      ]
+    },
+    {
+      "claim": "Privacy paradox is studied, but individual informed forfeiture is not established by accepting a notice",
+      "depth": 0,
+      "detail": "Literature includes supporting and challenging evidence; consent, knowledge, and actual disclosure are distinct outcomes.",
+      "evidence": [
+        "privacy_paradox_review"
+      ],
+      "evidence_sha256": "465d7dcaa1557cdb0c504f53e3915d5b51edb3b60084f16739e348f931ab4d9a",
+      "grade": "CORRECTED",
+      "handler": "privacy",
+      "id": "S8.privacy",
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": null,
+      "priority": 75,
+      "question": "Does a privacy paradox establish individual informed forfeiture?",
+      "round": 18,
+      "source_urls": [
+        "https://www.sciencedirect.com/science/article/pii/S0167404815001017"
+      ]
+    },
+    {
+      "claim": "Falsification criteria for claimed deliberate concealment",
+      "depth": 3,
+      "detail": "Observe whether simplified/layered policies with equal terms improve comprehension and settings decisions; motive still requires design records or comparable evidence. Null effect challenges proposed length mechanism, not all manipulation theories.",
+      "evidence": [
+        "ftc_2010",
+        "ftc_dark_patterns_2022"
+      ],
+      "evidence_sha256": "d56d9c40c95d9e5f4cbe3393c36ce9b4f0054a57aeac373ec757a41e8994ed01",
+      "grade": "TEST_DESIGN",
+      "handler": "falsifier",
+      "id": "S8.evidence.test",
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": "S8.intent.test",
+      "priority": 69,
+      "question": "What research outcome would falsify the stronger causal hypothesis?",
+      "round": 19,
+      "source_urls": [
+        "https://search.ftc.gov/news-events/news/press-releases/2010/12/ftc-staff-issues-privacy-report-offers-framework-consumers-businesses-policymakers",
+        "https://www.ftc.gov/reports/bringing-dark-patterns-light"
+      ]
+    },
+    {
+      "claim": "The 543-person NameDrop rates apply to all users and platforms",
+      "depth": 1,
+      "detail": "A purposive experimental sample cannot justify universal population claims absent representative replication.",
+      "evidence": [
+        "obar_oeldorf_hirsch_2018",
+        "privacy_paradox_review"
+      ],
+      "evidence_sha256": "004903f0381dbe21f2a9224e74b029b54885f20fdddd87a327f55f60ceade979",
+      "grade": "CORRECTED",
+      "handler": "scope",
+      "id": "S8.privacy.scope",
+      "novelty": "EXTERNAL_NOT_CLAIMED",
+      "parent": "S8.privacy",
+      "priority": 65,
+      "question": "May one study be generalized to everyone?",
+      "round": 20,
+      "source_urls": [
+        "https://www.tandfonline.com/doi/abs/10.1080/1369118x.2018.1486870",
+        "https://www.sciencedirect.com/science/article/pii/S0167404815001017"
+      ]
+    }
+  ],
+  "external_world_first_claims": 0,
+  "finite_question_library": 20,
+  "grade_counts": {
+    "CORRECTED": 4,
+    "MODEL_DERIVED": 4,
+    "OPEN": 3,
+    "REFUTED": 3,
+    "SUPPORTED": 3,
+    "TEST_DESIGN": 3
+  },
+  "remaining_questions": 0,
+  "rounds_completed": 20,
+  "rounds_requested": 50,
+  "schema": "igor.s8.recursive-inquiry.v26",
+  "seed": 20261009,
+  "source_catalog": {
+    "ftc_2010": "https://search.ftc.gov/news-events/news/press-releases/2010/12/ftc-staff-issues-privacy-report-offers-framework-consumers-businesses-policymakers",
+    "ftc_dark_patterns_2022": "https://www.ftc.gov/reports/bringing-dark-patterns-light",
+    "mcdonald_cranor_2008": "https://lorrie.cranor.org/pubs/readingPolicyCost-authorDraft.pdf",
+    "obar_oeldorf_hirsch_2018": "https://www.tandfonline.com/doi/abs/10.1080/1369118x.2018.1486870",
+    "openai_api_data_controls": "https://developers.openai.com/api/docs/guides/your-data",
+    "privacy_paradox_review": "https://www.sciencedirect.com/science/article/pii/S0167404815001017"
+  },
+  "status": "EXHAUSTED"
+}

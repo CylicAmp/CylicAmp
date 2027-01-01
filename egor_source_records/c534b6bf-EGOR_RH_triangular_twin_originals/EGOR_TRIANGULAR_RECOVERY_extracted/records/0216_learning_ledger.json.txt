@@ -1,0 +1,370 @@
+{
+  "claim_registry": {
+    "ant_parity_mask:104": {
+      "first_round": 6,
+      "grade": "FINITE_VERIFIED",
+      "hypothesis": "104-step parity masks translate by (-2,+2); cumulative change is 12n+20 (n>=2)",
+      "scope": "bounded finite tests"
+    },
+    "balancing_complements:10": {
+      "first_round": 4,
+      "grade": "FINITE_VERIFIED",
+      "hypothesis": "greedy minimal transfers and complement symmetry for slots in base 10",
+      "scope": "bounded finite tests"
+    },
+    "balancing_complements:11": {
+      "first_round": 12,
+      "grade": "FINITE_VERIFIED",
+      "hypothesis": "greedy minimal transfers and complement symmetry for slots in base 11",
+      "scope": "bounded finite tests"
+    },
+    "balancing_complements:3": {
+      "first_round": 16,
+      "grade": "FINITE_VERIFIED",
+      "hypothesis": "greedy minimal transfers and complement symmetry for slots in base 3",
+      "scope": "bounded finite tests"
+    },
+    "balancing_complements:5": {
+      "first_round": 7,
+      "grade": "FINITE_VERIFIED",
+      "hypothesis": "greedy minimal transfers and complement symmetry for slots in base 5",
+      "scope": "bounded finite tests"
+    },
+    "balancing_complements:7": {
+      "first_round": 1,
+      "grade": "FINITE_VERIFIED",
+      "hypothesis": "greedy minimal transfers and complement symmetry for slots in base 7",
+      "scope": "bounded finite tests"
+    },
+    "balancing_complements:9": {
+      "first_round": 3,
+      "grade": "FINITE_VERIFIED",
+      "hypothesis": "greedy minimal transfers and complement symmetry for slots in base 9",
+      "scope": "bounded finite tests"
+    },
+    "counterexample_hunt:cyclic_mean_always_integral:28": {
+      "first_round": 5,
+      "grade": "PROVED",
+      "hypothesis": "three-block cyclic average is integral for all blocks in base 28",
+      "scope": "exact certificate"
+    },
+    "cyclic_blocks:10:1": {
+      "first_round": 18,
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (10^2+10+1)*(a+b+c)",
+      "scope": "exact certificate"
+    },
+    "cyclic_blocks:11:2": {
+      "first_round": 10,
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (121^2+121+1)*(a+b+c)",
+      "scope": "exact certificate"
+    },
+    "cyclic_blocks:12:1": {
+      "first_round": 2,
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (12^2+12+1)*(a+b+c)",
+      "scope": "exact certificate"
+    },
+    "cyclic_blocks:12:3": {
+      "first_round": 15,
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (1728^2+1728+1)*(a+b+c)",
+      "scope": "exact certificate"
+    },
+    "cyclic_blocks:15:2": {
+      "first_round": 8,
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (225^2+225+1)*(a+b+c)",
+      "scope": "exact certificate"
+    },
+    "cyclic_blocks:15:3": {
+      "first_round": 5,
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (3375^2+3375+1)*(a+b+c)",
+      "scope": "exact certificate"
+    },
+    "cyclic_blocks:16:3": {
+      "first_round": 11,
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (4096^2+4096+1)*(a+b+c)",
+      "scope": "exact certificate"
+    },
+    "cyclic_blocks:5:2": {
+      "first_round": 14,
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (25^2+25+1)*(a+b+c)",
+      "scope": "exact certificate"
+    },
+    "cyclic_blocks:5:3": {
+      "first_round": 17,
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (125^2+125+1)*(a+b+c)",
+      "scope": "exact certificate"
+    },
+    "cyclic_blocks:6:2": {
+      "first_round": 2,
+      "grade": "PROVED",
+      "hypothesis": "cyclic three-block orbit total = (36^2+36+1)*(a+b+c)",
+      "scope": "exact certificate"
+    },
+    "fibonacci_cubic:12": {
+      "first_round": 9,
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 12 has minimal period 6",
+      "scope": "exact certificate"
+    },
+    "fibonacci_cubic:2": {
+      "first_round": 19,
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 2 has minimal period 1",
+      "scope": "exact certificate"
+    },
+    "fibonacci_cubic:20": {
+      "first_round": 19,
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 20 has minimal period 60",
+      "scope": "exact certificate"
+    },
+    "fibonacci_cubic:22": {
+      "first_round": 16,
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 22 has minimal period 10",
+      "scope": "exact certificate"
+    },
+    "fibonacci_cubic:23": {
+      "first_round": 9,
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 23 has minimal period 48",
+      "scope": "exact certificate"
+    },
+    "fibonacci_cubic:25": {
+      "first_round": 13,
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 25 has minimal period 100",
+      "scope": "exact certificate"
+    },
+    "fibonacci_cubic:3": {
+      "first_round": 7,
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 3 has minimal period 1",
+      "scope": "exact certificate"
+    },
+    "fibonacci_cubic:30": {
+      "first_round": 1,
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 30 has minimal period 20",
+      "scope": "exact certificate"
+    },
+    "fibonacci_cubic:31": {
+      "first_round": 3,
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 31 has minimal period 30",
+      "scope": "exact certificate"
+    },
+    "fibonacci_cubic:6": {
+      "first_round": 13,
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 6 has minimal period 1",
+      "scope": "exact certificate"
+    },
+    "triangular_modular:11": {
+      "first_round": 14,
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 11 has minimal positive period 11",
+      "scope": "exact certificate"
+    },
+    "triangular_modular:14": {
+      "first_round": 11,
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 14 has minimal positive period 28",
+      "scope": "exact certificate"
+    },
+    "triangular_modular:16": {
+      "first_round": 18,
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 16 has minimal positive period 32",
+      "scope": "exact certificate"
+    },
+    "triangular_modular:2": {
+      "first_round": 20,
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 2 has minimal positive period 4",
+      "scope": "exact certificate"
+    },
+    "triangular_modular:26": {
+      "first_round": 4,
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 26 has minimal positive period 52",
+      "scope": "exact certificate"
+    },
+    "triangular_modular:27": {
+      "first_round": 6,
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 27 has minimal positive period 9",
+      "scope": "exact certificate"
+    },
+    "triangular_modular:30": {
+      "first_round": 17,
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 30 has minimal positive period 20",
+      "scope": "exact certificate"
+    },
+    "triangular_modular:31": {
+      "first_round": 12,
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 31 has minimal positive period 31",
+      "scope": "exact certificate"
+    },
+    "triangular_modular:32": {
+      "first_round": 8,
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 32 has minimal positive period 64",
+      "scope": "exact certificate"
+    },
+    "triangular_modular:4": {
+      "first_round": 20,
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 4 has minimal positive period 8",
+      "scope": "exact certificate"
+    },
+    "triangular_modular:8": {
+      "first_round": 15,
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 8 has minimal positive period 16",
+      "scope": "exact certificate"
+    }
+  },
+  "known_from_prior_versions": {
+    "ant_parity_mask:104": "Egor v0.18: finite parity-mask pattern",
+    "balancing_complements:10": "Egor v0.16: three-slot complement symmetry",
+    "cyclic_blocks:10:1": "Egor v0.10: 37 cyclic-average theorem",
+    "cyclic_blocks:10:2": "Egor v0.17: 3367 block-average theorem",
+    "fibonacci_cubic:24": "Egor v0.17: Fibonacci cubic correction modulo 24",
+    "triangular_modular:24": "Egor v0.13: triangular triad modulo 24"
+  },
+  "observations": [
+    {
+      "audit_digest": "00e796fded342b4d28d5fdfeb1b02119e008f37caebe6cee2d2fdd2927a973ed",
+      "rounds": 20,
+      "seed": 20261111,
+      "summary": {
+        "execution_failures": 0,
+        "finite_verified": 5,
+        "new_to_internal_ledger": 18,
+        "previously_known_reconfirmed": 1,
+        "proof_certificates": 14,
+        "rejected": 1,
+        "rounds": 20
+      }
+    },
+    {
+      "audit_digest": "636b3da73e377257ab9c7b3da88cda18fc252aff139939da3efed50bf34b399b",
+      "rounds": 20,
+      "seed": 20261112,
+      "summary": {
+        "execution_failures": 0,
+        "finite_verified": 2,
+        "new_to_internal_ledger": 18,
+        "previously_known_reconfirmed": 2,
+        "proof_certificates": 18,
+        "rejected": 0,
+        "rounds": 20
+      }
+    }
+  ],
+  "policy_totals": {
+    "ant_parity_mask": {
+      "attempts": 1,
+      "elapsed_ms": 60.077,
+      "failures": 0,
+      "novelty": 0,
+      "successes": 1,
+      "unknown": 0
+    },
+    "balancing_complements": {
+      "attempts": 6,
+      "elapsed_ms": 39.534,
+      "failures": 0,
+      "novelty": 5,
+      "successes": 6,
+      "unknown": 0
+    },
+    "counterexample_hunt": {
+      "attempts": 2,
+      "elapsed_ms": 0.008,
+      "failures": 1,
+      "novelty": 1,
+      "successes": 1,
+      "unknown": 0
+    },
+    "cyclic_blocks": {
+      "attempts": 10,
+      "elapsed_ms": 1.669,
+      "failures": 0,
+      "novelty": 9,
+      "successes": 10,
+      "unknown": 0
+    },
+    "fibonacci_cubic": {
+      "attempts": 10,
+      "elapsed_ms": 3.1570000000000005,
+      "failures": 0,
+      "novelty": 10,
+      "successes": 10,
+      "unknown": 0
+    },
+    "triangular_modular": {
+      "attempts": 11,
+      "elapsed_ms": 0.409,
+      "failures": 0,
+      "novelty": 11,
+      "successes": 11,
+      "unknown": 0
+    }
+  },
+  "run_seed": 20261112,
+  "schema": "igor.recursive.ledger.v19",
+  "visited_experiments": [
+    "balancing_complements:7",
+    "cyclic_blocks:6:2",
+    "fibonacci_cubic:31",
+    "triangular_modular:26",
+    "counterexample_hunt:cyclic_mean_always_integral:28",
+    "ant_parity_mask:104:holdout:400",
+    "balancing_complements:5",
+    "cyclic_blocks:15:2",
+    "fibonacci_cubic:12",
+    "counterexample_hunt:triangular_five_period:18",
+    "triangular_modular:14",
+    "balancing_complements:11",
+    "fibonacci_cubic:25",
+    "cyclic_blocks:5:2",
+    "triangular_modular:8",
+    "balancing_complements:3",
+    "cyclic_blocks:5:3",
+    "triangular_modular:16",
+    "fibonacci_cubic:2",
+    "triangular_modular:4",
+    "fibonacci_cubic:30",
+    "cyclic_blocks:12:1",
+    "balancing_complements:9",
+    "balancing_complements:10",
+    "cyclic_blocks:15:3",
+    "triangular_modular:27",
+    "fibonacci_cubic:3",
+    "triangular_modular:32",
+    "fibonacci_cubic:23",
+    "cyclic_blocks:11:2",
+    "cyclic_blocks:16:3",
+    "triangular_modular:31",
+    "fibonacci_cubic:6",
+    "triangular_modular:11",
+    "cyclic_blocks:12:3",
+    "fibonacci_cubic:22",
+    "triangular_modular:30",
+    "cyclic_blocks:10:1",
+    "fibonacci_cubic:20",
+    "triangular_modular:2"
+  ]
+}

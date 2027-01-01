@@ -1,0 +1,259 @@
+{
+  "summary": {
+    "rounds": 30,
+    "proof_certificates": 21,
+    "finite_verified": 7,
+    "rejected": 1,
+    "execution_failures": 1,
+    "new_to_internal_ledger": 24,
+    "previously_known_reconfirmed": 4
+  },
+  "choices": [
+    [
+      "counterexample_hunt",
+      {
+        "kind": "triangular_five_period",
+        "modulus": 28
+      },
+      "REJECTED",
+      "NOT_ADMITTED"
+    ],
+    [
+      "balancing_complements",
+      {
+        "base": 5
+      },
+      "FINITE_VERIFIED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "cyclic_blocks",
+      {
+        "base": 4,
+        "width": 3
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "triangular_modular",
+      {
+        "modulus": 25
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "fibonacci_cubic",
+      {
+        "modulus": 12
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "ant_parity_mask",
+      {},
+      "EXECUTION_FAILURE",
+      "NOT_ADMITTED"
+    ],
+    [
+      "fibonacci_cubic",
+      {
+        "modulus": 20
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "balancing_complements",
+      {
+        "base": 14
+      },
+      "FINITE_VERIFIED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "triangular_modular",
+      {
+        "modulus": 26
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "cyclic_blocks",
+      {
+        "base": 5,
+        "width": 3
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "triangular_modular",
+      {
+        "modulus": 17
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "fibonacci_cubic",
+      {
+        "modulus": 23
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "cyclic_blocks",
+      {
+        "base": 15,
+        "width": 1
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "balancing_complements",
+      {
+        "base": 8
+      },
+      "FINITE_VERIFIED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "triangular_modular",
+      {
+        "modulus": 32
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "cyclic_blocks",
+      {
+        "base": 9,
+        "width": 3
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "balancing_complements",
+      {
+        "base": 10
+      },
+      "FINITE_VERIFIED",
+      "RECONFIRMED_PREVIOUS_EGOR"
+    ],
+    [
+      "fibonacci_cubic",
+      {
+        "modulus": 31
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "cyclic_blocks",
+      {
+        "base": 10,
+        "width": 1
+      },
+      "PROVED",
+      "RECONFIRMED_PREVIOUS_EGOR"
+    ],
+    [
+      "fibonacci_cubic",
+      {
+        "modulus": 13
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "triangular_modular",
+      {
+        "modulus": 12
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "triangular_modular",
+      {
+        "modulus": 24
+      },
+      "PROVED",
+      "RECONFIRMED_PREVIOUS_EGOR"
+    ],
+    [
+      "fibonacci_cubic",
+      {
+        "modulus": 34
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "fibonacci_cubic",
+      {
+        "modulus": 24
+      },
+      "PROVED",
+      "RECONFIRMED_PREVIOUS_EGOR"
+    ],
+    [
+      "balancing_complements",
+      {
+        "base": 3
+      },
+      "FINITE_VERIFIED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "cyclic_blocks",
+      {
+        "base": 14,
+        "width": 2
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "balancing_complements",
+      {
+        "base": 13
+      },
+      "FINITE_VERIFIED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "triangular_modular",
+      {
+        "modulus": 28
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "cyclic_blocks",
+      {
+        "base": 14,
+        "width": 3
+      },
+      "PROVED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ],
+    [
+      "balancing_complements",
+      {
+        "base": 12
+      },
+      "FINITE_VERIFIED",
+      "NEW_TO_INTERNAL_LEDGER_ONLY"
+    ]
+  ]
+}

@@ -1,0 +1,154 @@
+"""Exact row aggregation and interval zero-correction assembly."""
+from fractions import Fraction as Q
+from hashlib import sha256
+import json
+from pathlib import Path
+import time
+from flint import arb, arb_poly, ctx
+
+ROOT = Path(__file__).resolve().parents[1]
+PRIM = ROOT/'certificates/rebuild-20261013'
+PAIR = ROOT/'certificates/pairs-20261015'
+TAIL = ROOT/'certificates/tail-rebuild-20261015'
+SOURCE = ROOT/'provenance/ren-af699052/continued'
+ctx.prec = 640
+
+
+def digest(p):
+    return sha256(p.read_bytes()).hexdigest()
+
+
+def read(p):
+    return json.loads(p.read_text())
+
+
+def a(v):
+    return arb(str(Q(v)))
+
+
+def restore(v):
+    lo, hi = map(Q, v)
+    assert lo <= hi
+    return a((lo+hi)/2)+arb(0, a((hi-lo)/2).upper())
+
+
+def endpoint(v, upper):
+    m, e = map(int, (v.upper() if upper else v.lower()).man_exp())
+    return Q(m)*Q(2)**e
+
+
+def encode(v):
+    return [str(endpoint(v, False)), str(endpoint(v, True))]
+
+
+def ball_upper(v):
+    assert Q(v['r']) >= 0
+    return (Q(v['m'])+Q(v['r']))*Q(10)**v['e']
+
+
+def atan_bounds(den, n):
+    s = sum((Q((-1)**k, (2*k+1)*den**(2*k+1)) for k in range(n)), Q(0))
+    t = s + Q((-1)**n, (2*n+1)*den**(2*n+1))
+    return min(s, t), max(s, t)
+
+
+def main():
+    start = time.monotonic()
+    pl = read(PRIM/'ledger.json')
+    pairs = read(PAIR/'ledger.json')
+    assert pairs['binding']['input_ledger_sha256'] == digest(PRIM/'ledger.json')
+    assert pairs['binding']['physical_sha256'] == digest(SOURCE/'certificate/physical.json')
+    assert set(pairs['files']) == {f'rows/{u:04d}.json' for u in range(1, 769)}, 'Incomplete pair coverage'
+    sums = [[Q(0), Q(0)] for _ in range(404)]
+    pair_count, weighted = 0, 0
+    for u in range(1, 769):
+        name = f'rows/{u:04d}.json'
+        assert digest(PAIR/name) == pairs['files'][name]
+        row = read(PAIR/name)
+        assert row['binding'] == pairs['binding']
+        assert (row['u'], row['v_first'], row['v_last']) == (u, u, 768)
+        assert row['pair_count'] == 769-u and row['weighted_count'] == 2*(769-u)-1
+        assert len(row['coefficients']) == 404
+        pair_count += row['pair_count']; weighted += row['weighted_count']
+        for total, bounds in zip(sums, row['coefficients']):
+            lo, hi = map(Q, bounds)
+            assert lo <= hi
+            total[0] += lo; total[1] += hi
+    assert pair_count == 295296 and weighted == 589824
+    total = [restore(s) for s in sums]
+    features, profiles = {}, {}
+    for n in range(1, 769):
+        name = f'nodes/{n:04d}.json'
+        assert digest(PRIM/name) == pl['files'][name]
+        row = read(PRIM/name)
+        assert row['binding'] == pl['binding'] and row['index'] == n
+        features[n] = list(map(restore, row['features']))
+        profiles[n] = list(map(restore, row['profiles']))
+    zeros = read(PRIM/'zero.json')
+    assert digest(PRIM/'zero.json') == pl['files']['zero.json']
+    z = list(map(restore, zeros['primary']))
+    t = list(map(restore, zeros['auxiliary']))
+    delta = 2*arb.pi()/40
+    primary, auxiliary = [arb(0)]*404, [arb(0)]*404
+    for j in range(1, 404, 2):
+        aa, bb = arb(0), arb(0)
+        for n in range(1, 769):
+            aa += profiles[n][j]*features[n][0]**4
+            bb += profiles[n][0]*features[n][j]*features[n][0]**3
+        aa *= 2*delta; bb *= 2*delta
+        primary[j] = 2*aa*z[j]+z[j]*z[j]
+        auxiliary[j] = -4*(2*bb*t[j]+t[j]*t[j])
+    data = read(SOURCE/'certificate/physical.json')
+    P = arb_poly([a(data['P'].get(str(k), '0')) for k in range(82)])
+    power = arb_poly([1])
+    correction = arb_poly(auxiliary)
+    # Sequential polynomial powers independently reconstruct the block composition.
+    for j in range(1, 404):
+        new = power*P
+        power = arb_poly([new[k] for k in range(404)])
+        if j % 2:
+            correction += primary[j]*power
+    coeff = [4*delta*delta*total[k]+correction[k] if k % 2 else arb(0) for k in range(404)]
+    independent = read(ROOT/'certificates/independent-low-head-20261015.json')
+    for k in (1, 3, 5):
+        assert coeff[k].overlaps(restore(independent['coefficient_intervals'][k])), 'Independent low-degree disagreement'
+    error = read(PRIM/'analytic-error.json')
+    assert digest(PRIM/'analytic-error.json') == pl['files']['analytic-error.json']
+    assert error['result']['status'] == 'PASS_ANALYTIC_ERROR_REPLAY'
+    E = Q(error['result']['recomputed_scalar_error_upper'])
+    encoded = list(map(encode, coeff))
+    g = Q(encoded[1][0])-sum((max(abs(Q(row[0])), abs(Q(row[1]))) for row in encoded[3::2]), Q(0))-E
+
+    circle = read(TAIL/'circle.json')
+    assert circle['input_sha256'] == digest(SOURCE/'certificate/physical.json')
+    assert circle['manifest_sha256'] == digest(TAIL/'source/fourier_circle_manifest.json')
+    assert circle['energy_result_sha256'] == digest(TAIL/'grid/result-portable.json')
+    assert circle['panels'] == 2048 and len(circle['intervals']) == 2048
+    assert [r['index'] for r in circle['intervals']] == list(range(2048))
+    Q4 = sum((ball_upper(r['fourth_derivative_upper'])**2 for r in circle['intervals']), Q(0))/2048
+    assert Q(circle['exact_C4_upper'])**2 >= Q4
+    T = Q(1, 10000)
+    assert Q4 < 14*403**7*T*T, 'Full-circle tail exceeds chosen rational allowance'
+    pi5 = atan_bounds(5, 100); pi239 = atan_bounds(239, 30)
+    pi_lo, pi_hi = 16*pi5[0]-4*pi239[1], 16*pi5[1]-4*pi239[0]
+    gamma = g-T
+    margin = 2*gamma*Q(17799, 10000)-pi_hi
+    assert margin > 0, 'Registered universal threshold is not covered'
+    result = {'status': 'PASS_FRESH_NUMERICAL_COMPONENTS', 'degree': 403,
+              'head_lower': str(g), 'tail_upper': str(T), 'gamma_lower': str(gamma),
+              'target_K': '17799/10000', 'final_comparison_margin': str(margin),
+              'head_analytic_error_upper': str(E), 'Q4_upper': str(Q4),
+              'pi_bounds': [str(pi_lo), str(pi_hi)], 'coefficients': encoded,
+              'coverage': {'frequency_nodes': 768, 'triangular_pairs': pair_count,
+                           'weighted_terms': weighted, 'circle_panels': 2048},
+              'input_hashes': {'primitive_ledger': digest(PRIM/'ledger.json'),
+                              'pair_ledger': digest(PAIR/'ledger.json'), 'circle': digest(TAIL/'circle.json')},
+              'driver_sha256': digest(Path(__file__)), 'seconds': time.monotonic()-start}
+    with (ROOT/'certificates/fresh-final-arithmetic.json').open('x') as f:
+        json.dump(result, f, indent=2); f.write('\n')
+    print(json.dumps({key: result[key] for key in ('status', 'coverage', 'seconds')}))
+    print('head lower', float(g), 'gamma lower', float(gamma), 'positive comparison margin', float(margin))
+
+
+if __name__ == '__main__':
+    main()

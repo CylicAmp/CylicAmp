@@ -1,0 +1,9 @@
+{
+  "status": "VERIFIED_FINITE",
+  "schema": "egregore.research.v0.1",
+  "inputs": 4,
+  "typed_edges": 1774,
+  "payload_sha256": "9a3b513b44dcda032bdf4fdaab3c1b52d7cffe7b84a647fd83c7992be7f37542",
+  "events_verified": 1774,
+  "final_chain_sha256": "79a0c31a20902ad92f060144e265ab2b81d4e792f0f852e6bee7b955d8669aa1"
+}

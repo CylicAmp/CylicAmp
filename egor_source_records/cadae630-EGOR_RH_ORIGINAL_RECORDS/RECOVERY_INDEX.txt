@@ -1,0 +1,15 @@
+Original unmodified archive members selected by RH-related filenames, plus complete master indexes. Not an exhaustive recovery of historical conversations.
+EGOR_MASTER_BODY/MANIFEST_EQUATIONS.csv
+EGOR_MASTER_BODY/MASTER_RESEARCH_BODY.md
+EGOR_MASTER_BODY/NUMBERED_RESULTS_INDEX.csv
+EGOR_MASTER_BODY/READING_ROOM/Conversation_and_handoff_records/5dab0a0a77db_egor_175_zeta_handoff.md
+EGOR_MASTER_BODY/READING_ROOM/Key_source_records/EGOR_SFST_ZETA_DETERMINANT_REPORT.md
+EGOR_MASTER_BODY/READING_ROOM/Key_source_records/EGOR_SFST_ZETA_MANUSCRIPT.tex
+EGOR_MASTER_BODY/READING_ROOM/Key_source_records/egor_shor_rsl.py
+EGOR_MASTER_BODY/SOURCE_INVENTORY.csv
+EGOR_MASTER_BODY/supplements/EGOR_167_176_RH_ALIGNMENT_2026-12-25.zip
+EGOR_MASTER_BODY/supplements/EGOR_23_RH_FIRST9_2026-12-25.zip
+EGOR_MASTER_BODY/supplements/EGOR_27_ZETA_BRIDGE_2026-12-23.zip
+EGOR_MASTER_BODY/supplements/EGOR_3PLUS1_WALSH_RH_2026-12-25.zip
+EGOR_MASTER_BODY/supplements/EGOR_First_12_Zeta_Zeros_144_Digit_Register_2026-12-27.zip
+EGOR_MASTER_BODY/supplements/EGOR_RSL_Walsh_Energy_Transfer_2026-12-26.zip

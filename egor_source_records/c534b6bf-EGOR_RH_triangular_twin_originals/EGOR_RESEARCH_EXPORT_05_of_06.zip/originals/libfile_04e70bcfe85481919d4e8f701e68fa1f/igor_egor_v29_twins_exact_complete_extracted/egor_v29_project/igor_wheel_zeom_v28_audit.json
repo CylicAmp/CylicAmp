@@ -1,0 +1,309 @@
+{
+  "certificates": {
+    "invalid_promotion": {
+      "assumptions": "iid Bernoulli samples from specified distribution; fixed sample size",
+      "confidence": 0.95,
+      "distribution": "SYNTHETIC Bernoulli(0.005)",
+      "evidence": "finite_iid_episodes",
+      "failures": 0,
+      "label": "REJECTED_SCOPE_PROMOTION_OR_MISSING_EVIDENCE",
+      "one_sided_failure_upper_bound": 0.029513049607039932,
+      "quantifier": "all_admissible",
+      "sample_n": 100,
+      "scope_valid": false
+    },
+    "missing_uniform_proof": {
+      "evidence": "uniform_analytic_bound",
+      "label": "REJECTED_SCOPE_PROMOTION_OR_MISSING_EVIDENCE",
+      "proof": null,
+      "proof_checked": false,
+      "quantifier": "all_admissible",
+      "scope_valid": false
+    },
+    "valid_finite_synthetic": {
+      "assumptions": "iid Bernoulli samples from specified distribution; fixed sample size",
+      "confidence": 0.95,
+      "distribution": "SYNTHETIC Bernoulli(0.005)",
+      "evidence": "finite_iid_episodes",
+      "failures": 0,
+      "label": "VERIFIED_SCOPE",
+      "one_sided_failure_upper_bound": 0.029513049607039932,
+      "quantifier": "iid_distribution",
+      "sample_n": 100,
+      "scope_valid": true
+    },
+    "valid_worst_case_synthetic": {
+      "evidence": "uniform_analytic_bound",
+      "label": "VERIFIED_SCOPE",
+      "proof": {
+        "claimed_loss_bound": 0.01,
+        "max_attack_abs": 0.1,
+        "model": "square_loss"
+      },
+      "proof_checked": true,
+      "quantifier": "all_admissible",
+      "scope_valid": true
+    }
+  },
+  "provenance": {
+    "arxiv_sources": [
+      "2610.08676",
+      "2610.11866",
+      "2610.04754"
+    ],
+    "input_image": "user supplied circle vs atomic wheel infographic",
+    "seed": 20261009
+  },
+  "rank_strata": [
+    {
+      "generic_formula_at_t_zero": "undefined_due_to_pole",
+      "max_penrose_residual": 1.8360685648023652e-15,
+      "max_relative_penrose_residual": 1.3287903800780089e-16,
+      "numeric_rank_threshold_1e_minus_8": 33,
+      "numerical_fidelity": "PASS",
+      "penrose_residuals": [
+        1.8360685648023652e-15,
+        1.688706749908123e-16,
+        4.8901838036088295e-18,
+        2.662615127851235e-17
+      ],
+      "pseudoinverse_exists": true,
+      "symbolic_rank": 33,
+      "t": 0
+    },
+    {
+      "generic_formula_at_t_zero": "applicable",
+      "max_penrose_residual": 1563.8289211184222,
+      "max_relative_penrose_residual": 1.8028611530265133e-07,
+      "numeric_rank_threshold_1e_minus_8": 33,
+      "numerical_fidelity": "PRECISION_LIMIT",
+      "penrose_residuals": [
+        6.106375207138596e-07,
+        1563.8289211184222,
+        1.0512396484220217e-06,
+        1.0512396484220217e-06
+      ],
+      "pseudoinverse_exists": true,
+      "symbolic_rank": 34,
+      "t": 1e-10
+    },
+    {
+      "generic_formula_at_t_zero": "applicable",
+      "max_penrose_residual": 1.9728616901349003e-05,
+      "max_relative_penrose_residual": 1.9728616901333072e-11,
+      "numeric_rank_threshold_1e_minus_8": 34,
+      "numerical_fidelity": "PASS",
+      "penrose_residuals": [
+        3.5104029344265604e-11,
+        1.9728616901349003e-05,
+        1.1007635489159297e-10,
+        1.1007635489159607e-10
+      ],
+      "pseudoinverse_exists": true,
+      "symbolic_rank": 34,
+      "t": 1e-06
+    },
+    {
+      "generic_formula_at_t_zero": "applicable",
+      "max_penrose_residual": 4.1660201425983214e-15,
+      "max_relative_penrose_residual": 5.143035425342929e-16,
+      "numeric_rank_threshold_1e_minus_8": 34,
+      "numerical_fidelity": "PASS",
+      "penrose_residuals": [
+        1.942097114741681e-15,
+        4.1660201425983214e-15,
+        5.558342425071495e-16,
+        5.564501264064639e-16
+      ],
+      "pseudoinverse_exists": true,
+      "symbolic_rank": 34,
+      "t": 0.125
+    },
+    {
+      "generic_formula_at_t_zero": "applicable",
+      "max_penrose_residual": 1.830053054415044e-15,
+      "max_relative_penrose_residual": 4.971621481107582e-17,
+      "numeric_rank_threshold_1e_minus_8": 34,
+      "numerical_fidelity": "PASS",
+      "penrose_residuals": [
+        1.830053054415044e-15,
+        8.039721506537184e-17,
+        4.8901838036088295e-18,
+        2.662615127851235e-17
+      ],
+      "pseudoinverse_exists": true,
+      "symbolic_rank": 34,
+      "t": 1.0
+    }
+  ],
+  "schema": "egor.wheel_zeom.v28",
+  "scope": "SYNTHETIC demonstration, not measured actual ZEOM 36x36 operator",
+  "spectrum": {
+    "acceptance_threshold": 1e-06,
+    "corrupt_rejected": true,
+    "corrupted_eigenpair": {
+      "lambda": 2.0,
+      "residual": 0.00692958928675237
+    },
+    "matrix_dimension": 36,
+    "orthogonality_error": 5.329070518200751e-17,
+    "valid_accepted": true,
+    "valid_eigenpair": {
+      "lambda": 2.0,
+      "residual": 0.0
+    }
+  },
+  "summary": {
+    "FoSeRL_barriers_implemented": false,
+    "all_assertions_passed": true,
+    "existing_ZEOM_operator_tested": false,
+    "technical_novelty": "Comparison of multiple perimeter/diameter observables in one verification gate",
+    "world_first_discovery_established": false
+  },
+  "wheel": [
+    {
+      "N": 3,
+      "center_error": 0.5435164422364771,
+      "center_polygon_circumference_relative_error": 0.17300665686731187,
+      "center_polygon_ratio": 2.598076211353316,
+      "convex_hull_error": 0.2912695835406023,
+      "convex_hull_over_outer_diameter": 2.850323070049191,
+      "exposed_disk_boundary_over_outer_diameter": 4.374054673907782,
+      "outer_reference_error": 1.7492878081765293,
+      "polygon_over_outer_diameter": 1.3923048454132638,
+      "remark": "Synthetic ideal tangent planar disks; sphere rolling mechanics not modeled."
+    },
+    {
+      "N": 4,
+      "center_error": 0.31316552884360327,
+      "center_polygon_circumference_relative_error": 0.09968368384289397,
+      "center_polygon_ratio": 2.82842712474619,
+      "convex_hull_error": 0.18344811952884,
+      "convex_hull_over_outer_diameter": 2.958144534060953,
+      "exposed_disk_boundary_over_outer_diameter": 5.205161138274292,
+      "outer_reference_error": 1.484738404097413,
+      "polygon_over_outer_diameter": 1.6568542494923801,
+      "remark": "Synthetic ideal tangent planar disks; sphere rolling mechanics not modeled."
+    },
+    {
+      "N": 6,
+      "center_error": 0.14159265358979356,
+      "center_polygon_circumference_relative_error": 0.04507034144862809,
+      "center_polygon_ratio": 2.9999999999999996,
+      "convex_hull_error": 0.09439510239319615,
+      "convex_hull_over_outer_diameter": 3.047197551196597,
+      "exposed_disk_boundary_over_outer_diameter": 6.283185307179585,
+      "outer_reference_error": 1.1415926535897933,
+      "polygon_over_outer_diameter": 1.9999999999999998,
+      "remark": "Synthetic ideal tangent planar disks; sphere rolling mechanics not modeled."
+    },
+    {
+      "N": 12,
+      "center_error": 0.03576411235954424,
+      "center_polygon_circumference_relative_error": 0.011384070534630829,
+      "center_polygon_ratio": 3.105828541230249,
+      "convex_hull_error": 0.02841084467119037,
+      "convex_hull_over_outer_diameter": 3.1131818089186027,
+      "exposed_disk_boundary_over_outer_diameter": 7.751112573645407,
+      "outer_reference_error": 0.6743368924749746,
+      "polygon_over_outer_diameter": 2.4672557611148185,
+      "remark": "Synthetic ideal tangent planar disks; sphere rolling mechanics not modeled."
+    },
+    {
+      "N": 24,
+      "center_error": 0.008964040308555354,
+      "center_polygon_circumference_relative_error": 0.0028533426503631666,
+      "center_polygon_ratio": 3.1326286132812378,
+      "convex_hull_error": 0.007929086800680274,
+      "convex_hull_over_outer_diameter": 3.133663566789113,
+      "exposed_disk_boundary_over_outer_diameter": 8.705187996205158,
+      "outer_reference_error": 0.3706452533092284,
+      "polygon_over_outer_diameter": 2.7709474002805647,
+      "remark": "Synthetic ideal tangent planar disks; sphere rolling mechanics not modeled."
+    },
+    {
+      "N": 48,
+      "center_error": 0.0022424505429263775,
+      "center_polygon_circumference_relative_error": 0.0007137941770916748,
+      "center_polygon_ratio": 3.1393502030468667,
+      "convex_hull_error": 0.002104790648161714,
+      "convex_hull_over_outer_diameter": 3.1394878629416314,
+      "exposed_disk_boundary_over_outer_diameter": 9.257115231174811,
+      "outer_reference_error": 0.19496135796430414,
+      "polygon_over_outer_diameter": 2.946631295625489,
+      "remark": "Synthetic ideal tangent planar disks; sphere rolling mechanics not modeled."
+    },
+    {
+      "N": 96,
+      "center_error": 0.000560702699283766,
+      "center_polygon_circumference_relative_error": 0.00017847721239195978,
+      "center_polygon_ratio": 3.1410319508905093,
+      "convex_hull_error": 0.0005429382574702046,
+      "convex_hull_over_outer_diameter": 3.141049715332323,
+      "exposed_disk_boundary_over_outer_diameter": 9.555205346497315,
+      "outer_reference_error": 0.10007632728348392,
+      "polygon_over_outer_diameter": 3.041516326306309,
+      "remark": "Synthetic ideal tangent planar disks; sphere rolling mechanics not modeled."
+    },
+    {
+      "N": 100,
+      "center_error": 0.0005167457769639228,
+      "center_polygon_circumference_relative_error": 0.00016448528945134074,
+      "center_polygon_ratio": 3.141075907812829,
+      "convex_hull_error": 0.0005010087129844187,
+      "convex_hull_over_outer_diameter": 3.1410916448768087,
+      "exposed_disk_boundary_over_outer_diameter": 9.567459820927837,
+      "outer_reference_error": 0.09617560692226279,
+      "polygon_over_outer_diameter": 3.0454170466675303,
+      "remark": "Synthetic ideal tangent planar disks; sphere rolling mechanics not modeled."
+    },
+    {
+      "N": 192,
+      "center_error": 0.00014018130433157694,
+      "center_polygon_circumference_relative_error": 4.462109502687958e-05,
+      "center_polygon_ratio": 3.1414524722854615,
+      "convex_hull_error": 0.00013792461873496364,
+      "convex_hull_over_outer_diameter": 3.141454728971058,
+      "exposed_disk_boundary_over_outer_diameter": 9.710286900255333,
+      "outer_reference_error": 0.05071233555756516,
+      "polygon_over_outer_diameter": 3.090880318032228,
+      "remark": "Synthetic ideal tangent planar disks; sphere rolling mechanics not modeled."
+    },
+    {
+      "N": 384,
+      "center_error": 3.504567793566338e-05,
+      "center_polygon_circumference_relative_error": 1.1155385754934795e-05,
+      "center_polygon_ratio": 3.1415576079118575,
+      "convex_hull_error": 3.476129096169345e-05,
+      "convex_hull_over_outer_diameter": 3.1415578922988314,
+      "exposed_disk_boundary_over_outer_diameter": 9.789405806304048,
+      "outer_reference_error": 0.02552800557821122,
+      "polygon_over_outer_diameter": 3.116064648011582,
+      "remark": "Synthetic ideal tangent planar disks; sphere rolling mechanics not modeled."
+    },
+    {
+      "N": 768,
+      "center_error": 8.76144147543556e-06,
+      "center_polygon_circumference_relative_error": 2.7888534388518364e-06,
+      "center_polygon_ratio": 3.1415838921483177,
+      "convex_hull_error": 8.72574789578806e-06,
+      "convex_hull_over_outer_diameter": 3.1415839278418973,
+      "exposed_disk_boundary_over_outer_diameter": 9.829368820536551,
+      "outer_reference_error": 0.012807383066302691,
+      "polygon_over_outer_diameter": 3.1287852705234904,
+      "remark": "Synthetic ideal tangent planar disks; sphere rolling mechanics not modeled."
+    },
+    {
+      "N": 1000,
+      "center_error": 5.167710229514455e-06,
+      "center_polygon_circumference_relative_error": 1.644933254987557e-06,
+      "center_polygon_ratio": 3.1415874858795636,
+      "convex_hull_error": 5.151526259350447e-06,
+      "convex_hull_over_outer_diameter": 3.1415875020635338,
+      "exposed_disk_boundary_over_outer_diameter": 9.83867909512603,
+      "outer_reference_error": 0.009843830621385052,
+      "polygon_over_outer_diameter": 3.131748822968408,
+      "remark": "Synthetic ideal tangent planar disks; sphere rolling mechanics not modeled."
+    }
+  ]
+}

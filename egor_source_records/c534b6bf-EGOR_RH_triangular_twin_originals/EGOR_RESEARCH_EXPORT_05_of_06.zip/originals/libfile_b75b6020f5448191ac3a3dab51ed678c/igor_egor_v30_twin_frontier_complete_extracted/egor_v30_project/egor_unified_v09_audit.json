@@ -1,0 +1,3627 @@
+{
+  "schema": "egor.unified.v0.9",
+  "sha256": "49469b5c815c0c452a02f2ea0120b95ca7aaeff0b195579fc3dbc51c02f654d3",
+  "payload": {
+    "schema": "egor.unified.v0.9",
+    "project": "Egor (Egregore)",
+    "upstream_release": "v0.8",
+    "upstream_verification": {
+      "status": "PASS",
+      "ordered_pair_inputs": 81,
+      "new_typed_links": 2754,
+      "combined_typed_link_records": 10794
+    },
+    "alternating37_verification": {
+      "status": "PASS",
+      "width": 37,
+      "canonical_branches": 2,
+      "entry_paths": 4,
+      "fold_operations_per_37_digit_state": 36,
+      "rotations_per_37_digit_state": 9
+    },
+    "new_edges": [
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1",
+        "target": "word:21",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 1,
+          "width_after": 2
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21",
+        "target": "word:121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 2,
+          "width_after": 3
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121",
+        "target": "word:2121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 3,
+          "width_after": 4
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121",
+        "target": "word:12121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 4,
+          "width_after": 5
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121",
+        "target": "word:212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 5,
+          "width_after": 6
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121",
+        "target": "word:1212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 6,
+          "width_after": 7
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121",
+        "target": "word:21212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 7,
+          "width_after": 8
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121",
+        "target": "word:121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 8,
+          "width_after": 9
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121",
+        "target": "word:2121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 9,
+          "width_after": 10
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121",
+        "target": "word:12121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 10,
+          "width_after": 11
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121",
+        "target": "word:212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 11,
+          "width_after": 12
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121",
+        "target": "word:1212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 12,
+          "width_after": 13
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121",
+        "target": "word:21212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 13,
+          "width_after": 14
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121",
+        "target": "word:121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 14,
+          "width_after": 15
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121",
+        "target": "word:2121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 15,
+          "width_after": 16
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212121",
+        "target": "word:12121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 16,
+          "width_after": 17
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212121",
+        "target": "word:212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 17,
+          "width_after": 18
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212121",
+        "target": "word:1212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 18,
+          "width_after": 19
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121212121",
+        "target": "word:21212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 19,
+          "width_after": 20
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121212121",
+        "target": "word:121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 20,
+          "width_after": 21
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121212121",
+        "target": "word:2121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 21,
+          "width_after": 22
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212121212121",
+        "target": "word:12121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 22,
+          "width_after": 23
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212121212121",
+        "target": "word:212121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 23,
+          "width_after": 24
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212121212121",
+        "target": "word:1212121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 24,
+          "width_after": 25
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121212121212121",
+        "target": "word:21212121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 25,
+          "width_after": 26
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121212121212121",
+        "target": "word:121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 26,
+          "width_after": 27
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121212121212121",
+        "target": "word:2121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 27,
+          "width_after": 28
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212121212121212121",
+        "target": "word:12121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 28,
+          "width_after": 29
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212121212121212121",
+        "target": "word:212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 29,
+          "width_after": 30
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212121212121212121",
+        "target": "word:1212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 30,
+          "width_after": 31
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121212121212121212121",
+        "target": "word:21212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 31,
+          "width_after": 32
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121212121212121212121",
+        "target": "word:121212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 32,
+          "width_after": 33
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121212121212121212121",
+        "target": "word:2121212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 33,
+          "width_after": 34
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212121212121212121212121",
+        "target": "word:12121212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 34,
+          "width_after": 35
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212121212121212121212121",
+        "target": "word:212121212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 35,
+          "width_after": 36
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212121212121212121212121",
+        "target": "word:1212121212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_1_to_terminal_1",
+          "width_before": 36,
+          "width_after": 37
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "APPEND_OPPOSITE",
+        "source": "word:1",
+        "target": "word:12",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 1,
+          "width_after": 2
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12",
+        "target": "word:212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 2,
+          "width_after": 3
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212",
+        "target": "word:1212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 3,
+          "width_after": 4
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212",
+        "target": "word:21212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 4,
+          "width_after": 5
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212",
+        "target": "word:121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 5,
+          "width_after": 6
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212",
+        "target": "word:2121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 6,
+          "width_after": 7
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212",
+        "target": "word:12121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 7,
+          "width_after": 8
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212",
+        "target": "word:212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 8,
+          "width_after": 9
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212",
+        "target": "word:1212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 9,
+          "width_after": 10
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212",
+        "target": "word:21212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 10,
+          "width_after": 11
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212",
+        "target": "word:121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 11,
+          "width_after": 12
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212",
+        "target": "word:2121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 12,
+          "width_after": 13
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212",
+        "target": "word:12121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 13,
+          "width_after": 14
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212",
+        "target": "word:212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 14,
+          "width_after": 15
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212",
+        "target": "word:1212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 15,
+          "width_after": 16
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121212",
+        "target": "word:21212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 16,
+          "width_after": 17
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121212",
+        "target": "word:121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 17,
+          "width_after": 18
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121212",
+        "target": "word:2121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 18,
+          "width_after": 19
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212121212",
+        "target": "word:12121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 19,
+          "width_after": 20
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212121212",
+        "target": "word:212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 20,
+          "width_after": 21
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212121212",
+        "target": "word:1212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 21,
+          "width_after": 22
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121212121212",
+        "target": "word:21212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 22,
+          "width_after": 23
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121212121212",
+        "target": "word:121212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 23,
+          "width_after": 24
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121212121212",
+        "target": "word:2121212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 24,
+          "width_after": 25
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212121212121212",
+        "target": "word:12121212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 25,
+          "width_after": 26
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212121212121212",
+        "target": "word:212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 26,
+          "width_after": 27
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212121212121212",
+        "target": "word:1212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 27,
+          "width_after": 28
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121212121212121212",
+        "target": "word:21212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 28,
+          "width_after": 29
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121212121212121212",
+        "target": "word:121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 29,
+          "width_after": 30
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121212121212121212",
+        "target": "word:2121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 30,
+          "width_after": 31
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212121212121212121212",
+        "target": "word:12121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 31,
+          "width_after": 32
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212121212121212121212",
+        "target": "word:212121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 32,
+          "width_after": 33
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212121212121212121212",
+        "target": "word:1212121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 33,
+          "width_after": 34
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121212121212121212121212",
+        "target": "word:21212121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 34,
+          "width_after": 35
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121212121212121212121212",
+        "target": "word:121212121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 35,
+          "width_after": 36
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121212121212121212121212",
+        "target": "word:2121212121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_1_to_terminal_2",
+          "width_before": 36,
+          "width_after": 37
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "APPEND_OPPOSITE",
+        "source": "word:2",
+        "target": "word:21",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 1,
+          "width_after": 2
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21",
+        "target": "word:121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 2,
+          "width_after": 3
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121",
+        "target": "word:2121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 3,
+          "width_after": 4
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121",
+        "target": "word:12121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 4,
+          "width_after": 5
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121",
+        "target": "word:212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 5,
+          "width_after": 6
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121",
+        "target": "word:1212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 6,
+          "width_after": 7
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121",
+        "target": "word:21212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 7,
+          "width_after": 8
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121",
+        "target": "word:121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 8,
+          "width_after": 9
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121",
+        "target": "word:2121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 9,
+          "width_after": 10
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121",
+        "target": "word:12121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 10,
+          "width_after": 11
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121",
+        "target": "word:212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 11,
+          "width_after": 12
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121",
+        "target": "word:1212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 12,
+          "width_after": 13
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121",
+        "target": "word:21212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 13,
+          "width_after": 14
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121",
+        "target": "word:121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 14,
+          "width_after": 15
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121",
+        "target": "word:2121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 15,
+          "width_after": 16
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212121",
+        "target": "word:12121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 16,
+          "width_after": 17
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212121",
+        "target": "word:212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 17,
+          "width_after": 18
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212121",
+        "target": "word:1212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 18,
+          "width_after": 19
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121212121",
+        "target": "word:21212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 19,
+          "width_after": 20
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121212121",
+        "target": "word:121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 20,
+          "width_after": 21
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121212121",
+        "target": "word:2121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 21,
+          "width_after": 22
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212121212121",
+        "target": "word:12121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 22,
+          "width_after": 23
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212121212121",
+        "target": "word:212121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 23,
+          "width_after": 24
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212121212121",
+        "target": "word:1212121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 24,
+          "width_after": 25
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121212121212121",
+        "target": "word:21212121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 25,
+          "width_after": 26
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121212121212121",
+        "target": "word:121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 26,
+          "width_after": 27
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121212121212121",
+        "target": "word:2121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 27,
+          "width_after": 28
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212121212121212121",
+        "target": "word:12121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 28,
+          "width_after": 29
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212121212121212121",
+        "target": "word:212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 29,
+          "width_after": 30
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212121212121212121",
+        "target": "word:1212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 30,
+          "width_after": 31
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121212121212121212121",
+        "target": "word:21212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 31,
+          "width_after": 32
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121212121212121212121",
+        "target": "word:121212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 32,
+          "width_after": 33
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121212121212121212121",
+        "target": "word:2121212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 33,
+          "width_after": 34
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212121212121212121212121",
+        "target": "word:12121212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 34,
+          "width_after": 35
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212121212121212121212121",
+        "target": "word:212121212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 35,
+          "width_after": 36
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212121212121212121212121",
+        "target": "word:1212121212121212121212121212121212121",
+        "detail": {
+          "entry_path": "from_2_to_terminal_1",
+          "width_before": 36,
+          "width_after": 37
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2",
+        "target": "word:12",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 1,
+          "width_after": 2
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12",
+        "target": "word:212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 2,
+          "width_after": 3
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212",
+        "target": "word:1212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 3,
+          "width_after": 4
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212",
+        "target": "word:21212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 4,
+          "width_after": 5
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212",
+        "target": "word:121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 5,
+          "width_after": 6
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212",
+        "target": "word:2121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 6,
+          "width_after": 7
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212",
+        "target": "word:12121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 7,
+          "width_after": 8
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212",
+        "target": "word:212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 8,
+          "width_after": 9
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212",
+        "target": "word:1212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 9,
+          "width_after": 10
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212",
+        "target": "word:21212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 10,
+          "width_after": 11
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212",
+        "target": "word:121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 11,
+          "width_after": 12
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212",
+        "target": "word:2121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 12,
+          "width_after": 13
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212",
+        "target": "word:12121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 13,
+          "width_after": 14
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212",
+        "target": "word:212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 14,
+          "width_after": 15
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212",
+        "target": "word:1212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 15,
+          "width_after": 16
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121212",
+        "target": "word:21212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 16,
+          "width_after": 17
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121212",
+        "target": "word:121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 17,
+          "width_after": 18
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121212",
+        "target": "word:2121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 18,
+          "width_after": 19
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212121212",
+        "target": "word:12121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 19,
+          "width_after": 20
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212121212",
+        "target": "word:212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 20,
+          "width_after": 21
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212121212",
+        "target": "word:1212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 21,
+          "width_after": 22
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121212121212",
+        "target": "word:21212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 22,
+          "width_after": 23
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121212121212",
+        "target": "word:121212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 23,
+          "width_after": 24
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121212121212",
+        "target": "word:2121212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 24,
+          "width_after": 25
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212121212121212",
+        "target": "word:12121212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 25,
+          "width_after": 26
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212121212121212",
+        "target": "word:212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 26,
+          "width_after": 27
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212121212121212",
+        "target": "word:1212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 27,
+          "width_after": 28
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121212121212121212",
+        "target": "word:21212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 28,
+          "width_after": 29
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121212121212121212",
+        "target": "word:121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 29,
+          "width_after": 30
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121212121212121212",
+        "target": "word:2121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 30,
+          "width_after": 31
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:2121212121212121212121212121212",
+        "target": "word:12121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 31,
+          "width_after": 32
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:12121212121212121212121212121212",
+        "target": "word:212121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 32,
+          "width_after": 33
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:212121212121212121212121212121212",
+        "target": "word:1212121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 33,
+          "width_after": 34
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:1212121212121212121212121212121212",
+        "target": "word:21212121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 34,
+          "width_after": 35
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:21212121212121212121212121212121212",
+        "target": "word:121212121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 35,
+          "width_after": 36
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PREPEND_OPPOSITE",
+        "source": "word:121212121212121212121212121212121212",
+        "target": "word:2121212121212121212121212121212121212",
+        "detail": {
+          "entry_path": "from_2_to_terminal_2",
+          "width_before": 36,
+          "width_after": 37
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:1",
+        "target": "word:2",
+        "detail": {
+          "width": 1,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:21",
+        "target": "word:12",
+        "detail": {
+          "width": 2,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:121",
+        "target": "word:212",
+        "detail": {
+          "width": 3,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:2121",
+        "target": "word:1212",
+        "detail": {
+          "width": 4,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:12121",
+        "target": "word:21212",
+        "detail": {
+          "width": 5,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:212121",
+        "target": "word:121212",
+        "detail": {
+          "width": 6,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:1212121",
+        "target": "word:2121212",
+        "detail": {
+          "width": 7,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:21212121",
+        "target": "word:12121212",
+        "detail": {
+          "width": 8,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:121212121",
+        "target": "word:212121212",
+        "detail": {
+          "width": 9,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:2121212121",
+        "target": "word:1212121212",
+        "detail": {
+          "width": 10,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:12121212121",
+        "target": "word:21212121212",
+        "detail": {
+          "width": 11,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:212121212121",
+        "target": "word:121212121212",
+        "detail": {
+          "width": 12,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:1212121212121",
+        "target": "word:2121212121212",
+        "detail": {
+          "width": 13,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:21212121212121",
+        "target": "word:12121212121212",
+        "detail": {
+          "width": 14,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:121212121212121",
+        "target": "word:212121212121212",
+        "detail": {
+          "width": 15,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:2121212121212121",
+        "target": "word:1212121212121212",
+        "detail": {
+          "width": 16,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:12121212121212121",
+        "target": "word:21212121212121212",
+        "detail": {
+          "width": 17,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:212121212121212121",
+        "target": "word:121212121212121212",
+        "detail": {
+          "width": 18,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:1212121212121212121",
+        "target": "word:2121212121212121212",
+        "detail": {
+          "width": 19,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:21212121212121212121",
+        "target": "word:12121212121212121212",
+        "detail": {
+          "width": 20,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:121212121212121212121",
+        "target": "word:212121212121212121212",
+        "detail": {
+          "width": 21,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:2121212121212121212121",
+        "target": "word:1212121212121212121212",
+        "detail": {
+          "width": 22,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:12121212121212121212121",
+        "target": "word:21212121212121212121212",
+        "detail": {
+          "width": 23,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:212121212121212121212121",
+        "target": "word:121212121212121212121212",
+        "detail": {
+          "width": 24,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:1212121212121212121212121",
+        "target": "word:2121212121212121212121212",
+        "detail": {
+          "width": 25,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:21212121212121212121212121",
+        "target": "word:12121212121212121212121212",
+        "detail": {
+          "width": 26,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:121212121212121212121212121",
+        "target": "word:212121212121212121212121212",
+        "detail": {
+          "width": 27,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:2121212121212121212121212121",
+        "target": "word:1212121212121212121212121212",
+        "detail": {
+          "width": 28,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:12121212121212121212121212121",
+        "target": "word:21212121212121212121212121212",
+        "detail": {
+          "width": 29,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:212121212121212121212121212121",
+        "target": "word:121212121212121212121212121212",
+        "detail": {
+          "width": 30,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:1212121212121212121212121212121",
+        "target": "word:2121212121212121212121212121212",
+        "detail": {
+          "width": 31,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:21212121212121212121212121212121",
+        "target": "word:12121212121212121212121212121212",
+        "detail": {
+          "width": 32,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:121212121212121212121212121212121",
+        "target": "word:212121212121212121212121212121212",
+        "detail": {
+          "width": 33,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:2121212121212121212121212121212121",
+        "target": "word:1212121212121212121212121212121212",
+        "detail": {
+          "width": 34,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:12121212121212121212121212121212121",
+        "target": "word:21212121212121212121212121212121212",
+        "detail": {
+          "width": 35,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:212121212121212121212121212121212121",
+        "target": "word:121212121212121212121212121212121212",
+        "detail": {
+          "width": 36,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FLIP_DIGITS_1_2",
+        "source": "word:1212121212121212121212121212121212121",
+        "target": "word:2121212121212121212121212121212121212",
+        "detail": {
+          "width": 37,
+          "reversible": true
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:3,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 1,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:3,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:4,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 2,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:4,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:6,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 3,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:6,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:7,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 4,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:7,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:9,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 5,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:9,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:10,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 6,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:10,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:12,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 7,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:12,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:13,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 8,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:13,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:15,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 9,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:15,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:16,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 10,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:16,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:18,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 11,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:18,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:19,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 12,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:19,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:21,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 13,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:21,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:22,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 14,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:22,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:24,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 15,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:24,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:25,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 16,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:25,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:27,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 17,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:27,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:28,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 18,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:28,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:30,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 19,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:30,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:31,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 20,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:31,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:33,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 21,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:33,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:34,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 22,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:34,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:36,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 23,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:36,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:37,2,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 24,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:37,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:39,1,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 25,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:39,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:40,2,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 26,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:40,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:42,1,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 27,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:42,1,2,1,2,1,2,1,2,1",
+        "target": "slots:43,2,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 28,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:43,2,1,2,1,2,1,2,1",
+        "target": "slots:45,1,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 29,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:45,1,2,1,2,1,2,1",
+        "target": "slots:46,2,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 30,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:46,2,1,2,1,2,1",
+        "target": "slots:48,1,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 31,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:48,1,2,1,2,1",
+        "target": "slots:49,2,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 32,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:49,2,1,2,1",
+        "target": "slots:51,1,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 33,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:51,1,2,1",
+        "target": "slots:52,2,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 34,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:52,2,1",
+        "target": "slots:54,1",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 35,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:54,1",
+        "target": "slots:55",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 36,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,3",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 1,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,3",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,4",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 2,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,4",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,6",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 3,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,6",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,7",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 4,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,7",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,9",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 5,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,9",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,10",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 6,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,10",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,12",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 7,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,12",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,13",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 8,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,13",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,15",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 9,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,15",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,16",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 10,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,16",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,18",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 11,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,18",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,19",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 12,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,19",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,21",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 13,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,21",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,22",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 14,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,22",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,24",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 15,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,24",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,25",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 16,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,25",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,27",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 17,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,27",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,28",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 18,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,28",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,30",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 19,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,30",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,31",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 20,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,31",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,33",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 21,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,33",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,34",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 22,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,2,34",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,36",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 23,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,1,36",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,2,37",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 24,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,2,37",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,1,39",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 25,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,1,39",
+        "target": "slots:1,2,1,2,1,2,1,2,1,2,40",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 26,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,2,40",
+        "target": "slots:1,2,1,2,1,2,1,2,1,42",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 27,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,1,42",
+        "target": "slots:1,2,1,2,1,2,1,2,43",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 28,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,2,43",
+        "target": "slots:1,2,1,2,1,2,1,45",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 29,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,1,45",
+        "target": "slots:1,2,1,2,1,2,46",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 30,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,2,46",
+        "target": "slots:1,2,1,2,1,48",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 31,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,1,48",
+        "target": "slots:1,2,1,2,49",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 32,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,2,49",
+        "target": "slots:1,2,1,51",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 33,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,1,51",
+        "target": "slots:1,2,52",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 34,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,2,52",
+        "target": "slots:1,54",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 35,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:1,54",
+        "target": "slots:55",
+        "detail": {
+          "terminal": "terminal_1",
+          "step": 36,
+          "conserved_sum": 55
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:3,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 1,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:3,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:5,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 2,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:5,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:6,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 3,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:6,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:8,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 4,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:8,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:9,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 5,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:9,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:11,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 6,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:11,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:12,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 7,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:12,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:14,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 8,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:14,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:15,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 9,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:15,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:17,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 10,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:17,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:18,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 11,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:18,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:20,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 12,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:20,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:21,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 13,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:21,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:23,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 14,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:23,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:24,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 15,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:24,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:26,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 16,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:26,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:27,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 17,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:27,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:29,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 18,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:29,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:30,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 19,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:30,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:32,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 20,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:32,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:33,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 21,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:33,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:35,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 22,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:35,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:36,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 23,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:36,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:38,1,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 24,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:38,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:39,2,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 25,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:39,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:41,1,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 26,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:41,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:42,2,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 27,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:42,2,1,2,1,2,1,2,1,2",
+        "target": "slots:44,1,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 28,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:44,1,2,1,2,1,2,1,2",
+        "target": "slots:45,2,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 29,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:45,2,1,2,1,2,1,2",
+        "target": "slots:47,1,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 30,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:47,1,2,1,2,1,2",
+        "target": "slots:48,2,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 31,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:48,2,1,2,1,2",
+        "target": "slots:50,1,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 32,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:50,1,2,1,2",
+        "target": "slots:51,2,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 33,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:51,2,1,2",
+        "target": "slots:53,1,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 34,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:53,1,2",
+        "target": "slots:54,2",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 35,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_LEFT",
+        "source": "slots:54,2",
+        "target": "slots:56",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 36,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,3",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 1,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,3",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,5",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 2,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,5",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,6",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 3,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,6",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,8",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 4,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,8",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,9",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 5,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,9",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,11",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 6,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,11",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,12",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 7,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,12",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,14",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 8,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,14",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,15",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 9,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,15",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,17",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 10,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,17",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,18",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 11,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,18",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,20",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 12,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,20",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,21",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 13,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,21",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,23",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 14,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,23",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,24",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 15,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,24",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,26",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 16,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,26",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,27",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 17,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,27",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,29",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 18,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,29",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,30",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 19,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,30",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,32",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 20,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,32",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,33",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 21,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,33",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,35",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 22,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,1,35",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,36",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 23,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,2,36",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,1,38",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 24,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,1,38",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,2,39",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 25,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,2,39",
+        "target": "slots:2,1,2,1,2,1,2,1,2,1,41",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 26,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,1,41",
+        "target": "slots:2,1,2,1,2,1,2,1,2,42",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 27,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,2,42",
+        "target": "slots:2,1,2,1,2,1,2,1,44",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 28,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,1,44",
+        "target": "slots:2,1,2,1,2,1,2,45",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 29,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,2,45",
+        "target": "slots:2,1,2,1,2,1,47",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 30,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,1,47",
+        "target": "slots:2,1,2,1,2,48",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 31,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,2,48",
+        "target": "slots:2,1,2,1,50",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 32,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,1,50",
+        "target": "slots:2,1,2,51",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 33,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,2,51",
+        "target": "slots:2,1,53",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 34,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,1,53",
+        "target": "slots:2,54",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 35,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "FOLD_ADJACENT_RIGHT",
+        "source": "slots:2,54",
+        "target": "slots:56",
+        "detail": {
+          "terminal": "terminal_2",
+          "step": 36,
+          "conserved_sum": 56
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "REWRITE_LAST_1_TO_2",
+        "source": "word:11",
+        "target": "word:12",
+        "detail": {
+          "width_before": 2,
+          "width_after": 2
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "REWRITE_FIRST_1_TO_2",
+        "source": "word:11",
+        "target": "word:21",
+        "detail": {
+          "width_before": 2,
+          "width_after": 2
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      }
+    ],
+    "new_edge_total": 327,
+    "previous_edge_records": 10794,
+    "combined_edge_records": 11121,
+    "canonical_branches_37": {
+      "width": 37,
+      "terminal_1": {
+        "digits": "1212121212121212121212121212121212121",
+        "integer": "1212121212121212121212121212121212121",
+        "digit_sum": 55,
+        "digital_root": 1,
+        "mod_37": 1,
+        "mod_999": 1
+      },
+      "terminal_2": {
+        "digits": "2121212121212121212121212121212121212",
+        "integer": "2121212121212121212121212121212121212",
+        "digit_sum": 56,
+        "digital_root": 2,
+        "mod_37": 2,
+        "mod_999": 2
+      },
+      "flip_maps_terminal_1_to_terminal_2": true,
+      "each_position_sums_to_3": true,
+      "integer_pair_sum": "3333333333333333333333333333333333333",
+      "signed_terminal2_minus_terminal1": "909090909090909090909090909090909091",
+      "reversal_eigenvalue_of_centered_alternating_vector": 1,
+      "both_palindromes": true
+    },
+    "entry_paths": 4,
+    "number_of_distinct_37digit_words": 2,
+    "width_37_adjacent_merges_per_word": 36,
+    "zero_digit_rotation_defined": false,
+    "theorems": [
+      "Complement (1<->2) maps the two alternating words of each width.",
+      "Reversal fixes each odd-width alternating word, and interchanges the even-width words.",
+      "At width 37 the two digit sums are 55, 56 and residues modulo 999 are 1, 2.",
+      "Digits commute with 1..9 advance only as a distinct operation; no identification is assumed."
+    ],
+    "limits": [
+      "1->12 and 2->21 are initial append steps, not prepend growth steps.",
+      "Digit interchange is distinct from reversal and from 1..9 digit advance.",
+      "37 digit fold has 36 adjacent merges; this is not an ordinary arithmetic prime test.",
+      "Modulo-37 and modulo-999 residues do not establish primality."
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "schema": "egor.learning.v0.11",
+  "iterations": 3,
+  "approved_count": 3,
+  "trials": [
+    {
+      "problem": {
+        "type": "twin_prime_midpoints",
+        "limit": 3500,
+        "wheel": [
+          5,
+          7,
+          11,
+          13
+        ]
+      },
+      "baseline_matches_fast": true,
+      "holdout_checks": [
+        {
+          "problem": {
+            "type": "twin_prime_midpoints",
+            "limit": 50,
+            "wheel": [
+              5,
+              7,
+              11,
+              13
+            ]
+          },
+          "equal": true
+        },
+        {
+          "problem": {
+            "type": "twin_prime_midpoints",
+            "limit": 2100,
+            "wheel": [
+              5,
+              7,
+              11,
+              13
+            ]
+          },
+          "equal": true
+        }
+      ],
+      "exact_output_validated": true,
+      "baseline_median_seconds": 0.0056657889999769395,
+      "fast_median_seconds": 0.0034894030000032217,
+      "observed_speed_gain": 0.3841276122323962,
+      "threshold": 0.1,
+      "proposal": {
+        "strategy": "fast",
+        "wheel": [
+          5,
+          7,
+          11,
+          13
+        ]
+      },
+      "approved_for_this_workload": true,
+      "status": "BENCHMARK_APPROVED",
+      "iteration": 1
+    },
+    {
+      "problem": {
+        "type": "divisor_sum",
+        "limit": 950,
+        "k": 4
+      },
+      "baseline_matches_fast": true,
+      "holdout_checks": [
+        {
+          "problem": {
+            "type": "divisor_sum",
+            "limit": 160,
+            "k": 4
+          },
+          "equal": true
+        },
+        {
+          "problem": {
+            "type": "divisor_sum",
+            "limit": 330,
+            "k": 6
+          },
+          "equal": true
+        }
+      ],
+      "exact_output_validated": true,
+      "baseline_median_seconds": 0.006610722000004898,
+      "fast_median_seconds": 0.0012922050000270247,
+      "observed_speed_gain": 0.8045289152945674,
+      "threshold": 0.1,
+      "proposal": {
+        "strategy": "fast",
+        "wheel": [
+          5,
+          7,
+          11
+        ]
+      },
+      "approved_for_this_workload": true,
+      "status": "BENCHMARK_APPROVED",
+      "iteration": 2
+    },
+    {
+      "problem": {
+        "type": "twin_prime_midpoints",
+        "limit": 2400,
+        "wheel": [
+          5,
+          7,
+          11
+        ]
+      },
+      "baseline_matches_fast": true,
+      "holdout_checks": [
+        {
+          "problem": {
+            "type": "twin_prime_midpoints",
+            "limit": 100,
+            "wheel": [
+              5,
+              7,
+              11
+            ]
+          },
+          "equal": true
+        }
+      ],
+      "exact_output_validated": true,
+      "baseline_median_seconds": 0.0037062899998545618,
+      "fast_median_seconds": 0.002254523999908997,
+      "observed_speed_gain": 0.39170329359076955,
+      "threshold": 0.1,
+      "proposal": {
+        "strategy": "fast",
+        "wheel": [
+          5,
+          7,
+          11
+        ]
+      },
+      "approved_for_this_workload": true,
+      "status": "BENCHMARK_APPROVED",
+      "iteration": 3
+    }
+  ],
+  "approved_config_file": "egor_approved_strategies.json"
+}

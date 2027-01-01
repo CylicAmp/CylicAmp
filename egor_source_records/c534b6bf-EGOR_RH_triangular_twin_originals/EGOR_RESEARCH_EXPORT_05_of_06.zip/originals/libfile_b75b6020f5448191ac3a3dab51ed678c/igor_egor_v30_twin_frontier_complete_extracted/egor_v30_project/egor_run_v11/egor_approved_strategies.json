@@ -1,0 +1,63 @@
+{
+  "schema": "egor.learning.config.v0.11",
+  "approved_for_specific_workloads": [
+    {
+      "problem": {
+        "type": "twin_prime_midpoints",
+        "limit": 3500,
+        "wheel": [
+          5,
+          7,
+          11,
+          13
+        ]
+      },
+      "proposal": {
+        "strategy": "fast",
+        "wheel": [
+          5,
+          7,
+          11,
+          13
+        ]
+      }
+    },
+    {
+      "problem": {
+        "type": "divisor_sum",
+        "limit": 950,
+        "k": 4
+      },
+      "proposal": {
+        "strategy": "fast",
+        "wheel": [
+          5,
+          7,
+          11
+        ]
+      }
+    },
+    {
+      "problem": {
+        "type": "twin_prime_midpoints",
+        "limit": 2400,
+        "wheel": [
+          5,
+          7,
+          11
+        ]
+      },
+      "proposal": {
+        "strategy": "fast",
+        "wheel": [
+          5,
+          7,
+          11
+        ]
+      }
+    }
+  ],
+  "all_proposed_optimizations_require_oracle_equivalence": true,
+  "unchecked_problems_fall_back_to_baseline": true,
+  "source_code_mutated": false
+}

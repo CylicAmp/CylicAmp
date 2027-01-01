@@ -1,0 +1,445 @@
+{
+  "schema": "egor.triangle.abc.eml.v1",
+  "models": [
+    {
+      "seed": {
+        "a": 8,
+        "c": 13,
+        "f": 24
+      },
+      "first_layer": {
+        "a": 8,
+        "b": 21,
+        "c": 13,
+        "d": 32,
+        "e": 37,
+        "f": 24
+      },
+      "levels": [
+        {
+          "level": 1,
+          "resolution": 2,
+          "positions": 6,
+          "new_interfaces": 3,
+          "triangles": 4,
+          "abc_hits": 0,
+          "max_quality": 0.7737056144690831,
+          "max_value": 37
+        },
+        {
+          "level": 2,
+          "resolution": 4,
+          "positions": 15,
+          "new_interfaces": 9,
+          "triangles": 16,
+          "abc_hits": 0,
+          "max_quality": 0.6989700043360187,
+          "max_value": 69
+        },
+        {
+          "level": 3,
+          "resolution": 8,
+          "positions": 45,
+          "new_interfaces": 30,
+          "triangles": 64,
+          "abc_hits": 0,
+          "max_quality": 0.646015014942309,
+          "max_value": 130
+        },
+        {
+          "level": 4,
+          "resolution": 16,
+          "positions": 153,
+          "new_interfaces": 108,
+          "triangles": 256,
+          "abc_hits": 0,
+          "max_quality": 0.7417960936614756,
+          "max_value": 255
+        },
+        {
+          "level": 5,
+          "resolution": 32,
+          "positions": 561,
+          "new_interfaces": 408,
+          "triangles": 1024,
+          "abc_hits": 0,
+          "max_quality": 0.9463948908766786,
+          "max_value": 502
+        },
+        {
+          "level": 6,
+          "resolution": 64,
+          "positions": 2145,
+          "new_interfaces": 1584,
+          "triangles": 4096,
+          "abc_hits": 1,
+          "max_quality": 1.226294385530917,
+          "max_value": 999
+        }
+      ],
+      "checks": {
+        "lattice_size": 6,
+        "triangle_count": 6,
+        "coordinate_population": 6,
+        "edge_count": 6,
+        "abc_normalization": 2142,
+        "midpoint_rule": 2142,
+        "abc_hit_equivalence": 2142,
+        "eml_addition": 2142,
+        "eml_order": 2142,
+        "S3_equivariance": 12870
+      },
+      "checks_passed": 23604,
+      "failures": 0,
+      "abc_hits": [
+        {
+          "level": 6,
+          "point": [
+            1,
+            0,
+            63
+          ],
+          "parents": [
+            [
+              0,
+              0,
+              32
+            ],
+            [
+              1,
+              0,
+              31
+            ]
+          ],
+          "values": [
+            8,
+            64
+          ],
+          "value": 72,
+          "triple": [
+            1,
+            8,
+            9
+          ],
+          "radical": 6,
+          "quality": 1.226294385530917,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "seed": {
+        "a": 81,
+        "c": 15,
+        "f": 24
+      },
+      "first_layer": {
+        "a": 81,
+        "b": 96,
+        "c": 15,
+        "d": 105,
+        "e": 39,
+        "f": 24
+      },
+      "levels": [
+        {
+          "level": 1,
+          "resolution": 2,
+          "positions": 6,
+          "new_interfaces": 3,
+          "triangles": 4,
+          "abc_hits": 1,
+          "max_quality": 1.018975235452531,
+          "max_value": 105
+        },
+        {
+          "level": 2,
+          "resolution": 4,
+          "positions": 15,
+          "new_interfaces": 9,
+          "triangles": 16,
+          "abc_hits": 0,
+          "max_quality": 0.6947233210815047,
+          "max_value": 201
+        },
+        {
+          "level": 3,
+          "resolution": 8,
+          "positions": 45,
+          "new_interfaces": 30,
+          "triangles": 64,
+          "abc_hits": 0,
+          "max_quality": 0.5608526597152187,
+          "max_value": 387
+        },
+        {
+          "level": 4,
+          "resolution": 16,
+          "positions": 153,
+          "new_interfaces": 108,
+          "triangles": 256,
+          "abc_hits": 0,
+          "max_quality": 0.7866607319557363,
+          "max_value": 765
+        },
+        {
+          "level": 5,
+          "resolution": 32,
+          "positions": 561,
+          "new_interfaces": 408,
+          "triangles": 1024,
+          "abc_hits": 0,
+          "max_quality": 0.9463948908766786,
+          "max_value": 1515
+        },
+        {
+          "level": 6,
+          "resolution": 64,
+          "positions": 2145,
+          "new_interfaces": 1584,
+          "triangles": 4096,
+          "abc_hits": 2,
+          "max_quality": 1.198754152359422,
+          "max_value": 3021
+        }
+      ],
+      "checks": {
+        "lattice_size": 6,
+        "triangle_count": 6,
+        "coordinate_population": 6,
+        "edge_count": 6,
+        "abc_normalization": 2142,
+        "midpoint_rule": 2142,
+        "abc_hit_equivalence": 2142,
+        "eml_addition": 2142,
+        "eml_order": 2142,
+        "S3_equivariance": 12870
+      },
+      "checks_passed": 23604,
+      "failures": 0,
+      "abc_hits": [
+        {
+          "level": 1,
+          "point": [
+            0,
+            1,
+            1
+          ],
+          "parents": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "values": [
+            81,
+            15
+          ],
+          "value": 96,
+          "triple": [
+            27,
+            5,
+            32
+          ],
+          "radical": 30,
+          "quality": 1.018975235452531,
+          "hit": true
+        },
+        {
+          "level": 6,
+          "point": [
+            17,
+            43,
+            4
+          ],
+          "parents": [
+            [
+              8,
+              22,
+              2
+            ],
+            [
+              9,
+              21,
+              2
+            ]
+          ],
+          "values": [
+            243,
+            525
+          ],
+          "value": 768,
+          "triple": [
+            81,
+            175,
+            256
+          ],
+          "radical": 210,
+          "quality": 1.0370424407259895,
+          "hit": true
+        },
+        {
+          "level": 6,
+          "point": [
+            39,
+            5,
+            20
+          ],
+          "parents": [
+            [
+              19,
+              3,
+              10
+            ],
+            [
+              20,
+              2,
+              10
+            ]
+          ],
+          "values": [
+            1029,
+            507
+          ],
+          "value": 1536,
+          "triple": [
+            343,
+            169,
+            512
+          ],
+          "radical": 182,
+          "quality": 1.198754152359422,
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "central_recursion": [
+    {
+      "level": 0,
+      "opposite_midpoint_values": [
+        8,
+        13,
+        24
+      ],
+      "sum": 45
+    },
+    {
+      "level": 1,
+      "opposite_midpoint_values": [
+        37,
+        32,
+        21
+      ],
+      "sum": 90
+    },
+    {
+      "level": 2,
+      "opposite_midpoint_values": [
+        53,
+        58,
+        69
+      ],
+      "sum": 180
+    },
+    {
+      "level": 3,
+      "opposite_midpoint_values": [
+        127,
+        122,
+        111
+      ],
+      "sum": 360
+    },
+    {
+      "level": 4,
+      "opposite_midpoint_values": [
+        233,
+        238,
+        249
+      ],
+      "sum": 720
+    },
+    {
+      "level": 5,
+      "opposite_midpoint_values": [
+        487,
+        482,
+        471
+      ],
+      "sum": 1440
+    },
+    {
+      "level": 6,
+      "opposite_midpoint_values": [
+        953,
+        958,
+        969
+      ],
+      "sum": 2880
+    },
+    {
+      "level": 7,
+      "opposite_midpoint_values": [
+        1927,
+        1922,
+        1911
+      ],
+      "sum": 5760
+    },
+    {
+      "level": 8,
+      "opposite_midpoint_values": [
+        3833,
+        3838,
+        3849
+      ],
+      "sum": 11520
+    },
+    {
+      "level": 9,
+      "opposite_midpoint_values": [
+        7687,
+        7682,
+        7671
+      ],
+      "sum": 23040
+    },
+    {
+      "level": 10,
+      "opposite_midpoint_values": [
+        15353,
+        15358,
+        15369
+      ],
+      "sum": 46080
+    },
+    {
+      "level": 11,
+      "opposite_midpoint_values": [
+        30727,
+        30722,
+        30711
+      ],
+      "sum": 92160
+    },
+    {
+      "level": 12,
+      "opposite_midpoint_values": [
+        61433,
+        61438,
+        61449
+      ],
+      "sum": 184320
+    }
+  ],
+  "central_checks": 52,
+  "total_checks": 47260,
+  "failures": 0
+}

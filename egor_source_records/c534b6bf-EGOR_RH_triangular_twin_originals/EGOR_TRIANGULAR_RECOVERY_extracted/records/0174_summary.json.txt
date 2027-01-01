@@ -1,0 +1,30 @@
+{
+  "checkpoint_file": "igor_v29_checkpoint.json",
+  "checkpoint_sha256": "a143419bca6803c73e12b3b44e5c663c7cffcaca1eea6df9932dff1ab1a9c629",
+  "counterexamples_rechecked_v29_cumulative": 0,
+  "generation": 4,
+  "generation_files": [
+    "generation_004.json"
+  ],
+  "master_seed": 20261014,
+  "policy_attempts": {
+    "ant_parity_mask": 5,
+    "balancing_complements": 10,
+    "counterexample_hunt": 51,
+    "cyclic_blocks": 19,
+    "fibonacci_cubic": 18,
+    "triangular_modular": 20
+  },
+  "rounds_all_protocols": 123,
+  "rounds_v29_this_call": 20,
+  "schema": "igor.balanced-recursion.v29",
+  "total_grades": {
+    "errors": 0,
+    "finite_verified": 15,
+    "new_to_ledger": 74,
+    "previously_known": 10,
+    "proof_claims": 69,
+    "refuted": 39
+  },
+  "world_first_claims": 0
+}

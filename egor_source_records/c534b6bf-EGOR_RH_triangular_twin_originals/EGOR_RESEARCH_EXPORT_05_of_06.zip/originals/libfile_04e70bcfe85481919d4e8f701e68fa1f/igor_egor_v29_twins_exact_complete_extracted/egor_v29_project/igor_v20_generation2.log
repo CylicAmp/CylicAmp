@@ -1,0 +1,33 @@
+0025 ant_parity_mask         EXECUTION_FAILURE NOT_ADMITTED            (578 ms)
+0026 balancing_complements   FINITE_VERIFIED   NEW_TO_INTERNAL_LEDGER  (482 ms)
+0027 fibonacci_cubic         PROVED            NEW_TO_INTERNAL_LEDGER  (502 ms)
+0028 triangular_modular      PROVED            NEW_TO_INTERNAL_LEDGER  (537 ms)
+0029 cyclic_blocks           PROVED            NEW_TO_INTERNAL_LEDGER  (502 ms)
+0030 balancing_complements   FINITE_VERIFIED   NEW_TO_INTERNAL_LEDGER  (490 ms)
+0031 triangular_modular      PROVED            NEW_TO_INTERNAL_LEDGER  (525 ms)
+0032 fibonacci_cubic         PROVED            NEW_TO_INTERNAL_LEDGER  (549 ms)
+0033 cyclic_blocks           PROVED            NEW_TO_INTERNAL_LEDGER  (500 ms)
+0034 cyclic_blocks           PROVED            NEW_TO_INTERNAL_LEDGER  (534 ms)
+0035 triangular_modular      PROVED            NEW_TO_INTERNAL_LEDGER  (493 ms)
+0036 fibonacci_cubic         PROVED            NEW_TO_INTERNAL_LEDGER  (584 ms)
+{
+  "schema": "igor.productive-recursion.run.v20",
+  "state": "/mnt/data/egor_v20_project/igor_v20_state.json",
+  "rounds_this_run": 12,
+  "rounds_total": 36,
+  "start_round": 24,
+  "end_reason": "round_limit",
+  "totals": {
+    "errors": 1,
+    "finite_verified": 4,
+    "new_to_ledger": 31,
+    "previously_known": 2,
+    "proof_claims": 29,
+    "refuted": 2
+  },
+  "remaining_experiments": 176,
+  "max_saved_events": 40,
+  "max_saved_claims": 64,
+  "history_chain_sha256": "587c50edba369c71b288ca357ba1ba46b7dfd7d36b7493551755c35dab004883",
+  "content_sha256": "1997a1a5d107d44d45b0d1bf3888d496a7ca0ae1c71537cbaa5f9ccefa495972"
+}

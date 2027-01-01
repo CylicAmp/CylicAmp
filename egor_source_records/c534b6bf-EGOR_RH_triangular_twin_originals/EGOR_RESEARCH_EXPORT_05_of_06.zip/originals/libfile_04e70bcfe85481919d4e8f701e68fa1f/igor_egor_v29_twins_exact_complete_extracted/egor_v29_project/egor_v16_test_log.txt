@@ -1,0 +1,22 @@
+exit_code=0
+
+=== TEST 2: FINITE BOUND SCALING ===
+  bound 10,000: 0.000s, 24,941,320 checks/s, hits=0
+
+=== TEST 3: BOUNDED MEMORY ALLOCATION ===
+
+=== TEST 4: EGOR MATHEMATICAL SKILLS ===
+  divisor_sum k=2, bound=100: PASS baseline=0.000s fast=0.000s
+  divisor_sum k=3, bound=100: PASS baseline=0.000s fast=0.000s
+  divisor_sum k=4, bound=100: PASS baseline=0.000s fast=0.000s
+  divisor_sum k=6, bound=100: PASS baseline=0.000s fast=0.000s
+  twin_prime_midpoints k=—, bound=100: PASS baseline=0.000s fast=0.000s
+
+=== TEST 1: WORKER SCALING (spawn, CPU-bound) ===
+   1 workers: 0.755s median (5.3 tasks/s)
+  Best measured setting: 1 workers (not an absolute ceiling)
+
+----------------------------------------------------------------------
+Ran 371 tests in 14.362s
+
+OK

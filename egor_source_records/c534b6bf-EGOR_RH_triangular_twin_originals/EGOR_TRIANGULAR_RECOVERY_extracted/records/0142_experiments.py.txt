@@ -1,0 +1,78 @@
+"""Parameter-generated experiments from programmed domains; exact labels are separate."""
+import hashlib,json,math,random
+from fractions import Fraction
+import numpy as np
+from algebra_v36.sparse import Sparse
+from research_v37.sos_kernel import check_sos
+DOMAINS=('triangular_period','cyclic_integrality','twin_obstruction','summation_stagnation')
+
+def key(case):return json.dumps(case,sort_keys=True,separators=(',',':'))
+def group(case):return hashlib.sha256(key(case).encode()).hexdigest()
+def prime_trial(n):return n>=2 and all(n%d for d in range(2,math.isqrt(n)+1))
+PRIMES=tuple(q for q in range(5,2000) if prime_trial(q))
+
+def candidates(seed,count):
+    rng=random.Random(seed);result=[];seen=set()
+    while len(result)<count:
+        domain=DOMAINS[len(result)%4]
+        if domain=='triangular_period':
+            m=rng.randrange(2,1201);q=m//math.gcd(m,3);P=q if q%2 else 2*q
+            c={'domain':domain,'a':m,'b':P if rng.randrange(2) else rng.randrange(1,2*m+1)}
+        elif domain=='cyclic_integrality':c={'domain':domain,'a':rng.randrange(2,2001),'b':rng.randrange(1,13)}
+        elif domain=='twin_obstruction':
+            q=rng.choice(PRIMES);r=rng.choice((pow(6,-1,q),(-pow(6,-1,q))%q)) if rng.randrange(2) else rng.randrange(q)
+            c={'domain':domain,'a':q,'b':r}
+        else:c={'domain':domain,'a':rng.randrange(-15,16),'b':rng.randrange(-30,16)}
+        k=key(c)
+        if k not in seen:seen.add(k);result.append(c)
+    return result
+
+def features(c):
+    """Only pre-evaluation parameters. No labels, proof residuals, or oracle output."""
+    a,b=c['a'],c['b'];d=DOMAINS.index(c['domain'])
+    return [int(i==d) for i in range(4)]+[a/2000,b/2400,a%2,a%3/2,a%5/4,b%2,b%3/2,b%5/4,math.log1p(abs(a))/8,math.log1p(abs(b))/8,(a-b)/2400,b/max(abs(a),1)]
+
+def evaluate(c):
+    a,b=c['a'],c['b'];d=c['domain']
+    if d=='triangular_period':
+        slope=(3*b)%a;intercept=(3*b*(b+1)//2)%a
+        okay=slope==0 and intercept==0
+        # Independent polynomial-difference check at n=0..2m+1.
+        checks=[n for n in range(2*a+2) if (3*((n+b)*(n+b+1)//2-n*(n+1)//2))%a]
+        assert okay==(not checks)
+        evidence={'slope_residue':slope,'intercept_residue':intercept,'counterexample_n':checks[:1],'independent_terms_checked':2*a+2,'scope':'period claim, not minimal-period claim'}
+    elif d=='cyclic_integrality':
+        B=a**b;coefficient=B*B+B+1;okay=coefficient%3==0
+        check=all(((B*B+B+1)*(u+v+w))%3==0 for u in range(3) for v in range(3) for w in range(3))
+        assert okay==check
+        evidence={'block_base_mod3':B%3,'coefficient_mod3':coefficient%3,'counterexample_blocks':None if okay else [1,0,0],'independent_terms_checked':27,'scope':'universal integrality follows from exact common-factor identity'}
+    elif d=='twin_obstruction':
+        residues=[(6*b-1)%a,(6*b+1)%a];okay=0 in residues
+        check=all((6*(b+t*a)-1)%a==residues[0] and (6*(b+t*a)+1)%a==residues[1] for t in range(1,9))
+        assert check
+        evidence={'endpoint_residues':residues,'residue_progression_checked':8,'scope':'local divisibility obstruction with endpoint-equals-prime exception, not twin-prime infinitude'}
+    else:
+        x=np.float16(2.0**a);y=np.float16(2.0**b)
+        with np.errstate(all='ignore'):z=np.float16(x+y)
+        exact=Fraction(2)**a+Fraction(2)**b
+        okay=bool(y>0 and np.isfinite(x) and np.isfinite(z) and z==x)
+        evidence={'format':'float16','represented_accumulator':str(Fraction(float(x))),'represented_addend':str(Fraction(float(y))),'represented_result':str(Fraction(float(z))) if np.isfinite(z) else 'nonfinite','exact_sum':str(exact),'absolute_error':str(abs(Fraction(float(z))-exact)) if np.isfinite(z) else 'nonfinite','scope':'finite hardware-format observation; a positive exact addend can also underflow to zero'}
+    return {'case':c,'id':group(c),'label':int(okay),'grade':'EXACT_MODULAR_DECISION' if d!='summation_stagnation' else 'FINITE_NUMERICAL_OBSERVATION','evidence':evidence}
+
+def sos_dataset(seed=37,count=256):
+    rng=random.Random(seed);records=[]
+    for i in range(count):
+        n=2+i%3;qs=[];ws=[];goal=Sparse(n)
+        for _ in range(2+i%4):
+            terms={}
+            for __ in range(4):
+                ex=[0]*n;ex[rng.randrange(n)]=rng.randrange(3)
+                terms[tuple(ex)]=Fraction(rng.randrange(-5,6),rng.randrange(1,5))
+            q=Sparse(n,terms);w=Fraction(rng.randrange(1,6),rng.randrange(1,5));qs.append(q.json());ws.append([w.numerator,w.denominator]);goal=goal+Sparse(n,{(0,)*n:w})*(q*q)
+        cert={'variables':[f'x{j}' for j in range(n)],'goal':goal.json(),'squares':qs,'weights':ws}
+        assert check_sos(cert)
+        import copy
+        bad=copy.deepcopy(cert);badgoal=goal+Sparse(n,{(0,)*n:Fraction(1)});bad['goal']=badgoal.json()
+        assert not check_sos(bad)
+        records.append({'id':i,'certificate':cert,'valid':True,'altered_goal_rejected':True,'scope':'new generated instance; no world-first claim'})
+    return records

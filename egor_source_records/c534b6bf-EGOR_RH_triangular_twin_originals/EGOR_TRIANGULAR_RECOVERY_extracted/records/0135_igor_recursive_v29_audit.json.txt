@@ -1,0 +1,967 @@
+{
+  "content_sha256": "3f6ca8cf2350fcc62bc4b7c30311caf52395555717f6fed4cf09534849ff0ac9",
+  "cross_experiment_generalizations": {
+    "cyclic_block_integrality": {
+      "proved_by": "Three-rotation sum equals (B**2+B+1)*(a+b+c), B=b**w. For a+b+c=1 the denominator 3 must divide the coefficient.",
+      "statement": "Mean of three cyclic base-b width-w blocks is integer for all blocks iff (b**w) mod 3 == 1.",
+      "status": "ALGEBRAIC_THEOREM"
+    },
+    "triangular_triad_minimal_period": {
+      "all_tests_pass": true,
+      "independently_tested_moduli": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250
+      ],
+      "proved_by": "Difference polynomial slope 3P and intercept 3P(P+1)/2; minimal multiple of q.",
+      "statement": "For any integer m>=2, q=m/gcd(m,3), minimal period of 3(T_n+1) modulo m is q when q odd and 2q when q even.",
+      "status": "ALGEBRAIC_THEOREM"
+    }
+  },
+  "engine": "Igor / Egor",
+  "fixed_hypothesis_requested_by_user": false,
+  "limitations": [
+    "Novel to ledger is not novel to mathematical literature.",
+    "A mathematical identity is proved only when a certificate is supplied.",
+    "Finite ant measurements do not prove future highway permanence.",
+    "A failure to find a counterexample does not prove an unrestricted conjecture.",
+    "Selection policy updates during the run; no neural-network weights are changed."
+  ],
+  "parameter_search_ranges": {
+    "ant_holdout_cycles": [
+      18,
+      40,
+      100,
+      200,
+      400
+    ],
+    "balancing_base": [
+      3,
+      15
+    ],
+    "counterexample_moduli": [
+      3,
+      34
+    ],
+    "cyclic_blocks_base": [
+      3,
+      16
+    ],
+    "cyclic_blocks_width": [
+      1,
+      3
+    ],
+    "fibonacci_cubic": [
+      2,
+      34
+    ],
+    "triangular_modular": [
+      2,
+      34
+    ]
+  },
+  "policy": {
+    "ant_parity_mask": {
+      "attempts": 1,
+      "elapsed_ms": 27.681,
+      "failures": 0,
+      "novelty": 0,
+      "successes": 1,
+      "unknown": 0
+    },
+    "balancing_complements": {
+      "attempts": 8,
+      "elapsed_ms": 104.56899999999999,
+      "failures": 0,
+      "novelty": 7,
+      "successes": 8,
+      "unknown": 0
+    },
+    "counterexample_hunt": {
+      "attempts": 1,
+      "elapsed_ms": 0.006,
+      "failures": 1,
+      "novelty": 0,
+      "successes": 0,
+      "unknown": 0
+    },
+    "cyclic_blocks": {
+      "attempts": 7,
+      "elapsed_ms": 1.0530000000000002,
+      "failures": 0,
+      "novelty": 6,
+      "successes": 7,
+      "unknown": 0
+    },
+    "fibonacci_cubic": {
+      "attempts": 13,
+      "elapsed_ms": 2.944,
+      "failures": 0,
+      "novelty": 12,
+      "successes": 13,
+      "unknown": 0
+    },
+    "triangular_modular": {
+      "attempts": 14,
+      "elapsed_ms": 0.49500000000000005,
+      "failures": 0,
+      "novelty": 14,
+      "successes": 14,
+      "unknown": 0
+    }
+  },
+  "prior_attempts_by_domain": {
+    "ant_parity_mask": 1,
+    "balancing_complements": 4,
+    "counterexample_hunt": 1,
+    "cyclic_blocks": 5,
+    "fibonacci_cubic": 5,
+    "triangular_modular": 4
+  },
+  "prior_ledger_sha256": "30ef068c54d3e1cfbf61d7d6bc0a1c24226e3a5a079a3280bef08b85d9bfdb80",
+  "rounds": [
+    {
+      "certificate": {
+        "all_shorter_periods_refuted_by_coefficients": true,
+        "general_period_formula": "q if odd(q), otherwise 2q; q=m/gcd(m,3)",
+        "intercept_divisible_by_modulus": true,
+        "slope_divisible_by_modulus": true,
+        "type": "polynomial_difference"
+      },
+      "counterexamples": [],
+      "domain": "triangular_modular",
+      "elapsed_ms": 0.03,
+      "grade": "PROVED",
+      "heldout_points": 68,
+      "hypothesis": "3*(T_n+1) mod 9 has minimal positive period 3",
+      "key": "triangular_modular:9",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 9
+      },
+      "period": 3,
+      "round": 1,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 40
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted_by_coefficients": true,
+        "general_period_formula": "q if odd(q), otherwise 2q; q=m/gcd(m,3)",
+        "intercept_divisible_by_modulus": true,
+        "slope_divisible_by_modulus": true,
+        "type": "polynomial_difference"
+      },
+      "counterexamples": [],
+      "domain": "triangular_modular",
+      "elapsed_ms": 0.052,
+      "grade": "PROVED",
+      "heldout_points": 148,
+      "hypothesis": "3*(T_n+1) mod 29 has minimal positive period 29",
+      "key": "triangular_modular:29",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 29
+      },
+      "period": 29,
+      "round": 2,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 120
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted": true,
+        "exhausted_states": 48,
+        "type": "exhausted_finite_state_orbit"
+      },
+      "counterexamples": [],
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 0.259,
+      "grade": "PROVED",
+      "heldout_points": 96,
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 14 has minimal period 16",
+      "key": "fibonacci_cubic:14",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 14
+      },
+      "period": 16,
+      "pisano_state_period": 48,
+      "round": 3,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 152
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted": true,
+        "exhausted_states": 40,
+        "type": "exhausted_finite_state_orbit"
+      },
+      "counterexamples": [],
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 0.235,
+      "grade": "PROVED",
+      "heldout_points": 88,
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 15 has minimal period 20",
+      "key": "fibonacci_cubic:15",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 15
+      },
+      "period": 20,
+      "pisano_state_period": 40,
+      "round": 4,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 128
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted_by_coefficients": true,
+        "general_period_formula": "q if odd(q), otherwise 2q; q=m/gcd(m,3)",
+        "intercept_divisible_by_modulus": true,
+        "slope_divisible_by_modulus": true,
+        "type": "polynomial_difference"
+      },
+      "counterexamples": [],
+      "domain": "triangular_modular",
+      "elapsed_ms": 0.024,
+      "grade": "PROVED",
+      "heldout_points": 76,
+      "hypothesis": "3*(T_n+1) mod 11 has minimal positive period 11",
+      "key": "triangular_modular:11",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 11
+      },
+      "period": 11,
+      "round": 5,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 48
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted_by_coefficients": true,
+        "general_period_formula": "q if odd(q), otherwise 2q; q=m/gcd(m,3)",
+        "intercept_divisible_by_modulus": true,
+        "slope_divisible_by_modulus": true,
+        "type": "polynomial_difference"
+      },
+      "counterexamples": [],
+      "domain": "triangular_modular",
+      "elapsed_ms": 0.016,
+      "grade": "PROVED",
+      "heldout_points": 60,
+      "hypothesis": "3*(T_n+1) mod 7 has minimal positive period 7",
+      "key": "triangular_modular:7",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 7
+      },
+      "period": 7,
+      "round": 6,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 32
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted": true,
+        "exhausted_states": 40,
+        "type": "exhausted_finite_state_orbit"
+      },
+      "counterexamples": [],
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 0.224,
+      "grade": "PROVED",
+      "heldout_points": 88,
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 33 has minimal period 10",
+      "key": "fibonacci_cubic:33",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 33
+      },
+      "period": 10,
+      "pisano_state_period": 40,
+      "round": 7,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 128
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted": true,
+        "exhausted_states": 3,
+        "type": "exhausted_finite_state_orbit"
+      },
+      "counterexamples": [],
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 0.065,
+      "grade": "PROVED",
+      "heldout_points": 51,
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 2 has minimal period 1",
+      "key": "fibonacci_cubic:2",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 2
+      },
+      "period": 1,
+      "pisano_state_period": 3,
+      "round": 8,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 17
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted_by_coefficients": true,
+        "general_period_formula": "q if odd(q), otherwise 2q; q=m/gcd(m,3)",
+        "intercept_divisible_by_modulus": true,
+        "slope_divisible_by_modulus": true,
+        "type": "polynomial_difference"
+      },
+      "counterexamples": [],
+      "domain": "triangular_modular",
+      "elapsed_ms": 0.025,
+      "grade": "PROVED",
+      "heldout_points": 92,
+      "hypothesis": "3*(T_n+1) mod 15 has minimal positive period 5",
+      "key": "triangular_modular:15",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 15
+      },
+      "period": 5,
+      "round": 9,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 64
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted": true,
+        "exhausted_states": 48,
+        "type": "exhausted_finite_state_orbit"
+      },
+      "counterexamples": [],
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 0.32,
+      "grade": "PROVED",
+      "heldout_points": 96,
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 28 has minimal period 48",
+      "key": "fibonacci_cubic:28",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 28
+      },
+      "period": 48,
+      "pisano_state_period": 48,
+      "round": 10,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 152
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted_by_coefficients": true,
+        "general_period_formula": "q if odd(q), otherwise 2q; q=m/gcd(m,3)",
+        "intercept_divisible_by_modulus": true,
+        "slope_divisible_by_modulus": true,
+        "type": "polynomial_difference"
+      },
+      "counterexamples": [],
+      "domain": "triangular_modular",
+      "elapsed_ms": 0.025,
+      "grade": "PROVED",
+      "heldout_points": 72,
+      "hypothesis": "3*(T_n+1) mod 10 has minimal positive period 20",
+      "key": "triangular_modular:10",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 10
+      },
+      "period": 20,
+      "round": 11,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 44
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted": true,
+        "exhausted_states": 24,
+        "type": "exhausted_finite_state_orbit"
+      },
+      "counterexamples": [],
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 0.183,
+      "grade": "PROVED",
+      "heldout_points": 72,
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 16 has minimal period 12",
+      "key": "fibonacci_cubic:16",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 16
+      },
+      "period": 12,
+      "pisano_state_period": 24,
+      "round": 12,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 80
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted_by_coefficients": true,
+        "general_period_formula": "q if odd(q), otherwise 2q; q=m/gcd(m,3)",
+        "intercept_divisible_by_modulus": true,
+        "slope_divisible_by_modulus": true,
+        "type": "polynomial_difference"
+      },
+      "counterexamples": [],
+      "domain": "triangular_modular",
+      "elapsed_ms": 0.014,
+      "grade": "PROVED",
+      "heldout_points": 52,
+      "hypothesis": "3*(T_n+1) mod 5 has minimal positive period 5",
+      "key": "triangular_modular:5",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 5
+      },
+      "period": 5,
+      "round": 13,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 24
+    },
+    {
+      "certificate": {
+        "claim": "Complementation permutes closest balanced targets; half L1 distance gives minimum transfers. Greedy reaches that bound for tested inputs.",
+        "scope": "Finite enumeration only for greedy optimality, general complement symmetry follows from target bijection.",
+        "type": "target_set_complement_bijection"
+      },
+      "counterexamples": [],
+      "domain": "balancing_complements",
+      "elapsed_ms": 0.379,
+      "grade": "FINITE_VERIFIED",
+      "heldout_points": 64,
+      "hypothesis": "greedy minimal transfers and complement symmetry for slots in base 3",
+      "key": "balancing_complements:3",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "base": 3
+      },
+      "round": 14,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 27,
+      "transfer_histogram": {
+        "0": 15,
+        "1": 12
+      }
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted_by_coefficients": true,
+        "general_period_formula": "q if odd(q), otherwise 2q; q=m/gcd(m,3)",
+        "intercept_divisible_by_modulus": true,
+        "slope_divisible_by_modulus": true,
+        "type": "polynomial_difference"
+      },
+      "counterexamples": [],
+      "domain": "triangular_modular",
+      "elapsed_ms": 0.037,
+      "grade": "PROVED",
+      "heldout_points": 96,
+      "hypothesis": "3*(T_n+1) mod 16 has minimal positive period 32",
+      "key": "triangular_modular:16",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 16
+      },
+      "period": 32,
+      "round": 15,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 68
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted": true,
+        "exhausted_states": 16,
+        "type": "exhausted_finite_state_orbit"
+      },
+      "counterexamples": [],
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 0.135,
+      "grade": "PROVED",
+      "heldout_points": 64,
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 21 has minimal period 16",
+      "key": "fibonacci_cubic:21",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 21
+      },
+      "period": 16,
+      "pisano_state_period": 16,
+      "round": 16,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 56
+    },
+    {
+      "certificate": {
+        "claim": "Complementation permutes closest balanced targets; half L1 distance gives minimum transfers. Greedy reaches that bound for tested inputs.",
+        "scope": "Finite enumeration only for greedy optimality, general complement symmetry follows from target bijection.",
+        "type": "target_set_complement_bijection"
+      },
+      "counterexamples": [],
+      "domain": "balancing_complements",
+      "elapsed_ms": 0.811,
+      "grade": "FINITE_VERIFIED",
+      "heldout_points": 125,
+      "hypothesis": "greedy minimal transfers and complement symmetry for slots in base 4",
+      "key": "balancing_complements:4",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "base": 4
+      },
+      "round": 17,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 64,
+      "transfer_histogram": {
+        "0": 22,
+        "1": 36,
+        "2": 6
+      }
+    },
+    {
+      "certificate": {
+        "status": "symbolic identity",
+        "type": "place_value_expansion"
+      },
+      "coefficient": 20881,
+      "counterexamples": [],
+      "domain": "cyclic_blocks",
+      "elapsed_ms": 0.156,
+      "grade": "PROVED",
+      "heldout_points": 150,
+      "hypothesis": "cyclic three-block orbit total = (144^2+144+1)*(a+b+c)",
+      "key": "cyclic_blocks:12:2",
+      "mean_integral_for_all_integer_blocks": false,
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "base": 12,
+        "width": 2
+      },
+      "round": 18,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 1
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted_by_coefficients": true,
+        "general_period_formula": "q if odd(q), otherwise 2q; q=m/gcd(m,3)",
+        "intercept_divisible_by_modulus": true,
+        "slope_divisible_by_modulus": true,
+        "type": "polynomial_difference"
+      },
+      "counterexamples": [],
+      "domain": "triangular_modular",
+      "elapsed_ms": 0.046,
+      "grade": "PROVED",
+      "heldout_points": 112,
+      "hypothesis": "3*(T_n+1) mod 20 has minimal positive period 40",
+      "key": "triangular_modular:20",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 20
+      },
+      "period": 40,
+      "round": 19,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 84
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted": true,
+        "exhausted_states": 24,
+        "type": "exhausted_finite_state_orbit"
+      },
+      "counterexamples": [],
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 0.144,
+      "grade": "PROVED",
+      "heldout_points": 72,
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 24 has minimal period 6",
+      "key": "fibonacci_cubic:24",
+      "novelty": "RECONFIRMED_PREVIOUS_EGOR",
+      "parameters": {
+        "modulus": 24
+      },
+      "period": 6,
+      "pisano_state_period": 24,
+      "previous_source": "Egor v0.17: Fibonacci cubic correction modulo 24",
+      "round": 20,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 80
+    },
+    {
+      "certificate": {
+        "claim": "Complementation permutes closest balanced targets; half L1 distance gives minimum transfers. Greedy reaches that bound for tested inputs.",
+        "scope": "Finite enumeration only for greedy optimality, general complement symmetry follows from target bijection.",
+        "type": "target_set_complement_bijection"
+      },
+      "counterexamples": [],
+      "domain": "balancing_complements",
+      "elapsed_ms": 23.645,
+      "grade": "FINITE_VERIFIED",
+      "heldout_points": 2197,
+      "hypothesis": "greedy minimal transfers and complement symmetry for slots in base 12",
+      "key": "balancing_complements:12",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "base": 12
+      },
+      "round": 21,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 1728,
+      "transfer_histogram": {
+        "0": 78,
+        "1": 228,
+        "2": 330,
+        "3": 366,
+        "4": 342,
+        "5": 252,
+        "6": 114,
+        "7": 18
+      }
+    },
+    {
+      "certificate": {
+        "status": "symbolic identity",
+        "type": "place_value_expansion"
+      },
+      "coefficient": 1333,
+      "counterexamples": [],
+      "domain": "cyclic_blocks",
+      "elapsed_ms": 0.162,
+      "grade": "PROVED",
+      "heldout_points": 150,
+      "hypothesis": "cyclic three-block orbit total = (36^2+36+1)*(a+b+c)",
+      "key": "cyclic_blocks:6:2",
+      "mean_integral_for_all_integer_blocks": false,
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "base": 6,
+        "width": 2
+      },
+      "round": 22,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 1
+    },
+    {
+      "certificate": {
+        "all_shorter_periods_refuted_by_coefficients": true,
+        "general_period_formula": "q if odd(q), otherwise 2q; q=m/gcd(m,3)",
+        "intercept_divisible_by_modulus": true,
+        "slope_divisible_by_modulus": true,
+        "type": "polynomial_difference"
+      },
+      "counterexamples": [],
+      "domain": "triangular_modular",
+      "elapsed_ms": 0.017,
+      "grade": "PROVED",
+      "heldout_points": 44,
+      "hypothesis": "3*(T_n+1) mod 3 has minimal positive period 1",
+      "key": "triangular_modular:3",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "modulus": 3
+      },
+      "period": 1,
+      "round": 23,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 16
+    },
+    {
+      "certificate": {
+        "claim": "Complementation permutes closest balanced targets; half L1 distance gives minimum transfers. Greedy reaches that bound for tested inputs.",
+        "scope": "Finite enumeration only for greedy optimality, general complement symmetry follows from target bijection.",
+        "type": "target_set_complement_bijection"
+      },
+      "counterexamples": [],
+      "domain": "balancing_complements",
+      "elapsed_ms": 30.65,
+      "grade": "FINITE_VERIFIED",
+      "heldout_points": 2744,
+      "hypothesis": "greedy minimal transfers and complement symmetry for slots in base 13",
+      "key": "balancing_complements:13",
+      "novelty": "NEW_TO_INTERNAL_LEDGER_ONLY",
+      "parameters": {
+        "base": 13
+      },
+      "round": 24,
+      "source": "generated_by_programmed_candidate_families",
+      "training_points": 2197,
+      "transfer_histogram": {
+        "0": 85,
+        "1": 252,
+        "2": 372,
+        "3": 426,
+        "4": 420,
+        "5": 348,
+        "6": 216,
+        "7": 72,
+        "8": 6
+      }
+    }
+  ],
+  "schema": "igor.recursive.protocol.v19",
+  "seed": 20261010,
+  "source_sha256": "7a46a5d3610f051ecf62c8cb148cd71cbbc0dd664746bc27674d4fba622dac34",
+  "summary": {
+    "execution_failures": 0,
+    "finite_verified": 4,
+    "new_to_internal_ledger": 23,
+    "previously_known_reconfirmed": 1,
+    "proof_certificates": 20,
+    "rejected": 0,
+    "rounds": 24
+  }
+}

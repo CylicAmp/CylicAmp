@@ -1,0 +1,284 @@
+{
+  "project": "Egor",
+  "version": "0.5",
+  "previous_version": "0.4",
+  "files": [
+    {
+      "filename": "EGOR_V02_PROJECT_SPEC.md",
+      "bytes": 5013,
+      "sha256": "4ee6071d7615e758431851cc7a4d6c89b34385540ede9a3745d2e0f34a373d79"
+    },
+    {
+      "filename": "EGOR_V03_TWIN_MIDPOINT_THEOREM.md",
+      "bytes": 4561,
+      "sha256": "23d7bfe0fd225363732dd261f2df49d771d40a8096edae866c9cdbd059d1aadc"
+    },
+    {
+      "filename": "EGOR_V04_TWIN_FOLD_SPEC.md",
+      "bytes": 1797,
+      "sha256": "99225dd08e84d2697f3aeaee50932d7d61a8728d767320cffe5787e1ba877a3f"
+    },
+    {
+      "filename": "EGOR_V05_EQUILIBRIUM_SPEC.md",
+      "bytes": 2863,
+      "sha256": "108f5bf38942683db37099cba2369a399f6b319f25f2e9da4741b02f4a48843a"
+    },
+    {
+      "filename": "EGREGORE_PROJECT_SPEC.md",
+      "bytes": 6462,
+      "sha256": "04619ed21fb8441b06a4327de8c0a9da80fe79c0421a7b86aa2f2b754e1c1d0b"
+    },
+    {
+      "filename": "README_EGOR_V05.md",
+      "bytes": 1591,
+      "sha256": "4563d275ea64cb83ca9541f4fef2522280b53ad447c84e4a832c23dedcba008d"
+    },
+    {
+      "filename": "crt_wheel_stages.csv",
+      "bytes": 176,
+      "sha256": "8724056ddaa2adc60cc791b01502b825637fec3b540e62237d4bd62f537f1e6a"
+    },
+    {
+      "filename": "egor_capacity_twin.py",
+      "bytes": 10716,
+      "sha256": "fa17054ccd1a9461f9717a4271f45b58844712bfebd1af59e3b526ea2eac6add"
+    },
+    {
+      "filename": "egor_capacity_twin_audit.json",
+      "bytes": 364973,
+      "sha256": "129af13fd1b3c7e1f7d78a80c513199911a517d11bda1ad7e99e6e760cee889c"
+    },
+    {
+      "filename": "egor_equilibrium_orbit.py",
+      "bytes": 8728,
+      "sha256": "68dc3959a2f35455f5dced17200fbce856a1d21d971066b49d5cb5528771c897"
+    },
+    {
+      "filename": "egor_equilibrium_v05_audit.json",
+      "bytes": 189627,
+      "sha256": "005f9ddfaf4c05ccc637da6421767468f4d50c3aaa8e60e2b2a3baabd4ec9e78"
+    },
+    {
+      "filename": "egor_triangular_prime_sampling_1000.csv",
+      "bytes": 59688,
+      "sha256": "527a71122c08469b8fdc98016f0350291d075b93efc81be43765916615e3eb64"
+    },
+    {
+      "filename": "egor_twin_fold_v04.py",
+      "bytes": 5951,
+      "sha256": "e4a60c56d6c91c8f83235fee4f3a7026d36e932557d6dccf163cb17cf5d0ff80"
+    },
+    {
+      "filename": "egor_twin_fold_v04_audit.json",
+      "bytes": 86036,
+      "sha256": "86d5346c2c03899edc759fb88c7248be1bff59ad7a465c574992839b4addc71d"
+    },
+    {
+      "filename": "egor_twin_midpoint_audit.json",
+      "bytes": 65819,
+      "sha256": "67886a224ccc319da31606867e0254ecb29d655521644e3612f1bd502e5f0677"
+    },
+    {
+      "filename": "egor_twin_midpoints.py",
+      "bytes": 8997,
+      "sha256": "b5f9bd2b9192737f95a8a673593a83c8c659891f41ccf17f3e7b278359dd4efb"
+    },
+    {
+      "filename": "egor_twin_pairs_upto_100000.csv",
+      "bytes": 33800,
+      "sha256": "2298f1c92fad2b61938c88e62c9e07ab6ae5f8c765c3eed76f52ab24fa43030c"
+    },
+    {
+      "filename": "egor_unified_v02_audit.json",
+      "bytes": 92925,
+      "sha256": "4bad11353b407ed1a46d25e650fa305550ffeac4fab326de5a43428bfecd693e"
+    },
+    {
+      "filename": "egor_unified_v03_audit.json",
+      "bytes": 89427,
+      "sha256": "c20c615c214902ddcd30e7a2280fce63bd962e843d67e102f3bee356f115db31"
+    },
+    {
+      "filename": "egor_unified_v04_audit.json",
+      "bytes": 103205,
+      "sha256": "26d6afc46cafc32a2b021df905079a99b9f93312e4537456ea8de47628aec084"
+    },
+    {
+      "filename": "egor_unified_v05_audit.json",
+      "bytes": 315618,
+      "sha256": "dd35642b7c26c9fb48f7ee2daea64974b6ff91e4705e90144aaf9ef39a1fba2a"
+    },
+    {
+      "filename": "egor_v02.py",
+      "bytes": 5667,
+      "sha256": "6a5d2634fa2f76cccf789f522f0864574160f22932924fd4def7a879d65879f1"
+    },
+    {
+      "filename": "egor_v02_manifest.json",
+      "bytes": 4370,
+      "sha256": "cea6b57e48bb3132a25ffa0701b2d2dc051d47cc670f4b3b296b4dd9de5ef8d6"
+    },
+    {
+      "filename": "egor_v03.py",
+      "bytes": 3563,
+      "sha256": "a5c013cdf5f905becf7a100286f4eda38d7611f930f040ff8f5416152960d480"
+    },
+    {
+      "filename": "egor_v03_manifest.json",
+      "bytes": 6390,
+      "sha256": "183fe62c3614c550ad138e1ba78e8a1c9376d8457bc2051798ceed5634ec3256"
+    },
+    {
+      "filename": "egor_v04.py",
+      "bytes": 3657,
+      "sha256": "6137823fb585e5e6fff3ceaaf07b33754b91bba2f26d4dda557de026a641a71f"
+    },
+    {
+      "filename": "egor_v05.py",
+      "bytes": 2713,
+      "sha256": "33f3e417b262e0293a49ad33a0a1e590310ad7a8d040e816ae901c74c2ca5dfd"
+    },
+    {
+      "filename": "egregore_audit.json",
+      "bytes": 415444,
+      "sha256": "1064d0ead382bdbcf33278b1e191294053db7780cd7953a616e704cf68f5a320"
+    },
+    {
+      "filename": "egregore_core.py",
+      "bytes": 13464,
+      "sha256": "c2f022ee3691028b492fa4a9219c55e7ed548741f9eb3298e41af58eaba6a9bf"
+    },
+    {
+      "filename": "egregore_core_graph.dot",
+      "bytes": 825,
+      "sha256": "5ab16778e245a7831e1d0d58be2429567e0241107f4fc37da0ab4ce071612dd2"
+    },
+    {
+      "filename": "egregore_core_graph.svg",
+      "bytes": 10160,
+      "sha256": "151285ef965cbea8dfa6d8e8e74febb1851e1181dbee282182e83433eb403140"
+    },
+    {
+      "filename": "egregore_edges.csv",
+      "bytes": 146440,
+      "sha256": "74b6e0024f1f9657b889f982ec92157cbeeeeee8e2b78a93c41806fd62f86bd3"
+    },
+    {
+      "filename": "egregore_events.jsonl",
+      "bytes": 597668,
+      "sha256": "7776f44527e6b8512376c054f9a12a11c3dbafb4c7645d82ee6e658ae85fa361"
+    },
+    {
+      "filename": "egregore_manifest.json",
+      "bytes": 2974,
+      "sha256": "a4c0706fa956b45e3687887befc7f299e4dd88f68c23734a5d572b7391bd5e82"
+    },
+    {
+      "filename": "egregore_run_log.txt",
+      "bytes": 295,
+      "sha256": "baddf6dd339daa709f322a462745226d8ab888d922ed67b70e48a29026c79a3b"
+    },
+    {
+      "filename": "egregore_test_log.txt",
+      "bytes": 10234,
+      "sha256": "6a6b0da48a81e7dddcd4616c736ecff50bde265520680245c5c00cc582a7515b"
+    },
+    {
+      "filename": "egregore_verify_log.txt",
+      "bytes": 317,
+      "sha256": "858e284c3f426225eee4fadf26a1f01318eb80493ea9b16803956e6f612d03e6"
+    },
+    {
+      "filename": "genesis_phase36_37digit_folding.py",
+      "bytes": 6115,
+      "sha256": "a5a3a283788991ffb05957f8220629f5a7df93746fa35ecc238e65001d6c91f5"
+    },
+    {
+      "filename": "genesis_phase37_macro_micro_collatz.py",
+      "bytes": 7548,
+      "sha256": "8b2ab8af7265a5e537f5399966f1fac0a767c6938edefd41bee0a37a0270189d"
+    },
+    {
+      "filename": "genesis_three_number_engine.py",
+      "bytes": 10656,
+      "sha256": "cab52deaca6661f638b789433765e7f4da8ebd635c6376570120b5f3d61ebcf4"
+    },
+    {
+      "filename": "genesis_three_number_rotation.py",
+      "bytes": 7825,
+      "sha256": "8d84dfe9da77cf8f496fae3f71878b01f9e950833b9c22d843112e8eb44b7b25"
+    },
+    {
+      "filename": "test_egor_capacity_twin.py",
+      "bytes": 3492,
+      "sha256": "5ddb414751d289ce9bac18582cc487ecc312ed46f2b7cd6d21655ce174027578"
+    },
+    {
+      "filename": "test_egor_equilibrium_orbit.py",
+      "bytes": 4601,
+      "sha256": "ecc13e03ff73c01002fbb2cb86f39f5dad493acc008710657c5eb3190e55fbf2"
+    },
+    {
+      "filename": "test_egor_twin_fold_v04.py",
+      "bytes": 2749,
+      "sha256": "a355646c6fa4bc630abf416d1f312babc43b3b4c90eabf7ccc325e9d46ed995c"
+    },
+    {
+      "filename": "test_egor_twin_midpoints.py",
+      "bytes": 3587,
+      "sha256": "f1862fa245a7c65776a07351acdc2c25d201627cb563a330ae7146bd586fd2c2"
+    },
+    {
+      "filename": "test_egor_v02.py",
+      "bytes": 1352,
+      "sha256": "d0d11fb774ae66156f573803ac77f6842cc0acf89694d8e02edbf1f5538a3894"
+    },
+    {
+      "filename": "test_egor_v04.py",
+      "bytes": 897,
+      "sha256": "c81ff9ccf5c45befd5c2e464b9289ad319d6a668e3bec377dadadd75e0bc920e"
+    },
+    {
+      "filename": "test_egor_v04_log.txt",
+      "bytes": 99,
+      "sha256": "5f679b24c8fc4a3b144243f7f648aa483188acc7fe1e2b976c4b71abb108a17e"
+    },
+    {
+      "filename": "test_egregore_core.py",
+      "bytes": 5831,
+      "sha256": "675046a91e12797c51e5b6ce5349461988433ea52d12d7b7419e0f4a9f8d66aa"
+    },
+    {
+      "filename": "test_genesis_phase36_37digit_folding.py",
+      "bytes": 2830,
+      "sha256": "58b097b563ae95f76985cd800d878688c6d022690b8c6342ef0e04053e400639"
+    },
+    {
+      "filename": "test_genesis_phase37_macro_micro_collatz.py",
+      "bytes": 3236,
+      "sha256": "0422850bf72b970c1b6a95c7eb839fc1e7c86b281d0cf3459639f31ef6e6518c"
+    },
+    {
+      "filename": "test_genesis_three_number_engine.py",
+      "bytes": 3812,
+      "sha256": "db0e61f7a87af050393f980ad7016caa3c647c2025f6fcf80a935391119a1c4c"
+    },
+    {
+      "filename": "test_genesis_three_number_rotation.py",
+      "bytes": 3449,
+      "sha256": "401c21363c5d2306d1071b21b7748692801aa611ff3515b41d0c0a1460aa898b"
+    },
+    {
+      "filename": "twin_midpoints_99_annotated.csv",
+      "bytes": 5071,
+      "sha256": "7e79a627b6ac316bf16c64cfd6cc6584c2a355c40716ba1ef188badfcbb9afc2"
+    },
+    {
+      "filename": "twin_midpoints_user_99.csv",
+      "bytes": 2374,
+      "sha256": "ed4f4e1db6e6d4da307eff852d683e63e93c9ba3d69c3a5db0bd28c161087771"
+    }
+  ],
+  "new_equilibrium_orbit_pairs": 99,
+  "new_typed_edges": 1188
+}

@@ -1,0 +1,97 @@
+{
+  "apex_seed_vs_pivot": {
+    "pivot_base_mass": 5,
+    "pivot_total_mass": 6,
+    "seed_base_mass": 2,
+    "seed_total_mass": 4
+  },
+  "axioms": {
+    "48": "two three-node apex/base structures have the same shape",
+    "49": "provided SEED to PIVOT mapping is a one-case, non-mass-preserving lift",
+    "50": "apex may be tagged rotor-marker; acting-on-operator semantics not defined"
+  },
+  "external_novelty": "NOT_ESTABLISHED",
+  "known_math": "finite cyclic rotation, arithmetic sums, tagged syntax",
+  "level_lift_delta": {
+    "apex": -1,
+    "base": 3,
+    "left": 1,
+    "right": 2,
+    "total": 2
+  },
+  "pivot": {
+    "apex": 1,
+    "apex_role": "rotor-marker",
+    "base_digital_root": 5,
+    "base_mass": 5,
+    "base_minus_apex": 4,
+    "base_pair": [
+      2,
+      3
+    ],
+    "closure_is_duplicate": true,
+    "distinct_rotation_states": 3,
+    "frames_including_return": 4,
+    "rotation_states": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        3,
+        1,
+        2
+      ]
+    ],
+    "total_digital_root": 6,
+    "total_mass": 6
+  },
+  "schema": "igor.apex-recursion.v25",
+  "seed": {
+    "apex": 2,
+    "apex_role": "payload",
+    "base_digital_root": 2,
+    "base_mass": 2,
+    "base_minus_apex": 0,
+    "base_pair": [
+      1,
+      1
+    ],
+    "closure_is_duplicate": true,
+    "distinct_rotation_states": 3,
+    "frames_including_return": 4,
+    "rotation_states": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "total_digital_root": 4,
+    "total_mass": 4
+  },
+  "source_sha256": "b7105078cf06b142ab5ca3bcd9d798ea540b3cddd2f81471d71bdb50025e4c84",
+  "status": "PASS",
+  "three_distinct_rotations_but_four_frames_with_repeated_return": true,
+  "undefined": [
+    "general level lift operator",
+    "semantics of rotor acting on operators",
+    "dynamical consequence of base mass 5"
+  ]
+}

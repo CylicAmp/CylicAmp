@@ -1,0 +1,884 @@
+# Egor Friday Research Ledger
+
+**Review date:** 2026-11-27  
+**Scope:** ledger version 8 was reviewed 2026-11-27; same-day supplemental pass adds records not indexed in version 8. Earlier 2026-11-21–27 findings remain unchanged.  
+**Source inventory checked before review:** Carried forward from this ledger: egor_regression_suite.py (libfile_88f9eb5383288191af76826be72e4edc) and egor_regression_results.json (libfile_92a937e838808191917d21b91c607abf); egor_operation_registry.py (libfile_02dd5d35138c81919ee39db7df429074) and egor_505_operation_report.json (libfile_5705585ff4b4819186c9c92ec5df569d); egor_digit_engine.py (libfile_8ce542644fdc8191b343fb33ea0b6a18) and egor_digit_engine_report.json (libfile_c736a47ade2881918057b61f3176e8f3); egor_zeta_spectral_audit.py (libfile_762c859ce4208191baeee6ff39f54bb1), egor_zeta_spectral_execution.txt (libfile_93dc30d52fb08191a30343df067a5d8b), and egor_zeta_spectral_report.json (libfile_c575733ab0608191a35699dd89c6c19e). The prior 2026-11-23 addenda and their original provenance remain below; historical executions were not treated as new. Newly reviewed: Egor_Master_Unified_Specification_Complete_Session_Stack.md (libfile_198e177d409081919ae544e871f87084); langton_paper_reconciliation.py (libfile_4e8bee3015008191a3a9d4e11424bf07); langton_paper_reconciliation_200k.json (libfile_f5695e472ce48191ad558328d2b3197e); and conversation c339955648 (2026-11-26) for the reported Mersenne census, whose linked Google Doc was inaccessible. animate_3d_operator_lattice.py (libfile_a0d80b3f30e481918a3e725024e1cad4) was reviewed as visualization only and supplied no mathematical result. Same-day supplement adds mersenne_moonshine_coefficients_n1_1800.csv (libfile_866093859b408191b6b8b63d1b47707e) and the CKKS count report in conversation c643592662; both were absent from version 8's inventory.  
+**Deduplication key:** normalized mathematical claim + parameters/input + scope. Different inputs, models, or evidential scopes remain separate.  
+**Evidence rule:** PROVEN is reserved for a derivation; EXECUTED requires direct code/output evidence; REPORTED records an unverified reported result; OPEN is a conjecture or unresolved interpretation; FAILED is a falsified claim. Add INPUT-SPECIFIC when a conclusion depends on these particular inputs.
+
+## Ledger entries
+
+| Key | Claim / result | Status | Evidence and limits | Source |
+|---|---|---|---|---|
+| SEQ-69-6 / finite differences | For 69, 66, 42, 39, 15, 6, the five successive differences are −3, −24, −3, −24, −9. Division by 3 gives 23, 22, 14, 13, 5, 2; residues mod 9 are 6, 3, 6, 3, 6, 6. | PROVEN | Direct exact arithmetic. No generator inferred. | User-provided sequence in conversation, 2026-11-23; direct check recorded below. |
+| SEQ-69-6 / odd-position model | The 1st, 3rd, and 5th terms are 69, 42, 15, an arithmetic progression of difference −27. If that subsequence rule continues, the 7th term is −12. | PROVEN; model prediction OPEN, INPUT-SPECIFIC | The finite progression is exact. Extending it to unseen terms is an assumption, not established by six terms. | User-provided sequence; direct check below. |
+| SEQ-69-6 / repeating differences | Repeating the five observed differences predicts the 7th term 3, since the next difference repeats −3. | OPEN, INPUT-SPECIFIC | This is a deterministic continuation rule but is not selected by the data alone. | User-provided sequence; direct check below. |
+| SEQ-69-6 / degree-5 interpolant | There is a unique polynomial of degree at most 5 through the six indexed values a₀,…,a₅; it gives P(6)=288. | PROVEN; next-term interpretation OPEN, INPUT-SPECIFIC | Exact Newton coefficients are 69, −3, −21/2, 7, −7/2, 27/20 in the falling-factorial basis. It is one continuation rule among infinitely many. | User-provided sequence; exact arithmetic check below. |
+| SEQ-69-6 / underdetermination | P_c(n)=P(n)+c∏(n−j), for j=0,…,5, agrees at all six observed indices and changes P_c(6) by 720c. | PROVEN | Choosing rational c yields any rational next value. The six values alone cannot identify a unique generator or next term. | Exact algebra from the interpolant above. |
+| SEQ-69-6 / encodings | Decimal ASCII yields EB*' followed by SI and ACK; dividing by 3 and using A=1..Z=26 yields WVNMEB; original values reduced mod 26 yield QNPMOF. | PROVEN; INPUT-SPECIFIC | These are consequences of the stated encoding conventions, not evidence for a generating rule. | User-provided sequence; direct check below. |
+| EGOR-REGRESSION / documented examples | The recorded regression result reports 23/23 checks passed, covering digital roots, operation counts, leading-zero preservation, selected 137 identities, ladders, mod-37 step, and 3×3 M3/R1 examples. | EXECUTED | Direct code artifact and result JSON are present. Scope limits recorded in result: not all operators implemented; ZEOM matrix absent; “+8” unresolved. This review did not rerun that suite. | [egor_regression_suite.py](https://chatgpt.com/library?file_id=libfile_88f9eb5383288191af76826be72e4edc&account_id=personal); [egor_regression_results.json](https://chatgpt.com/library?file_id=libfile_92a937e838808191917d21b91c607abf&account_id=personal). |
+| EGOR-505 / operation registry | The registry report has 275 operations in 9 families for input 505; the regression suite checks the 505 digital root and operation count. | EXECUTED | Executed checks support the listed count and root for this input; the full registry is not a proof that every operation is mathematically useful or a distinct theorem. | [egor_operation_registry.py](https://chatgpt.com/library?file_id=libfile_02dd5d35138c8191af76826be72e4edc&account_id=personal); [egor_505_operation_report.json](https://chatgpt.com/library?file_id=libfile_5705585ff4b4819186c9c92ec5df569d&account_id=personal); regression files above. |
+| EGOR-DIGIT-ENGINE / examples | The report records seven passing assertions and gives digit, partition, rotation, modular, and ladder outputs for 505, 818, 827, 2552, 00729927, 729, and 927. | REPORTED | The report is available; this review did not independently execute the digit-engine script. The “+8” interpretation remains unresolved in the report. | [egor_digit_engine.py](https://chatgpt.com/library?file_id=libfile_8ce542644fdc8191b343fb33ea0b6a18&account_id=personal); [egor_digit_engine_report.json](https://chatgpt.com/library?file_id=libfile_c736a47ade2881918057b61f3176e8f3&account_id=personal). |
+| EGOR-ZETA / finite benchmark | A recorded script/output checks four finite Hermitian matrix examples and a 20×20 Gaussian Gram matrix; the report gives mean locally unfolded spacing about 0.99704 over 49 gaps from the first 50 zeta zeros. | EXECUTED | Direct script and execution output are present. The script explicitly scopes this as a finite-dimensional benchmark; it does not reproduce the zeta theorem or the ZEOM 36×36 operator. Any broader spectral connection remains OPEN. Numerical outputs are INPUT-SPECIFIC to the selected zeros, unfolding rule, and kernel. | [egor_zeta_spectral_audit.py](https://chatgpt.com/library?file_id=libfile_762c859ce4208191baeee6ff39f54bb1&account_id=personal); [egor_zeta_spectral_execution.txt](https://chatgpt.com/library?file_id=libfile_93dc30d52fb08191a30343df067a5d8b&account_id=personal); [egor_zeta_spectral_report.json](https://chatgpt.com/library?file_id=libfile_c575733ab0608191a35699dd89c6c19e&account_id=personal). |
+
+## Direct sequence check
+
+A Python exact-integer/Fraction check was run on the supplied six terms. Output:
+
+    differences = [-3, -24, -3, -24, -9]
+    mod9 = [6, 3, 6, 3, 6, 6]
+    divide_by_3 = [23, 22, 14, 13, 5, 2]
+    odd_position_deltas = [-27, -27]
+    even_position_deltas = [-27, -33]
+    seventh_term_odd_AP = -12
+    seventh_term_repeat_5_differences = 3
+    interpolant_values_0_to_6 = [69, 66, 42, 39, 15, 6, 288]
+    ASCII = ['E', 'B', '*', "'", 'SI', 'ACK']
+    reduced_A1Z26 = WVNMEB
+    original_mod26_A1Z26 = QNPMOF
+
+**Open hypothesis:** whether an independently specified grid-rotation or modular-residue mechanism generates the final −9 step. Testing residues of these same six values cannot identify that mechanism without a prior candidate rule and a defined extension procedure. Keep candidate rules separate and report counterexamples or scope.
+
+
+## 2026-11-23 addendum — 636 additive grid
+
+**Seed:** (a,b,c,d)=(63,36,6,3), giving G=[[69,66],[42,39]].
+
+### Exact identities
+
+For decimal digits x>y, the construction gives
+
+\[
+G(x,y)=\begin{pmatrix}11x+y&10x+2y\\2x+10y&x+11y\end{pmatrix}.
+\]
+
+Expansion gives the identities
+
+\[
+G_{11}+G_{22}=G_{12}+G_{21}=12(x+y),\qquad
+\det G=-9(x-y)^2,\qquad
+\sum_{i,j}G_{ij}=24(x+y).
+\]
+
+For (6,3), these are 108, −81, and 216. The finite enumeration found four pairs with grid sum 216: (5,4), (6,3), (7,2), (8,1). Of these, only (6,3) has determinant −81. Thus uniqueness is **PROVEN** within the stated decimal digit domain by solving x+y=9 and x−y=3; the enumeration is also **EXECUTED**.
+
+For the left column, G11+G21=13x+11y. Since 13⁻¹≡20 (mod 37), its vanishing is equivalent to x≡2y (mod 37); with decimal digits this is exactly x=2y. The right-column condition is y=2x. Exhaustion of all 36 pairs x>y confirms left-column cases (2,1),(4,2),(6,3),(8,4); right-column cases in the reversed ordered domain are (1,2),(2,4),(3,6),(4,8).
+
+### Concatenation residues
+
+For the 28 pairs 2≤x≤8 and 1≤y<x, all four entries are two-digit. With C formed by their four two-digit blocks in row-major order, exact block arithmetic gives
+
+\[
+C\equiv6(x+y)\pmod9,\quad
+C\equiv16x+33y\pmod{37},\quad
+C\equiv40x+33y\pmod{73},\quad
+C\equiv2(y-x)\pmod{101}.
+\]
+
+All four formulas passed an exhaustive 28-pair integer check (**EXECUTED**). For (6,3), C=69,664,239 and its residues mod (9,37,73,333) are (0,10,47,306).
+
+The 11-digit N=69,664,239,156 factors as 2²·3·5,805,353,263. Trial division checked every divisor through 76,192 and found none; this supports the cofactor primality claim with direct finite evidence (**EXECUTED**). N mod (9,37,73,333)=(3,18,71,129). Replacing suffix 156 by the full grid sum 216 gives N216=69,664,239,216 and residues (0,4,58,189).
+
+### Orbit comparison and limit
+
+Using the explicit multiplicative subgroup H=<10>={1,10,26} of F37*, the residue 10 lies in orbit {1,10,26}, and 18 lies in orbit {18,24,32}. The accessible EGOR_V12_ALL_IN_ONE.json describes 12 GF(37) order-three classes and gives these class representatives rates 0.49957155 (representative 1) and 0.49377415 (representative 18), respectively. Its own scope calls this empirical class ranking, not a prime theorem or binary admissibility test. The named t359 ledger was not found among accessible Library files or current workspace files, so no conclusion is recorded about t359-specific admissibility. These modular matches are **INPUT-SPECIFIC**.
+
+### Executed finite-check record
+
+Direct Python checks passed for 36/36 diagonal identities, 36/36 determinant identities, 36/36 mod-37 column equivalences, and 28/28 concatenation residue formulas. The run also confirmed the three residue tuples above, the factorization trial-division bound, and both order-three orbits.
+
+**Next seed:** (x,y)=(6,4), the next pair in lexicographic order after (6,3). It gives C=70,685,250 with residues mod (9,37,73,333) equal to (6,6,7,6). These values are **INPUT-SPECIFIC**.
+
+
+## 2026-11-23 addendum — visual claims and next three seeds
+
+**Image access:** The named files 1000266800.jpg, 1000266813.jpg, and 1000266817.jpg were absent from Library title search and the available recent image inventory. Their pixels were not inspected; layout and typography claims remain **OPEN** pending accessible attachments.
+
+### Arithmetic statements transcribed from the image description
+
+The text claims check exactly: 167 mod 9 = 5; 34725 mod 9 = 3; 777 mod 9 = 3; 777=21·37; 34725 splits as (3+4, 7, 2+5)=(7,7,7); 6+6=12; 12+42=54; and 54 has digital root 9. These finite arithmetic checks are **EXECUTED**.
+
+A critical-line path t↦ζ(1/2+it) reaches the origin at any zero on that line. It does not by itself represent zeros off the critical line, so interpreting every nontrivial zero as a crossing on this plot requires RH. The Euler product ∏p(1−p^(−s))^(−1) converges absolutely only for Re(s)>1; an image applying it directly at s=1/2 would need an analytic-continuation qualification. Exact image wording remains uninspected.
+
+### Seed 1 — matrix M₂
+
+For M₂=[[93,88],[56,53]], direct integer arithmetic gives tr(M₂)=146=2·73 and det(M₂)=1, hence M₂∈SL₂(Z). Its characteristic identity is M₂²−146M₂+I=0.
+
+Modulo 37, M₂=[[19,14],[19,16]] and (M₂+I)²=0 while M₂+I≠0. Direct modular exponentiation gives M₂³⁷=−I and M₂⁷⁴=I, so its exact order modulo 37 is 74. Status: **PROVEN** for the integer identities; **EXECUTED** for the modular order check.
+
+### Seed 2 — block number
+
+Concatenating 5|805|353|263 gives n=5,805,353,263. Its digit sum is 40, digital root 4, and residues modulo (9,37,73,333) are (4,20,12,94). Trial division through floor(sqrt(n))=76,192 found no divisor, so n is prime by a complete finite trial-division certificate (**EXECUTED**, **INPUT-SPECIFIC**). It is the cofactor in the earlier factorization 69,664,239,156=12n.
+
+### Seed 3 — Pell orbit for D=333 modulo 37
+
+The continued fraction is sqrt(333)=[18; overline(4,36)], so the fundamental positive Pell solution is 73²−333·4²=1, with unit ε=73+4√333.
+
+Represent Pell powers by pairs (x_n,y_n), with (x+y√333)ε updated by (x,y)↦(73x+1332y,4x+73y). Modulo 37, this is the matrix A=[[36,0],[4,36]]. The pair orbit starting at (1,0) has exact length 74; its x-coordinate alone alternates 1,36 and therefore has period 2. The distinction matters because 333≡0 mod37: the radical coordinate is lost if only the scalar residue is retained.
+
+Moreover, the Pell update A and M₂ are conjugate modulo 37. One explicit witness is P=[[1,5],[0,14]], for which PA=M₂P mod37. This proves the two seeds have the same mod-37 Jordan form and order 74 (**PROVEN** by the displayed identity; the orbit and order were also **EXECUTED**).
+
+### Direct execution record
+
+    M2 trace=146, determinant=1
+    M2 mod37=((19,14),(19,16)); order=74
+    5805353263: no divisor through 76192; residues (4,20,12,94)
+    sqrt333 continued-fraction period=(4,36); fundamental unit=(73,4)
+    Pell pair orbit mod37 length=74; x-coordinate period=2
+    conjugator P=((1,5),(0,14)); P*A=M2*P mod37
+    supplied 167/34725/777 and ladder arithmetic checks passed
+
+
+## 2026-11-23 addendum — three-line seed and matrix harvest
+
+**Source:** user-provided three-line seed and proposed checks, 2026-11-23.
+
+### Corrected line results
+
+| Line | Exact result | Status |
+|---|---|---|
+| 13+23+19 | Sum 55; digital root 1; 55 mod 9=1 and 55 mod 37=18. Concatenation 132319=11·23·523, with residue 7 mod 37. | PROVEN; direct arithmetic executed |
+| 4+3+19+79 | Sum 105=3·5·7; exactly three addends are prime (3,19,79), while 4=2². Digital root 6; 105 mod 37=31. | PROVEN; direct arithmetic executed |
+| 17−26−48+7 | Signed result −50. Then −50 mod 9=4, |−50| mod 9=5, and −50 mod 37=24. | PROVEN; direct arithmetic executed |
+
+Corrections: “two primes” on Line 2 is **FAILED** (there are three prime addends). Assigning 55 mod 37=18 to its digital root is **FAILED**; the digital root is 1, while the number 55 has residue 18 mod 37. The claim |−50|≡4 mod 9 is **FAILED**; that residue belongs to signed −50, while |−50|≡5 mod 9. The number 105 is the product of the first three odd primes; under standard notation 7#=210, so 105 is not the standard 7-primorial.
+
+The closure arithmetic is exact: 48+7=55; 55−1=54=12+42; 54+9=63; and 63 is the two-digit concatenation of 6 and 3.
+
+### Matrix M and its diagonal split
+
+For M=[[17,26],[48,7]], the main diagonal is 17+7=24 and the anti-diagonal is 26+48=74=2·37. Their signed difference is 24−74=−50, agreeing with Line 3. Thus the anti-diagonal sum is 0 modulo 37, while the trace is 24 modulo 37.
+
+The determinant is 17·7−26·48=−1129. Trial division found no divisor of 1129 through 33, so 1129 is prime; its residues are 4 mod 9 and 19 mod 37. Status: **EXECUTED**.
+
+### Derived checks
+
+Direct multiplication gives
+\[
+M^2=\begin{pmatrix}1537&624\\1152&1297\end{pmatrix}.
+\]
+Its trace is 2834, its anti-diagonal sum is 624+1152=1776=48·37, and its determinant is 1129²=1,274,641. The mod-37 anti-diagonal zero therefore persists in this square.
+
+For the additive-grid transform, read M row-major as (a,b,c,d)=(17,26,48,7) and use the previously defined
+G=[[a+c,a+d],[b+c,b+d]]. Then
+\[
+G(M)=\begin{pmatrix}65&24\\74&33\end{pmatrix}.
+\]
+Both diagonal sums equal 98, and det G=369. This transform result is **INPUT-SPECIFIC** to the stated row-major convention.
+
+The unsigned pair couplings also check: 17+26=43 (prime), 26−17=9, and 17+26+48+7=98=2·7². The triad satisfies 55+50=105 and gcd(55,105,50)=5, giving primitive triple (11,21,10) with 11+10=21. These are exact arithmetic identities; the “loop back” interpretation of digit sum 17 is **INPUT-SPECIFIC**.
+
+### Execution record
+
+    line1: sum=55; concatenation=132319=11*23*523; mod37=7
+    line2: sum=105=3*5*7; prime addends=3; DR=6; mod37=31
+    line3: signed sum=-50; signed mod9=4; absolute mod9=5; mod37=24
+    M: trace=24; anti=74; signed difference=-50; determinant=-1129 prime
+    M^2: [[1537,624],[1152,1297]]; trace=2834; anti=1776=48*37; determinant=1274641
+    G_rowmajor: [[65,24],[74,33]]; both diagonal sums=98; determinant=369
+    pair and triad arithmetic checks passed
+
+
+## 2026-11-23 addendum — Pell, M₂, and prime-block circulant harvest
+
+**Source:** user-provided number-theoretic session handoff, 2026-11-23. Conventions and limits are stated per result.
+
+### Seed A — Pell pair generated by 18+√333 modulo 37
+
+Write (18+√333)^n=a_n+b_n√333. The exact update is (a,b)↦(18a+333b,a+18b); modulo 37 this becomes (a,b)↦(18a,a+18b), because 333≡0 (mod 37). Thus
+
+\[
+a_n\equiv18^n\pmod{37},\qquad b_n\equiv n\,18^{n-1}\pmod{37}\quad(n\ge1).
+\]
+
+Direct modular exponentiation gives ord₃₇(18)=36: 18³⁶≡1, while 18¹⁸≡−1, 18¹²≡10, and 18⁴≡7, excluding the proper-divisor orders of 36. The pair returns to (1,0) exactly when 36|n and 37|n, so its exact period is lcm(36,37)=1332. The a-coordinate alone has exact period 36. The pair period is **PROVEN** from the displayed reduction and order checks, and independently **EXECUTED**, **INPUT-SPECIFIC** to modulus 37 and this unit.
+
+### Seed B — powers of M₂ modulo 9, 37, and 73
+
+For M₂=[[93,88],[56,53]], det(M₂)=1, so every power has determinant 1. Direct multiplication and modular exponentiation give:
+
+| Modulus | M₂ residue | Exact order | Witness | Trace of M₂ⁿ |
+|---|---|---:|---|---|
+| 9 | [[3,7],[2,8]] | 9 | M₂³≠I and M₂⁹=I | 2 for every n |
+| 37 | [[19,14],[19,16]] | 74 | M₂³⁷=−I and M₂⁷⁴=I; M₂²≠I | alternates 2,−2 |
+| 73 | [[20,15],[56,53]] | 4 | M₂²=−I and M₂⁴=I | 2,0,−2,0 cyclically |
+
+The trace patterns follow the characteristic recurrence tₙ=146tₙ₋₁−tₙ₋₂, with t₀=2 and t₁=146, reduced in each modulus. Orders and residue tables are **EXECUTED**, **INPUT-SPECIFIC**. Minimality follows from the stated nonidentity witnesses and divisors of each candidate order.
+
+The primitive grid matrix G₀=[[23,22],[14,13]] has trace 36 and determinant −9, hence characteristic polynomial λ²−36λ−9. Direct multiplication gives G₀²=[[837,792],[504,477]]=9M₂. Its eigenvalues are 18±√333; therefore the eigenvalues of M₂=G₀²/9 are 73±4√333, the fundamental norm-one Pell unit and its conjugate. These matrix identities are **PROVEN** by exact multiplication and the characteristic polynomial.
+
+### Seed C — cyclic matrix from prime blocks 5, 353, 263
+
+The phrase “cyclic 3×3 matrix” is interpreted here as the standard circulant with first row (5,353,263) and cyclic right shifts:
+
+\[
+C=\begin{pmatrix}5&353&263\\263&5&353\\353&263&5\end{pmatrix}.
+\]
+
+Each block is prime (direct trial division). Every row and column sums to 621=3³·23, and tr(C)=15. The circulant determinant formula gives det(C)=a³+b³+c³−3abc=60,785,964=2²·3⁵·23·2719; all displayed factors are prime. Thus det(C) mod (9,37,73)=(0,33,32). The characteristic polynomial factors as
+
+\[
+\chi_C(z)=(z-621)(z^2+606z+97884),
+\]
+
+with eigenvalues 621 and −303±45i√3. The exact matrix, determinant, factorization, characteristic polynomial, eigenvalues, and modular residues are **EXECUTED**, **INPUT-SPECIFIC** to the stated circulant convention. Reversing the cyclic direction transposes C and leaves these invariants unchanged.
+
+### Direct execution record
+
+    Pell pair (a_n,b_n) mod37: exact period 1332; a-coordinate period 36
+    ord37(18)=36; witnesses 18^4=7, 18^12=10, 18^18=36, 18^36=1 mod37
+    M2 orders mod (9,37,73)=(9,74,4); det of every power =1
+    M2^37 mod37 = -I; M2^74 mod37 = I
+    M2^2 mod73 = -I; M2^4 mod73 = I; M2^9 mod9 = I
+    G0^2=9*M2; trace(G0)=36; det(G0)=-9; characteristic polynomial z^2-36z-9
+    prime blocks (5,353,263): all prime; cyclic row/column sums=621
+    det(C)=60785964=2^2*3^5*23*2719; det residues mod(9,37,73)=(0,33,32)
+    charpoly(C)=(z-621)*(z^2+606z+97884)
+
+**Open interpretation:** a different intended arrangement for the three prime blocks could change the matrix itself. The circulant convention is explicit above; no broader generator claim is inferred from these finite computations.
+
+
+## 2026-11-23 addendum — 369 folding and the 37/73 sieve
+
+**Source:** user-provided EGOR harvest, 2026-11-23. Here k is a positive integer, and “survives a prime filter” means neither endpoint is divisible by any filtering prime in the stated finite set.
+
+### Folding and digital-root identities
+
+For P_k=6k−1, C_k=6k, Q_k=6k+1, exact expansion gives P_k+Q_k=2C_k=12k and P_kQ_k=36k²−1. For k≥1, C_k has digital root 6, 3, or 9 according as k≡1, 2, or 0 (mod 3), so the sequence by increasing k cycles 6,3,9. Since 36k²≡0 (mod 9), P_kQ_k≡8 (mod 9), giving digital root 8. These identities are **PROVEN**.
+
+### Exact 37/73 residue count
+
+For p∈{37,73}, p∤6 and p divides an endpoint exactly when 6k≡1 or −1 (mod p). Thus the forbidden k residues are ±6⁻¹: {6,31} modulo 37 and {12,61} modulo 73. There are 35 allowed residues mod 37 and 71 mod 73. The conditions are independent by CRT. With the independent phase k mod 3, the combined period is 3·37·73=8103 and contains 3·35·71=7455 admissible classes, exactly 35·71=2485 in each phase. The phases k≡0,1,2 (mod 3) correspond to center digital roots 9,6,3, respectively. The count is **PROVEN** by CRT and **EXECUTED** by exhaustive enumeration of all 8103 residues; it counts sieve survivors, not prime pairs.
+
+### Infinite survivors in every phase
+
+Each admissible class modulo 8103 yields the infinite progression k=a+8103t (t≥0), after choosing a positive representative a. It retains its phase and avoids endpoint divisibility by 37 and 73. Hence each of the three phase sets has infinitely many positive indices. This is **PROVEN** and requires no prime-distribution statement; it does not assert that either endpoint is prime.
+
+### Limitation of any fixed finite endpoint-divisibility filter
+
+Let S be any finite set of primes greater than 3 used to reject k when p divides either endpoint. Choose a prime q>3 outside S. For each p∈S choose any k residue except ±6⁻¹ mod p; modulo q impose k≡6⁻¹; modulo 3 impose any specified phase r. CRT gives a simultaneous solution modulo L=3q∏_{p∈S}p. Every k=a+Lt retains these conditions, and P_k=6k−1 is divisible by q. For all sufficiently large t, P_k>q, so P_k is composite. Thus every such fixed finite divisibility filter admits infinitely many composite candidates in each phase. This **PROVEN** limitation applies to endpoint-divisibility filters; it does not rule out every conceivable additional condition or establish twin-prime infinitude.
+
+A directly checked illustration uses S={5,7,11}, q=13. One surviving k in each phase is k=63 (r=0), 37 (r=1), and 128 (r=2); the corresponding P values are 377=13·29, 221=13·17, and 767=13·59. Each avoids divisibility of both endpoints by 5, 7, and 11. Adding multiples of L=15015 preserves the conditions and gives infinitely many larger composite P values in each phase. The illustration is **EXECUTED**, **INPUT-SPECIFIC**.
+
+### Status boundary
+
+The folding identities, equal phase counts, infinite sieve survivors, and finite-filter obstruction are established. Infinitude of twin primes remains **OPEN**; passing any fixed finite set of modular divisibility filters does not prove either endpoint prime.
+
+### Direct execution record
+
+    inverse6 mod37=31; forbidden residues={6,31}; allowed=35
+    inverse6 mod73=61; forbidden residues={12,61}; allowed=71
+    period=8103; total allowed=7455; phase counts=(2485,2485,2485)
+    phase witnesses for S={5,7,11}, q=13: (r,k,P)=(0,63,377),(1,37,221),(2,128,767)
+    each witness has P divisible by 13 and both endpoints avoid 5,7,11
+    center/product sample k=1..6: center roots 6,3,9,6,3,9; product residue mod9=8
+
+
+## 2026-11-23 addendum — balanced cube and 2998 rotation data
+
+**Sources:** user-provided cube placement claim and subsequent seven-section numerical handoff, 2026-11-23. The named artifacts `balanced_cube.png` and `block_on_cube.py` were not found in Library title search or the workspace. The cube computation below is an independent exhaustive reconstruction, not execution of that named script or visual inspection of that image.
+
+### Cube placement: exact exhaustive audit
+
+For the multiset {1,2,2,3,4,4,6,8}, the number of assignments to eight labeled cube vertices is 8!/(2!·2!)=10,080. Quotienting by the full 48-element cube symmetry group (rotations and reflections) gives 216 classes. Exhaustive orbit enumeration gives this distribution by number of the three center-plane cuts that split the total 30 as 15|15:
+
+| Balanced cuts | 3 | 2 | 1 | 0 |
+|---:|---:|---:|---:|---:|
+| Symmetry classes | 1 | 12 | 68 | 135 |
+
+For the supplied 4×2 block
+
+\[
+\begin{pmatrix}1&8\\4&2\\4&2\\6&3\end{pmatrix},
+\]
+
+the three cuts are verified directly: columns give 15|15; rows 1–2 versus 3–4 give 15|15; odd versus even rows give 15|15. There are 24 labeled placements satisfying all three cuts, all in one full-symmetry orbit. The given arrangement is in that orbit. The raw labeled-placement histogram is 0,1,2,3 balanced cuts: 6312,3240,504,24.
+
+A proof of the opposite-corner rule: pair each vertex in one parity tetrahedron with its antipodal vertex in the other, and let d₁,…,d₄ be the four signed value differences. The three center-plane balance equations are the three nonconstant Walsh-sign equations on these four pairs. Their common nullspace consists exactly of constant vectors, so all dᵢ must be equal, with one consistent sign. For the supplied multiset, the only perfect pairing with a common positive gap is 1–3, 2–4, 2–4, 6–8 (gap 2). The small tetrahedron sums to 11 and the large one to 19. Seating the pairs gives one orbit. Under the right-angle coordinate model, the exhibited middle-row reflection fixes this block; the full symmetry stabilizer has size 2, so it has exactly one nonidentity symmetry. The half-turn block is (3,6;2,4;2,4;8,1), differing pointwise in absolute value by 2. The arithmetic characterization is **PROVEN**; enumeration counts are **EXECUTED**, **INPUT-SPECIFIC**. The named image/code contents remain **REPORTED**, not inspected.
+
+### Seven extracted sections from the raw number block
+
+1. **Two-digit predecessor ladder.** The listed numbers 29,38,47,56,65,74,83,92 advance by +9; their final digits descend 9,8,7,6,5,4,3,2. The accompanying predecessor digit is one lower: 8,7,6,5,4,3,2,1. The first occurrence `74-4-2` conflicts with the later `74-4-3` and the pattern; `74-4-2` is **FAILED** as a transcription. The continuation from 92 to 11 is not specified by the +9 rule (92+9=101); its fold/reduction is **OPEN**.
+2. **Digital-root-3 ladder.** The complete +9 cycle modulo 99 is 21,30,39,48,57,66,75,84,93,03,12, then 21. All entries have digital root 3; 03 is the two-digit zero-padded representative. The stated 21-to-39 gap is +18 (two +9 steps). **PROVEN**; direct arithmetic checked.
+3. **Level metadata row.** The raw row is `R-1 | 29 | 2998 | 3 | 7 | 1`. The arithmetic 3+7=10→digital root 1 checks, but the meanings of “Unique” and “Bridge” are not defined in the supplied text; their structural interpretation is **OPEN**.
+4. **Prefix extraction staircase.** The reported 10 stages are grouped as: stages 1–3, `9`, `99`, then `9/99`; stages 4–6, `9/998`, `98/998`, then `8/98/998`; stages 7–10, `8/98/9982`, `8/982/9982`, `82/982/9982`, then `2/82/982/9982`. This preserves the supplied extraction order; a formal extraction rule is **REPORTED/OPEN** because the symbols and rule were not defined.
+5. **Rotations and primality.** Right-rotation order is 2998→8299→9829→9982→2998. Their classifications are C,C,P,C, with exact factorizations 2998=2·1499; 8299=43·193; 9829 prime; 9982=2·7·23·31. Starting at each cyclic position produces PCCC, CPCC, CCPC, CCCP. Primality/factorization checks are **EXECUTED**, **INPUT-SPECIFIC**.
+6. **Mirrors and digital roots.** Reversing those four rotations gives 8992=2⁵·281, 9928=2³·17·73, 9289=7·1327, and 2899=13·223; all are composite and have digital root 1. The separately listed 8288=2⁵·7·37 and 8828=2²·2207 are composite with digital root 8, but do not have the same digit multiset as 2998 and are not reversals of its four rotations. All listed factorizations and roots are **EXECUTED**, **INPUT-SPECIFIC**.
+7. **Modular signatures and order corrections.** For the right-rotation order (2998,8299,9829,9982), residues are: mod 101 (69,17,32,84); mod 37 (1,11,24,29); mod 11 (6,5,6,5); mod 7 (2,4,1,0); mod 13 (8,5,1,11). The exact orders of 10 modulo (101,37,11,7,13) are (4,3,2,6,6). Thus the supplied claims `ord₃₇(10)=2` and `ord₁₁(10)=3` are **FAILED**; the orders are 3 and 2. Also, `rot(n)=10n mod 9999` describes left rotation: 2998→9982→9829→8299→2998. The listed residue tuples follow right rotation, the reverse direction. Since 9999=3²·11·101, the base-10 order directly governs this rotation congruence only for moduli dividing 9999 (in this list, 11 and 101); the mod-37, mod-7, and mod-13 residue tuples are correct for the numbers, but are not generated by multiplication by 10 alone. All residues, orders, and orientation corrections are **EXECUTED**.
+
+### Additional arithmetic checks and evidence record
+
+The four rotation digit sums are all 28, so every permutation using exactly the multiset {2,9,9,8} has digital root 1. The side calculations check: 9+9=18; 19+98=117; 9+8+7=24; and 3+8+8+7=26. Their digital roots are 9,9,6,8 respectively.
+
+    multiset placements=10080; cube symmetry group size=48; orbits=216
+    orbit histogram (3,2,1,0 balanced cuts)=(1,12,68,135)
+    qualifying labeled placements=24; qualifying orbits=1; stabilizer size=2
+    block cut sums: columns 15|15; first/last two rows 15|15; odd/even rows 15|15
+    right rotations=(2998,8299,9829,9982); left rotation is multiplication by 10 mod9999
+    ord10 mod (101,37,11,7,13)=(4,3,2,6,6)
+
+
+
+## 2026-11-23 addendum — 14.134725141 decimal-frame calculation
+
+**Source:** user-provided Python snippet and attached video showing the frame `141(34725)141`, 2026-11-23.
+
+The input string is the decimal expansion of the first critical-line zero ordinate with its decimal point removed:
+
+\[
+\gamma_1\approx14.13472514173469379045725198356247027078425711569924317568556746.
+\]
+
+A 70-decimal-digit `mpmath.zetazero(1)` computation returned this value. The supplied string `14134725141` is the nine-decimal truncation encoded as the integer
+\[
+\lfloor10^9\gamma_1\rfloor=14{,}134{,}725{,}141,
+\]
+with the decimal point omitted. At eight decimal places, the corresponding integer is `1413472514` = 1,413,472,514, whose digit sum is 32. At nine decimal places, `14134725141` has digit sum 33. Thus the code labels “through 8 decimals” and “through 9” are consistent: each includes the integer part 14 plus the indicated number of fractional digits. The nine-digit string is truncated, not rounded; rounding to nine places gives 14.134725142. Numerical zero identification and zeta evaluations are **EXECUTED**, **INPUT-SPECIFIC**; the routine output is not a certified interval proof.
+
+### Exact block arithmetic for the supplied string
+
+For s=`14134725141`, the code slices s into f₁=`141`, m=`34725`, f₂=`141`. Their digit sums are 6, 21, and 6, giving total digit sum 33. The middle splits as `34 | 7 | 25`; the digit sums of the three pieces are 7, 7, and 7. With the left junction j=13, the exact endpoint identities are
+
+\[
+13+21=34=\text{the first two digits of }m,\qquad
+13+(6+6)=25=\text{the last two digits of }m.
+\]
+
+The right boundary window is 51. The ten overlapping two-digit windows are 14, 41, 13, 34, 47, 72, 25, 51, 14, 41. As an integer, s has residues mod (9,37,73,101,333,9999) equal to (6,15,58,68,15,8754). These finite identities are **PROVEN** by exact integer arithmetic and **EXECUTED**, **INPUT-SPECIFIC** to this decimal truncation.
+
+At the numerical zero returned by `mpmath`, |ζ(1/2+iγ₁)|≈2.10×10⁻⁷¹ at the configured precision. At the nine-place truncation, |ζ(1/2+14.134725141i)|≈5.8273004518823387×10⁻¹⁰; at the rounded value 14.134725142, the residual is ≈2.1043038813768480×10⁻¹⁰. These residuals are numerical checks, not exact-zero proofs.
+
+### Direct execution record
+
+    mpmath precision=70 decimal digits
+    gamma1=14.13472514173469379045725198356247027078425711569924317568556746
+    floor(10^8*gamma1)=1413472514; digit sum=32
+    floor(10^9*gamma1)=14134725141; digit sum=33
+    split=141|34725|141; block sums=(6,21,6); total=33
+    middle digit groups=34|7|25; group digit sums=(7,7,7)
+    junction identities=13+21=34; 13+12=25
+    zeta residuals: computed root≈2.1028584966918134e-71; truncated 9dp≈5.8273004518823387e-10; rounded 9dp≈2.1043038813768480e-10
+
+
+
+## 2026-11-27 addendum — master specification and continuity review
+
+**Reviewed date range:** 2026-11-23 through 2026-11-27. The prior ledger review was 2026-11-23 and covered 2026-11-21 through 2026-11-22. New or materially changed records are present this cycle: the master specification dated 2026-11-25, the Mersenne report in the 2026-11-26 conversation, and the Langton code/report dated 2026-11-27. Earlier entries above remain unchanged; this addendum does not duplicate their normalized claims.
+
+### Review method and decisions
+
+Ten distinct lanes were each assigned to one agent, responsible for a falsifiable question, derivation/proof, verification, and adversarial check. The lead compared the first six reports against direct calculations, then reconciled the four remaining lane reports and their outputs. Those are the checkpoints that occurred; no hourly meetings are claimed. Agent review plus lead recomputation is a reproducibility check, not an external independent review.
+
+Disposition recommendations only; no records were deleted or overwritten. STOP marks a specific contradicted claim. PARK marks an undefined or under-evidenced structural question. CONTINUE marks a clear next proof or verification step.
+
+| Priority | Lane | Status summary | Recommendation |
+|---|---|---|---|
+| P1 | L2 — gap ladder values and closure | FAILED, PROVEN, EXECUTED | STOP the printed DR(S) values; define the transition rule separately |
+| P1 | L3 — 37/73 prime-index link | FAILED, PROVEN, EXECUTED | STOP the index-gap claim; PARK the structural link |
+| P1 | L4 — tree spectral coefficients | FAILED, OPEN | STOP the stated coefficient pair pending a specified matrix |
+| P1 | L5 — T33 order | FAILED, PROVEN, EXECUTED | STOP order 18; replace with order 9 |
+| P2 | L6 — CRT quadruplet / 191 link | PROVEN, EXECUTED, OPEN, INPUT-SPECIFIC | PARK the proposed cross-map |
+| P2 | L8 — Shor decoupling / asymptotic uniformity | OPEN, EXECUTED, INPUT-SPECIFIC | PARK until the limit claim is defined |
+| P2 | L9 — Mersenne 52-item census | REPORTED, OPEN, EXECUTED, INPUT-SPECIFIC | PARK the census; CONTINUE the proven mod-9 theorem |
+| P2 | L10 — Langton recurrence | EXECUTED, INPUT-SPECIFIC, OPEN | CONTINUE narrowly with source-proof verification |
+| P3 | L1 — 36-cell ledger and finite sieve | PROVEN, EXECUTED, INPUT-SPECIFIC | PARK broader structural interpretation |
+| P3 | L7 — phase metric | PROVEN, EXECUTED, OPEN, INPUT-SPECIFIC | PARK broader phase/gap correspondence |
+
+### Lane records
+
+#### L1 — 36-cell identities and tri-prime sieve (P3)
+
+**Primary question:** Does the stated domain 1 ≤ a < b ≤ 9 and the three-block construction yield the reported exact identities and finite survivor set?  
+**Status:** PROVEN for the algebraic identities; EXECUTED, INPUT-SPECIFIC for the finite search.  
+**Derivation:** For blocks ab|aba|bab, S(a,b)=121a+112b; S(a,b)−S(b,a)=9(a−b), and S(a,b) mod 9=4(a+b) mod 9, so its digital root is symmetric under swapping a,b.  
+**Verification:** The lane agent exhausted all 36 pairs; the lead reran the same domain. Parity/5 filtering leaves (1,3),(1,7),(1,9),(3,7),(3,9),(7,9); the mod-3 sieve leaves (1,3),(1,9),(3,7),(7,9). Only (1,3)→(13,131,313) and (1,9)→(19,191,919) have all three blocks prime.  
+**Adversarial check:** The mod-3 survivors (3,7) and (7,9) fail at 737=11×67 and 979=11×89. The directed pair (3,1) is outside the a<b domain; (9,1) includes 91=7×13.  
+**Progress since prior review:** New master-spec claim audited; no matching entry in the 2026-11-23 ledger.  
+**Disposition:** PARK broader lattice/topological meaning; finite arithmetic is stable.  
+**Open question / evidence gap:** No transformation or theorem links this finite sieve to the proposed higher structure.  
+**Failed checks/counterexamples:** No failure of the stated in-domain survivor set; directed extensions must not be counted as members of L36.  
+**Deadline:** none recorded.  
+**Evidence:** Egor_Master_Unified_Specification_Complete_Session_Stack.md, Library ref libfile_198e177d409081919ae544e871f87084, §§1–2; executable audit and output below.  
+**Next step:** If a broader structure is intended, state its map on (a,b) and test its prediction beyond these 36 pairs.
+
+#### L2 — gap ladder values and closure (P1)
+
+**Primary question:** Are the printed digital roots the roots of S(a,b), and does the record define a pair-transition rule?  
+**Status:** FAILED for the printed DR(S) column; PROVEN for the corrected arithmetic; EXECUTED for the check; OPEN for the transition rule.  
+**Derivation:** Applying S=121a+112b gives (1,2): 345, DR 3; (1,3): 457, DR 7; (3,7): 1147, DR 4; (1,9): 1129, DR 4. The printed list [3,4,1,1] instead equals DR(a+b) for these rows.  
+**Verification:** Lane agent and lead independently recomputed the four rows in Python.  
+**Adversarial check:** The disagreement at (1,3), (3,7), and (1,9) directly falsifies the table as labeled. The mod-9 doubling orbit 1→2→4→8→7→5→1 has period 6, but it does not establish the ladder transition.  
+**Progress since prior review:** New master-spec claim checked; correction is explicit here.  
+**Disposition:** STOP the false DR(S) column. PARK the closure interpretation until its transition is defined.  
+**Open question / evidence gap:** The record does not define a generator selecting the listed pairs, “orbital mean,” the three tiers, or the asserted 20→2→(1,2) return.  
+**Failed checks/counterexamples:** The three incorrect DR(S) entries above.  
+**Deadline:** none recorded.  
+**Evidence:** Egor_Master_Unified_Specification_Complete_Session_Stack.md, Library ref libfile_198e177d409081919ae544e871f87084, §3; executable audit and output below.  
+**Next step:** Correct the table, specify the state space and transition operator, then verify the proposed closure against every state in its declared domain.
+
+#### L3 — 37/73 prime-index link (P1)
+
+**Primary question:** Is the prime-count index difference between 37 and 73 equal to 36, supporting the proposed 36-cell connection?  
+**Status:** FAILED for the index-difference claim; PROVEN for the corrected arithmetic; EXECUTED for direct verification; OPEN for the structural interpretation.  
+**Derivation:** π(37)=12 and π(73)=21, so π(73)−π(37)=9. The number gap 73−37 is 36. Separately, 37×73=2701=T73=73·74/2 and 2701≡1 (mod 27).  
+**Verification:** Lane agent and lead checked prime counts, product, triangular value, and residue.  
+**Adversarial check:** The value 36 belongs to the endpoint difference, not the prime-index difference. Product and triangular-number equality do not define a map to the 36-cell ledger.  
+**Progress since prior review:** New master-spec claim; no corresponding prime-index claim in the prior ledger.  
+**Disposition:** STOP the index-difference statement; PARK the proposed cell/spiral link.  
+**Open question / evidence gap:** No rule maps the two primes, their indices, or T73 into the 36-cell object.  
+**Failed checks/counterexamples:** π(73)−π(37)=9, not 36.  
+**Deadline:** none recorded.  
+**Evidence:** Egor_Master_Unified_Specification_Complete_Session_Stack.md, Library ref libfile_198e177d409081919ae544e871f87084, §4; executable audit and output below.  
+**Next step:** State a mapping with a falsifiable consequence and test it on additional pairs chosen by that rule.
+
+#### L4 — tree spectral coefficient pair (P1)
+
+**Primary question:** Can the stated coefficients c2=216 and c3=3240 belong to the asserted real bipartite spectrum with three nonzero ± eigenvalue pairs?  
+**Status:** FAILED for that coefficient pair under the stated spectral form; OPEN for reconstruction of the intended matrix.  
+**Derivation:** If the squared positive eigenvalues are x1,x2,x3>0, then c2=x1x2+x1x3+x2x3 and c3=x1x2x3. Necessarily c2³≥27c3². Here 216³=10,077,696 while 27·3240²=283,435,200, a contradiction.  
+**Verification:** The lane agent derived the necessary inequality; the lead recomputed both sides and the gap, 273,357,504.  
+**Adversarial check:** The contradiction is independent of the unspecified remaining coefficient, but only conditional on the described ±-pair polynomial/spectrum. The master spec supplies no adjacency matrix, edge list, weights, or numerical c1, so the target cannot be reconstructed.  
+**Progress since prior review:** New master-spec spectral claim audited.  
+**Disposition:** STOP the stated coefficient pair; continue only if the intended matrix and polynomial are supplied.  
+**Open question / evidence gap:** Which matrix, edge weights, and characteristic polynomial are intended?  
+**Failed checks/counterexamples:** Necessary inequality fails as shown.  
+**Deadline:** none recorded.  
+**Evidence:** Egor_Master_Unified_Specification_Complete_Session_Stack.md, Library ref libfile_198e177d409081919ae544e871f87084, §4.2; executable audit and output below.  
+**Next step:** Provide the exact matrix or weighted edge list; recompute its characteristic polynomial and compare each coefficient.
+
+#### L5 — multiplication map T33 modulo 37 (P1)
+
+**Primary question:** Does T33(x)=33x mod 37 have order 18 and two length-18 cycles on F37*?  
+**Status:** FAILED for order 18 and the two-cycle claim; PROVEN for corrected order 9; EXECUTED for the orbit check.  
+**Derivation:** The powers k=1,…,9 are 33,16,10,34,12,26,7,9,1. Thus 33⁹=1 and 33³=10≠1, while 33≠1; since the divisors of 9 are 1,3,9, the exact order is 9.  
+**Verification:** Lane agent and lead checked the powers and exhausted all 36 nonzero residues; there are four cycles, each of length 9.  
+**Adversarial check:** The element order divides 9, so order 18 is impossible; all 36 nonzero residues partition into four 9-cycles, not two 18-cycles.  
+**Progress since prior review:** New master-spec claim corrected.  
+**Disposition:** STOP the order-18/two-cycle claim; replace with order 9/four cycles.  
+**Open question / evidence gap:** Any additional pairing or mirror relation must be specified independently of T33.  
+**Failed checks/counterexamples:** 33⁹≡1 (mod 37), contradicting exact order 18; 33³≢1 establishes order 9.  
+**Deadline:** none recorded.  
+**Evidence:** Egor_Master_Unified_Specification_Complete_Session_Stack.md, Library ref libfile_198e177d409081919ae544e871f87084, §5.1; executable audit and output below.  
+**Next step:** Correct the orbit table and separately define/test any intended pairing.
+
+#### L6 — CRT quadruplet wheel and the shared value 191 (P2)
+
+**Primary question:** Does the CRT wheel establish a defined structural correspondence between its prime quadruplets and the 36-cell survivors?  
+**Status:** PROVEN for the wheel residue classes; EXECUTED for the listed finite checks; INPUT-SPECIFIC for the 191 quartet; OPEN for the proposed map.  
+**Derivation:** For offsets {0,2,6,8}, avoiding factors 2,3,5 gives p≡11 (mod 30); adding avoidance of 7 lifts the classes to p≡11,101,191 (mod 210). For p=191, the quartet is 191,193,197,199, all prime.  
+**Verification:** Lane agent and lead exhausted residues modulo 30 and 210 and checked the 191 quartet.  
+**Adversarial check:** If the proposed map is “cell’s middle block becomes p,” the (1,3) survivor maps to 131, which is not a class modulo 210; therefore that natural map does not send every survivor into the wheel. The shared 191 value alone does not establish a correspondence.  
+**Progress since prior review:** New master-spec CRT claim audited; the old ledger’s 37/73 sieve concerns a different normalized claim.  
+**Disposition:** PARK the structural map.  
+**Open question / evidence gap:** No explicit function maps (a,b) or a block to p, and no predicted consequence is given.  
+**Failed checks/counterexamples:** Universal correspondence fails under the stated middle-block map at 131; no failure is claimed for the bare observation that 191 occurs in both constructions.  
+**Deadline:** none recorded.  
+**Evidence:** Egor_Master_Unified_Specification_Complete_Session_Stack.md, Library ref libfile_198e177d409081919ae544e871f87084, §5.2; executable audit and output below.  
+**Next step:** Specify the map and test it on all in-domain survivors and on a larger domain fixed in advance.
+
+#### L7 — phase metric h(k)=2|k−5| (P3)
+
+**Primary question:** Is the metric itself exact, and does it define a general bridge from phase indices to ladder gaps?  
+**Status:** PROVEN for the metric identities; EXECUTED, INPUT-SPECIFIC for the listed rows; OPEN for a general bridge.  
+**Derivation:** h(1…9)=[8,6,4,2,0,2,4,6,8], with sum 40 and DR 4. Also h(k)=|k−(10−k)|, so h(k)=h(10−k), with the unique fixed index k=5. For pairs with a+b=10, h(a)=h(b)=b−a; this explains (3,7) and (1,9), not all listed pairs.  
+**Verification:** Lane agent and lead checked values, sum, symmetry, fixed point, and the other listed rows.  
+**Adversarial check:** The metric values for (1,2) and (1,3) do not equal their gaps; the symmetric-pair identity cannot be generalized to every ladder pair.  
+**Progress since prior review:** New master-spec seed verified; no prior ledger entry used this metric.  
+**Disposition:** PARK the phase/gap connection pending an explicit index-to-pair operator.  
+**Open question / evidence gap:** The record does not explain why these pairs are selected or define the transformation connecting h to the ladder.  
+**Failed checks/counterexamples:** None for h itself; any all-pairs identity is contradicted by (1,2) and (1,3).  
+**Deadline:** none recorded.  
+**Evidence:** Egor_Master_Unified_Specification_Complete_Session_Stack.md, Library ref libfile_198e177d409081919ae544e871f87084, §6.1; executable audit and output below.  
+**Next step:** Define the map and test its prediction on inputs beyond the symmetric examples.
+
+#### L8 — Shor decoupling and asymptotic order uniformity (P2)
+
+**Primary question:** Does the specification establish an asymptotic uniform-order/decoupling claim for a defined family of moduli and samples?  
+**Status:** OPEN for the asymptotic claim; EXECUTED, INPUT-SPECIFIC for the finite modulus-37 audit.  
+**Derivation:** The record does not define a modulus family, sampling measure, map from the lattice to base elements, normalized statistic, or convergence criterion. Without these, there is no precise asymptotic statement to prove or falsify.  
+**Verification:** Lane agent and lead enumerated orders for a=1,…,36 in F37*, grouped by decimal digital root. The groups differ; this is finite evidence only.  
+**Adversarial check:** One modulus cannot establish or refute an asymptotic limit. Treating the finite grouping as proof of decoupling would overstate the evidence.  
+**Progress since prior review:** New master-spec claim examined; no supporting code, data, citation, or definition was found in the selected record.  
+**Disposition:** PARK until the claim is formalized.  
+**Open question / evidence gap:** Specify the sequence of moduli, sampled elements, digital-root partition, weighting, target distribution, and mode of convergence.  
+**Failed checks/counterexamples:** No counterexample to the asymptotic claim is established; only the finite distributions below are observed.  
+**Deadline:** none recorded.  
+**Evidence:** Egor_Master_Unified_Specification_Complete_Session_Stack.md, Library ref libfile_198e177d409081919ae544e871f87084, §6.2; finite code/output below.  
+**Next step:** Write a precise limiting statement and test its finite approximants under that exact sampling rule.
+
+#### L9 — reported 52-exponent Mersenne census (P2)
+
+**Primary question:** Can the reported 52-exponent digital-root counts and statistical tests be reproduced from a specified input list?  
+**Status:** REPORTED for the supplied counts/statistics; OPEN pending data and test definitions; PROVEN for the separate elementary mod-9 identity; EXECUTED, INPUT-SPECIFIC for the checks below.  
+**Derivation:** For prime p>3, p≡1 or 5 (mod 6) and 2⁶≡1 (mod 9). Thus 2ᵖ−1≡1 (mod 9) if p≡1, and ≡4 (mod 9) if p≡5. The exceptions p=2,3 give M₂=3 and M₃=7.  
+**Verification:** The lane agent and lead checked all 1,227 prime p with 5≤p≤10,000; there were no mismatches. The agent also compared the reported exponent-root counts with the first 52 prime integers as one possible interpretation; that interpretation does not match.  
+**Adversarial check:** The first-52 mismatch refutes only that assumed input set; the report does not identify its actual 52 exponents. The recent conversation reports counts {1:11,2:9,3:1,4:8,5:12,7:5,8:6}, binomial p=0.89 and χ²=4.48, p=0.48; these remain unverified. The Google Doc could not be opened or found in Library.  
+**Progress since prior review:** New Nov26 user report and a newly proven general identity; the reported dataset itself was not accessible.  
+**Disposition:** CONTINUE the proven theorem; PARK the census and statistics pending the exact input list, code, and null model.  
+**Open question / evidence gap:** Supply the 52 exponents, selection cutoff, exception handling, full prime baseline, and code defining both tests.  
+**Failed checks/counterexamples:** The hypothesis that the list is simply the first 52 prime integers fails to reproduce the reported counts; no claim is made about the unidentified intended list.  
+**Deadline:** none recorded.  
+**Evidence:** User conversation c339955648 (2026-11-26), “Mersenne Exponents DR Patterns vs the 7-4-9 Triad,” Google Doc URL https://docs.google.com/document/d/1p3Gk0yLLdMFVfcrw3rU9OoqxFrX5GlLDmqVWTOB-Fe4/edit (unavailable to this review); reproducible theorem/test code below.  
+**Next step:** Attach/export the input table and analysis code, then reproduce the counts and tests including p=2,3.
+
+#### L10 — Langton finite reproduction versus all-future proof (P2)
+
+**Primary question:** Do the new Langton artifacts independently establish the all-future recurrence, or only reproduce finite checks?  
+**Status:** EXECUTED, INPUT-SPECIFIC for the 200,000-step model run; OPEN for the all-future theorem.  
+**Derivation:** The script encodes the flip-turn-move rule and checks reconstructed finite induction premises A/B/C. This supports the tested trajectory and phases; it does not supply the original paper’s full induction argument.  
+**Verification:** The lead and lane agent separately reran the same Library script for 200,000 steps on 2026-11-27 and obtained pass=true, phase masks [34,32], paper_F_match=true, zero premise violations, and 1,827 complete grid-formula cycles. The t=9977 phase gives a 104-step read pattern of 58 white/46 black, black count 715→727, displacement [−2,−2], and repeated heading. No position/heading/read mismatch occurred within the finite run.  
+**Adversarial check:** The finite run is not an all-time proof. The paper’s original proof and supplementary checker were absent. The adjacent t=9976 phase has a 34-cell mask and first gain 10, unlike the 32-cell t=9977 phase; conflating these starts is a counterexample to a phase-independent claim.  
+**Progress since prior review:** New code/report plus two matching reruns; no Langton execution row was present in the prior ledger.  
+**Disposition:** CONTINUE narrowly with source-proof verification; retain the finite run as input-specific evidence.  
+**Open question / evidence gap:** Does the original finite-induction argument prove the recurrence for every future block under the same axes and initial phase? The supplementary checker was not supplied.  
+**Failed checks/counterexamples:** No mismatch through 200,000 steps; the adjacent-start difference blocks phase conflation but does not refute the t=9977 claim.  
+**Deadline:** none recorded.  
+**Evidence:** langton_paper_reconciliation.py, Library ref libfile_4e8bee3015008191a3a9d4e11424bf07; langton_paper_reconciliation_200k.json, ref libfile_f5695e472ce48191ad558328d2b3197e; current run command and output below.  
+**Next step:** Obtain the original paper and supplementary checker, reconcile axis conventions, then verify each induction premise and its all-future implication.
+
+### Reproducible lead check — 2026-11-27
+
+The following dependency-free Python reproduces the direct finite and arithmetic checks for L1–L7 and L9. It does not verify the reported Mersenne statistical tests or the Shor asymptotic claim.
+
+~~~python
+from collections import Counter
+from math import gcd
+
+def is_prime(n):
+    if n < 2:
+        return False
+    if n % 2 == 0:
+        return n == 2
+    d = 3
+    while d*d <= n:
+        if n % d == 0:
+            return False
+        d += 2
+    return True
+
+def dr(n):
+    n = abs(n)
+    return 9 if n and n % 9 == 0 else n % 9
+
+def blocks(a, b):
+    return (10*a+b, 100*a+10*b+a, 100*b+10*a+b)
+
+pairs = [(a,b) for a in range(1,10) for b in range(1,10) if a<b]
+identity_checks = all(
+    sum(blocks(a,b)) == 121*a+112*b
+    and (121*a+112*b)-(121*b+112*a) == 9*(a-b)
+    for a,b in pairs
+)
+parity5 = [(a,b) for a,b in pairs
+           if a in (1,3,7,9) and b in (1,3,7,9)]
+mod3 = [(a,b) for a,b in parity5
+        if all(v % 3 for v in blocks(a,b))]
+tri_prime = [(a,b,blocks(a,b)) for a,b in pairs
+             if all(is_prime(v) for v in blocks(a,b))]
+gap_rows = [(a,b,121*a+112*b,dr(121*a+112*b),dr(a+b))
+            for a,b in ((1,2),(1,3),(3,7),(1,9))]
+
+powers = [pow(33,k,37) for k in range(1,10)]
+order33 = next(k for k in range(1,37) if pow(33,k,37)==1)
+unseen, cycles = set(range(1,37)), []
+while unseen:
+    x = min(unseen)
+    cycle = []
+    while x in unseen:
+        unseen.remove(x)
+        cycle.append(x)
+        x = 33*x % 37
+    cycles.append(cycle)
+
+offsets = (0,2,6,8)
+def wheel(m):
+    return [p for p in range(m)
+            if all(gcd(p+d,m)==1 for d in offsets)]
+
+def prime_count(n):
+    return sum(is_prime(k) for k in range(2,n+1))
+
+h = [2*abs(k-5) for k in range(1,10)]
+left, right = 216**3, 27*3240**2
+ps = [p for p in range(5,10001) if is_prime(p)]
+mismatches = [p for p in ps
+              if dr(2**p-1) != (1 if p%6==1 else 4)]
+
+first52, p = [], 2
+while len(first52) < 52:
+    if is_prime(p):
+        first52.append(p)
+    p += 1
+first52_counts = dict(sorted(Counter(dr(p) for p in first52).items()))
+reported_counts = {1:11,2:9,3:1,4:8,5:12,7:5,8:6}
+
+print("L36 pairs:",len(pairs),"identity checks:",identity_checks)
+print("L36 parity/5 candidates:",parity5)
+print("L36 after mod3:",mod3)
+print("L36 all-three-prime survivors:",tri_prime)
+print("gap rows (a,b,S,dr(S),dr(a+b)):",gap_rows)
+print("T33 powers k=1..9:",powers,"order:",order33,
+      "cycle lengths:",sorted(map(len,cycles)))
+print("quadruplet wheel classes: mod30",wheel(30),"mod210",wheel(210))
+print("191 quartet:",[191+d for d in offsets],
+      "prime:",[is_prime(191+d) for d in offsets])
+print("pi(37), pi(73), difference, endpoint gap, product=T73, mod27:",
+      prime_count(37),prime_count(73),
+      prime_count(73)-prime_count(37),73-37,
+      37*73==73*74//2,(37*73)%27)
+print("h(1..9):",h,"sum:",sum(h),"DR:",dr(sum(h)),
+      "reflection:",all(h[k-1]==h[10-k-1] for k in range(1,10)),
+      "fixed:",[k for k in range(1,10) if k==10-k])
+print("tree inequality:",left,"<",right,"=",left<right,
+      "gap:",right-left)
+print("Mersenne p=5..10000 prime exponents:",len(ps),
+      "mismatches:",mismatches,
+      "exceptions:",[(2,dr(3)),(3,dr(7))])
+print("first52 exponent DR counts:",first52_counts,
+      "match reported:",first52_counts==reported_counts)
+~~~
+
+**Actual output:**
+
+~~~text
+L36 pairs: 36 identity checks: True
+L36 parity/5 candidates: [(1, 3), (1, 7), (1, 9), (3, 7), (3, 9), (7, 9)]
+L36 after mod3: [(1, 3), (1, 9), (3, 7), (7, 9)]
+L36 all-three-prime survivors: [(1, 3, (13, 131, 313)), (1, 9, (19, 191, 919))]
+gap rows (a,b,S,dr(S),dr(a+b)): [(1, 2, 345, 3, 3), (1, 3, 457, 7, 4), (3, 7, 1147, 4, 1), (1, 9, 1129, 4, 1)]
+T33 powers k=1..9: [33, 16, 10, 34, 12, 26, 7, 9, 1] order: 9 cycle lengths: [9, 9, 9, 9]
+quadruplet wheel classes: mod30 [11] mod210 [11, 101, 191]
+191 quartet: [191, 193, 197, 199] prime: [True, True, True, True]
+pi(37), pi(73), difference, endpoint gap, product=T73, mod27: 12 21 9 36 True 1
+h(1..9): [8, 6, 4, 2, 0, 2, 4, 6, 8] sum: 40 DR: 4 reflection: True fixed: [5]
+tree inequality: 10077696 < 283435200 = True gap: 273357504
+Mersenne p=5..10000 prime exponents: 1227 mismatches: [] exceptions: [(2, 3), (3, 7)]
+first52 exponent DR counts: {1: 8, 2: 10, 3: 1, 4: 9, 5: 9, 7: 7, 8: 8} match reported: False
+~~~
+
+### Finite N=37 Shor-related check (not an asymptotic test)
+
+~~~python
+from collections import Counter, defaultdict
+p = 37
+groups = defaultdict(list)
+for a in range(1,p):
+    digital_root = 1 + (a-1) % 9
+    order = next(k for k in range(1,p) if pow(a,k,p)==1)
+    groups[digital_root].append((a,order))
+for root, values in sorted(groups.items()):
+    print(root, values,
+          dict(sorted(Counter(r for _,r in values).items())))
+~~~
+
+**Actual output:**
+
+~~~text
+1 [(1, 1), (10, 3), (19, 36), (28, 18)] {1: 1, 3: 1, 18: 1, 36: 1}
+2 [(2, 36), (11, 6), (20, 36), (29, 12)] {6: 1, 12: 1, 36: 2}
+3 [(3, 18), (12, 9), (21, 18), (30, 18)] {9: 1, 18: 3}
+4 [(4, 18), (13, 36), (22, 36), (31, 4)] {4: 1, 18: 1, 36: 2}
+5 [(5, 36), (14, 12), (23, 12), (32, 36)] {12: 2, 36: 2}
+6 [(6, 4), (15, 36), (24, 36), (33, 9)] {4: 1, 9: 1, 36: 2}
+7 [(7, 9), (16, 9), (25, 18), (34, 9)] {9: 3, 18: 1}
+8 [(8, 12), (17, 36), (26, 3), (35, 36)] {3: 1, 12: 1, 36: 2}
+9 [(9, 9), (18, 36), (27, 6), (36, 2)] {2: 1, 6: 1, 9: 1, 36: 1}
+~~~
+
+The finite check shows residue-class differences at p=37. It does not settle the asymptotic uniformity claim.
+
+### Langton rerun record
+
+Rerun on 2026-11-27 with:
+
+~~~text
+python3 langton_paper_reconciliation.py --steps 200000 --out langton_lane10_rerun.json
+~~~
+
+Actual output:
+
+~~~json
+{"pass":true,"steps":200000,"phase_masks":[34,32],"paper_F_match":true,"proof_premise_violations":0,"grid_formula_cycles":1827,"output":"langton_lane10_rerun.json"}
+~~~
+
+The rerun is finite, uses the exact Library script named above, and does not validate an all-future statement without the original induction proof and supplementary checker.
+
+
+
+
+## 2026-11-27 same-day supplement — Moonshine coefficients and CKKS residues
+
+**Supplemental review date range:** 2026-11-27, after ledger version 8. Version 8 had already reviewed the master specification and the earlier Mersenne-exponent report, but its source inventory did not include the Moonshine coefficient CSV or the CKKS residue-count message. Those are added here; the earlier ten lanes and their provenance are unchanged.
+
+**Lead coordination:** Two new lanes were assigned one agent each for hypothesis, derivation, verification, and adversarial checking. The lead compared both reports against direct calculations at one actual review checkpoint. No hourly meeting is claimed.
+
+| Priority | Lane | Status | Recommendation |
+|---|---|---|---|
+| P2 | M11 — J-series coefficient support modulo 9 | PROVEN, EXECUTED, INPUT-SPECIFIC, OPEN | CONTINUE toward a proof of the observed support congruence |
+| P2 | M12 — CKKS prime counts by class modulo 18 | REPORTED, EXECUTED, INPUT-SPECIFIC, OPEN | PARK until the exact prime lists and selection procedure are available |
+
+### M11 — Monstrous Moonshine J-series coefficients (P2)
+
+**Primary question:** For the positive-index coefficients c_n of J=j−744, is c_n≡0 (mod 9) whenever n≡0 or 1 (mod 3)?  
+**Status:** PROVEN for the generating-function reduction below; EXECUTED, INPUT-SPECIFIC for exact verification through n=3600; OPEN for the universal support congruence.  
+**Derivation:** Let E4(q)=1+240A(q), where A(q)=Σ_{n≥1}σ3(n)q^n, and P(q)=∏_{m≥1}(1−q^m)^−24. Then E4(q)^3=(1+240A)^3≡1 (mod 9), since 240≡6 (mod 9) and each nonconstant term of the cube has coefficient divisible by 9. Also J(q)=q^−1 E4(q)^3P(q)−744. Thus the observed support rule reduces to a q-series congruence; this algebraic reduction does not prove the support rule itself. An equivalent target is J(q)≡q^−1F(q^3) (mod 9) for some F∈(Z/9Z)[[q]].  
+**Verification:** The CSV was regenerated independently from the exact product formula. The recurrence n p_n=24Σ_{k=1}^n σ1(k)p_{n−k}, p_0=1, computes P(q); convolution with E4(q)^3 yields the J coefficients. All 1,800 CSV integers and all residue/digital-root fields matched. An exact extension through n=3600 found no counterexample to the candidate rule.  
+**Adversarial check:** No counterexample appeared for 1≤n≤3600. This is finite evidence, not a proof for all n. In the CSV, 1,200 terms with n mod 3 in {0,1} are all divisible by 9; among the 600 terms with n mod 3=2, 66 are divisible by 9. Digital-root counts recode c_n mod 9 with residue 0 represented by root 9; they are not an independent statistic. No uniform-random baseline or significance claim is used.  
+**Progress since prior handoff:** New to the version-8 source inventory; distinct input and scope from the earlier Mersenne-exponent lane. The coefficient file has no attached generator code; exact regeneration is now recorded below.  
+**Disposition:** CONTINUE the proof question; do not promote the finite pattern to a theorem.  
+**Open proof / evidence gap:** Prove or refute the product-series congruence that forces coefficients outside exponents 2 mod 3 to vanish, or find a counterexample beyond 3600.  
+**Failed checks/counterexamples:** None through n=3600; no universal proof yet.  
+**Deadline:** none recorded.  
+**Evidence:** mersenne_moonshine_coefficients_n1_1800.csv, Library ref libfile_866093859b408191b6b8b63d1b47707e; associated Moonshine request/report in conversation c339955648.  
+**Next step:** Prove or disprove J(q)≡q^−1F(q^3) mod 9 using the product formula, then extend the exact check if the proof remains open.
+
+### M12 — CKKS prime classes modulo 18 (P2)
+
+**Primary question:** Are the reported 200-prime CKKS samples approximately balanced over the six admissible residue classes modulo 18 for each fixed N?  
+**Status:** PROVEN for the six-class asymptotic baseline from CRT and Dirichlet; REPORTED for the prime lists and counts; EXECUTED, INPUT-SPECIFIC for arithmetic/statistics on the reported counts; OPEN for verifying the underlying primes and selection.  
+**Derivation / baseline:** For fixed N a power of 2, the constraints p≡1 (mod 2N) and p prime >3 allow exactly p mod 18∈{1,5,7,11,13,17}. Since gcd(2N,9)=1, CRT gives one reduced residue class modulo 18N for each unit class modulo 9. Dirichlet’s theorem gives asymptotic equidistribution among those six classes for each fixed N. This is an asymptotic baseline, not a claim of exact balance in a finite sample.  
+**Verification:** The lane agent and lead checked each displayed row sums to 200 and independently computed Pearson χ² statistics versus expected count 200/6. Results are 4.84, 2.20, and 2.92 with 5 degrees of freedom; the corresponding chi-square tail probabilities are approximately 0.4357, 0.8208, and 0.7123. These are descriptive tests on the reported counts only.  
+**Adversarial check:** The report contains no list of the 600 primes, exact “near 2^50” bounds, or code defining “first 200.” Therefore prime membership, p≡1 (mod 2N), each class assignment, and sample selection remain unverified. The p-values do not validate the input list or establish independence; no pooled test is made.  
+**Progress since prior handoff:** New project-context result in conversation c643592662; this claim was not in ledger version 8.  
+**Disposition:** PARK pending the exact lists and selection rule.  
+**Open question / evidence gap:** What are the exact three lists, interval/search origin, and implementation of “first 200 CKKS-usable primes near 2^50”?  
+**Failed checks/counterexamples:** No arithmetic inconsistency in the displayed totals; no prime-level check was possible from the available record.  
+**Deadline:** none recorded.  
+**Evidence:** Conversation c643592662 reports, in class order 1,5,7,11,13,17: N=2^14 [28,33,41,32,27,39]; N=2^15 [35,37,33,34,35,26]; N=2^16 [33,37,37,37,28,28]. No prime-list file was located in the Library search.  
+**Next step:** Supply the 600 prime values and generating code, then verify each primality, ring congruence, residue class, and the documented selection window.
+
+### Reproducible J-series audit — executed 2026-11-27
+
+Run with the CSV in the downloads/ subdirectory. The code uses exact integer arithmetic and has no third-party dependencies.
+
+~~~python
+import csv
+from collections import Counter
+
+MAX_N = 3600
+DEGREE = MAX_N + 1
+CSV_PATH = "downloads/mersenne_moonshine_coefficients_n1_1800.csv"
+
+def divisor_sums(limit, power):
+    out = [0] * (limit + 1)
+    for d in range(1, limit + 1):
+        term = d ** power
+        for n in range(d, limit + 1, d):
+            out[n] += term
+    return out
+
+def convolve(a, b, limit):
+    out = [0] * (limit + 1)
+    for i, ai in enumerate(a[:limit + 1]):
+        if ai:
+            for j in range(min(len(b)-1, limit-i) + 1):
+                bj = b[j]
+                if bj:
+                    out[i+j] += ai * bj
+    return out
+
+def j_positive_coefficients(max_n):
+    degree = max_n + 1
+    sigma1 = divisor_sums(degree, 1)
+    sigma3 = divisor_sums(degree, 3)
+
+    # P(q)=product_{m>=1}(1-q^m)^(-24).
+    # From qP'/P=24 sum_{k>=1} sigma_1(k) q^k:
+    # n*p_n=24 sum_{k=1}^n sigma_1(k)*p_{n-k}.
+    p = [0] * (degree + 1)
+    p[0] = 1
+    for n in range(1, degree + 1):
+        numerator = 24 * sum(sigma1[k] * p[n-k] for k in range(1, n+1))
+        assert numerator % n == 0
+        p[n] = numerator // n
+
+    e4 = [1] + [240 * sigma3[n] for n in range(1, degree + 1)]
+    e4cube = convolve(convolve(e4, e4, degree), e4, degree)
+    j_series = convolve(e4cube, p, degree)
+    # j=q^(-1) E4^3 P; subtracting 744 removes only q^0.
+    return [j_series[n+1] for n in range(1, max_n+1)]
+
+coefficients = j_positive_coefficients(MAX_N)
+with open(CSV_PATH, newline="") as f:
+    rows = list(csv.DictReader(f))
+
+coefficient_mismatches = []
+column_mismatches = []
+for n, row in enumerate(rows, 1):
+    c = int(row["c_n"])
+    if c != coefficients[n-1]:
+        coefficient_mismatches.append(n)
+    expected = {
+        "n": n,
+        "n_mod_9": n % 9,
+        "c_n_mod_9": c % 9,
+        "c_n_mod_18": c % 18,
+        "digital_root": 1 + (c-1) % 9 if c else 0
+    }
+    for key, value in expected.items():
+        if int(row[key]) != value:
+            column_mismatches.append((n, key))
+
+support_failures = [
+    n for n, c in enumerate(coefficients, 1)
+    if n % 3 in (0, 1) and c % 9 != 0
+]
+extension_failures = [n for n in support_failures if n > 1800]
+
+print("exact coefficients generated through n:", MAX_N)
+print("CSV row count:", len(rows))
+print("exact coefficient mismatches:", len(coefficient_mismatches))
+print("residue/digital-root field mismatches:", len(column_mismatches))
+print("c_n mod 9 support failures for n=1..3600:", len(support_failures), support_failures[:10])
+print("out-of-file support failures for n=1801..3600:", len(extension_failures), extension_failures[:10])
+print("CSV c_n mod 9 counts:", dict(sorted(Counter(int(r["c_n_mod_9"]) for r in rows).items())))
+print("CSV c_n mod 18 counts:", dict(sorted(Counter(int(r["c_n_mod_18"]) for r in rows).items())))
+print("CSV digital-root counts:", dict(sorted(Counter(int(r["digital_root"]) for r in rows).items())))
+print("zero mod 9 by n mod 3:", {
+    r: sum(int(row["n_mod_9"]) % 3 == r and int(row["c_n_mod_9"]) == 0 for row in rows)
+    for r in range(3)
+})
+~~~
+
+**Actual output:**
+
+~~~text
+exact coefficients generated through n: 3600
+CSV row count: 1800
+exact coefficient mismatches: 0
+residue/digital-root field mismatches: 0
+c_n mod 9 support failures for n=1..3600: 0 []
+out-of-file support failures for n=1801..3600: 0 []
+CSV c_n mod 9 counts: {0: 1266, 1: 73, 2: 70, 3: 55, 4: 73, 5: 69, 6: 62, 7: 67, 8: 65}
+CSV c_n mod 18 counts: {0: 1188, 1: 7, 2: 67, 3: 4, 4: 70, 5: 3, 6: 56, 7: 6, 8: 57, 9: 78, 10: 66, 11: 3, 12: 51, 13: 3, 14: 66, 15: 6, 16: 61, 17: 8}
+CSV digital-root counts: {1: 73, 2: 70, 3: 55, 4: 73, 5: 69, 6: 62, 7: 67, 8: 65, 9: 1266}
+zero mod 9 by n mod 3: {0: 600, 1: 600, 2: 66}
+~~~
+
+### Reproducible CKKS count check — executed 2026-11-27
+
+~~~python
+from math import erfc, exp, pi, sqrt
+
+counts = {
+    2**14: [28, 33, 41, 32, 27, 39],
+    2**15: [35, 37, 33, 34, 35, 26],
+    2**16: [33, 37, 37, 37, 28, 28],
+}
+for N, row in counts.items():
+    total = sum(row)
+    expected = total / 6
+    statistic = sum((x-expected)**2/expected for x in row)
+    y = statistic / 2
+    p_value = erfc(sqrt(y)) + 4/(3*sqrt(pi))*exp(-y)*sqrt(y)*(y+1.5)
+    print(N, total, statistic, p_value)
+~~~
+
+**Actual output:**
+
+~~~text
+16384 200 4.84 0.43571741330153047
+32768 200 2.1999999999999997 0.8208359692144962
+65536 200 2.92 0.7123180401240432
+~~~
+

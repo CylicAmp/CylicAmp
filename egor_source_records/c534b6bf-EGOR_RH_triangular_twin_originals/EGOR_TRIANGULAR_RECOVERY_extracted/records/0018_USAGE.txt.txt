@@ -1,0 +1,72 @@
+Certified Fourier rounding for the real Grothendieck inequality
+=============================================================
+
+This source distribution reconstructs the numerical certificate for
+K_G^R <= 1.77987164. The accompanying paper gives the universal transfer
+and the analytic estimates used by the interval calculations.
+
+Requirements
+------------
+Python 3.12 and python-flint 0.8.0. In an active virtual environment, run:
+
+    python -m pip install -r requirements.txt
+
+Keep Python assertions enabled: omit -O and -OO.
+
+Commands (from this directory)
+-----------------------------
+    python -B verify.py
+    python -B reproduce.py bootstrap --cache-dir ../dependency-cache
+    python -B reproduce.py smoke --workdir ../smoke-run
+    python -B reproduce.py full --workdir ../full-run --workers 4
+
+The bootstrap command downloads twelve arithmetic modules from the pinned
+upstream commit and verifies every SHA-256 hash. Smoke and full perform this
+step automatically in their work directories. Reuse a verified cache with
+--cache-dir ../dependency-cache. For an offline run, add --offline and
+provide a cache containing all twelve files from dependencies.json.
+
+The first command uses the standard library. It checks all source/input
+hashes, the preprocessing norm, 404 coefficient intervals, the analytic
+head allowance, all 2048 circle bounds, the infinite-tail comparison,
+Machin bounds for pi, and the final exact rational inequality.
+
+The smoke command recomputes the complete analytic head error, both zero
+vectors, the complete degree-403 primitive vectors at frequencies 1 and
+768, three pair compositions by two algorithms, all 126 exact mixed-energy
+polynomials by ordered coordinate differentiation, and the complete
+analytic mixed-energy error plan.
+
+The full command computes all 768 primitive vectors, all 295296 triangular
+pairs (589824 ordered terms), an independently organized low-degree head,
+25 local transforms, 981 signed scalar integrals, 126 mixed energies and
+2048 circle panels. It then assembles and verifies the newly computed
+certificate. Choose a new work directory; generated data and stage logs
+are written there. Four workers are used for the pair products; each
+worker uses one FLINT thread.
+The stage launcher retries transient atomic-file locks for up to two seconds.
+
+The delivered source files are flat for inclusion in arXiv ancillary material.
+reproduce.py stages the calculation layout recorded in layout.json inside
+the requested work directory. Its execution.json records the stage exit
+codes and timings. The successful full run ends with verification.json;
+certificates/fresh-final-arithmetic.json contains its coefficient endpoints.
+
+Arithmetic
+----------
+Head primitives and pairs use 512-bit balls; analytic error and final
+assembly use 640 bits; mixed energies use 256 bits; circle panels use
+384 bits. Rational aggregation and the final comparison use exact integers.
+The tail allowance is 1/10000 and the fourth-derivative norm ceiling is
+1006651833/2048. Every generated component binds its sources and inputs
+with SHA-256 hashes.
+
+Files
+-----
+physical.json and head_error_input.json are the exact construction and
+integration plan. certificate.json and circle_bounds.json contain the
+completed-run endpoints. verify.py checks their exact arithmetic.
+reproduce.py runs the producers. dependencies.json pins the arithmetic
+dependencies. check_energy_algebra.py checks the exact
+mixed-energy compiler independently. inventory.json lists every delivered
+file and hash; SOURCES.txt records the construction and source provenance.

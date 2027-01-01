@@ -1,0 +1,526 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Certified Fourier rounding for the real Grothendieck inequality},pdfauthor={Bo Peng}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\He}{\operatorname{He}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\KG}{K_G^{\R}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\DeclareMathOperator{\Odd}{Odd}
+\setlength{\emergencystretch}{1.5em}
+\title{Certified Fourier rounding for the\\real Grothendieck inequality}
+\author{Bo Peng\thanks{\raggedright Institute of Mathematical Sciences, ShanghaiTech University.
+Correspondence: \href{mailto:pengbo2025@shanghaitech.edu.cn}{pengbo2025@shanghaitech.edu.cn}.}}
+\date{October 17, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computer-assisted proof that the real Grothendieck constant is
+strictly smaller than \(1.77987164\). The proof provides a complete
+interval-arithmetic realization of Ren's five-variable construction.
+A finite Fourier calculation encloses every scalar coefficient through
+degree \(403\); a fourth-derivative estimate on the entire unit circle
+bounds the remaining coefficient sum by \(10^{-4}\).
+Exact rational arithmetic then certifies the final inequality.
+We include the transfer to all finite real matrices and arbitrary vector
+dimensions, the analytic quadrature errors, the rational parameters, and
+source code for checking and regenerating the certificate.
+\end{abstract}
+
+\section{Introduction}
+
+Grothendieck's inequality compares the value of a real bilinear form on
+unit vectors with its value on signs~\cite{Grothendieck1953}.
+For a finite real matrix \(M=(M_{ij})\in\R^{m\times n}\), put
+\begin{align}
+ S(M)&=\max_{\epsilon_i,\delta_j\in\{-1,1\}}
+       \left|\sum_{i=1}^m\sum_{j=1}^nM_{ij}\epsilon_i\delta_j\right|,
+       \label{eq:sign-value}\\
+ V(M)&=\sup_{d\ge1}\ \max_{x_i,y_j\in\mathbb S^{d-1}}
+       \left|\sum_{i=1}^m\sum_{j=1}^nM_{ij}\langle x_i,y_j\rangle\right|.
+       \label{eq:vector-value}
+\end{align}
+The real Grothendieck constant \(\KG\) is the least number \(K\) such
+that \(V(M)\le K S(M)\) for every finite real matrix \(M\).
+
+Krivine proved
+\[
+ \KG\le\frac{\pi}{2\log(1+\sqrt2)}
+       =1.782213978\ldots
+\]
+by preprocessing vector correlations before Gaussian sign
+rounding~\cite{Krivine1979}. Braverman, Makarychev, Makarychev and
+Naor proved a strict improvement over this bound~\cite{Braverman2013}.
+Naor and Regev subsequently established the optimality of Krivine
+schemes as a class~\cite{NaorRegev2014}.
+Song and Yue gave the explicit bound
+\begin{equation}\label{eq:song-yue}
+ \KG\le\frac{625000\pi}{1102769}
+       =1.780513787\ldots
+\end{equation}
+in their preprint~\cite{SongYue2026}. Their route combines a nonlinear
+Gaussian rounding kernel, a coefficient majorant, and a certified
+infinite tail.
+
+Ren's public note and implementation~\cite{Ren2026} introduced the
+five-variable sign function studied here and a degree-\(81\)
+preprocessing polynomial. The note reports the stronger value
+\(1.779754412112\) using a localized fourth- and sixth-order tail
+estimate. Our contribution is a complete
+interval-arithmetic realization of that construction. We evaluate the
+full coefficient head, supply a whole-circle fourth-order tail estimate,
+and combine them by an exact rational comparison. The precise result is
+as follows.
+
+\begin{theorem}\label{thm:main}
+The real Grothendieck constant satisfies
+\[
+ \boxed{\displaystyle
+ \KG<\frac{44496791}{25000000}=1.77987164<1.7799.}
+\]
+Consequently, for all positive integers \(m,n,d\), every
+\(M\in\R^{m\times n}\), and all unit vectors
+\(x_1,\ldots,x_m,y_1,\ldots,y_n\in\R^d\),
+\[
+ \left|\sum_{i,j}M_{ij}\langle x_i,y_j\rangle\right|
+ \le\frac{44496791}{25000000}
+       \max_{\epsilon_i,\delta_j\in\{-1,1\}}
+       \left|\sum_{i,j}M_{ij}\epsilon_i\delta_j\right|.
+\]
+\end{theorem}
+
+The numerical proof has two outputs. If
+\(H(z)=\sum_{n\ge1}c_nz^n\) is the scalar kernel defined below, then
+\begin{align}
+ c_1-\sum_{\substack{3\le n\le403\\n\text{ odd}}}|c_n|
+     &>\frac{88263349}{10^8}, \label{eq:head-result}\\
+ \sum_{\substack{n>403\\n\text{ odd}}}|c_n|
+     &<\frac1{10000}. \label{eq:tail-result}
+\end{align}
+A general rounding argument converts their difference into an upper
+bound on \(\KG\). Sections~\ref{sec:construction} and
+\ref{sec:transfer} give this argument. Sections~\ref{sec:head} and
+\ref{sec:tail} establish the two estimates, and
+Section~\ref{sec:conclusion} completes the exact comparison.
+
+\section{The five-variable kernel}\label{sec:construction}
+
+Let \(\psi_j=\He_j/\sqrt{j!}\) be the orthonormal probabilists'
+Hermite basis for standard Gaussian measure, and write
+\(\psi_\beta(x)=\prod_{i=1}^4\psi_{\beta_i}(x_i)\) for
+\(\beta\in\N^4\). Here \(\N\) includes zero.
+The rational parameters in Appendix~\ref{app:parameters} define
+\begin{align}
+ B(x)&=\ell x+\sum_{k=1}^6b_k\sin(3kx/4),&
+ S(x)&=\sum_{i=1}^4B(x_i),\label{eq:boundary-local}\\
+ U(s)&=s+\sum_{k=1}^4a_k\sin(2ks),&
+ f(w,x)&=\sgn\bigl(w+U(S(x))\bigr).\label{eq:boundary-outer}
+\end{align}
+The value assigned to the sign at zero is immaterial: conditioning on
+\(x\) shows that the boundary has Gaussian measure zero.
+All positive-order derivatives of \(U\circ S\) are bounded, and
+\(U\circ S\) has at most linear growth.
+
+For independent standard normal variables \(W,X_1,\ldots,X_4\), set
+\begin{equation}\label{eq:hermite-coeff}
+ A_{j,\beta}=\E\bigl[f(W,X)\psi_j(W)\psi_\beta(X)\bigr].
+\end{equation}
+Parseval and \(|f|=1\) give \(\sum_{j,\beta}A_{j,\beta}^2=1\).
+Since \(f(-w,-x)=-f(w,x)\), the coefficient \(A_{j,\beta}\) vanishes
+when \(j+|\beta|\) is even. Define
+\begin{equation}\label{eq:bivariate-kernel}
+ \mathcal H(a,b)=\frac\pi2\sum_{j,\beta}
+                       A_{j,\beta}^2a^jb^{|\beta|}.
+\end{equation}
+The preprocessing polynomial and its exact coefficient norm are
+\begin{equation}\label{eq:preprocessing}
+ P(z)=\sum_{k=1,3,\ldots,81}p_kz^k,
+ \qquad q_0:=\sum_k|p_k|=\frac{999999999999}{10^{12}}<1.
+\end{equation}
+We use the scalar kernel
+\begin{equation}\label{eq:scalar-kernel}
+ H(z)=\mathcal H(P(z),-z)=\sum_{n\ge1}c_nz^n.
+\end{equation}
+It has real coefficients and positive odd powers. If \(\|\cdot\|_1\)
+denotes the absolute sum of power-series coefficients, then
+\begin{equation}\label{eq:absolute-convergence}
+ \sum_n|c_n|
+ \le\frac\pi2\sum_{j,\beta}A_{j,\beta}^2q_0^j
+ \le\frac\pi2.
+\end{equation}
+Thus the defining series is absolutely convergent on the closed unit
+disk, including its two real endpoints.
+
+\section{Transfer to all finite matrices}\label{sec:transfer}
+
+The next proposition isolates the universal part of the proof.
+Its five Gaussian coordinates are the channels used for rounding.
+The input vectors may have any finite dimension.
+
+\begin{proposition}[Coefficient majorant]\label{prop:transfer}
+For the kernel in~\eqref{eq:scalar-kernel}, suppose that
+\[
+ \Gamma:=c_1-\sum_{n\ge3}|c_n|>0.
+\]
+Then \(\KG\le\pi/(2\Gamma)\).
+\end{proposition}
+
+\begin{proof}
+Fix \(M\in\R^{m\times n}\). Every family of \(m+n\) vectors spans
+a space of dimension at most \(m+n\). The positive semidefinite
+\((m+n)\)-by-\((m+n)\) matrices with diagonal entries one form a
+compact set, and every such matrix admits a real Gram realization.
+Consequently the supremum in~\eqref{eq:vector-value} is attained.
+Choose a maximizing family and, if necessary, negate all left vectors
+so that, with \(t_{ij}=\langle x_i,y_j\rangle\),
+\begin{equation}\label{eq:maximizing-vectors}
+ \sum_{i,j}M_{ij}t_{ij}=V(M).
+\end{equation}
+For every positive integer \(k\), tensor powers give another unit-vector
+family. Hence
+\begin{equation}\label{eq:tensor-comparison}
+ \left|\sum_{i,j}M_{ij}t_{ij}^{k}\right|\le V(M).
+\end{equation}
+
+Introduce two unit feature maps
+\begin{align}
+ L_P(x)&=\bigoplus_k\sqrt{|p_k|}\,x^{\otimes k}
+                      \oplus\sqrt{1-q_0}\,e_L,\nonumber\\
+ R_P(y)&=\bigoplus_k\sgn(p_k)\sqrt{|p_k|}\,y^{\otimes k}
+                      \oplus\sqrt{1-q_0}\,e_R,\label{eq:features}
+\end{align}
+where \(e_L,e_R\) are mutually orthogonal and orthogonal to all tensor
+summands. Their cross inner product is
+\(\langle L_P(x),R_P(y)\rangle=P(\langle x,y\rangle)\).
+A common standard Gaussian vector in this finite feature space gives
+all the primary projections \(W_i,W'_j\).
+Four further independent standard Gaussian vectors in the original
+vector space give
+\[
+ X_{i,r}=\langle g_r,x_i\rangle,
+ \qquad Y_{j,r}=-\langle g_r,y_j\rangle,
+ \qquad 1\le r\le4.
+\]
+At each endpoint the five coordinates are independent standard normals.
+For each pair \((i,j)\), their cross correlations are
+\(P(t_{ij}),-t_{ij},-t_{ij},-t_{ij},-t_{ij}\).
+
+Set \(\epsilon_i=f(W_i,X_i)\) and
+\(\delta_j=f(W'_j,Y_j)\). These are jointly defined signs for the
+whole matrix. The Hermite covariance identity yields
+\begin{equation}\label{eq:rounding-covariance}
+ \E[\epsilon_i\delta_j]
+ =\sum_{j',\beta}A_{j',\beta}^2P(t_{ij})^{j'}(-t_{ij})^{|\beta|}
+ =\frac2\pi H(t_{ij}).
+\end{equation}
+This identity also holds at degenerate correlations. Indeed, finite
+Hermite expansions converge in \(L^2\) under both standard Gaussian
+marginals, and Cauchy--Schwarz controls their product error.
+
+Every realization of the signs has objective at most \(S(M)\).
+Using~\eqref{eq:absolute-convergence} to interchange the absolutely
+convergent series with the finite matrix sum, followed by
+\eqref{eq:maximizing-vectors} and~\eqref{eq:tensor-comparison}, gives
+\begin{align*}
+ S(M)&\ge\E\sum_{i,j}M_{ij}\epsilon_i\delta_j\\
+ &=\frac2\pi\sum_{n\ge1}c_n\sum_{i,j}M_{ij}t_{ij}^n\\
+ &\ge\frac2\pi\left(c_1-\sum_{n\ge3}|c_n|\right)V(M).
+\end{align*}
+This proves the proposition.
+\end{proof}
+
+\section{Certification of the finite coefficient head}\label{sec:head}
+
+We compute through degree \(N=403\). Since \(P(0)=0\), only
+Hermite indices with \(j+|\beta|\le N\) can contribute to these scalar
+degrees. The finite calculation uses Fourier separation of the four
+identical auxiliary coordinates; polynomial products collect their
+complete ordered multiindex sum.
+
+\subsection{Finite Fourier formula}
+
+Write \(\phi(u)=e^{-u^2/2}/\sqrt{2\pi}\), and let
+\(q_j(s)=\E[\sgn(W+s)\psi_j(W)]\).
+For \(j\ge1\),
+\begin{equation}\label{eq:conditional-fourier}
+ q_j(s)=\sqrt{2/\pi}\,i^{j-1}\int_{\R}V_j(u)e^{ius}\,du,
+ \qquad V_j(u)=\frac{\phi(u)u^{j-1}}{\sqrt{j!}}.
+\end{equation}
+For \(j=0\), use the symmetric principal value with
+\(V_0(u)=\phi(u)/u\), fixed by
+\(q_0(s)=\erf(s/\sqrt2)\).
+Put \(A(s)=U(s)-s\), and expand the real phase
+\(e^{iuA(s)}\) through degree \(M=31\).
+The exact Laurent coefficients
+\begin{equation}\label{eq:phase-laurent}
+ \frac1{m!}\left(\sum_{k=1}^4\frac{a_k}2
+                         (\zeta^k-\zeta^{-k})\right)^m
+ =\sum_kr_{m,k}\zeta^k
+\end{equation}
+give the modified Fourier profile
+\begin{equation}\label{eq:modified-profile}
+ \widetilde V_j(u)=\sum_{m=0}^{31}\sum_k
+                    r_{m,k}(u-2k)^mV_j(u-2k).
+\end{equation}
+For \(j=0\), the sole uncancelled principal-value singularity is the
+\(m=0\) term at zero.
+
+For real \(u\), the characteristic coefficient
+\[
+ p_k(u):=i^{-k}\E[\psi_k(X)e^{iuB(X)}]
+\]
+is real, by the parity of \(B\). Let \(\widetilde p_k(u)\) be its
+finite spatial quadrature with nodes \(v/256\),
+\(-5120\le v\le5120\). The Gaussian weight and the normalization
+\(1/\sqrt{k!}\) are included in this quadrature.
+Use \(\Delta=2\pi/40\) and the positive frequencies
+\(u_n=n\Delta\), \(1\le n\le F=768\). Define the polynomials
+\begin{align}
+ K_{uv}(z)&=\sum_{k=0}^{403}\widetilde p_k(u)
+                                      \widetilde p_k(v)z^k,\nonumber\\
+ W_{uv}(z)&=\sum_{j=0}^{403}\widetilde V_j(u)
+                                      \widetilde V_j(v)z^j.\label{eq:pair-polynomials}
+\end{align}
+Writing \(\Odd_{\le N}\) for restriction to positive odd degrees at
+most \(N\), the nonzero-frequency contribution is
+\begin{equation}\label{eq:finite-head}
+ 4\Delta^2\Odd_{\le403}\sum_{u,v\in\{u_1,\ldots,u_F\}}
+                W_{uv}(P(z))K_{uv}(-z)^4.
+\end{equation}
+To see the factor and sign, pair the positive and negative frequencies
+in~\eqref{eq:conditional-fourier}. For every surviving
+\(j+|\beta|\) the phase is real with square one.
+The square of the resulting factor
+\(2\sqrt{2/\pi}\Delta\), followed by \(\pi/2\), is
+\(4\Delta^2\). The fourth power in~\eqref{eq:finite-head} sums over
+all four auxiliary indices, while \(-z\) supplies their reflection.
+A triangular implementation evaluates \(F(F+1)/2=295296\) pairs,
+counting off-diagonal pairs twice.
+
+\subsection{The zero Fourier node}
+
+The zero node has two contributions. For odd \(j,k\ge1\), set
+\begin{align*}
+ \alpha_j&=2\Delta\sum_{u>0}\widetilde V_j(u)\widetilde p_0(u)^4,
+ &z_j&=\Delta\widetilde V_j(0),\\
+ \eta_k&=2\Delta\sum_{u>0}\widetilde V_0(u)
+                             \widetilde p_k(u)\widetilde p_0(u)^3,
+ &t_k&=\Delta\phi(0)\left(\ell\mathbf1_{k=1}
+     +\sum_{l=1}^6\frac{b_l(3l/4)^k e^{-(3l/4)^2/2}}{\sqrt{k!}}\right).
+\end{align*}
+The complete correction to~\eqref{eq:finite-head}, restricted to degree
+\(403\), is
+\begin{equation}\label{eq:zero-correction}
+ \sum_{j\text{ odd}}(2\alpha_jz_j+z_j^2)P(z)^j
+ -4\sum_{k\text{ odd}}(2\eta_kt_k+t_k^2)z^k.
+\end{equation}
+For positive primary index, \(p_k(0)=\mathbf1_{k=0}\) leaves only the
+first sum. For primary index zero, the principal-value quotient has a
+nonzero zero limit exactly when one auxiliary index is positive.
+Its derivative is
+\(\phi(0)p'_k(0)\), as displayed in \(t_k\). There are four possible
+positions, each reflected, giving the factor \(-4\).
+Both cross terms and squares are therefore present.
+
+\subsection{Analytic error and certified objective}
+
+Appendix~\ref{app:head-errors} bounds the phase truncation, all Poisson
+aliases, the omitted frequencies, the spatial lattice, its omitted nodes,
+and the residual phase allowance. The strip estimates use the
+exponential trapezoidal-rule principle~\cite{TrefethenWeideman2014}.
+The fixed parameters are
+\begin{equation}\label{eq:head-parameters}
+ N=403,\qquad M=31,\qquad F=768,\qquad
+ \Delta=2\pi/40,\qquad h_x=1/256,\qquad A_x=20.
+\end{equation}
+The certificate specifies all \(404\) rational contour choices.
+If \(\delta\) bounds the Euclidean error of the retained Hermite
+array, then Bessel's inequality and Cauchy--Schwarz give
+\[
+ \sum_{j,\beta}|A_{j,\beta}^2-\widetilde A_{j,\beta}^2|
+ \le\delta(2+\delta).
+\]
+Composition by \(P\) and \(-z\), and restriction of degree, contract
+the coefficient absolute norm. Thus the complete analytic coefficient
+error is bounded by the stored rational allowance \(E\), with
+\begin{equation}\label{eq:head-error-value}
+ \frac\pi2\delta(2+\delta)\le E
+              <1.597802294094\times10^{-10}.
+\end{equation}
+
+Every finite operation in~\eqref{eq:finite-head} and
+\eqref{eq:zero-correction} is evaluated by outward-rounded ball
+arithmetic. Let \([l_n,u_n]\) be the resulting coefficient intervals.
+The certificate contains all \(404\) intervals, including zero and
+even indices. Define
+\begin{equation}\label{eq:head-objective}
+ g=l_1-\sum_{n=3,5,\ldots,403}\max\{|l_n|,|u_n|\}
+                                      -E.
+\end{equation}
+The coefficient objective is \(1\)-Lipschitz in the coefficient
+absolute norm, so the total allowance is subtracted once.
+Exact rational aggregation gives
+\begin{equation}\label{eq:head-certified}
+ c_1-\sum_{n=3,5,\ldots,403}|c_n|\ge g
+ >\frac{88263349}{10^8}.
+\end{equation}
+For orientation, the lower endpoint is
+\(g=0.8826334911000137\ldots\), and
+the finite linear coefficient is approximately \(0.8826383020122081\).
+The inequalities in~\eqref{eq:head-certified} use the exact rational
+endpoints stored in the certificate.
+
+\input{tail}
+
+\section{Exact conclusion and computational record}\label{sec:conclusion}
+
+Combining~\eqref{eq:head-certified} with the tail theorem gives
+\begin{equation}\label{eq:gamma-final}
+ \Gamma=c_1-\sum_{n\ge3}|c_n|>
+ \Gamma_0:=\frac{88253349}{10^8}.
+\end{equation}
+For a rational bound on \(\pi\), define
+\[
+ T_N(x)=\sum_{k=0}^{N-1}\frac{(-1)^kx^{2k+1}}{2k+1}.
+\]
+For \(0<x<1\), the alternating-series bound gives
+\(T_{2r}(x)<\arctan x<T_{2r+1}(x)\).
+Machin's identity therefore gives the rational upper bound
+\begin{equation}\label{eq:machin}
+ \pi<\pi_+:=16\left(T_{100}(1/5)
+                  +\frac{1}{201\cdot5^{201}}\right)
+                     -4T_{30}(1/239)
+       <\frac{3141592653589794}{10^{15}}.
+\end{equation}
+The last comparison is an integer calculation. Moreover,
+\begin{equation}\label{eq:exact-final-comparison}
+ 2\Gamma_0\frac{44496791}{25000000}
+ -\frac{3141592653589794}{10^{15}}
+ =\frac{17031633}{2500000000000000}>0.
+\end{equation}
+Proposition~\ref{prop:transfer} now yields
+\[
+ \KG\le\frac\pi{2\Gamma}
+       <\frac\pi{2\Gamma_0}<\frac{44496791}{25000000},
+\]
+which proves Theorem~\ref{thm:main}.
+
+Table~\ref{tab:coverage} records the finite coverage of the computation.
+All transcendental quantities are enclosed by ball arithmetic based on
+Arb~\cite{Johansson2017}. The production run used Python \(3.12\),
+python-flint \(0.8.0\), and FLINT \(3.3.1\).
+Head primitives and pairs used \(512\)-bit precision; analytic head
+error and final assembly used \(640\) bits; mixed energies used
+\(256\) bits; and circle bounds used \(384\) bits.
+The final coefficient aggregation and comparisons use exact rational
+arithmetic.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete finite coverage and exact output thresholds.}
+\label{tab:coverage}
+\small
+\begin{tabular}{@{}p{.59\linewidth}r@{}}
+\toprule
+Component & Coverage or certified bound\\
+\midrule
+Scalar coefficients, degrees \(0\) through \(403\) & \(404\) intervals\\
+Positive Fourier nodes & \(768\)\\
+Hermite characteristics and profiles at each node & \(404+404\)\\
+Triangular frequency pairs & \(295296\)\\
+Ordered pair terms, including multiplicity & \(589824\)\\
+Local transforms for mixed energies & \(25\)\\
+Signed scalar integrals & \(981\)\\
+Mixed-energy orders at each of nine radii & \(14\)\\
+First-quadrant circle panels & \(2048\)\\
+Mixed derivative bounds across the panels & \(28672\)\\
+Finite head objective & \(>88263349/10^8\)\\
+Fourth angular-derivative norm & \(\le1006651833/2048\)\\
+Infinite coefficient tail & \(<1/10000\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Additional checks used different algebraic organizations of the finite
+expressions. A direct multiindex calculation reproduced the low-degree
+head through degree \(5\); an exact synthetic calculation compared the
+multiindex and pair-product formulas; and direct ordered-coordinate
+differentiation matched all \(126\) mixed-energy polynomials.
+These checks accompany the full source and analytic review of the
+certificate pipeline.
+
+\section{Reproducing the certificate}\label{sec:reproduction}
+
+The ancillary source package contains the rational input
+\texttt{physical.json}, the head integration plan, all retained scalar
+coefficient intervals, the \(2048\) circle bounds, and executable
+verification and regeneration commands.
+From its source directory, the retained certificate is checked with
+\begin{verbatim}
+python -B verify.py
+\end{verbatim}
+This standard-library command checks the file hashes, preprocessing norm,
+coefficient objective, circle aggregation, infinite-tail comparison,
+Machin bound and final rational inequality.
+
+For a full regeneration, create a Python \(3.12\) virtual environment,
+install the pinned requirements, and run
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python -B reproduce.py full --workdir ../full-run --workers 4
+\end{verbatim}
+The work directory must be new. The driver computes every component in
+Table~\ref{tab:coverage}, assembles the new certificate, and writes its
+verification result. It downloads twelve arithmetic modules from the
+pinned source commit and verifies their SHA-256 hashes. A verified cache
+supports offline execution:
+\begin{verbatim}
+python -B reproduce.py bootstrap --cache-dir ../dependency-cache
+\end{verbatim}
+Then append \texttt{--cache-dir ../dependency-cache --offline} to the
+full-regeneration command, using a new work directory.
+Python assertions must remain enabled. A shorter
+\texttt{reproduce.py smoke} run checks representative primitive and pair
+calculations, the complete analytic error plans, and all exact
+mixed-energy polynomials. The package's \texttt{USAGE.txt} gives the
+command details and output locations.
+
+The construction and arithmetic kernels are pinned to Ren's repository,
+commit \texttt{af6990520d97d232433a55c93a5e9b6bc6b56fa7}~\cite{Ren2026}.
+The full computation reported here regenerates the head, mixed energies
+and circle estimate from those rational inputs. The package records the
+source hashes and the checks performed on the resulting data.
+
+\paragraph{Acknowledgement.}
+OpenAI Codex assisted with mathematical analysis, implementation,
+verification and manuscript preparation.
+
+\appendix
+\input{head-errors}
+\input{energy-errors}
+\input{parameters}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

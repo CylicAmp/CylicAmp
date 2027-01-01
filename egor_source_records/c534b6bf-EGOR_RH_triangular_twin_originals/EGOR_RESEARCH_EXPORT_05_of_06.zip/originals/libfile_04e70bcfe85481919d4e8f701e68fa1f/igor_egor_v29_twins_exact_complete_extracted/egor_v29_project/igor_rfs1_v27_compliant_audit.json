@@ -1,0 +1,79 @@
+{
+  "case_id": "SYNTHETIC-NO-SIGNALS",
+  "conclusion_scope": "Technical RFS-1 indicators only; not proof of provider intent, actual law violation, or legal burden shift.",
+  "counts": {
+    "CONFLICT": 0,
+    "FAIL": 0,
+    "INDETERMINATE": 0,
+    "PASS": 7
+  },
+  "findings": [],
+  "input_sha256": "fb22f5b55755938c11294c179387ef3900b517fdb9d62b2ab1aa01e563dd5f39",
+  "instrument_limitations": "Artifact references and source-class declarations do not authenticate evidence; run evidence-chain verification separately.",
+  "report_sha256": "ad1341080f154fbde045854b168383df5ba5b6c502b2b686204679091b739fcb",
+  "results": {
+    "P1": {
+      "ignored": [],
+      "predicate": "P1",
+      "reason": "No contradiction in fully declared finite test scope",
+      "status": "PASS"
+    },
+    "P2": {
+      "accept_cost": 3.0,
+      "corroboration": {
+        "classes": [
+          "interaction_trace",
+          "ui_graph"
+        ],
+        "ok": true,
+        "reason": "artifact classes declared; their origin/authenticity is not automatically verified"
+      },
+      "kappa": 1.5,
+      "predicate": "P2",
+      "ratio": 1.0,
+      "reason": "Configured engineering asymmetry threshold comparison",
+      "reject_cost": 3.0,
+      "status": "PASS",
+      "threshold_is_legal_rule": false
+    },
+    "P3": {
+      "predicate": "P3",
+      "reason": "All observed crossings in declared complete finite scope are authorized",
+      "status": "PASS"
+    },
+    "P4": {
+      "absolute_gap": 0.0,
+      "alpha": 0.05,
+      "causation_inferred": false,
+      "confidence_bound_hoeffding": 0.09361652,
+      "design": "synthetic randomized fixture only",
+      "epsilon": 0.1,
+      "fisher_p": 0.999999999999,
+      "predicate": "P4",
+      "preregistered_design_power_approx": 0.99437285,
+      "rate_a": 0.5,
+      "rate_b": 0.5,
+      "reason": "Conservative equivalence bound is within materiality margin",
+      "status": "PASS"
+    },
+    "P5": {
+      "measured_sha256": "0b02bed45161fc4c2ac5fda88c75978c1eb45ca03176747d0cd939d3ca89381a",
+      "predicate": "P5",
+      "reason": "Local/public file hashes independently recomputed and vector test receipt asserted",
+      "reference_vector_assertion_independently_verified": false,
+      "status": "PASS"
+    },
+    "P6": {
+      "predicate": "P6",
+      "reason": "No expiration violations observed in declared complete storage scope",
+      "status": "PASS"
+    },
+    "P7": {
+      "predicate": "P7",
+      "reason": "Cross-artifact readings agree on the declared finite comparisons",
+      "status": "PASS"
+    }
+  },
+  "schema": "egor.rfs1.v1",
+  "synthetic_fixture": true
+}

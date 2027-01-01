@@ -1,0 +1,47 @@
+{
+  "status": "ready_for_next_retrieval_pass_not_executed",
+  "queries": [
+    {
+      "topic": "typed_algebra",
+      "q": "exact polynomial sum of squares certificate neural symbolic verification",
+      "domains": [
+        "arxiv.org"
+      ]
+    },
+    {
+      "topic": "spectral_precision",
+      "q": "verified eigenvalue computation interval arithmetic adaptive precision",
+      "domains": [
+        "arxiv.org"
+      ]
+    },
+    {
+      "topic": "primality",
+      "q": "primality certificates deterministic Miller Rabin Baillie PSW",
+      "domains": [
+        "arxiv.org"
+      ]
+    },
+    {
+      "topic": "modular_cycles",
+      "q": "Pisano periods triangular number modular period cyclic digit rotations",
+      "domains": [
+        "arxiv.org"
+      ]
+    },
+    {
+      "topic": "cellular_automata",
+      "q": "Langton ant highway finite support proof",
+      "domains": [
+        "arxiv.org"
+      ]
+    },
+    {
+      "topic": "learning",
+      "q": "neural theorem proving exact certificate feedback active learning",
+      "domains": [
+        "arxiv.org"
+      ]
+    }
+  ]
+}

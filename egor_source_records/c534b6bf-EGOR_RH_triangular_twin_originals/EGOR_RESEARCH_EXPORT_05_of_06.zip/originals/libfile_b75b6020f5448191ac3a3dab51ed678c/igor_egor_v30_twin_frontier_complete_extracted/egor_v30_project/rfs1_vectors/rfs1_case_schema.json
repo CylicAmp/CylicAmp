@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:egor:rfs1:case:v1",
+  "title": "RFS-1 demonstration artifact bundle",
+  "type": "object",
+  "required": ["schema", "case_id", "predicates"],
+  "properties": {
+    "schema": {"const": "rfs1.case.v1"},
+    "case_id": {"type": "string", "minLength": 1},
+    "synthetic_fixture": {"type": "boolean"},
+    "policy": {"type": "object", "properties": {
+      "kappa": {"type": "number", "minimum": 1},
+      "epsilon": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+      "alpha": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+      "minimum_power": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}
+    }, "additionalProperties": false},
+    "predicates": {"type": "object", "properties": {
+      "P1": {"$ref": "#/$defs/artifactBody"},
+      "P2": {"$ref": "#/$defs/artifactBody"},
+      "P3": {"$ref": "#/$defs/artifactBody"},
+      "P4": {"$ref": "#/$defs/artifactBody"},
+      "P5": {"$ref": "#/$defs/artifactBody"},
+      "P6": {"$ref": "#/$defs/artifactBody"},
+      "P7": {"$ref": "#/$defs/artifactBody"}
+    }, "additionalProperties": false}
+  },
+  "$defs": {
+    "artifactReference": {"type": "object", "required": ["artifact_class", "ref"], "properties": {
+      "artifact_class": {"type": "string", "minLength": 1},
+      "ref": {"type": "string", "minLength": 1},
+      "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+      "captured_at": {"type": "string", "format": "date-time"},
+      "capture_method": {"type": "string"},
+      "custodian": {"type": "string"}
+    }, "additionalProperties": true},
+    "artifactBody": {"type": "object", "properties": {
+      "evidence": {"type": "array", "items": {"$ref": "#/$defs/artifactReference"}}
+    }, "additionalProperties": true}
+  },
+  "additionalProperties": false,
+  "$comment": "Basic transport schema only. Semantic constraints P1-P7, role-dependent fields and cross-artifact verification are enforced in the Python evaluator. Raw sources are NOT authenticated by schema validation."
+}

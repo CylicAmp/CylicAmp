@@ -1,0 +1,1 @@
+PASS: 15552 units; 108 channels of 144 units; 18 six-cycles; H9 intersect H12 = [1, 10, 26]

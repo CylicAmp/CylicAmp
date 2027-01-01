@@ -1,0 +1,1 @@
+Content search of recovered historical SQLite index. Full indexed text retained, not necessarily original binary files. Broad matches may include unrelated material. No historical transcript completeness implied.

@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Genesis Phase 15: deterministic even-perfect-number verification.
+
+Python >=3.9, standard library only. Does not attempt to decide the existence
+of odd perfect numbers or infinitely many even perfect numbers.
+
+Usage:
+  python3 genesis_phase15_perfect_numbers.py
+  python3 genesis_phase15_perfect_numbers.py --json genesis_phase15_perfect_numbers.json
+  python3 genesis_phase15_perfect_numbers.py --exponents 2,3,5,7,11,13,17,19,31,61,89,107,127,521,607
+
+The primality of the *exponent* is checked independently, since the
+Lucas-Lehmer theorem assumes that its input exponent p is prime.
+"""
+from __future__ import annotations
+
+import argparse
+from fractions import Fraction
+from math import isqrt
+import json
+from typing import Any, Dict, List, Optional, Sequence
+
+DEFAULT_EXPONENTS = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31,
+                     37, 41, 61, 67, 89, 107, 127, 521, 607)
+MAX_EXPONENT = 4096  # This is an intentional local resource guard.
+
+
+def digital_root(n: int) -> int:
+    if not isinstance(n, int) or n < 0:
+        raise ValueError('n must be a nonnegative integer')
+    return 0 if n == 0 else 1 + (n - 1) % 9
+
+
+def chi_minus_3(n: int) -> int:
+    return (0, 1, -1)[n % 3]
+
+
+def is_prime_exponent(p: int) -> bool:
+    if not isinstance(p, int) or isinstance(p, bool) or p < 2:
+        return False
+    if p % 2 == 0:
+        return p == 2
+    return all(p % factor for factor in range(3, isqrt(p) + 1, 2))
+
+
+def lucas_lehmer_primality(p: int, max_exponent: int = MAX_EXPONENT) -> bool:
+    """Provably decide primality of 2**p - 1 when exponent p is prime.
+
+    p=2 is a special case. For odd prime p use s_0=4,
+    s_(j+1)=(s_j*s_j-2) mod M_p for exactly p-2 iterations.
+    """
+    if not isinstance(p, int) or isinstance(p, bool) or p < 2:
+        raise ValueError('p must be an integer >= 2')
+    if p > max_exponent:
+        raise ValueError('exponent exceeds configured resource limit')
+    if not is_prime_exponent(p):
+        return False
+    if p == 2:
+        return True
+    mersenne = (1 << p) - 1
+    residue = 4
+    for _ in range(p - 2):
+        residue = (residue * residue - 2) % mersenne
+    return residue == 0
+
+
+def canonical_even_perfect_divisors(p: int, mersenne: int) -> List[int]:
+    """Enumerate complete divisor set, conditional on M_p primality."""
+    powers_of_two = [1 << j for j in range(p)]
+    return powers_of_two + [mersenne * two_power for two_power in powers_of_two]
+
+
+def classify_exponent(p: int, max_exponent: int = MAX_EXPONENT) -> Dict[str, Any]:
+    if not isinstance(p, int) or isinstance(p, bool) or p < 2:
+        raise ValueError('p must be an integer >= 2')
+    if p > max_exponent:
+        raise ValueError('exponent exceeds configured resource limit')
+    record: Dict[str, Any] = {'p': p, 'exponent_prime': is_prime_exponent(p)}
+    if not record['exponent_prime']:
+        record.update(status='REJECTED_COMPOSITE_EXPONENT', is_perfect=False,
+                      reason='2^p-1 is composite whenever p>1 is composite; LL not run')
+        return record
+
+    mersenne = (1 << p) - 1
+    if not lucas_lehmer_primality(p, max_exponent=max_exponent):
+        record.update(status='REJECTED_MERSENNE_COMPOSITE', is_perfect=False,
+                      mersenne_candidate=str(mersenne),
+                      reason='Lucas-Lehmer nonzero final residue')
+        return record
+
+    perfect = mersenne << (p - 1)
+    divisors = canonical_even_perfect_divisors(p, mersenne)
+    sigma = sum(divisors)
+    binary = format(perfect, 'b')
+    assert len(divisors) == len(set(divisors)) == 2 * p
+    assert all(perfect % divisor == 0 for divisor in divisors)
+    assert sigma == 2 * perfect
+    assert sum(d for d in divisors if d != perfect) == perfect
+    assert perfect == (mersenne * (mersenne + 1)) // 2
+    assert perfect == (1 << (p - 1)) * mersenne
+    assert binary == '1' * p + '0' * (p - 1)
+    actual_dr = digital_root(perfect)
+    assert actual_dr == (6 if p == 2 else 1)
+    assert chi_minus_3(perfect) == (0 if p == 2 else 1)
+    assert perfect % 11 != 0 and perfect % 37 != 0
+    assert perfect % 10 == (6 if p == 2 or p % 4 == 1 else 8)
+    # Identity follows from divisor involution d <-> N/d.
+    assert sigma // perfect == 2 and sigma % perfect == 0
+    # Test literal rational reciprocal sum for small/medium cases.
+    if p <= 127:
+        assert sum((Fraction(1, d) for d in divisors), Fraction()) == Fraction(2)
+
+    record.update(
+        status='VERIFIED_EVEN_PERFECT',
+        is_perfect=True,
+        mersenne_prime=str(mersenne),
+        perfect_number=str(perfect),
+        decimal_digits=len(str(perfect)),
+        bit_length=perfect.bit_length(),
+        binary_leading_ones=p,
+        binary_trailing_zeros=p-1,
+        digital_root=actual_dr,
+        modulo_9=perfect % 9,
+        chi_minus_3=chi_minus_3(perfect),
+        last_digit=perfect % 10,
+        triangular_index=str(mersenne),
+        divisor_count=2*p,
+        proper_divisor_sum_verified=True,
+        sigma_eq_2n_verified=True,
+        reciprocal_divisor_sum_eq_2_verified=True,
+        distinct_prime_factors=2,
+        two_adic_valuation=p-1,
+        verification_method='prime exponent + Lucas-Lehmer + full known divisor family',
+    )
+    return record
+
+
+def run_phase15(exponents: Sequence[int] = DEFAULT_EXPONENTS,
+                max_exponent: int = MAX_EXPONENT) -> Dict[str, Any]:
+    if max_exponent < 2:
+        raise ValueError('max_exponent must be >=2')
+    if not exponents:
+        raise ValueError('at least one exponent is required')
+    if len(set(exponents)) != len(exponents):
+        raise ValueError('exponent list must not contain duplicates')
+    records = [classify_exponent(p, max_exponent=max_exponent) for p in exponents]
+    catalog = [r for r in records if r['is_perfect']]
+    rejected = [r for r in records if not r['is_perfect']]
+    assert all(r['status'] == 'VERIFIED_EVEN_PERFECT' for r in catalog)
+    assert len(catalog) + len(rejected) == len(exponents)
+    return {
+        'schema_version': 1,
+        'phase': 15,
+        'name': 'Axiom of Aliquot Equilibrium',
+        'status': 'VERIFIED_FINITE_CATALOGUE',
+        'tested_exponents': list(exponents),
+        'verified_count': len(catalog),
+        'rejected_count': len(rejected),
+        'catalogue': catalog,
+        'rejected': rejected,
+        'mathematical_invariants': {
+            'even_perfect_form': 'E_p = 2^(p-1)*(2^p-1), M_p prime',
+            'aliquot_sum': 'sigma(E_p)-E_p = E_p',
+            'divisor_count': 'tau(E_p)=2p',
+            'divisor_reciprocals': 'sum_{d|E_p}1/d=2',
+            'triangular_index': 'E_p=T_(2^p-1)',
+            'binary_pattern': 'p ones, then p-1 zeros',
+            'digital_root': '6 for p=2; 1 for every other Mersenne prime exponent',
+            'chi_minus_3': '0 for p=2; +1 for every other Mersenne prime exponent',
+            'last_digit': '6 for p=2 or odd p=1 mod4; 8 for odd p=3 mod4',
+        },
+        'odd_perfect_constraints': {
+            'status': 'OPEN_EXISTENCE',
+            'lower_bound': 'N>10^2200',
+            'distinct_prime_factors_min': 10,
+            'total_prime_factors_with_multiplicity_min': 115,
+            'euler_form': 'N=q^a*m^2, q prime, q=a=1 (mod 4), gcd(q,m)=1, m odd',
+            'sources': [
+                'https://www.lirmm.fr/~ochem/opn/',
+                'https://www.ams.org/journals/mcom/2015-84-295/S0025-5718-2015-02941-X/',
+                'https://mathworld.wolfram.com/OddPerfectNumber.html',
+            ],
+            'note': 'These are literature constraints, not new proofs implemented here.'
+        },
+        'proof_boundaries': {
+            'lucas_lehmer': 'deterministic for prime p only',
+            'euclid_euler': 'classical theorem relied on; not formally proved in this Python file',
+            'odd_perfect': 'existence unsettled',
+            'infinitely_many_mersenne_primes': 'unsettled',
+            'lean_formal_verification': 'not executed',
+        },
+    }
+
+
+def integration_checks(records: Dict[str, Any]) -> Dict[str, Any]:
+    """Read-only interoperability checks with the preexisting Genesis audits.
+
+    This does NOT merge independent Ulam or neural-field projects.
+    """
+    try:
+        from genesis_digit_transfer_audit import dr as previous_dr, cycle as previous_cycle
+        from genesis_prime_gap_modular_audit import chi_minus_3 as previous_chi
+    except ImportError:
+        return {'status': 'SKIPPED', 'reason': 'related audit modules not in import path'}
+    for record in records['catalogue']:
+        N = int(record['perfect_number'])
+        assert previous_dr(N) == record['digital_root']
+        assert previous_chi(N) == record['chi_minus_3']
+        c = previous_cycle(N)['cycle']
+        if record['p'] == 2:
+            assert len(c) == 2 and set(c) == {6, 12}
+        else:
+            assert len(c) == 6 and set(c) == {2, 4, 8, 10, 14, 16}
+    return {'status': 'PASS', 'compared': len(records['catalogue']),
+            'external_modules': ['genesis_digit_transfer_audit',
+                                 'genesis_prime_gap_modular_audit'],
+            'checks': ['digital root', 'chi_-3 character', 'digit-sum eventual cycle']}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--exponents', type=str,
+                        default=','.join(map(str, DEFAULT_EXPONENTS)))
+    parser.add_argument('--max-exponent', type=int, default=MAX_EXPONENT)
+    parser.add_argument('--json', type=str, default=None)
+    args = parser.parse_args()
+    exponents = [int(x.strip()) for x in args.exponents.split(',')]
+    result = run_phase15(exponents, args.max_exponent)
+    result['integration'] = integration_checks(result)
+    print(f"PHASE 15: {result['status']}; verified={result['verified_count']}; "
+          f"rejected={result['rejected_count']}")
+    print(' p   status                          digits  tau   DR  chi3  last')
+    for r in result['catalogue'] + result['rejected']:
+        print(f"{r['p']:>3d}  {r['status']:<31s} "
+              f"{str(r.get('decimal_digits','-')):>5s} "
+              f"{str(r.get('divisor_count','-')):>4s} "
+              f"{str(r.get('digital_root','-')):>4s} "
+              f"{str(r.get('chi_minus_3','-')):>5s} "
+              f"{str(r.get('last_digit','-')):>5s}")
+    print('INTEGRATION:', result['integration']['status'])
+    if args.json:
+        with open(args.json, 'w', encoding='utf8') as f:
+            json.dump(result, f, indent=2)
+            f.write('\n')
+        print('JSON:', args.json)
+
+if __name__ == '__main__':
+    main()

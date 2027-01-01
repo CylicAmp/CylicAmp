@@ -1,0 +1,24 @@
+{
+  "audit_sha256": "ab31c5184bf0804d0002c836c5c545184b9dcdb774b224b600acb524d0f9a78f",
+  "coordinator": "PASS",
+  "csv_sha256": "fe619aa6d1109861513de3ae1c8a09f6e8f90d0331a3bde3dc40f5fff01da28a",
+  "lengths_enumerated": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "new_source_sha256": "ca0f4ca066630b6cd1b340fd4ebe63170aaf1bff850bbf3f20597b6b348ec46e",
+  "permutation_classes": 19,
+  "previous_files": 221,
+  "previous_release": "igor_egor_v20_productive_recursive_complete.zip",
+  "prior_files_byte_identical": true,
+  "regression_test_failures": 0,
+  "regression_tests_passed": 436,
+  "rotation_only_classes": 29,
+  "status": "PASS",
+  "three_digit_words_exhausted": 729,
+  "two_independent_counts_agree_through_length": 9,
+  "version": "v0.21"
+}

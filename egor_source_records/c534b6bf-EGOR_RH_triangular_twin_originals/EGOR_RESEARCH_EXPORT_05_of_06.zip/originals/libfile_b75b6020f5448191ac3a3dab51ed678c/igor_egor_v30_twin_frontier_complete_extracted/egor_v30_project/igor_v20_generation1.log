@@ -1,0 +1,45 @@
+0001 fibonacci_cubic         PROVED            NEW_TO_INTERNAL_LEDGER  (507 ms)
+0002 balancing_complements   FINITE_VERIFIED   PREVIOUSLY_KNOWN        (485 ms)
+0003 triangular_modular      PROVED            NEW_TO_INTERNAL_LEDGER  (488 ms)
+0004 counterexample_hunt     PROVED            NEW_TO_INTERNAL_LEDGER  (532 ms)
+0005 ant_parity_mask         FINITE_VERIFIED   PREVIOUSLY_KNOWN        (521 ms)
+0006 cyclic_blocks           PROVED            NEW_TO_INTERNAL_LEDGER  (558 ms)
+0007 cyclic_blocks           PROVED            NEW_TO_INTERNAL_LEDGER  (529 ms)
+0008 counterexample_hunt     REJECTED          NOT_ADMITTED            (513 ms)
+0009 triangular_modular      PROVED            NEW_TO_INTERNAL_LEDGER  (552 ms)
+0010 fibonacci_cubic         PROVED            NEW_TO_INTERNAL_LEDGER  (501 ms)
+0011 triangular_modular      PROVED            NEW_TO_INTERNAL_LEDGER  (505 ms)
+0012 fibonacci_cubic         PROVED            NEW_TO_INTERNAL_LEDGER  (503 ms)
+0013 cyclic_blocks           PROVED            NEW_TO_INTERNAL_LEDGER  (527 ms)
+0014 fibonacci_cubic         PROVED            NEW_TO_INTERNAL_LEDGER  (530 ms)
+0015 triangular_modular      PROVED            NEW_TO_INTERNAL_LEDGER  (466 ms)
+0016 cyclic_blocks           PROVED            NEW_TO_INTERNAL_LEDGER  (502 ms)
+0017 triangular_modular      PROVED            NEW_TO_INTERNAL_LEDGER  (513 ms)
+0018 fibonacci_cubic         PROVED            NEW_TO_INTERNAL_LEDGER  (543 ms)
+0019 cyclic_blocks           PROVED            NEW_TO_INTERNAL_LEDGER  (504 ms)
+0020 counterexample_hunt     PROVED            NEW_TO_INTERNAL_LEDGER  (506 ms)
+0021 fibonacci_cubic         PROVED            NEW_TO_INTERNAL_LEDGER  (488 ms)
+0022 cyclic_blocks           PROVED            NEW_TO_INTERNAL_LEDGER  (588 ms)
+0023 triangular_modular      PROVED            NEW_TO_INTERNAL_LEDGER  (530 ms)
+0024 counterexample_hunt     REJECTED          NOT_ADMITTED            (496 ms)
+{
+  "schema": "igor.productive-recursion.run.v20",
+  "state": "/mnt/data/egor_v20_project/igor_v20_state.json",
+  "rounds_this_run": 24,
+  "rounds_total": 24,
+  "start_round": 0,
+  "end_reason": "round_limit",
+  "totals": {
+    "proof_claims": 20,
+    "finite_verified": 2,
+    "refuted": 2,
+    "errors": 0,
+    "new_to_ledger": 20,
+    "previously_known": 2
+  },
+  "remaining_experiments": 188,
+  "max_saved_events": 40,
+  "max_saved_claims": 64,
+  "history_chain_sha256": "fab021d95847244c70bf7f6af52d8c49b3ed441188d399f5db124faeda2fd5f2",
+  "content_sha256": "32995f4369cc505e4164baff79b6053785e67239e839586d3024ff0474551954"
+}

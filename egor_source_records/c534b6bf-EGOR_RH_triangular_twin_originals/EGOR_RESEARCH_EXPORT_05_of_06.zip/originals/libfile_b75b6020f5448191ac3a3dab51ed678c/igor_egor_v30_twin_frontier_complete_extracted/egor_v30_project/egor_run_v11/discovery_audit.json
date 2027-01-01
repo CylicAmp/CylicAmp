@@ -1,0 +1,1370 @@
+{
+  "schema": "egor.discovery.v0.11",
+  "tested": 44,
+  "records": [
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.671485+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 5,
+        "residue": 1,
+        "claim": "q=5 divides 6k\u00b11 at k\u22611 (mod 5)"
+      },
+      "evidence": {
+        "classification": "EXACT_MODULAR_THEOREM",
+        "proven": true,
+        "proof": {
+          "lo_mod_q": 0,
+          "hi_mod_q": 2,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 179,
+        "counterexample_count": 0,
+        "sample_witnesses": [
+          6,
+          11,
+          16,
+          21,
+          26
+        ],
+        "sample_counterexamples": []
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.671569+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 5,
+        "residue": 4,
+        "claim": "q=5 divides 6k\u00b11 at k\u22614 (mod 5)"
+      },
+      "evidence": {
+        "classification": "EXACT_MODULAR_THEOREM",
+        "proven": true,
+        "proof": {
+          "lo_mod_q": 3,
+          "hi_mod_q": 0,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 180,
+        "counterexample_count": 0,
+        "sample_witnesses": [
+          4,
+          9,
+          14,
+          19,
+          24
+        ],
+        "sample_counterexamples": []
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.671627+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 7,
+        "residue": 1,
+        "claim": "q=7 divides 6k\u00b11 at k\u22611 (mod 7)"
+      },
+      "evidence": {
+        "classification": "EXACT_MODULAR_THEOREM",
+        "proven": true,
+        "proof": {
+          "lo_mod_q": 5,
+          "hi_mod_q": 0,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 128,
+        "counterexample_count": 0,
+        "sample_witnesses": [
+          8,
+          15,
+          22,
+          29,
+          36
+        ],
+        "sample_counterexamples": []
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.671684+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 7,
+        "residue": 6,
+        "claim": "q=7 divides 6k\u00b11 at k\u22616 (mod 7)"
+      },
+      "evidence": {
+        "classification": "EXACT_MODULAR_THEOREM",
+        "proven": true,
+        "proof": {
+          "lo_mod_q": 0,
+          "hi_mod_q": 2,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 128,
+        "counterexample_count": 0,
+        "sample_witnesses": [
+          6,
+          13,
+          20,
+          27,
+          34
+        ],
+        "sample_counterexamples": []
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.671728+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 11,
+        "residue": 2,
+        "claim": "q=11 divides 6k\u00b11 at k\u22612 (mod 11)"
+      },
+      "evidence": {
+        "classification": "EXACT_MODULAR_THEOREM",
+        "proven": true,
+        "proof": {
+          "lo_mod_q": 0,
+          "hi_mod_q": 2,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 81,
+        "counterexample_count": 0,
+        "sample_witnesses": [
+          13,
+          24,
+          35,
+          46,
+          57
+        ],
+        "sample_counterexamples": []
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.671774+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 11,
+        "residue": 9,
+        "claim": "q=11 divides 6k\u00b11 at k\u22619 (mod 11)"
+      },
+      "evidence": {
+        "classification": "EXACT_MODULAR_THEOREM",
+        "proven": true,
+        "proof": {
+          "lo_mod_q": 9,
+          "hi_mod_q": 0,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 82,
+        "counterexample_count": 0,
+        "sample_witnesses": [
+          9,
+          20,
+          31,
+          42,
+          53
+        ],
+        "sample_counterexamples": []
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.671817+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 13,
+        "residue": 2,
+        "claim": "q=13 divides 6k\u00b11 at k\u22612 (mod 13)"
+      },
+      "evidence": {
+        "classification": "EXACT_MODULAR_THEOREM",
+        "proven": true,
+        "proof": {
+          "lo_mod_q": 11,
+          "hi_mod_q": 0,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 69,
+        "counterexample_count": 0,
+        "sample_witnesses": [
+          15,
+          28,
+          41,
+          54,
+          67
+        ],
+        "sample_counterexamples": []
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.671857+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 13,
+        "residue": 11,
+        "claim": "q=13 divides 6k\u00b11 at k\u226111 (mod 13)"
+      },
+      "evidence": {
+        "classification": "EXACT_MODULAR_THEOREM",
+        "proven": true,
+        "proof": {
+          "lo_mod_q": 0,
+          "hi_mod_q": 2,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 69,
+        "counterexample_count": 0,
+        "sample_witnesses": [
+          11,
+          24,
+          37,
+          50,
+          63
+        ],
+        "sample_counterexamples": []
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.671895+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 19,
+        "residue": 2,
+        "claim": "q=19 always divides a 6k\u00b11 endpoint for k\u22612 (mod 19)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 11,
+          "hi_mod_q": 13,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 48,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          2,
+          21,
+          40,
+          59,
+          78
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.671933+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 17,
+        "residue": 16,
+        "claim": "q=17 always divides a 6k\u00b11 endpoint for k\u226116 (mod 17)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 10,
+          "hi_mod_q": 12,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 53,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          16,
+          33,
+          50,
+          67,
+          84
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.671996+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 5,
+        "residue": 2,
+        "claim": "q=5 always divides a 6k\u00b11 endpoint for k\u22612 (mod 5)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 1,
+          "hi_mod_q": 3,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 180,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          2,
+          7,
+          12,
+          17,
+          22
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672069+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 13,
+        "residue": 8,
+        "claim": "q=13 always divides a 6k\u00b11 endpoint for k\u22618 (mod 13)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 8,
+          "hi_mod_q": 10,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 69,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          8,
+          21,
+          34,
+          47,
+          60
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672115+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 23,
+        "residue": 3,
+        "claim": "q=23 always divides a 6k\u00b11 endpoint for k\u22613 (mod 23)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 17,
+          "hi_mod_q": 19,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 40,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          3,
+          26,
+          49,
+          72,
+          95
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672244+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 19,
+        "residue": 14,
+        "claim": "q=19 always divides a 6k\u00b11 endpoint for k\u226114 (mod 19)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 7,
+          "hi_mod_q": 9,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 47,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          14,
+          33,
+          52,
+          71,
+          90
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672285+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 17,
+        "residue": 9,
+        "claim": "q=17 always divides a 6k\u00b11 endpoint for k\u22619 (mod 17)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 2,
+          "hi_mod_q": 4,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 53,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          9,
+          26,
+          43,
+          60,
+          77
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672327+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 13,
+        "residue": 7,
+        "claim": "q=13 always divides a 6k\u00b11 endpoint for k\u22617 (mod 13)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 2,
+          "hi_mod_q": 4,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 69,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          7,
+          20,
+          33,
+          46,
+          59
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672363+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 23,
+        "residue": 1,
+        "claim": "q=23 always divides a 6k\u00b11 endpoint for k\u22611 (mod 23)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 5,
+          "hi_mod_q": 7,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 40,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          1,
+          24,
+          47,
+          70,
+          93
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672426+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 5,
+        "residue": 3,
+        "claim": "q=5 always divides a 6k\u00b11 endpoint for k\u22613 (mod 5)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 2,
+          "hi_mod_q": 4,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 180,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          3,
+          8,
+          13,
+          18,
+          23
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672472+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 11,
+        "residue": 5,
+        "claim": "q=11 always divides a 6k\u00b11 endpoint for k\u22615 (mod 11)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 7,
+          "hi_mod_q": 9,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 82,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          5,
+          16,
+          27,
+          38,
+          49
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672509+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 19,
+        "residue": 13,
+        "claim": "q=19 always divides a 6k\u00b11 endpoint for k\u226113 (mod 19)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 1,
+          "hi_mod_q": 3,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 47,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          13,
+          32,
+          51,
+          70,
+          89
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672548+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 23,
+        "residue": 18,
+        "claim": "q=23 always divides a 6k\u00b11 endpoint for k\u226118 (mod 23)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 15,
+          "hi_mod_q": 17,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 39,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          18,
+          41,
+          64,
+          87,
+          110
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672587+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 17,
+        "residue": 11,
+        "claim": "q=17 always divides a 6k\u00b11 endpoint for k\u226111 (mod 17)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 14,
+          "hi_mod_q": 16,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 53,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          11,
+          28,
+          45,
+          62,
+          79
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672624+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 19,
+        "residue": 18,
+        "claim": "q=19 always divides a 6k\u00b11 endpoint for k\u226118 (mod 19)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 12,
+          "hi_mod_q": 14,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 47,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          18,
+          37,
+          56,
+          75,
+          94
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672663+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 17,
+        "residue": 6,
+        "claim": "q=17 always divides a 6k\u00b11 endpoint for k\u22616 (mod 17)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 1,
+          "hi_mod_q": 3,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 53,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          6,
+          23,
+          40,
+          57,
+          74
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672704+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 17,
+        "residue": 13,
+        "claim": "q=17 always divides a 6k\u00b11 endpoint for k\u226113 (mod 17)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 9,
+          "hi_mod_q": 11,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 53,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          13,
+          30,
+          47,
+          64,
+          81
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672765+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 5,
+        "residue": 0,
+        "claim": "q=5 always divides a 6k\u00b11 endpoint for k\u22610 (mod 5)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 4,
+          "hi_mod_q": 1,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 180,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672810+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 11,
+        "residue": 1,
+        "claim": "q=11 always divides a 6k\u00b11 endpoint for k\u22611 (mod 11)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 5,
+          "hi_mod_q": 7,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 82,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          1,
+          12,
+          23,
+          34,
+          45
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672863+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 7,
+        "residue": 0,
+        "claim": "q=7 always divides a 6k\u00b11 endpoint for k\u22610 (mod 7)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 6,
+          "hi_mod_q": 1,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 128,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          7,
+          14,
+          21,
+          28,
+          35
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672904+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 17,
+        "residue": 5,
+        "claim": "q=17 always divides a 6k\u00b11 endpoint for k\u22615 (mod 17)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 12,
+          "hi_mod_q": 14,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 53,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          5,
+          22,
+          39,
+          56,
+          73
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672942+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 23,
+        "residue": 0,
+        "claim": "q=23 always divides a 6k\u00b11 endpoint for k\u22610 (mod 23)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 22,
+          "hi_mod_q": 1,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 39,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          23,
+          46,
+          69,
+          92,
+          115
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.672979+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 19,
+        "residue": 0,
+        "claim": "q=19 always divides a 6k\u00b11 endpoint for k\u22610 (mod 19)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 18,
+          "hi_mod_q": 1,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 47,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          19,
+          38,
+          57,
+          76,
+          95
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.673078+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 7,
+        "residue": 5,
+        "claim": "q=7 always divides a 6k\u00b11 endpoint for k\u22615 (mod 7)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 1,
+          "hi_mod_q": 3,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 128,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          5,
+          12,
+          19,
+          26,
+          33
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.673119+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 19,
+        "residue": 9,
+        "claim": "q=19 always divides a 6k\u00b11 endpoint for k\u22619 (mod 19)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 15,
+          "hi_mod_q": 17,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 47,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          9,
+          28,
+          47,
+          66,
+          85
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.673157+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 19,
+        "residue": 7,
+        "claim": "q=19 always divides a 6k\u00b11 endpoint for k\u22617 (mod 19)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 3,
+          "hi_mod_q": 5,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 48,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          7,
+          26,
+          45,
+          64,
+          83
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.673196+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 17,
+        "residue": 1,
+        "claim": "q=17 always divides a 6k\u00b11 endpoint for k\u22611 (mod 17)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 5,
+          "hi_mod_q": 7,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 53,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          1,
+          18,
+          35,
+          52,
+          69
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.673241+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 11,
+        "residue": 4,
+        "claim": "q=11 always divides a 6k\u00b11 endpoint for k\u22614 (mod 11)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 1,
+          "hi_mod_q": 3,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 82,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          4,
+          15,
+          26,
+          37,
+          48
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.673279+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 19,
+        "residue": 6,
+        "claim": "q=19 always divides a 6k\u00b11 endpoint for k\u22616 (mod 19)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 16,
+          "hi_mod_q": 18,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 48,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          6,
+          25,
+          44,
+          63,
+          82
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.673332+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 7,
+        "residue": 2,
+        "claim": "q=7 always divides a 6k\u00b11 endpoint for k\u22612 (mod 7)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 4,
+          "hi_mod_q": 6,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 129,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          2,
+          9,
+          16,
+          23,
+          30
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.673379+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 11,
+        "residue": 10,
+        "claim": "q=11 always divides a 6k\u00b11 endpoint for k\u226110 (mod 11)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 4,
+          "hi_mod_q": 6,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 81,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          10,
+          21,
+          32,
+          43,
+          54
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.673421+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 13,
+        "residue": 10,
+        "claim": "q=13 always divides a 6k\u00b11 endpoint for k\u226110 (mod 13)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 7,
+          "hi_mod_q": 9,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 69,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          10,
+          23,
+          36,
+          49,
+          62
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.673466+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 11,
+        "residue": 0,
+        "claim": "q=11 always divides a 6k\u00b11 endpoint for k\u22610 (mod 11)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 10,
+          "hi_mod_q": 1,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 81,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          11,
+          22,
+          33,
+          44,
+          55
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.673505+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 17,
+        "residue": 7,
+        "claim": "q=17 always divides a 6k\u00b11 endpoint for k\u22617 (mod 17)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 7,
+          "hi_mod_q": 9,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 53,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          7,
+          24,
+          41,
+          58,
+          75
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.673541+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 23,
+        "residue": 16,
+        "claim": "q=23 always divides a 6k\u00b11 endpoint for k\u226116 (mod 23)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 3,
+          "hi_mod_q": 5,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 39,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          16,
+          39,
+          62,
+          85,
+          108
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-10-09T14:14:04.673588+00:00",
+      "candidate": {
+        "type": "twin_local_obstruction",
+        "q": 11,
+        "residue": 7,
+        "claim": "q=11 always divides a 6k\u00b11 endpoint for k\u22617 (mod 11)"
+      },
+      "evidence": {
+        "classification": "REJECTED",
+        "proven": false,
+        "proof": {
+          "lo_mod_q": 8,
+          "hi_mod_q": 10,
+          "all_in_residue_class_have_same_endpoint_residues": true,
+          "endpoint_equals_q_exceptions_are_excluded": true
+        },
+        "training_limit": 450,
+        "holdout_limit": 900,
+        "witness_count": 0,
+        "counterexample_count": 82,
+        "sample_witnesses": [],
+        "sample_counterexamples": [
+          7,
+          18,
+          29,
+          40,
+          51
+        ]
+      }
+    }
+  ]
+}

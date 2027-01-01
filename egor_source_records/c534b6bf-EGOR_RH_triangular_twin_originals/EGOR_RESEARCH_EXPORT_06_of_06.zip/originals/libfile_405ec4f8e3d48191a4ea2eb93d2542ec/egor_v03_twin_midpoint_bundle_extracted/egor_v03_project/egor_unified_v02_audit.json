@@ -1,0 +1,3693 @@
+{
+  "schema": "egor.unified.v0.2",
+  "generated_utc": "2026-10-08T21:51:20.855896+00:00",
+  "sha256": "730c92150586ff0f1116ae156ce9d530d987c120a9dabe4f49c56debdeeca439",
+  "payload": {
+    "schema": "egor.unified.v0.2",
+    "project": "Egor / Egregore",
+    "foundation_schema": "egregore.research.v0.1",
+    "foundation_sha256": "9a3b513b44dcda032bdf4fdaab3c1b52d7cffe7b84a647fd83c7992be7f37542",
+    "extension_schema": "egor.capacity_twin.v0.2",
+    "extension_sha256": "1afd2645b224efadf48bf2060ec42c7854a4d3d532d7a944e5933d5af7618cc1",
+    "foundation_typed_edges": 1774,
+    "foundation_collatz_inputs": [
+      "27",
+      "704",
+      "number_36",
+      "number_37"
+    ],
+    "extension_typed_edges": [
+      {
+        "source": "cup:1",
+        "target": "volume:1",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1",
+        "target": "center:6",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:6",
+        "target": "integer:5",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:6",
+        "target": "integer:7",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:5",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:7",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:2",
+        "target": "volume:3",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:3",
+        "target": "center:18",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:18",
+        "target": "integer:17",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:18",
+        "target": "integer:19",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:17",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:19",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:3",
+        "target": "volume:6",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:6",
+        "target": "center:36",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:36",
+        "target": "integer:35",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:36",
+        "target": "integer:37",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:35",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:37",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:4",
+        "target": "volume:10",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:10",
+        "target": "center:60",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:60",
+        "target": "integer:59",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:60",
+        "target": "integer:61",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:59",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:61",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:5",
+        "target": "volume:15",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:15",
+        "target": "center:90",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:90",
+        "target": "integer:89",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:90",
+        "target": "integer:91",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:89",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:91",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:6",
+        "target": "volume:21",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:21",
+        "target": "center:126",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:126",
+        "target": "integer:125",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:126",
+        "target": "integer:127",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:125",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:127",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:7",
+        "target": "volume:28",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:28",
+        "target": "center:168",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:168",
+        "target": "integer:167",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:168",
+        "target": "integer:169",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:167",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:169",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:8",
+        "target": "volume:36",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:36",
+        "target": "center:216",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:216",
+        "target": "integer:215",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:216",
+        "target": "integer:217",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:215",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:217",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:9",
+        "target": "volume:45",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:45",
+        "target": "center:270",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:270",
+        "target": "integer:269",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:270",
+        "target": "integer:271",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:269",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:271",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:10",
+        "target": "volume:55",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:55",
+        "target": "center:330",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:330",
+        "target": "integer:329",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:330",
+        "target": "integer:331",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:329",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:331",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:11",
+        "target": "volume:66",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:66",
+        "target": "center:396",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:396",
+        "target": "integer:395",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:396",
+        "target": "integer:397",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:395",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:397",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:12",
+        "target": "volume:78",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:78",
+        "target": "center:468",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:468",
+        "target": "integer:467",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:468",
+        "target": "integer:469",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:467",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:469",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:13",
+        "target": "volume:91",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:91",
+        "target": "center:546",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:546",
+        "target": "integer:545",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:546",
+        "target": "integer:547",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:545",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:547",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:14",
+        "target": "volume:105",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:105",
+        "target": "center:630",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:630",
+        "target": "integer:629",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:630",
+        "target": "integer:631",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:629",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:631",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:15",
+        "target": "volume:120",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:120",
+        "target": "center:720",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:720",
+        "target": "integer:719",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:720",
+        "target": "integer:721",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:719",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:721",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:16",
+        "target": "volume:136",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:136",
+        "target": "center:816",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:816",
+        "target": "integer:815",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:816",
+        "target": "integer:817",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:815",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:817",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:17",
+        "target": "volume:153",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:153",
+        "target": "center:918",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:918",
+        "target": "integer:917",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:918",
+        "target": "integer:919",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:917",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:919",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:18",
+        "target": "volume:171",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:171",
+        "target": "center:1026",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:1026",
+        "target": "integer:1025",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1026",
+        "target": "integer:1027",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1025",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1027",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:19",
+        "target": "volume:190",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:190",
+        "target": "center:1140",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:1140",
+        "target": "integer:1139",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1140",
+        "target": "integer:1141",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1139",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1141",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:20",
+        "target": "volume:210",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:210",
+        "target": "center:1260",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:1260",
+        "target": "integer:1259",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1260",
+        "target": "integer:1261",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1259",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1261",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:21",
+        "target": "volume:231",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:231",
+        "target": "center:1386",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:1386",
+        "target": "integer:1385",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1386",
+        "target": "integer:1387",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1385",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1387",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:22",
+        "target": "volume:253",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:253",
+        "target": "center:1518",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:1518",
+        "target": "integer:1517",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1518",
+        "target": "integer:1519",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1517",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1519",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:23",
+        "target": "volume:276",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:276",
+        "target": "center:1656",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:1656",
+        "target": "integer:1655",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1656",
+        "target": "integer:1657",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1655",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1657",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:24",
+        "target": "volume:300",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:300",
+        "target": "center:1800",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:1800",
+        "target": "integer:1799",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1800",
+        "target": "integer:1801",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1799",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1801",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:25",
+        "target": "volume:325",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:325",
+        "target": "center:1950",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:1950",
+        "target": "integer:1949",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1950",
+        "target": "integer:1951",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1949",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1951",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:26",
+        "target": "volume:351",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:351",
+        "target": "center:2106",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:2106",
+        "target": "integer:2105",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2106",
+        "target": "integer:2107",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2105",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2107",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:27",
+        "target": "volume:378",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:378",
+        "target": "center:2268",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:2268",
+        "target": "integer:2267",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2268",
+        "target": "integer:2269",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2267",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2269",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:28",
+        "target": "volume:406",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:406",
+        "target": "center:2436",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:2436",
+        "target": "integer:2435",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2436",
+        "target": "integer:2437",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2435",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2437",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:29",
+        "target": "volume:435",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:435",
+        "target": "center:2610",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:2610",
+        "target": "integer:2609",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2610",
+        "target": "integer:2611",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2609",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2611",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:30",
+        "target": "volume:465",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:465",
+        "target": "center:2790",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:2790",
+        "target": "integer:2789",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2790",
+        "target": "integer:2791",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2789",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2791",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:31",
+        "target": "volume:496",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:496",
+        "target": "center:2976",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:2976",
+        "target": "integer:2975",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2976",
+        "target": "integer:2977",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2975",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2977",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:32",
+        "target": "volume:528",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:528",
+        "target": "center:3168",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:3168",
+        "target": "integer:3167",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3168",
+        "target": "integer:3169",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3167",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3169",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:33",
+        "target": "volume:561",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:561",
+        "target": "center:3366",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:3366",
+        "target": "integer:3365",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3366",
+        "target": "integer:3367",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3365",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3367",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:34",
+        "target": "volume:595",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:595",
+        "target": "center:3570",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:3570",
+        "target": "integer:3569",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3570",
+        "target": "integer:3571",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3569",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3571",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:35",
+        "target": "volume:630",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:630",
+        "target": "center:3780",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:3780",
+        "target": "integer:3779",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3780",
+        "target": "integer:3781",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3779",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3781",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:36",
+        "target": "volume:666",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:666",
+        "target": "center:3996",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:3996",
+        "target": "integer:3995",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3996",
+        "target": "integer:3997",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3995",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3997",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:37",
+        "target": "volume:703",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:703",
+        "target": "center:4218",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:4218",
+        "target": "integer:4217",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:4218",
+        "target": "integer:4219",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:4217",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:4219",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:38",
+        "target": "volume:741",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:741",
+        "target": "center:4446",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:4446",
+        "target": "integer:4445",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:4446",
+        "target": "integer:4447",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:4445",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:4447",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:39",
+        "target": "volume:780",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:780",
+        "target": "center:4680",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:4680",
+        "target": "integer:4679",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:4680",
+        "target": "integer:4681",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:4679",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:4681",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:40",
+        "target": "volume:820",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:820",
+        "target": "center:4920",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:4920",
+        "target": "integer:4919",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:4920",
+        "target": "integer:4921",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:4919",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:4921",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:41",
+        "target": "volume:861",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:861",
+        "target": "center:5166",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:5166",
+        "target": "integer:5165",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:5166",
+        "target": "integer:5167",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:5165",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:5167",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:42",
+        "target": "volume:903",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:903",
+        "target": "center:5418",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:5418",
+        "target": "integer:5417",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:5418",
+        "target": "integer:5419",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:5417",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:5419",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:43",
+        "target": "volume:946",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:946",
+        "target": "center:5676",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:5676",
+        "target": "integer:5675",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:5676",
+        "target": "integer:5677",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:5675",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:5677",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:44",
+        "target": "volume:990",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:990",
+        "target": "center:5940",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:5940",
+        "target": "integer:5939",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:5940",
+        "target": "integer:5941",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:5939",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:5941",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:45",
+        "target": "volume:1035",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1035",
+        "target": "center:6210",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:6210",
+        "target": "integer:6209",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:6210",
+        "target": "integer:6211",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:6209",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:6211",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:46",
+        "target": "volume:1081",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1081",
+        "target": "center:6486",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:6486",
+        "target": "integer:6485",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:6486",
+        "target": "integer:6487",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:6485",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:6487",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:47",
+        "target": "volume:1128",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1128",
+        "target": "center:6768",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:6768",
+        "target": "integer:6767",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:6768",
+        "target": "integer:6769",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:6767",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:6769",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:48",
+        "target": "volume:1176",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1176",
+        "target": "center:7056",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:7056",
+        "target": "integer:7055",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:7056",
+        "target": "integer:7057",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:7055",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:7057",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:49",
+        "target": "volume:1225",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1225",
+        "target": "center:7350",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:7350",
+        "target": "integer:7349",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:7350",
+        "target": "integer:7351",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:7349",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:7351",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:50",
+        "target": "volume:1275",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1275",
+        "target": "center:7650",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:7650",
+        "target": "integer:7649",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:7650",
+        "target": "integer:7651",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:7649",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:7651",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:51",
+        "target": "volume:1326",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1326",
+        "target": "center:7956",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:7956",
+        "target": "integer:7955",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:7956",
+        "target": "integer:7957",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:7955",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:7957",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:52",
+        "target": "volume:1378",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1378",
+        "target": "center:8268",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:8268",
+        "target": "integer:8267",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:8268",
+        "target": "integer:8269",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:8267",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:8269",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:53",
+        "target": "volume:1431",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1431",
+        "target": "center:8586",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:8586",
+        "target": "integer:8585",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:8586",
+        "target": "integer:8587",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:8585",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:8587",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:54",
+        "target": "volume:1485",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1485",
+        "target": "center:8910",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:8910",
+        "target": "integer:8909",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:8910",
+        "target": "integer:8911",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:8909",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:8911",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:55",
+        "target": "volume:1540",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1540",
+        "target": "center:9240",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:9240",
+        "target": "integer:9239",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:9240",
+        "target": "integer:9241",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:9239",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:9241",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:56",
+        "target": "volume:1596",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1596",
+        "target": "center:9576",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:9576",
+        "target": "integer:9575",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:9576",
+        "target": "integer:9577",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:9575",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:9577",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:57",
+        "target": "volume:1653",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1653",
+        "target": "center:9918",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:9918",
+        "target": "integer:9917",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:9918",
+        "target": "integer:9919",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:9917",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:9919",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:58",
+        "target": "volume:1711",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1711",
+        "target": "center:10266",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:10266",
+        "target": "integer:10265",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:10266",
+        "target": "integer:10267",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:10265",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:10267",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:59",
+        "target": "volume:1770",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1770",
+        "target": "center:10620",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:10620",
+        "target": "integer:10619",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:10620",
+        "target": "integer:10621",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:10619",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:10621",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:60",
+        "target": "volume:1830",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1830",
+        "target": "center:10980",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:10980",
+        "target": "integer:10979",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:10980",
+        "target": "integer:10981",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:10979",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:10981",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:61",
+        "target": "volume:1891",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1891",
+        "target": "center:11346",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:11346",
+        "target": "integer:11345",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:11346",
+        "target": "integer:11347",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:11345",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:11347",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:62",
+        "target": "volume:1953",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:1953",
+        "target": "center:11718",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:11718",
+        "target": "integer:11717",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:11718",
+        "target": "integer:11719",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:11717",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:11719",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:63",
+        "target": "volume:2016",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:2016",
+        "target": "center:12096",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:12096",
+        "target": "integer:12095",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:12096",
+        "target": "integer:12097",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:12095",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:12097",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:64",
+        "target": "volume:2080",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:2080",
+        "target": "center:12480",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:12480",
+        "target": "integer:12479",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:12480",
+        "target": "integer:12481",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:12479",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:12481",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:65",
+        "target": "volume:2145",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:2145",
+        "target": "center:12870",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:12870",
+        "target": "integer:12869",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:12870",
+        "target": "integer:12871",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:12869",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:12871",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:66",
+        "target": "volume:2211",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:2211",
+        "target": "center:13266",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:13266",
+        "target": "integer:13265",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:13266",
+        "target": "integer:13267",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:13265",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:13267",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:67",
+        "target": "volume:2278",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:2278",
+        "target": "center:13668",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:13668",
+        "target": "integer:13667",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:13668",
+        "target": "integer:13669",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:13667",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:13669",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:68",
+        "target": "volume:2346",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:2346",
+        "target": "center:14076",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:14076",
+        "target": "integer:14075",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:14076",
+        "target": "integer:14077",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:14075",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:14077",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:69",
+        "target": "volume:2415",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:2415",
+        "target": "center:14490",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:14490",
+        "target": "integer:14489",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:14490",
+        "target": "integer:14491",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:14489",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:14491",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:70",
+        "target": "volume:2485",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:2485",
+        "target": "center:14910",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:14910",
+        "target": "integer:14909",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:14910",
+        "target": "integer:14911",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:14909",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:14911",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:71",
+        "target": "volume:2556",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:2556",
+        "target": "center:15336",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:15336",
+        "target": "integer:15335",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:15336",
+        "target": "integer:15337",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:15335",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:15337",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:72",
+        "target": "volume:2628",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:2628",
+        "target": "center:15768",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:15768",
+        "target": "integer:15767",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:15768",
+        "target": "integer:15769",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:15767",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:15769",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:73",
+        "target": "volume:2701",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:2701",
+        "target": "center:16206",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:16206",
+        "target": "integer:16205",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:16206",
+        "target": "integer:16207",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:16205",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:16207",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:74",
+        "target": "volume:2775",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:2775",
+        "target": "center:16650",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:16650",
+        "target": "integer:16649",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:16650",
+        "target": "integer:16651",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:16649",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:16651",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:75",
+        "target": "volume:2850",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:2850",
+        "target": "center:17100",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:17100",
+        "target": "integer:17099",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:17100",
+        "target": "integer:17101",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:17099",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:17101",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:76",
+        "target": "volume:2926",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:2926",
+        "target": "center:17556",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:17556",
+        "target": "integer:17555",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:17556",
+        "target": "integer:17557",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:17555",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:17557",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:77",
+        "target": "volume:3003",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:3003",
+        "target": "center:18018",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:18018",
+        "target": "integer:18017",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:18018",
+        "target": "integer:18019",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:18017",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:18019",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:78",
+        "target": "volume:3081",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:3081",
+        "target": "center:18486",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:18486",
+        "target": "integer:18485",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:18486",
+        "target": "integer:18487",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:18485",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:18487",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:79",
+        "target": "volume:3160",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:3160",
+        "target": "center:18960",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:18960",
+        "target": "integer:18959",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:18960",
+        "target": "integer:18961",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:18959",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:18961",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:80",
+        "target": "volume:3240",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:3240",
+        "target": "center:19440",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:19440",
+        "target": "integer:19439",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:19440",
+        "target": "integer:19441",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:19439",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:19441",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:81",
+        "target": "volume:3321",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:3321",
+        "target": "center:19926",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:19926",
+        "target": "integer:19925",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:19926",
+        "target": "integer:19927",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:19925",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:19927",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:82",
+        "target": "volume:3403",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:3403",
+        "target": "center:20418",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:20418",
+        "target": "integer:20417",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:20418",
+        "target": "integer:20419",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:20417",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:20419",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:83",
+        "target": "volume:3486",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:3486",
+        "target": "center:20916",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:20916",
+        "target": "integer:20915",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:20916",
+        "target": "integer:20917",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:20915",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:20917",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:84",
+        "target": "volume:3570",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:3570",
+        "target": "center:21420",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:21420",
+        "target": "integer:21419",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:21420",
+        "target": "integer:21421",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:21419",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:21421",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:85",
+        "target": "volume:3655",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:3655",
+        "target": "center:21930",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:21930",
+        "target": "integer:21929",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:21930",
+        "target": "integer:21931",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:21929",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:21931",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:86",
+        "target": "volume:3741",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:3741",
+        "target": "center:22446",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:22446",
+        "target": "integer:22445",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:22446",
+        "target": "integer:22447",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:22445",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:22447",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:87",
+        "target": "volume:3828",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:3828",
+        "target": "center:22968",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:22968",
+        "target": "integer:22967",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:22968",
+        "target": "integer:22969",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:22967",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:22969",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:88",
+        "target": "volume:3916",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:3916",
+        "target": "center:23496",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:23496",
+        "target": "integer:23495",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:23496",
+        "target": "integer:23497",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:23495",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:23497",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:89",
+        "target": "volume:4005",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:4005",
+        "target": "center:24030",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:24030",
+        "target": "integer:24029",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:24030",
+        "target": "integer:24031",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:24029",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:24031",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:90",
+        "target": "volume:4095",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:4095",
+        "target": "center:24570",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:24570",
+        "target": "integer:24569",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:24570",
+        "target": "integer:24571",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:24569",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:24571",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:91",
+        "target": "volume:4186",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:4186",
+        "target": "center:25116",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:25116",
+        "target": "integer:25115",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:25116",
+        "target": "integer:25117",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:25115",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:25117",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:92",
+        "target": "volume:4278",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:4278",
+        "target": "center:25668",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:25668",
+        "target": "integer:25667",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:25668",
+        "target": "integer:25669",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:25667",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:25669",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:93",
+        "target": "volume:4371",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:4371",
+        "target": "center:26226",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:26226",
+        "target": "integer:26225",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:26226",
+        "target": "integer:26227",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:26225",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:26227",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:94",
+        "target": "volume:4465",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:4465",
+        "target": "center:26790",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:26790",
+        "target": "integer:26789",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:26790",
+        "target": "integer:26791",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:26789",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:26791",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:95",
+        "target": "volume:4560",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:4560",
+        "target": "center:27360",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:27360",
+        "target": "integer:27359",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:27360",
+        "target": "integer:27361",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:27359",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:27361",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:96",
+        "target": "volume:4656",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:4656",
+        "target": "center:27936",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:27936",
+        "target": "integer:27935",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:27936",
+        "target": "integer:27937",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:27935",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:27937",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:97",
+        "target": "volume:4753",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:4753",
+        "target": "center:28518",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:28518",
+        "target": "integer:28517",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:28518",
+        "target": "integer:28519",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:28517",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:28519",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:98",
+        "target": "volume:4851",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:4851",
+        "target": "center:29106",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:29106",
+        "target": "integer:29105",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:29106",
+        "target": "integer:29107",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:29105",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:29107",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:99",
+        "target": "volume:4950",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:4950",
+        "target": "center:29700",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:29700",
+        "target": "integer:29699",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:29700",
+        "target": "integer:29701",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:29699",
+        "target": "residue:8",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:29701",
+        "target": "residue:1",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "cup:100",
+        "target": "volume:5050",
+        "operation": "triangular_capacity",
+        "status": "EXACT"
+      },
+      {
+        "source": "volume:5050",
+        "target": "center:30300",
+        "operation": "multiply_by_6_CHOSEN_BRIDGE",
+        "status": "EXACT_CHOSEN_SAMPLING"
+      },
+      {
+        "source": "center:30300",
+        "target": "integer:30299",
+        "operation": "subtract_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:30300",
+        "target": "integer:30301",
+        "operation": "add_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:30299",
+        "target": "residue:5",
+        "operation": "digital_root",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:30301",
+        "target": "residue:7",
+        "operation": "digital_root",
+        "status": "EXACT"
+      }
+    ],
+    "new_math": {
+      "capacity_threshold_formula": "T_n=n(n+1)/2",
+      "candidate_pair_formula": "6*T_n - 1, 6*T_n + 1",
+      "sampling_not_implied_by_capacity_law": true,
+      "n_triangular_tested": 1000,
+      "n_blocked_by_prime_5_within_triangular_test": 400,
+      "n_210_wheel_survivors_among_triangular_test": 342,
+      "n_twins_within_triangular_test": 50,
+      "twin_pairs_in_100k": 1224,
+      "root_pair_counts": {
+        "5,7": 418,
+        "2,4": 401,
+        "8,1": 403
+      },
+      "wheel30_residues": [
+        11,
+        17,
+        29
+      ],
+      "wheel210_residues": [
+        11,
+        17,
+        29,
+        41,
+        59,
+        71,
+        101,
+        107,
+        137,
+        149,
+        167,
+        179,
+        191,
+        197,
+        209
+      ]
+    },
+    "claims": [
+      {
+        "id": "EGOR-020",
+        "status": "EXACT",
+        "claim": "Cup capacity sum has triangular thresholds"
+      },
+      {
+        "id": "EGOR-021",
+        "status": "EXACT",
+        "claim": "p>=7 twin-prime starts have p mod30 in {11,17,29}"
+      },
+      {
+        "id": "EGOR-022",
+        "status": "FINITE_VERIFIED",
+        "claim": "Observed prime pairs at sampled triangular centers"
+      },
+      {
+        "id": "EGOR-023",
+        "status": "UNPROVED",
+        "claim": "Infinitely many twin primes exist"
+      },
+      {
+        "id": "EGOR-024",
+        "status": "UNDEFINED",
+        "claim": "Hydraulic pressure-dependent flow dynamics"
+      },
+      {
+        "id": "EGOR-025",
+        "status": "REFUTED",
+        "claim": "1/2+1/3=88/100",
+        "witness": "1/2+1/3=5/6"
+      }
+    ],
+    "research_boundary": "A candidate lattice, modular sieve, and numerical sample do not prove prime infinitude or physical causation."
+  }
+}

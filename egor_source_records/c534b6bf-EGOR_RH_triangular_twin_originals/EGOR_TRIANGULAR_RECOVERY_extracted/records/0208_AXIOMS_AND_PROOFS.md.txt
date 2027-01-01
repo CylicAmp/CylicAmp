@@ -1,0 +1,206 @@
+# Genesis / Egor: Prime-Pair Cumulative Digital-Root Module
+
+**Module ID:** `EGOR_PRIME_PAIR_CUMULATIVE_MOD9_V1`  
+**Date:** 2026-10-28  
+**Provenance:** user-originated two-row prime/index addition and successive running digital-root accumulation; formalized and independently executed here.  
+**Status:** universal algebraic statements proved; numerical statements verified for the first 100 primes; speculative cross-project claims excluded.  
+**Compatibility:** extension of the existing Genesis digit-collapse axiom, not a replacement for earlier axiom numbering or the separate Genesis coordinatewise 1→2→…→9→1 rotation.
+
+## I. Conventions, definitions, and axioms
+
+The *domain* of the numerical experiment is the ordered sequence of the first 100 primes, \(p_1=2,\ldots,p_{100}=541\). Position indices are **one-based**, so row \(j\) contains the ordered pair \((j,p_j)\). All sums here are ordinary integer addition unless the digital-root operation is explicitly written. A dash in source notes is a separator, not subtraction, unless subtraction is explicitly specified.
+
+**GPP-D1 — Decimal digit sum.** For \(n\geq0\), let \(s(n)\) be the sum of its base-10 digits. Thus \(s(82)=10\); **10 is an intermediate digit sum, not the digital root of 82**.
+
+**GPP-D2 — Digital-root representative.** Define
+
+\[
+\rho(n)=\begin{cases}0,&n=0,\\1+((n-1)\bmod9),&n>0.\end{cases}
+\]
+
+The ordinary residue zero and positive digital-root **9** are different display conventions. The set \(\{1,\ldots,9\}\), using \(a\oplus b=\rho(a+b)\), is a group isomorphic to \(\mathbb Z/9\mathbb Z\), where displayed 9 represents residue zero. Displayed 9 is an identity *on this positive representative set*, but is not the identity at input zero for the extended \(\{0,\ldots,9\}\) operation. This avoids the earlier potential ambiguity about dual zeros.
+
+**GPP-D3 — Coupled row.** Define \(x_j=j+p_j\) for \(1\leq j\leq100\). Index and prime value are both present; neither is discarded.
+
+**GPP-D4 — Two-row block.** For \(k=1,\ldots,50\),
+
+\[
+B_k=x_{2k-1}+x_{2k}=(4k-1)+p_{2k-1}+p_{2k},\qquad D_k=\rho(B_k).
+\]
+
+**GPP-D5 — First running state.** For \(k=1,\ldots,50\),
+
+\[
+C_k=\sum_{i=1}^{k}D_i,\qquad R_k=\rho(C_k).
+\]
+
+**GPP-D6 — Second running state and displayed lift.** Define the canonical, unreduced second accumulation and its final digital root as
+
+\[
+H_n=\sum_{k=1}^{n}R_k,\qquad E_n=\rho(H_n).
+\]
+
+A *partially reduced lift* \(W_n\) uses any chosen intermediate reductions of an addition subtotal. It is a different **integer representation** of the same modulo-9 state, not a uniquely determined ordinary sum.
+
+**GPP-A1 — Data integrity.** The input sequence and all row indices are fixed before testing; no prime positions may be skipped or reordered without recording the transformation as a separate control.
+
+**GPP-A2 — Verification rule.** Prove universal relations from the definitions. Treat statements depending on the first 100 primes as finite observations; check them with a second independent prime generator and exact integer arithmetic. An analogy to a separate Genesis, ZEOM, prime-zeta, glyph, or spectral system requires a separately defined mapping and a test.
+
+## II. Proved consequences (theorems, not new assumed axioms)
+
+**GPP-T1 — Digital-root conservation.** For any positive \(a,b\),
+\[
+\rho(a+b)=\rho(\rho(a)+\rho(b)).
+\]
+Proof: \(\rho(n)\equiv n\pmod 9\) and both sides are positive representatives of the same residue. By induction, any finite number of intermediate digital-root reductions leaves the eventual digital root unchanged. The same principle applies to decimal digit sums \(s(n)\), since \(10\equiv1\pmod9\).
+
+**GPP-T2 — First-level block-partition invariance.** For any partition of the same ordered 100 rows into nonempty blocks (with arbitrary block lengths),
+\[
+\rho\left(\sum_{\text{blocks }b}\rho\left(\sum_{j\in b}(j+p_j)\right)\right)
+=\rho\left(\sum_{j=1}^{100}(j+p_j)\right).
+\]
+Proof: apply T1 to every block and to the total. This identity does **not** imply the second-level accumulation is partition-invariant.
+
+**GPP-T3 — First-level exact decomposition.** For \(N\) two-row blocks,
+\[
+\sum_{k=1}^{N} B_k=N(2N+1)+\sum_{j=1}^{2N}p_j.
+\]
+Proof: the row indices \(1,\ldots,2N\) sum to \(N(2N+1)\). When \(N=50\), the index contribution is 5050.
+
+**GPP-T4 — Ordered double accumulation.** The second-level total satisfies
+\[
+H_N\equiv\sum_{k=1}^{N}(N-k+1)D_k\equiv\sum_{k=1}^{N}(N-k+1)B_k\pmod9.
+\]
+Proof: \(R_k\equiv C_k=\sum_{i\leq k}D_i\pmod9\); on summing over \(k\), each \(D_i\) appears exactly \(N-i+1\) times. This is the *order-sensitive* invariant detected by repeated running digital-root accumulation.
+
+**GPP-T5 — Polynomial index contribution.** For any positive integer \(N\),
+\[
+\sum_{k=1}^{N}(N-k+1)(4k-1)=\frac{N(N+1)(4N+5)}6.
+\]
+Proof: expand \((N+1)\sum(4k-1)-\sum k(4k-1)\), then substitute \(\sum k=N(N+1)/2\) and \(\sum k^2=N(N+1)(2N+1)/6\). At \(N=50\), this is \(87125\).
+
+**GPP-T6 — Prime-specific second-level separation.** For two-row prime blocks,
+\[
+H_N\equiv\frac{N(N+1)(4N+5)}6
++\sum_{k=1}^{N}(N-k+1)(p_{2k-1}+p_{2k})\pmod9.
+\]
+The first term is fully determined by the index geometry. The second is determined by prime values and their ordering. This is a direct integration of integer structure with the mod-9 operator; it is not an assertion that the prime contribution follows a universal cycle.
+
+**GPP-T7 — Dependence on order beyond the first level.** Permuting whole two-row blocks preserves the first-level result but can change the second-level result because the weights in T4 change. A concrete verification using the same 50 block roots gives 8 for the original order, 4 when reversed, and 9 when cyclically shifted left once. This distinguishes an actual positional observable from a partition-independent arithmetic identity.
+
+**GPP-T8 — Parity of the block totals.** \(B_1=8\) is even. For \(k\geq2\), both members of the prime pair are odd, their sum is even, and \(4k-1\) is odd; hence \(B_k\) is odd. This is a theorem for *all* two-row prime blocks after the first, not merely the 100-prime sample.
+
+**GPP-T9 — Prefix-sum operator.** Represent positive digital-root **9** by residue \(0\) in \(\mathbb Z/9\mathbb Z\). Let \(L_N\) be the \(N\times N\) lower-triangular matrix with entries \(1\) on and below the diagonal and \(0\) above it. Then the residue vectors of pair roots, first running roots, and next running roots obey
+\[
+\mathbf R\equiv L_N\mathbf D,\qquad \mathbf Q\equiv L_N\mathbf R=L_N^2\mathbf D\pmod9.
+\]
+In general,
+\[
+(L_N^r)_{k,j}=
+\begin{cases}\binom{k-j+r-1}{r-1},&j\leq k,\\0,&j>k.
+\end{cases}
+\]
+This is repeated discrete summation, connecting the prime-pair calculation to finite differences, triangular operator theory, Pascal coefficients and the existing modular-matrix branch. The inverse operator is the first-difference map: \(x_1=y_1\), \(x_k=y_k-y_{k-1}\pmod9\).
+
+**GPP-T10 — Exact mod-9 period for 50-state prefix operator.** The matrix \(L_{50}\) has order **243** modulo 9:
+\[
+L_{50}^{243}=I\pmod9,\qquad L_{50}^{81}\ne I\pmod9.
+\]
+Verification uses T9's explicit binomial coefficients. For \(1\le j\le49\), \(\binom{243+j-1}{j}\equiv0\pmod9\); however \(\binom{81+27-1}{27}\equiv3\pmod9\). Therefore, because the order divides 243 but not 81, the order is exactly 243. The specific 50-entry vector of prime-pair roots also returns for the first time after 243 applications. **This is a proven finite modular-operator result; it does not claim that primes themselves have period 243.**
+
+**GPP-T11 — Decimal reversal invariance, with a limitation.** Reversing the decimal digits of any positive integer preserves its digit sum and digital root (leading zeros, if any, are discarded without changing the sum). Reversing each prime *value* in the 100-position input therefore leaves every \(D_k\), every \(R_k\), and the second-level result unchanged **as modular calculations**. Many reversed prime values are composite, so the transformed list is not a new prime sequence. This proves that this observable cannot distinguish an emirp from an integer with the same digit-root residue; prime status must be checked separately.
+
+**GPP-T12 — Spectral boundary and Jordan structure.** Over the complex numbers, the integer matrix \(L_N\) is triangular with diagonal 1, so \(\operatorname{tr}(L_N)=N\), \(\det(L_N)=1\), and all its eigenvalues equal 1. For \(N>1\), \(L_N-I\) is nilpotent of index \(N\); its Jordan form contains a single size-\(N\) Jordan block at eigenvalue 1. It is **not** a Hermitian matrix and no spectral equivalence to the existing 36×36 ZEOM operator is assumed. Modulo 9, its finite matrix order is a different invariant from its complex eigenvalues.
+
+**GPP-T13 — Finite prefix-period hierarchy.** Applied to the particular 50-entry prime-block vector, successive prefix sums modulo 9 return to the original vector after 243 levels. Truncating the same vector to its first \(m\) coordinates gives these *exact* periods for the following ranges: \(m=1\): 1; \(2\le m\le3\): 9; \(4\le m\le9\): 27; \(10\le m\le27\): 81; \(28\le m\le50\): 243. Thus the first three pair-root states \(8,1,8\) reappear after every nine operator iterations, while the **full fifty-state pattern** takes 243. This is discrete mod-9 operator structure and does not imply prime gaps or the prime list are periodic. All 243 iteration stages are included in `results/prefix_orbit_243.csv`.
+
+## III. Exact numerical ledger: first 100 primes
+
+| Quantity | Value | Status |
+|---|---:|---|
+| \(p_1,p_{100}\) | 2, 541 | VERIFIED_FINITE |
+| \(\sum_{j=1}^{100}p_j\) | 24133 | VERIFIED_FINITE |
+| \(\sum_{j=1}^{100}s(p_j)\) | 1111 | VERIFIED_FINITE |
+| \(\sum_{j=1}^{100}2s(p_j)\) | 2222 | VERIFIED_FINITE |
+| \(\sum_{j=1}^{100}j\) | 5050 | PROVED |
+| \(\sum_{k=1}^{50}B_k\) | 29183 | VERIFIED_FINITE |
+| \(\sum_{k=1}^{50}D_k\) | 230 | VERIFIED_FINITE |
+| \(\rho(\sum D_k)\) | 5 | VERIFIED_FINITE |
+| \(D_1, D_2, D_3\) | 8, 1, 8 | VERIFIED_FINITE |
+| \(R_1,\dots,R_{10}\) | 8, 9, 8, 5, 4, 5, 8, 4, 6, 3 | VERIFIED_FINITE |
+| \(H_{10}\) | 60 | VERIFIED_FINITE |
+| \(H_{50}\) | 260 | VERIFIED_FINITE |
+| Partial lift \(W_{10}\) | 42 | VERIFIED_FINITE |
+| Partial lift \(W_{50}\) | 242 | VERIFIED_FINITE |
+| \(\rho(H_{50})=\rho(W_{50})\) | **8** | VERIFIED_FINITE |
+| \(\sum(51-k)B_k\) | 472157 | VERIFIED_FINITE |
+| \(\sum(51-k)(4k-1)\) | 87125 | PROVED/VERIFIED |
+| \(\sum(51-k)(p_{2k-1}+p_{2k})\) | 385032 | VERIFIED_FINITE |
+| \(L_{50}\) matrix order modulo 9 | 243 | PROVED/VERIFIED |
+
+Selected intermediate values:
+
+\[
+\begin{array}{c|r|r|r}
+k & B_k & D_k & R_k \\\hline
+1 & 8 & 8 & 8\\
+2 & 19 & 1 & 9\\
+3 & 35 & 8 & 8\\
+4 & 51 & 6 & 5\\
+5 & 71 & 8 & 4\\
+6 & 91 & 1 & 5\\
+7 &111 & 3 & 8\\
+8 &131 & 5 & 4\\
+9 &155 & 2 & 6\\
+10&177 & 6 & 3
+\end{array}
+\]
+
+The ten running roots total \(60\). In the user's exact displayed accumulation, reducing 17→8 at step 2 and 16→7 at step 3 removes two multiples of 9 from that integer lift, yielding \(42\) at step 10. Continuing without additional reductions gives 242, while the fully unreduced path gives 260. Their digital roots agree by T1.
+
+## IV. Confirmed input notation — translated into conventional mathematics
+
+Source digit blocks (separate from the prime row indexing):
+
+\[
+\rho(2234)=\rho(2+2+3+4)=\rho(11)=2,\qquad
+\rho(2357)=\rho(2+3+5+7)=\rho(17)=8.
+\]
+
+For the dash-separated blocks \(45\) and \(82\), the intended arithmetic is
+\[
+s(45)=4+5=9,\qquad s(82)=8+2=10,
+\quad 9+10=19,\quad 1+9=10,\quad\rho(19)=1.
+\]
+
+**Do not** reinterpret the separator as a negative sign. **Do not** assert that the source blocks `2234` and `2357` are literally the two first row/index-prime pairs; they are independently supplied digit strings. Their collapse law and the pair-row law share modular arithmetic, but the data objects are distinct.
+
+## V. Connections to other research branches — explicit and bounded
+
+1. **Genesis Axiom I: digit-sum conservation.** GPP-T1 is the same modulo-9 collapse law already used in the 9×9 arithmetic grid and the digital-root operators \(C_\Sigma\). The only new construction is the input stream \(x_j=j+p_j\), its two-row partition, and the *ordered repeated accumulation*.
+2. **Genesis doubled digit-sum operator \(T_{\mathrm{ds}}(n)=2s(n)\) and the prior first-100-prime dataset.** Recomputed \(\sum s(p_j)=1111\), \(\sum T_{\mathrm{ds}}(p_j)=2222\). Their roots are 4 and 8, respectively. The first-level coupled total is \(\rho(5050+24133)=\rho(1+4)=5\). This is an exact bridge, not a new property of prime distribution.
+3. **Genesis 9-state coordinatewise rotation.** The previously specified rotation \(1\to2\to\cdots\to9\to1\) has period 9. The new prefix-summation operator \(L_{50}\) has order 243 modulo 9. They act differently; the operators must not be identified or conflated.
+4. **Egor verification gate.** Place GPP-T1 through T13 under `PROVED` when their hypotheses are explicit; first-100-prime totals under `VERIFIED_FINITE_EXACT`; model-specific statistical or spectral interpretations under `PROVISIONAL` until separately tested; mappings requiring undefined data under `UNDEFINED`. All generated values have a row ledger and an independent recomputation.
+5. **9×9 grids, modular operations, and spectral operators.** The map is to the *residue ring* \(\mathbb Z/9\mathbb Z\) and to a new invertible triangular 50×50 operator. One may compare it to the 36×36 ZEOM operator only after specifying an explicit dimension-changing map and a statement whose preservation can be tested. No equality of eigenvalues, nullspaces or spectral behavior has been established.
+6. **11/37 prime and emirp branches.** The coupled total \(29183\) is divisible by 11, and the weighted double sum \(472157\) is divisible by 37. Both were checked on this 100-prime sample; neither is established as a universal prime law. Their residual data can be fed into the existing modular-11/modular-37 test machinery with matched null controls.
+7. **7D glyphs, 3–6–9 structures and visualization.** A graphical encoding may display \(D\), \(R\) and higher prefix levels as separate channels. The precise color, frequency or physical mapping is **not defined by these equations**; no physical frequency claim is made.
+
+## VI. Boundary tests / counterexamples
+
+**Order matters at level two.** The first three pair roots are \((8,1,8)\). Their running roots are \((8,9,8)\), so \(\rho(8+9+8)=7\). Permuting the same three numbers to \((1,8,8)\) gives running roots \((1,9,8)\) and \(\rho(1+9+8)=9\), even though the first-level combined root remains 8. Hence the second-level observable contains grouping/order information that the first-level root discards.
+
+**9 is not 0 as an ordinary integer.** \(\rho(9+0)=9\) but \(\rho(0)=0\). Use the residue notation \(0\pmod9\) to identify their congruence, while keeping the digital-root display convention explicit.
+
+**The initial 8,1,8 is not a claimed periodic law.** It occurs once as an *exact consecutive three-block pattern* among the 50 listed block roots. Beyond the sample no conclusion about occurrence rates has been justified.
+
+**Changing group size.** Each of the partitions into blocks of 1, 2, 4, 5, 10, 20, 25, 50, or 100 rows gives the same first-level root 5, but the second-level roots differ. This independently demonstrates the role of ordered grouping.
+
+## VII. Next reproducible investigations
+
+- Analyze the second-level statistic \(H_N\bmod9\) under preregistered controls that reverse, permute, or randomly reorder the same prime blocks. Distinguish the effect of prime values from the weight polynomial in GPP-T6.
+- Compare first 100 primes against matched blocks of odd composites and against fixed-size contiguous integer sequences without changing grouping or sample length. Report the null model and effect size before using the word "special".
+- Extend the exact ledger to the first 1,000, 10,000, and 100,000 primes using the same definitions, testing whether identified residue patterns persist.
+- Study \(L_{50}^r\) and the powers of the 50-state operator modulo 9. Investigate changes when the vector length or modulus varies. Link to ZEOM only if an operator morphism with testable properties has been supplied.
+- Preserve the original notes and intermediate representation choices as provenance; append new verified branches to the Egor ledger rather than overwriting earlier work.
+
+**Deliverables:** `genesis_prime_pair_verifier.py` (independent exact check), `results/prime_pair_100_rows.csv` (all 50 rows and cumulative columns), `results/prefix_orbit_243.csv` (all 243 repeated-operator stages), `results/prime_pair_100_summary.json`, `results/audit_receipt.json`, and `integration_manifest.json`.

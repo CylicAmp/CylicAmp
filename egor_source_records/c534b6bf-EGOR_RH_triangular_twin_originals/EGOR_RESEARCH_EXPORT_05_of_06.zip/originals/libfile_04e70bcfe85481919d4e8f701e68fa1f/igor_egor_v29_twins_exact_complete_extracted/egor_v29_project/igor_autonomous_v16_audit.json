@@ -1,0 +1,443 @@
+{
+  "boundary_samples": [
+    {
+      "black_count": 726,
+      "changed_from_onset": 34,
+      "cycle": 1,
+      "heading": 2,
+      "mask_matches_first_cycle": true,
+      "new_black_vs_onset": 22,
+      "old_black_now_white": 12,
+      "parity_changed_in_cycle": 34,
+      "position": [
+        -16,
+        -8
+      ],
+      "read_black_count": 47,
+      "start_offset": [
+        0,
+        0
+      ],
+      "step": 10080,
+      "unique_visits_in_cycle": 41
+    },
+    {
+      "black_count": 738,
+      "changed_from_onset": 44,
+      "cycle": 2,
+      "heading": 2,
+      "mask_matches_first_cycle": true,
+      "new_black_vs_onset": 33,
+      "old_black_now_white": 11,
+      "parity_changed_in_cycle": 34,
+      "position": [
+        -18,
+        -6
+      ],
+      "read_black_count": 46,
+      "start_offset": [
+        -2,
+        2
+      ],
+      "step": 10184,
+      "unique_visits_in_cycle": 41
+    },
+    {
+      "black_count": 750,
+      "changed_from_onset": 56,
+      "cycle": 3,
+      "heading": 2,
+      "mask_matches_first_cycle": true,
+      "new_black_vs_onset": 45,
+      "old_black_now_white": 11,
+      "parity_changed_in_cycle": 34,
+      "position": [
+        -20,
+        -4
+      ],
+      "read_black_count": 46,
+      "start_offset": [
+        -4,
+        4
+      ],
+      "step": 10288,
+      "unique_visits_in_cycle": 41
+    },
+    {
+      "black_count": 1158,
+      "changed_from_onset": 464,
+      "cycle": 37,
+      "heading": 2,
+      "mask_matches_first_cycle": true,
+      "new_black_vs_onset": 453,
+      "old_black_now_white": 11,
+      "parity_changed_in_cycle": 34,
+      "position": [
+        -88,
+        64
+      ],
+      "read_black_count": 46,
+      "start_offset": [
+        -72,
+        72
+      ],
+      "step": 13824,
+      "unique_visits_in_cycle": 41
+    },
+    {
+      "black_count": 1914,
+      "changed_from_onset": 1220,
+      "cycle": 100,
+      "heading": 2,
+      "mask_matches_first_cycle": true,
+      "new_black_vs_onset": 1209,
+      "old_black_now_white": 11,
+      "parity_changed_in_cycle": 34,
+      "position": [
+        -214,
+        190
+      ],
+      "read_black_count": 46,
+      "start_offset": [
+        -198,
+        198
+      ],
+      "step": 20376,
+      "unique_visits_in_cycle": 41
+    },
+    {
+      "black_count": 12714,
+      "changed_from_onset": 12020,
+      "cycle": 1000,
+      "heading": 2,
+      "mask_matches_first_cycle": true,
+      "new_black_vs_onset": 12009,
+      "old_black_now_white": 11,
+      "parity_changed_in_cycle": 34,
+      "position": [
+        -2014,
+        1990
+      ],
+      "read_black_count": 46,
+      "start_offset": [
+        -1998,
+        1998
+      ],
+      "step": 113976,
+      "unique_visits_in_cycle": 41
+    },
+    {
+      "black_count": 22638,
+      "changed_from_onset": 21944,
+      "cycle": 1827,
+      "heading": 2,
+      "mask_matches_first_cycle": true,
+      "new_black_vs_onset": 21933,
+      "old_black_now_white": 11,
+      "parity_changed_in_cycle": 34,
+      "position": [
+        -3668,
+        3644
+      ],
+      "read_black_count": 46,
+      "start_offset": [
+        -3652,
+        3652
+      ],
+      "step": 199984,
+      "unique_visits_in_cycle": 41
+    }
+  ],
+  "claim": "FINITE_EXPLORATION_NOT_OPEN_ENDED_INTELLIGENCE",
+  "completed_highway_cycles": 1827,
+  "findings": [
+    {
+      "analysis_type": "three_slot_transfer_minimum",
+      "derived_theorem": "For any fixed total S, every one-unit transfer decreases the sum of positive deviations to any chosen target by at most one. Therefore half the L1 distance to a target is a lower bound on transfer count. The enumerated greedy paths attain the optimum for the tested range.",
+      "digit_complement_transfer_count_counterexamples": [],
+      "evidence": "FINITE_VERIFIED",
+      "histogram": {
+        "0": 64,
+        "1": 180,
+        "2": 246,
+        "3": 246,
+        "4": 186,
+        "5": 72,
+        "6": 6
+      },
+      "independent_oracle": "minimum over all distinct nearest-balanced targets of sum(max(source[i]-target[i],0))",
+      "minimum_transfer_counterexamples": [],
+      "sum_mod3_class_counts": {
+        "0": 334,
+        "1": 333,
+        "2": 333
+      },
+      "total_states": 1000
+    },
+    {
+      "analysis_type": "auto_discovered_spatial_invariants",
+      "black_count_affine": {
+        "held_out_cycles": 1815,
+        "intercept": 714,
+        "slope": 12,
+        "starting_cycle": 1,
+        "training_cycles": 12
+      },
+      "conditional_theorem": "IF every future cycle preserves the same translated 34-cell parity mask, then after n>=2 cycles the cumulative symmetric difference is 12*n+20. If in addition the net gain is 10 for cycle 1 and 12 thereafter, exactly 11 onset-black cells remain white at every n>=2 boundary.",
+      "cumulative_changed_affine": {
+        "held_out_cycles": 1815,
+        "intercept": 20,
+        "slope": 12,
+        "starting_cycle": 2,
+        "training_cycles": 12
+      },
+      "held_out_cycle_count": 1815,
+      "independent_oracle": {
+        "all_sample_checkpoints_agree": true,
+        "representation": "complex-coordinate, independently written update loop",
+        "verified_cycle_boundaries": [
+          1,
+          2,
+          3,
+          37,
+          100,
+          1000,
+          1827
+        ]
+      },
+      "mask_overlap_geometry": {
+        "adjacent_intersection": 12,
+        "new_cells_in_difference_from_cycle3_onward": 12,
+        "prior_xor_intersection_for_cycle3_onward": 11,
+        "three_apart_intersection": 0,
+        "three_consecutive_intersection": 2,
+        "two_apart_intersection": 3
+      },
+      "old_black_now_white_affine": {
+        "held_out_cycles": 1815,
+        "intercept": 11,
+        "slope": 0,
+        "starting_cycle": 2,
+        "training_cycles": 12
+      },
+      "read_color_anomaly": {
+        "first_cycle_black_reads": 47,
+        "subsequent_unique_black_reads": [
+          46
+        ]
+      },
+      "refuted_global_translation": {
+        "claim": "full grid translates by cycle displacement",
+        "status": "REJECTED",
+        "symmetric_difference_after_first_cycle": 796
+      },
+      "training_cycle_count": 12,
+      "update_mask_translation": {
+        "checked_cycles": 1827,
+        "delta": [
+          -2,
+          2
+        ],
+        "mask_relative_coordinates": [
+          [
+            -5,
+            1
+          ],
+          [
+            -5,
+            2
+          ],
+          [
+            -5,
+            5
+          ],
+          [
+            -5,
+            6
+          ],
+          [
+            -4,
+            0
+          ],
+          [
+            -4,
+            1
+          ],
+          [
+            -4,
+            2
+          ],
+          [
+            -4,
+            3
+          ],
+          [
+            -4,
+            4
+          ],
+          [
+            -4,
+            7
+          ],
+          [
+            -3,
+            0
+          ],
+          [
+            -3,
+            1
+          ],
+          [
+            -3,
+            2
+          ],
+          [
+            -3,
+            3
+          ],
+          [
+            -3,
+            4
+          ],
+          [
+            -3,
+            6
+          ],
+          [
+            -3,
+            7
+          ],
+          [
+            -3,
+            8
+          ],
+          [
+            -2,
+            0
+          ],
+          [
+            -2,
+            1
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            -2,
+            4
+          ],
+          [
+            -2,
+            6
+          ],
+          [
+            -2,
+            7
+          ],
+          [
+            -2,
+            8
+          ],
+          [
+            -1,
+            2
+          ],
+          [
+            -1,
+            3
+          ],
+          [
+            -1,
+            4
+          ],
+          [
+            -1,
+            5
+          ],
+          [
+            -1,
+            6
+          ],
+          [
+            -1,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "mask_size": 34,
+        "period": 104,
+        "status": "FINITE_VERIFIED",
+        "unique_visited_per_cycle": 41
+      }
+    },
+    {
+      "analysis_type": "reversal_square_mod9",
+      "counterexamples": [],
+      "evidence": "RECONFIRMED_PRIOR_THEOREM",
+      "not_new": "Modulo-9 reversal identity already in Egor v0.11.",
+      "roots": {
+        "1": 10,
+        "4": 10,
+        "7": 10,
+        "9": 15
+      },
+      "tested_distinct_pairs": 45
+    }
+  ],
+  "onset_black_count": 716,
+  "onset_step": 9976,
+  "refutations": [
+    {
+      "claim": "full grid translates by cycle displacement",
+      "status": "REJECTED",
+      "symmetric_difference_after_first_cycle": 796
+    },
+    {
+      "claim": "26 is a proper movement period within the 104-step highway cycle",
+      "first_mismatch_move_index": 3,
+      "status": "REJECTED"
+    },
+    {
+      "claim": "all 1000 integer three-slot states have exact equal-digit balance",
+      "counterexample": "001 has total 1, not divisible by 3",
+      "status": "REJECTED"
+    },
+    {
+      "claim": "first and subsequent 104-step cycles all read the same number of black cells",
+      "counterexample": "first has 47, following have 46",
+      "status": "REJECTED"
+    }
+  ],
+  "research_limits": [
+    "Langton results finite through supplied step limit, no proof of all-future highway formation.",
+    "No finding presented as new to mathematical literature.",
+    "The discovery engine enumerates programmed hypothesis families, not all conceivable conjectures."
+  ],
+  "schema": "igor.undirected.exploration.v16",
+  "search_order": [
+    "three_slot_transport",
+    "langton_spatial",
+    "reversal_digit"
+  ],
+  "search_space": "Two available mathematical modules, evaluated in randomized order; candidate forms determined by source code, not user-provided targets.",
+  "seed": 20261009,
+  "simulation_final_ant": [
+    -3672,
+    3644,
+    0
+  ],
+  "simulation_final_black": 22640,
+  "steps": 200000
+}

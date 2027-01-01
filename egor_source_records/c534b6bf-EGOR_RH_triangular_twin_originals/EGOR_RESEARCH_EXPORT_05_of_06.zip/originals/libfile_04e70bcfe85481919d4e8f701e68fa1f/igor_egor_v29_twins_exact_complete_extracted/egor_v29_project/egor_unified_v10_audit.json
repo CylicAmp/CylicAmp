@@ -1,0 +1,595 @@
+{
+  "schema": "egor.unified.v0.10",
+  "sha256": "089bc6fb6b231911c26141ffd3a1cef868152519cd6f3dd784bd6b4eba60bb9d",
+  "payload": {
+    "schema": "egor.unified.v0.10",
+    "project": "Egor (Egregore)",
+    "upstream_release": "v0.9",
+    "upstream_verification": {
+      "status": "PASS",
+      "v08_preserved": true,
+      "new_typed_links": 327,
+      "combined_typed_links": 11121,
+      "new_branch_paths": 4,
+      "distinct_37digit_states": 2
+    },
+    "current_verification": {
+      "status": "PASS",
+      "length": 37,
+      "orbit_states": 3,
+      "matrix_determinant": 0,
+      "decimal_repetend_211": 30
+    },
+    "new_edges": [
+      {
+        "operator": "ROTATE_RIGHT_3",
+        "source": "number:121",
+        "target": "number:112",
+        "detail": {
+          "cycle_index": 0
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ROTATE_RIGHT_3",
+        "source": "number:112",
+        "target": "number:211",
+        "detail": {
+          "cycle_index": 1
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ROTATE_RIGHT_3",
+        "source": "number:211",
+        "target": "number:121",
+        "detail": {
+          "cycle_index": 2
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD",
+        "source": "121|112",
+        "target": "233",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "SUBTRACT",
+        "source": "121|112",
+        "target": "9",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "MULTIPLY",
+        "source": "121|112",
+        "target": "13552",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PERCENT_PRODUCT_SCALED_TO_CENTS",
+        "source": "121|112",
+        "target": "13552",
+        "detail": {
+          "denominator": 100
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "EXACT_RATIO",
+        "source": "121|112",
+        "target": "121/112",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "EXACT_RECIPROCAL",
+        "source": "121|112",
+        "target": "112/121",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD",
+        "source": "112|211",
+        "target": "323",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "SUBTRACT",
+        "source": "112|211",
+        "target": "-99",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "MULTIPLY",
+        "source": "112|211",
+        "target": "23632",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PERCENT_PRODUCT_SCALED_TO_CENTS",
+        "source": "112|211",
+        "target": "23632",
+        "detail": {
+          "denominator": 100
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "EXACT_RATIO",
+        "source": "112|211",
+        "target": "112/211",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "EXACT_RECIPROCAL",
+        "source": "112|211",
+        "target": "211/112",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD",
+        "source": "211|121",
+        "target": "332",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "SUBTRACT",
+        "source": "211|121",
+        "target": "90",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "MULTIPLY",
+        "source": "211|121",
+        "target": "25531",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "PERCENT_PRODUCT_SCALED_TO_CENTS",
+        "source": "211|121",
+        "target": "25531",
+        "detail": {
+          "denominator": 100
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "EXACT_RATIO",
+        "source": "211|121",
+        "target": "211/121",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "EXACT_RECIPROCAL",
+        "source": "211|121",
+        "target": "121/211",
+        "detail": {},
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "2|1",
+        "target": "3",
+        "detail": {
+          "length": 1
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "12|21",
+        "target": "33",
+        "detail": {
+          "length": 2
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "212|121",
+        "target": "333",
+        "detail": {
+          "length": 3
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "1212|2121",
+        "target": "3333",
+        "detail": {
+          "length": 4
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "21212|12121",
+        "target": "33333",
+        "detail": {
+          "length": 5
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "121212|212121",
+        "target": "333333",
+        "detail": {
+          "length": 6
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "2121212|1212121",
+        "target": "3333333",
+        "detail": {
+          "length": 7
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "12121212|21212121",
+        "target": "33333333",
+        "detail": {
+          "length": 8
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "212121212|121212121",
+        "target": "333333333",
+        "detail": {
+          "length": 9
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "1212121212|2121212121",
+        "target": "3333333333",
+        "detail": {
+          "length": 10
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "21212121212|12121212121",
+        "target": "33333333333",
+        "detail": {
+          "length": 11
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "121212121212|212121212121",
+        "target": "333333333333",
+        "detail": {
+          "length": 12
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "2121212121212|1212121212121",
+        "target": "3333333333333",
+        "detail": {
+          "length": 13
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "12121212121212|21212121212121",
+        "target": "33333333333333",
+        "detail": {
+          "length": 14
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "212121212121212|121212121212121",
+        "target": "333333333333333",
+        "detail": {
+          "length": 15
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "1212121212121212|2121212121212121",
+        "target": "3333333333333333",
+        "detail": {
+          "length": 16
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "21212121212121212|12121212121212121",
+        "target": "33333333333333333",
+        "detail": {
+          "length": 17
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "121212121212121212|212121212121212121",
+        "target": "333333333333333333",
+        "detail": {
+          "length": 18
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "2121212121212121212|1212121212121212121",
+        "target": "3333333333333333333",
+        "detail": {
+          "length": 19
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "12121212121212121212|21212121212121212121",
+        "target": "33333333333333333333",
+        "detail": {
+          "length": 20
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "212121212121212121212|121212121212121212121",
+        "target": "333333333333333333333",
+        "detail": {
+          "length": 21
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "1212121212121212121212|2121212121212121212121",
+        "target": "3333333333333333333333",
+        "detail": {
+          "length": 22
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "21212121212121212121212|12121212121212121212121",
+        "target": "33333333333333333333333",
+        "detail": {
+          "length": 23
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "121212121212121212121212|212121212121212121212121",
+        "target": "333333333333333333333333",
+        "detail": {
+          "length": 24
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "2121212121212121212121212|1212121212121212121212121",
+        "target": "3333333333333333333333333",
+        "detail": {
+          "length": 25
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "12121212121212121212121212|21212121212121212121212121",
+        "target": "33333333333333333333333333",
+        "detail": {
+          "length": 26
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "212121212121212121212121212|121212121212121212121212121",
+        "target": "333333333333333333333333333",
+        "detail": {
+          "length": 27
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "1212121212121212121212121212|2121212121212121212121212121",
+        "target": "3333333333333333333333333333",
+        "detail": {
+          "length": 28
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "21212121212121212121212121212|12121212121212121212121212121",
+        "target": "33333333333333333333333333333",
+        "detail": {
+          "length": 29
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "121212121212121212121212121212|212121212121212121212121212121",
+        "target": "333333333333333333333333333333",
+        "detail": {
+          "length": 30
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "2121212121212121212121212121212|1212121212121212121212121212121",
+        "target": "3333333333333333333333333333333",
+        "detail": {
+          "length": 31
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "12121212121212121212121212121212|21212121212121212121212121212121",
+        "target": "33333333333333333333333333333333",
+        "detail": {
+          "length": 32
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "212121212121212121212121212121212|121212121212121212121212121212121",
+        "target": "333333333333333333333333333333333",
+        "detail": {
+          "length": 33
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "1212121212121212121212121212121212|2121212121212121212121212121212121",
+        "target": "3333333333333333333333333333333333",
+        "detail": {
+          "length": 34
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "21212121212121212121212121212121212|12121212121212121212121212121212121",
+        "target": "33333333333333333333333333333333333",
+        "detail": {
+          "length": 35
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "121212121212121212121212121212121212|212121212121212121212121212121212121",
+        "target": "333333333333333333333333333333333333",
+        "detail": {
+          "length": 36
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ADD_COMPLEMENT_ALTERNATING_WORDS",
+        "source": "2121212121212121212121212121212121212|1212121212121212121212121212121212121",
+        "target": "3333333333333333333333333333333333333",
+        "detail": {
+          "length": 37
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "REDUCE_MOD_37",
+        "source": "word:terminal_2",
+        "target": "residue:2",
+        "detail": {
+          "width": 37
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "REDUCE_MOD_37",
+        "source": "word:terminal_1",
+        "target": "residue:1",
+        "detail": {
+          "width": 37
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "EXACT_SYMMETRIC_SPECTRUM",
+        "source": "matrix:121/212/121",
+        "target": "lambda*(lambda**2-3*lambda-6)",
+        "detail": {
+          "trace": 3,
+          "trace_square": 21,
+          "determinant": 0
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "SUM_CYCLIC_ROTATIONS",
+        "source": "orbit:121/112/211",
+        "target": "444",
+        "detail": {
+          "factorization": "4*111=4*3*37"
+        },
+        "evidence": "EXACT_ARITHMETIC"
+      },
+      {
+        "operator": "ASYMPTOTIC_RATIO_LIMIT",
+        "source": "A/B, odd lengths",
+        "target": "7/4",
+        "detail": {
+          "domain": "odd positive lengths n\u2192infinity"
+        },
+        "evidence": "PROVED_LIMIT"
+      },
+      {
+        "operator": "ASYMPTOTIC_RATIO_LIMIT",
+        "source": "B/A, odd lengths",
+        "target": "4/7",
+        "detail": {
+          "domain": "odd positive lengths n\u2192infinity"
+        },
+        "evidence": "PROVED_LIMIT"
+      }
+    ],
+    "new_edge_total": 64,
+    "previous_edge_records": 11121,
+    "combined_edge_records": 11185,
+    "matrix_spectrum_exact": [
+      "0",
+      "(3+sqrt(33))/2",
+      "(3-sqrt(33))/2"
+    ],
+    "three_digit_orbit": [
+      121,
+      112,
+      211
+    ],
+    "37_digit_difference": "909090909090909090909090909090909091",
+    "37_digit_sum": "3333333333333333333333333333333333333",
+    "limitations": {
+      "finite_37_digit_ratio_is_exactly_seven_four": false,
+      "decimal_fraction_digital_root_requires_specified_scaling": true,
+      "prime_or_rh_results_claimed": false,
+      "full_length_ratio_limit_exists": false
+    }
+  }
+}

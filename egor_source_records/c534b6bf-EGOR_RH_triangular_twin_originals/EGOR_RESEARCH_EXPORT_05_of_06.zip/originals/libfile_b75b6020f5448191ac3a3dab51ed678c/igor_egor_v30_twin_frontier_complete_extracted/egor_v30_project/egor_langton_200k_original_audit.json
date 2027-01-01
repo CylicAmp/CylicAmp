@@ -1,0 +1,65 @@
+{
+  "algorithm": "standard Langton left black/right white, toggle then move, heading N E S W, origin white",
+  "all_cycle_gains": {
+    "10": 1,
+    "12": 1826
+  },
+  "black_at_next": 726,
+  "black_at_onset": 716,
+  "checkpoints": {
+    "10080": 726,
+    "103576": 11514,
+    "113976": 12714,
+    "124376": 13914,
+    "134776": 15114,
+    "145176": 16314,
+    "155576": 17514,
+    "165976": 18714,
+    "176376": 19914,
+    "186776": 21114,
+    "197176": 22314,
+    "200000": 22640,
+    "20376": 1914,
+    "30776": 3114,
+    "41176": 4314,
+    "51576": 5514,
+    "61976": 6714,
+    "72376": 7914,
+    "82776": 9114,
+    "93176": 10314,
+    "9976": 716
+  },
+  "cycle_displacement": [
+    -2,
+    2
+  ],
+  "cycles": 1827,
+  "engine": "set",
+  "final_ant": [
+    -3672,
+    3644,
+    0
+  ],
+  "final_black": 22640,
+  "first_cycle_gain": 10,
+  "independent_crosscheck": {
+    "aligned_blackcounts_equal": true,
+    "final_tape_equal": true,
+    "second_engine": "complex-coordinate/dict",
+    "trajectory_equal": true
+  },
+  "net_odd_flips_per_cycle": {
+    "34": 1827
+  },
+  "onset_direction": 9977,
+  "onset_moves": 9976,
+  "period": 104,
+  "remainder": 16,
+  "remaining_cycle_gains": {
+    "12": 1826
+  },
+  "snapshot_translated_symmetric_diff": 796,
+  "source_sha256": "f577852ec9ae17c41d1aee45a517007d9517011ea7f6235ca5356390ba460de0",
+  "steps": 200000,
+  "timestamp_utc": "2026-10-09T17:43:59.881644+00:00"
+}

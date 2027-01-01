@@ -1,0 +1,9 @@
+{
+  "holdout_exact_three_slot_balances": 250,
+  "holdout_states": 1000,
+  "new_full_suite_tests": 391,
+  "note": "Video motivates model; pixel data not proof of exact Fibonacci dimensions.",
+  "old_files_identical": 179,
+  "status": "PASS",
+  "video_sha256": "ef9d7d360f78ccdd641663598afa4436754298dedbf7e1c60090349735ad55e5"
+}

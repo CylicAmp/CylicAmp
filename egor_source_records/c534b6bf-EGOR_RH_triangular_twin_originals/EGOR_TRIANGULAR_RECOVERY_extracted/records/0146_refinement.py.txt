@@ -1,0 +1,50 @@
+"""Counterexample-driven feature refinement; validation chooses deployment.
+Original heldout labels remain excluded. A fresh prospective test is frozen first.
+"""
+from pathlib import Path
+import sys,json
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+import numpy as np
+from research_v37.experiments import candidates,features,evaluate,DOMAINS,group
+from research_v37.neural import Selector,metrics,precision_probe,quantize
+from research_v37.quantized import export
+OUT=ROOT/'research_v37/results'
+
+def features_v2(c):
+    f=features(c);a,b=c['a'],c['b'];d=c['domain']
+    if d=='triangular_period':f[4:6]=[a/1200,b/2400]
+    elif d=='cyclic_integrality':f[4:6]=[a/2000,b/12]
+    elif d=='twin_obstruction':f[4:6]=[a/2000,b/a]
+    else:f[4:6]=[a/15,b/30]
+    return f
+
+def run():
+    rows=json.loads((OUT/'initial_experiments.json').read_text());cycles=json.loads((OUT/'recursive_neural_cycles.json').read_text())
+    extra=[r for c in cycles for k in ('new_observations','random_control_observations') for r in c[k]]
+    train=[r for r in rows if int(r['id'][:8],16)%10<7]+extra
+    valid=[r for r in rows if int(r['id'][:8],16)%10 in (7,8)]
+    seen={r['id'] for r in rows+extra}
+    pool=[c for c in candidates(20261013,4096) if group(c) not in seen]
+    # Freeze parameters before training; no prospective oracle calls yet.
+    fresh=[]
+    for d in DOMAINS:fresh.extend([c for c in pool if c['domain']==d][:64])
+    assert len(fresh)==256
+    (OUT/'prospective_test_parameters.json').write_text(json.dumps(fresh,indent=2))
+    X=lambda rs:[features_v2(r['case']) for r in rs];Y=lambda rs:[r['label'] for r in rs]
+    probe=precision_probe(X(train[:256]),Y(train[:256]));model=Selector(20261010,dtype=probe['selected']);model.fit(X(train),Y(train),epochs=120,seed=20261010)
+    validation=metrics(Y(valid),model.forward(X(valid)));prior=Selector.load(OUT/'selector_weights.npz');priorval=metrics(Y(valid),prior.forward([features(r['case']) for r in valid]))
+    accepted=validation['log_loss']<priorval['log_loss']
+    model.save(OUT/'selector_refined_weights.npz')
+    # Quantization calibration excludes both old and prospective test parameters.
+    attempts=[];q=None
+    for bits in (4,6,8,10,12):
+        trial=quantize(model,X(train+valid),bits=bits);attempts.append({k:v for k,v in trial.items() if k not in ('blocks','mean','scale')})
+        if trial['accepted']:q=trial;break
+    packing=export(q,OUT/'selector_refined_packed.bin') if q else None
+    if q:
+        q['attempts']=attempts;(OUT/'quantized_refined_selector.json').write_text(json.dumps(q,indent=2))
+    test=[evaluate(c) for c in fresh];assert not ({r['id'] for r in test}&seen)
+    # Evaluation occurs after the acceptance decision; it cannot choose deployment.
+    report={'architecture':list(model.sizes),'training_count':len(train),'validation_count':len(valid),'prospective_test_count':len(test),'feature_change':'domain-specific parameter scaling; no oracle-derived features','validation_refined':validation,'validation_prior':priorval,'accepted_by_validation':accepted,'prospective_test_refined':metrics(Y(test),model.forward(X(test))),'prospective_test_prior':metrics(Y(test),prior.forward([features(r['case']) for r in test])),'precision_probe':probe,'quantization_attempts':attempts,'packed_storage':packing,'labels_used_for_acceptance':'previous validation only','old_holdout_labels_used_for_training':False,'prospective_holdout_labels_used_for_training_or_acceptance':False,'weight_updates':model.updates,'boundary_case':{'case':{'domain':'summation_stagnation','a':11,'b':0},'score_prior':float(prior.forward([features({'domain':'summation_stagnation','a':11,'b':0})])[0]),'score_refined':float(model.forward([features_v2({'domain':'summation_stagnation','a':11,'b':0})])[0]),'checker_label':1},'scope':'small generated-parameter task families; confidence never supersedes checker'}
+    (OUT/'prospective_test_observations.json').write_text(json.dumps(test,indent=2));(OUT/'refinement_report.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+if __name__=='__main__':run()

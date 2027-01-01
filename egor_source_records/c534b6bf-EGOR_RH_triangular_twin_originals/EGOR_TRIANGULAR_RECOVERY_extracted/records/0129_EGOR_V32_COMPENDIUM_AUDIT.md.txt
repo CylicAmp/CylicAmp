@@ -1,0 +1,177 @@
+# Egor v0.32 — perfect-number filters and formal compendium audit
+
+The even-perfect-number invariant is correct. The supplied SIEM routing semantics, unrestricted reversal claim, spectral root assignment, and quantum-coherence inference need the corrections below. This package preserves prior Egor versions and adds a portable module at the requested relative path `forensic/audits/perfect_number_siem_filter.py`. No CylicAmp git checkout or repository URL, live LWE implementation, or SIEM endpoint was supplied; no external repository or service was changed.
+
+## 1. Perfect-number theorem and proof
+
+Euclid–Euler: N is even perfect iff N=2^(p-1)(2^p-1) with2^p-1 prime. A Mersenne-prime exponent p must be prime; the converse fails, as2^11-1=2047=23*89. For N>6, p is odd and at least3.
+
+Put x=2^(p-1)=4^((p-1)/2). Then x=1 mod3, so x=1+3k and
+
+```text
+N=x(2x-1)
+ =(1+3k)(1+6k)
+ =1+9k+18k^2
+ =1 mod9.
+```
+
+Hence dr(N)=1. Since4 dividesN for p>=3, the stronger necessary bound is N=28 mod36. The special case p=2 gives N=6.
+
+The triangular identity is
+
+```text
+m=2^p-1
+m(m+1)/2=(2^p-1)*2^p/2=2^(p-1)(2^p-1)=N.
+```
+
+The odd-cube identity is
+
+```text
+F(n)=n^2(2n^2-1)
+F(n)-F(n-1)=(2n-1)^3; F(0)=0.
+sum_(k=1)^n (2k-1)^3=n^2(2n^2-1).
+```
+
+For odd p, set n=2^((p-1)/2), so n^2=2^(p-1) and2n^2-1=2^p-1. This proves the supplied odd-cube representation. The cube formula by itself does not always imply residue1: n=3 gives1+27+125=153=0 mod9. Precisely, the sum is0 mod9 when3 dividesn and1 otherwise. The required power-of-two term count is not divisible by3.
+
+The triangle and odd-cube identities also hold for many nonperfect numbers constructed from composite Mersenne factors. For p=9, N=130816 has mod9=1 and mod36=28 but is not perfect. No representation identity alone proves primality.
+
+Primary proof references: [Lehmer's paper](https://t5k.org/mersenne/literature/lehmer.html) and [Mathlib Lucas–Lehmer formalization](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LucasLehmer.html). The tests use the deterministic recurrence s0=4, s_(k+1)=(s_k^2-2) mod(2^p-1), for p-2 iterations when p is an odd prime; p=2 is handled separately.
+
+## 2. Correct routing semantics and measured filter improvement
+
+A modular pass is a necessary-condition pass, not authorization or a perfection certificate. The supplied code also admits1, odd19, negative-8, and boolTrue as trusted values. Its outputs for the original six supplied examples are reproducible, but those examples do not test its false-positive behavior.
+
+| Input | Supplied route | Corrected arithmetic verdict |
+|---:|---|---|
+| 6 | Trusted execution | Verified perfect value; no execution authority |
+| 28 | Trusted execution | Candidate; deeper test verifies perfection |
+| 496 | Trusted execution | Candidate; deeper test verifies perfection |
+| 8128 | Trusted execution | Candidate; deeper test verifies perfection |
+| 497 | Quarantine | Even-perfect claim rejected |
+| 8130 | Quarantine | Even-perfect claim rejected |
+| 10 | Trusted execution | Rejected by stronger necessary conditions |
+| 19 | Trusted execution | Rejected: even-perfect claim requires even input |
+| 64 | Trusted execution | Residues pass; Euclid–Euler form fails |
+| 130816 | Trusted execution | Form passes; exponent9 is composite |
+| 2096128 | Trusted execution | Exponent11 prime; Mersenne factor composite |
+
+The new fast filter checks positive integer type, excludes bool, applies the even-perfect scope and exceptional6, and checks mod36. Passing candidates return DEEP_VALIDATION_REQUIRED. No function authorizes code execution or performs a live SIEM action.
+
+Deeper verification strips the power-of-two factor using exact integer operations, recovers p, checks the odd factor against2^p-1, and uses Lucas–Lehmer. It does not factor the entire N. Verification has an explicit default exponent budget4096 and returns UNVERIFIED_RESOURCE_BOUNDARY beyond that budget; the budget is not a storage width. A mathematical value verdict cannot confer execution trust.
+
+An independent proper-divisor-sum sieve exhaustively checked1..10000:
+
+| Result | Count |
+|---|---:|
+| Actual perfect numbers:6,28,496,8128 | 4 |
+| Values accepted by supplied trusted-execution router | 1113 |
+| Nonperfect values accepted by supplied router | 1109 |
+| Candidates after corrected necessary filters | 279 |
+| Nonperfect candidates still requiring rejection | 275 |
+| Values accepted by deeper verification | 4 |
+
+These are finite measurements. The stronger fast filter reduces candidate volume in this tested domain, but it remains insufficient to prove perfection.
+
+## 3. Complexity, precision and checksum boundaries
+
+Modulo9 or36 on an arbitrary b-bit integer is not generally O(1) bit work. It scans a representation whose size grows with b. Calling modulo a constant number of times does not make its bit complexity constant. The tests use exact Python integers, not a default32-bit/64-bit representation.
+
+The decimal streaming filter updates r=(10r+d)%36, so it avoids materializing the whole integer. It takes O(decimal digit count) time, with fixed modular state. Representing36 residue states requires6 information bits; that is a mathematical storage lower bound, not a claim about actual Python-object allocation. The supplied test processes a10001-digit decimal power of10 without constructing that integer and correctly leaves it as a candidate. Decimal powers10^d for d>=2 satisfy the stronger residue condition too; this further illustrates why residues do not prove perfection.
+
+A delta divisible by9 is invisible to mod9. A delta divisible by36 is invisible to mod36. Example:28+36=64 passes both residues and is still nonperfect. These checks can detect specified inconsistencies; they are not cryptographic authenticators and cannot determine that an external actor caused a discrepancy.
+
+For LWE arithmetic modulo q, the projection [x]_q -> [x]_9 is well-defined iff9 dividesq. Necessity follows by comparing representatives0 andq; sufficiency follows because adding any multiple ofq then changes no mod9 residue. For q=17,1 and18 represent the same LWE residue but have mod9 residues1 and0. A checksum of a selected canonical encoding is possible; an intrinsic quotient-ring homomorphism cannot be assumed for arbitrary q. No actual q or LWE error distribution was supplied.
+
+## 4. Axioms I and II
+
+For a decimal digit a in0..9, rev(2a)=2a iff a<=4. The carry floor(2a/10) changes from0 to1 at a=5. The predicate was exhaustively checked over all ten digits. Without the digit-domain restriction, a=11 is a counterexample:2a=22 is palindromic despite a>=5. The threshold does not by itself establish a cryptographic or SIEM integrity property.
+
+For any nonnegative integer2a, write2a=10q+r. Since10=1 mod9,2a=q+r mod9. Thus dr(2a)=dr((2a)%10+(2a)//10). This is a legitimate carry-consistency identity, not a proof that every checksum change is corruption.
+
+The canonical ring homomorphism is pi(n)=n%9, with codomain residues0..8. The zero-preserving digital-root labels0 and9 both encode residue0. Ordinary integer addition/multiplication on labels0..9 are not the quotient-ring operations unless followed by reduction. The labels can be used, but their decoding and operations must be defined.
+
+Parity is not invariant under changing an integer representative by9:1 and10 have the same mod9 residue and different parity. Parity of a canonical residue is a defined derived statistic, not a representation-independent ring invariant.
+
+## 5. Spectral lemma correction and ZEOM use
+
+The supplied P(x)=x^3-x^2-2 does not have the asserted roots:
+
+```text
+P(2)=8-4-2=2, not0.
+```
+
+Computed at50 decimal digits, its roots are approximately
+
+```text
+1.695620769559862057416367
+-0.347810384779931028708184 ±1.02885225413669240343308 i
+```
+
+The complex-root modulus is approximately1.086052035863345. They are not unit cube roots and do not force a period3 attractor. The dominant real root lies between1 and2; polynomial residuals are recorded in the JSON audit.
+
+For the desired roots2 and exp(±2pi*i/3), the correct polynomial is
+
+```text
+(x-2)(x^2+x+1)=x^3-x^2-x-2.
+```
+
+Explicit synthetic companion matrices are provided and their characteristic coefficients verified exactly. The original companion has max row sum2, so2 can be retained as an induced-infinity-norm bound for that stated matrix, even though it is not an eigenvalue. No actual simulation transition matrix was supplied. Spectral radius alone does not give a uniform transient norm bound for every similar or nonnormal matrix.
+
+For the corrected companion C, define
+
+```text
+P_PF=(C^2+C+I)/7
+Q=I-P_PF.
+```
+
+Exact rational checks give P_PF^2=P_PF, rank(Q)=2, and C^3 Q=Q. This certifies the period3 invariant subspace for the stated synthetic matrix. Unit-modulus motion is neutral, not attracting. After normalization by2, `(C/2)^3 Q=Q/8`, so the cyclic component decays. These checks can be integrated into ZEOM's rank/projector/residual gates once an actual intended operator is supplied; the claimed period must not be imposed on unrelated operators.
+
+## 6. Downset theorem status
+
+The earlier independent action checker remains included. The claimed orbit sizes sum120, but numbers alone do not prove U/G. The poset, intended U (all ideals or a specifically defined invariant subset), and generator action are still needed. A lookup table constructed from a partition is not independent evidence of the action.
+
+Birkhoff's representation theorem concerns the distributive lattice of all order ideals of a finite poset. The size-five stratum need not form a lattice: intersections or unions can leave the stratum. A fixed-cardinality atlas therefore needs its own action and universe definition, rather than inheriting a complete lattice certificate from Birkhoff's theorem.
+
+## 7. Optical-cat conjecture correction
+
+With mu=|alpha|^2=2.4,
+
+```text
+s=< -alpha | alpha >=exp(-2mu)=exp(-4.8)
+ =0.00822974704902002884136202676607 <0.01.
+```
+
+This is overlap between two states. It does not identify the actual state in a cavity or certify survival of coherence. For a coherent state or the equal incoherent mixture of|alpha> and|-alpha>,
+
+```text
+P_odd=(1-s)/2
+ =0.495885126475489985579318986617.
+```
+
+The normalized general cat is
+
+`(|alpha>+exp(i theta)|-alpha>)/sqrt(2(1+s*cos(theta)))`.
+
+Its odd probability is `(1-s)(1-cos(theta))/(2(1+s*cos(theta)))`. An ideal even cat (theta=0) has exactly P_odd=0 by cancellation of odd Fock amplitudes. An ideal odd cat (theta=pi) has P_odd=1. The overlap size alone does not impose either parity. One conditional photon loss maps the ideal even superposition to the odd superposition. Other even-parity states can also have P_odd=0, so that fact alone does not certify a cat state.
+
+The equal incoherent mixture has purity(1+s^2)/2, approximately0.500034, while an ideal normalized cat is pure. No density matrix, tomography, loss process or experimental measurement was supplied. The numerical calculations are finite high-precision evaluations, not certified interval computations or an optical experiment.
+
+Primary research on constructing even-parity cats: https://quantum-journal.org/papers/q-2020-03-02-239/
+
+## 8. Exponent skips and continuation
+
+p=4 and6 are composite exponents and cannot produce Mersenne primes. p=11 is prime but M11=2047=23*89 is composite. The tested Mersenne-prime exponents2,3,5,7,13,17,19,31,61,127 pass Lucas–Lehmer in the new tests. This is a tested finite list, not a claim about the latest known-prime inventory.
+
+`dr(17)=1+7=8`. Literal17 is not1+8. No executable “skip the first eight” rule was found in the supplied text or current Python/Markdown project sources; no replacement rule was invented.
+
+```bash
+python3 -m pip install -r requirements_v29.txt
+python3 -m unittest test_igor_compendium_v32
+python3 igor_compendium_v32.py
+python3 verify_v32.py
+```
+
+Artifacts include the portable perfect-number filter, identities and proofs, finite sieve comparison, decimal streaming test, spectral companions/projectors, quantum-state comparison, source-claim snapshot, continuation checkpoint and validation receipts. Earlier source files and test artifacts are preserved byte for byte.
+
+Validation:633 tests passed,0 errors,0 failures, including17 new compendium checks. Every v0.31 archive entry was preserved byte for byte.

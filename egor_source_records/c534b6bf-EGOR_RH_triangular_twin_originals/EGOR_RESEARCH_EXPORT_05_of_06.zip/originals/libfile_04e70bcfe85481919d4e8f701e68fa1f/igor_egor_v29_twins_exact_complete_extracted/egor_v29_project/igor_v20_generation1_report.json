@@ -1,0 +1,21 @@
+{
+  "content_sha256": "32995f4369cc505e4164baff79b6053785e67239e839586d3024ff0474551954",
+  "end_reason": "round_limit",
+  "history_chain_sha256": "fab021d95847244c70bf7f6af52d8c49b3ed441188d399f5db124faeda2fd5f2",
+  "max_saved_claims": 64,
+  "max_saved_events": 40,
+  "remaining_experiments": 188,
+  "rounds_this_run": 24,
+  "rounds_total": 24,
+  "schema": "igor.productive-recursion.run.v20",
+  "start_round": 0,
+  "state": "/mnt/data/egor_v20_project/igor_v20_state.json",
+  "totals": {
+    "errors": 0,
+    "finite_verified": 2,
+    "new_to_ledger": 20,
+    "previously_known": 2,
+    "proof_claims": 20,
+    "refuted": 2
+  }
+}

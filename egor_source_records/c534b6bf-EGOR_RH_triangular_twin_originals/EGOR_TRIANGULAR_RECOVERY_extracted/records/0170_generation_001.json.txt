@@ -1,0 +1,89 @@
+{
+  "after_round": 63,
+  "before_round": 60,
+  "checkpoint_digest": "810919b35e8583c9964f8f7f141659277a111d995fd955d0fde002b567a2ce27",
+  "domains": {
+    "balancing_complements": 2,
+    "triangular_modular": 1
+  },
+  "events": [
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "balancing_complements:10",
+      "mathematical_grade": "FINITE_VERIFIED",
+      "parameters": {
+        "base": 10
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "conservation and greedy balancing",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "989847133544e581f0fa76d54978d80f82cd606bbf8dfc68f0a276504ed41799",
+      "round": 61,
+      "same_mechanism_seen_before": false,
+      "semantic_signature": "balancing_complements",
+      "source_domain": "balancing_complements",
+      "was_marked_new_to_ledger": false,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "balancing_complements:8",
+      "mathematical_grade": "FINITE_VERIFIED",
+      "parameters": {
+        "base": 8
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "conservation and greedy balancing",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "879b169a8a23b7e8c5559fa35e1bc7082fe5a4252faa3361e27b5a3afea2c4a7",
+      "round": 62,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "balancing_complements",
+      "source_domain": "balancing_complements",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "triangular_modular:24",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "modulus": 24
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "350a80a650481c8c2e2238d62e9e173714bdc6876e9ca1f034b88783e3b1e83f",
+      "round": 63,
+      "same_mechanism_seen_before": false,
+      "semantic_signature": "triangular_modular",
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": false,
+      "worker_error": null
+    }
+  ],
+  "exhausted": false,
+  "external_world_first_claims": 0,
+  "first_seen_semantic_families": 2,
+  "generation": 1,
+  "grades": {
+    "FINITE_VERIFIED": 2,
+    "PROVED": 1
+  },
+  "independently_verified_counterexamples": 0,
+  "limitations": [
+    "Preprogrammed candidate families; bounded exploration not general self-directed reasoning.",
+    "Evaluator PROVED grade is a local certificate, not external peer review.",
+    "Zero world-first discoveries established; novelty is internal unless prior art is checked.",
+    "No guarantee of indefinite host uptime, storage or new experiments.",
+    "Worker process memory/timeout caps; exact integer arithmetic for all modular tests."
+  ],
+  "new_rounds": 3,
+  "schema": "igor.balanced-recursion.v29"
+}

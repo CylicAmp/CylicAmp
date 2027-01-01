@@ -1,0 +1,14 @@
+{
+  "content_sha256": "d15206c040b83f067805c5fc7586647ca3bb66515fdc1acbf9eaf13557f0bc31",
+  "counterexamples": [],
+  "evaluation_ok": true,
+  "generated_utc": "2026-10-09T20:27:26.438519+00:00",
+  "grade": "FINITE_VERIFIED",
+  "independent_oracle": true,
+  "new_address_space_cap_mib": 768,
+  "original_error": "MemoryError under a 384 MiB RLIMIT_AS worker cap",
+  "original_event_retained_in_checkpoint": true,
+  "original_event_round": 25,
+  "schema": "igor.v20.resource_retest",
+  "source_sha256": "17ba99f638f5053e2795f60b1cd56e254d81250bdd802175eb2c84996908dbba"
+}

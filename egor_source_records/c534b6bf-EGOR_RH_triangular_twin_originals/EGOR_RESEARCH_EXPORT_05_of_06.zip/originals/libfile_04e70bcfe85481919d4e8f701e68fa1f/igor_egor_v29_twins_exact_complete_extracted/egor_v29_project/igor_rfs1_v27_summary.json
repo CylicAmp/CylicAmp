@@ -1,0 +1,54 @@
+{
+  "actual_legal_liability_determinations": 0,
+  "actual_platform_evidence_collected": 0,
+  "audit_sha256": "fccaf9c3f33167ef4e7ba34e6491bc17da1e1b7ae1e18abeb62aa1fd64227e6f",
+  "cases": {
+    "breach": {
+      "audit_file": "igor_rfs1_v27_breach_audit.json",
+      "counts": {
+        "CONFLICT": 1,
+        "FAIL": 5,
+        "INDETERMINATE": 0,
+        "PASS": 1
+      },
+      "input_file": "rfs1_vectors/breach_synthetic.json",
+      "report_sha256": "a44487f4e506631825f8607e22de97e9acf815f087e66736c67d6d6a0531334c",
+      "technical_findings_count": 6
+    },
+    "compliant": {
+      "audit_file": "igor_rfs1_v27_compliant_audit.json",
+      "counts": {
+        "CONFLICT": 0,
+        "FAIL": 0,
+        "INDETERMINATE": 0,
+        "PASS": 7
+      },
+      "input_file": "rfs1_vectors/compliant_synthetic.json",
+      "report_sha256": "ad1341080f154fbde045854b168383df5ba5b6c502b2b686204679091b739fcb",
+      "technical_findings_count": 0
+    },
+    "unknown": {
+      "audit_file": "igor_rfs1_v27_unknown_audit.json",
+      "counts": {
+        "CONFLICT": 0,
+        "FAIL": 0,
+        "INDETERMINATE": 7,
+        "PASS": 0
+      },
+      "input_file": "rfs1_vectors/unknown_synthetic.json",
+      "report_sha256": "a487198eefd3bfb70f5f0c8abddb62a0e4ec1a48c2272ab113e3a2fad24db614",
+      "technical_findings_count": 0
+    }
+  },
+  "fixture_type": "SYNTHETIC ONLY",
+  "outcome_criteria": {
+    "P1": "material reachable contradiction of explicitly scoped public commitment",
+    "P2": "measured cost ratio > declared kappa with matching contexts and calibrated cost",
+    "P3": "witnessed crossing outside time/purpose/recipient/data-category permissions",
+    "P4": "preregistered material, statistically significant and powered binary cohort gap; no causation implied",
+    "P5": "actually recomputed same spec-file SHA256 with asserted vector receipt",
+    "P6": "present after expiry or verified late deletion",
+    "P7": "two independent classes agree or disagree; conflict is not liability"
+  },
+  "schema": "egor.rfs1.reference.audit.v1"
+}

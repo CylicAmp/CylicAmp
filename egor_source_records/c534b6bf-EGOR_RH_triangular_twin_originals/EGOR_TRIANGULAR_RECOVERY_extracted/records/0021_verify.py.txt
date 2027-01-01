@@ -1,0 +1,119 @@
+"""Check exact certificate arithmetic using the Python standard library."""
+import argparse
+from fractions import Fraction as Q
+from hashlib import sha256
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+BOUND = Q(44496791, 25000000)
+PHYSICAL_SHA256 = '3077b5a8011868ff8a9200590bebb73cb41ad3ba10b09eb37860d5074c3b1653'
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def atan_bounds(den, terms):
+    partial = sum((Q((-1)**k, (2*k+1)*den**(2*k+1)) for k in range(terms)), Q(0))
+    following = partial + Q((-1)**terms, (2*terms+1)*den**(2*terms+1))
+    return min(partial, following), max(partial, following)
+
+
+def pi_bounds():
+    a, b = atan_bounds(5, 100), atan_bounds(239, 30)
+    return 16*a[0]-4*b[1], 16*a[1]-4*b[0]
+
+
+def decimal_ball_upper(ball):
+    require(set(ball) == {'m', 'r', 'e'}, 'Malformed decimal ball')
+    require(isinstance(ball['e'], int) and Q(ball['r']) >= 0, 'Invalid ball radius or exponent')
+    return (Q(ball['m'])+Q(ball['r']))*Q(10)**ball['e']
+
+
+def check_inventory():
+    inventory = read(HERE/'inventory.json')
+    require(set(inventory['files']) == {p.name for p in HERE.iterdir() if p.is_file()}-{'inventory.json'},
+            'Source inventory differs from this directory')
+    for name, item in inventory['files'].items():
+        require(Path(name).name == name, 'Inventory names must be flat')
+        require(digest(HERE/name) == item['sha256'], 'File hash differs: '+name)
+    return len(inventory['files'])
+
+
+def check(certificate, circle):
+    require(digest(HERE/'physical.json') == PHYSICAL_SHA256, 'Physical input hash differs')
+    physical = read(HERE/'physical.json')
+    poly = {int(k): Q(v) for k, v in physical['P'].items()}
+    require(set(poly) == set(range(1, 82, 2)), 'Unexpected preprocessing degrees')
+    norm = sum(map(abs, poly.values()), Q(0))
+    require(norm == 1-Q(1, 10**12), 'Preprocessing norm differs')
+    c = read(certificate)
+    require(c['degree'] == 403, 'Unexpected head degree')
+    coverage = c['coverage']
+    require(coverage == {'frequency_nodes': 768, 'triangular_pairs': 295296,
+                        'weighted_terms': 589824, 'circle_panels': 2048}, 'Incomplete coverage')
+    require(len(c['coefficients']) == 404, 'Incomplete coefficient array')
+    intervals = [tuple(map(Q, row)) for row in c['coefficients']]
+    require(all(len(row) == 2 and row[0] <= row[1] for row in intervals), 'Invalid coefficient interval')
+    require(all(row == (0, 0) for row in intervals[::2]), 'Unexpected even coefficient')
+    error = Q(c['head_analytic_error_upper'])
+    require(0 < error < Q(16, 10**11), 'Analytic head allowance exceeds recorded ceiling')
+    head = intervals[1][0]-sum((max(abs(a), abs(b)) for a, b in intervals[3::2]), Q(0))-error
+    require(head == Q(c['head_lower']), 'Head aggregation differs')
+    panel_data = read(circle)
+    require(panel_data['panels'] == 2048, 'Incomplete circle partition')
+    balls = panel_data.get('fourth_derivative_upper')
+    if balls is None:
+        require([r['index'] for r in panel_data['intervals']] == list(range(2048)), 'Circle panel indices differ')
+        balls = [r['fourth_derivative_upper'] for r in panel_data['intervals']]
+    require(len(balls) == 2048, 'Missing circle bound')
+    upper = list(map(decimal_ball_upper, balls))
+    require(all(v > 0 for v in upper), 'Invalid derivative bound')
+    mean_square = sum((v*v for v in upper), Q(0))/2048
+    require(mean_square == Q(c['Q4_upper']), 'Circle mean-square aggregation differs')
+    C4 = Q(1006651833, 2048)
+    require(mean_square <= C4*C4, 'Fourth-derivative norm exceeds rational ceiling')
+    tail = Q(c['tail_upper'])
+    require(tail == Q(1, 10000) and C4*C4 < 14*403**7*tail*tail, 'Tail comparison failed')
+    gamma = head-tail
+    require(gamma == Q(c['gamma_lower']), 'Gamma differs')
+    pi_lo, pi_hi = pi_bounds()
+    require(list(map(Q, c['pi_bounds'])) == [pi_lo, pi_hi], 'Machin intervals differ')
+    margin = 2*BOUND*gamma-pi_hi
+    require(margin > 0, 'Theorem comparison failed')
+    return {'status': 'PASS', 'bound': str(BOUND), 'bound_decimal': '1.77987164',
+            'head_lower': str(head), 'gamma_lower': str(gamma),
+            'positive_comparison_margin': str(margin),
+            'coverage': coverage, 'preprocessing_l1_norm': str(norm),
+            'certificate_sha256': digest(certificate), 'circle_sha256': digest(circle)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--certificate', type=Path, default=HERE/'certificate.json')
+    parser.add_argument('--circle', type=Path, default=HERE/'circle_bounds.json')
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    count = check_inventory()
+    result = check(args.certificate, args.circle)
+    result['source_files_checked'] = count
+    if args.output:
+        with args.output.open('x', encoding='utf-8') as stream:
+            json.dump(result, stream, indent=2)
+            stream.write('\n')
+    print('PASS: K_G^R <= 1.77987164; exact positive margin =', float(Q(result['positive_comparison_margin'])))
+    print('Checked 404 coefficient intervals, 2048 circle bounds, and', count, 'source/input files.')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,203 @@
+{
+  "evidence": "exact algebraic proof + independently equivalent Burnside/divisor counts + finite enumeration",
+  "full_permutation_extension": {
+    "all_class_average": 555,
+    "burnside_denominator": 54,
+    "burnside_numerator": 1026,
+    "example_123_orbit_size": 54,
+    "group": "C9 x S3, all 6 coordinate permutations",
+    "number_classes": 19,
+    "orbit_size_histogram": {
+      "18": 1,
+      "27": 8,
+      "54": 9,
+      "9": 1
+    }
+  },
+  "general_formula": "N(L)=(1/(9L)) sum_{q|L} phi(q)*gcd(9,q)*9^(L/q)",
+  "input_transformations": {
+    "1_plus_digits_of_23_plus_1": 7,
+    "23_plus_23_plus_23_plus_111": 180,
+    "2_plus_13": 15,
+    "both_digital_roots": 9,
+    "concat_23_23_23_111": 232323111,
+    "digital_root_of_15": 6
+  },
+  "lengths": [
+    {
+      "alphabet_words": 9,
+      "classes_burnside": 1,
+      "classes_enumerated": 1,
+      "classes_formula": 1,
+      "common_orbit_average": 5,
+      "length": 1,
+      "sizes": {
+        "9": 1
+      }
+    },
+    {
+      "alphabet_words": 81,
+      "classes_burnside": 5,
+      "classes_enumerated": 5,
+      "classes_formula": 5,
+      "common_orbit_average": 55,
+      "length": 2,
+      "sizes": {
+        "18": 4,
+        "9": 1
+      }
+    },
+    {
+      "alphabet_words": 729,
+      "classes_burnside": 29,
+      "classes_enumerated": 29,
+      "classes_formula": 29,
+      "common_orbit_average": 555,
+      "length": 3,
+      "sizes": {
+        "27": 26,
+        "9": 3
+      }
+    },
+    {
+      "alphabet_words": 6561,
+      "classes_burnside": 185,
+      "classes_enumerated": 185,
+      "classes_formula": 185,
+      "common_orbit_average": 5555,
+      "length": 4,
+      "sizes": {
+        "18": 4,
+        "36": 180,
+        "9": 1
+      }
+    },
+    {
+      "alphabet_words": 59049,
+      "classes_burnside": 1313,
+      "classes_enumerated": 1313,
+      "classes_formula": 1313,
+      "common_orbit_average": 55555,
+      "length": 5,
+      "sizes": {
+        "45": 1312,
+        "9": 1
+      }
+    },
+    {
+      "alphabet_words": 531441,
+      "classes_burnside": 9865,
+      "classes_formula": 9865,
+      "common_orbit_average": 555555,
+      "length": 6
+    },
+    {
+      "alphabet_words": 4782969,
+      "classes_burnside": 75921,
+      "classes_formula": 75921,
+      "common_orbit_average": 5555555,
+      "length": 7
+    },
+    {
+      "alphabet_words": 43046721,
+      "classes_burnside": 597965,
+      "classes_formula": 597965,
+      "common_orbit_average": 55555555,
+      "length": 8
+    },
+    {
+      "alphabet_words": 387420489,
+      "classes_burnside": 4783029,
+      "classes_formula": 4783029,
+      "common_orbit_average": 555555555,
+      "length": 9
+    }
+  ],
+  "novelty": "not assessed; mathematical identities may be known",
+  "operators": {
+    "P": "position_rotate left",
+    "P_order_for_length_3": 3,
+    "R": "digit successor 1->2->...->9->1",
+    "R_order": 9,
+    "commute": true
+  },
+  "rejected_hypotheses": [
+    {
+      "claim": "all distinct-digit triples have orbit size 27",
+      "counterexample": "147 has 9 states"
+    },
+    {
+      "claim": "all triples have orbit size 27",
+      "counterexample": "111 has 9 states"
+    },
+    {
+      "claim": "each R step adds 111 to the decimal integer",
+      "counterexample": "789->891 changes by 102"
+    },
+    {
+      "claim": "R preserves the ordinary digit sum",
+      "counterexample": "123 sum=6, R(123)=234 sum=9"
+    }
+  ],
+  "schema": "igor.commuting_orbits.v21",
+  "scope": {
+    "alphabet": "1..9, no zero",
+    "input": "all finite words of positive digit symbols",
+    "unknown_mappings": [
+      "000=456",
+      "0=7",
+      "RO|LO / LE|RO"
+    ]
+  },
+  "source_sha256": "ca0f4ca066630b6cd1b340fd4ebe63170aaf1bff850bbf3f20597b6b348ec46e",
+  "triple": {
+    "all_combined_orbit_average": 555,
+    "orbit_categories": [
+      {
+        "classes": 1,
+        "number_distinct_digits": 1,
+        "orbit_size": 9
+      },
+      {
+        "classes": 8,
+        "number_distinct_digits": 2,
+        "orbit_size": 27
+      },
+      {
+        "classes": 2,
+        "number_distinct_digits": 3,
+        "orbit_size": 9
+      },
+      {
+        "classes": 18,
+        "number_distinct_digits": 3,
+        "orbit_size": 27
+      }
+    ],
+    "orbit_count": 29,
+    "orbit_size_histogram": {
+      "27": 26,
+      "9": 3
+    },
+    "position_orbit": [
+      123,
+      231,
+      312
+    ],
+    "position_orbit_average": 222,
+    "position_orbit_sum": 666,
+    "value_orbit": [
+      123,
+      234,
+      345,
+      456,
+      567,
+      678,
+      789,
+      891,
+      912
+    ],
+    "value_orbit_average": 555,
+    "value_orbit_sum": 4995
+  }
+}

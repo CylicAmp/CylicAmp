@@ -1,0 +1,114 @@
+{
+  "checkpoint_sha256": "5e651de4a75ca3237894f9fe68aca00d69a4afc626b29f095698bfaf45aaea65",
+  "event_grades": {
+    "REJECTED": 8
+  },
+  "events": [
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:fibonacci_universal_six:34",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 9,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:triangular_five_period:19",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 10,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:cyclic_mean_always_integral:8",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 11,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:fibonacci_universal_six:27",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 12,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:fibonacci_universal_six:23",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 13,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:cyclic_mean_always_integral:23",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 14,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:cyclic_mean_always_integral:30",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 15,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "counterexample_hunt:fibonacci_universal_six:25",
+      "mathematical_grade": "REJECTED",
+      "prior_art_category": "NOT_A_NOVELTY_CLAIM",
+      "public_originality": "UNDETERMINED",
+      "reason": "falsifications are evidence, not theorems",
+      "research_value": "COUNTEREXAMPLE_OR_ERROR",
+      "round": 16,
+      "source_domain": "counterexample_hunt",
+      "was_marked_new_to_ledger": false
+    }
+  ],
+  "literature_categories": {
+    "NOT_A_NOVELTY_CLAIM": 8
+  },
+  "new_rounds": 8,
+  "previous_rounds": 8,
+  "remaining": 196,
+  "schema": "igor.novelty_generation.v22",
+  "state_file": "igor_v22_future_state.json",
+  "total_rounds": 16,
+  "world_first_claims": 0
+}

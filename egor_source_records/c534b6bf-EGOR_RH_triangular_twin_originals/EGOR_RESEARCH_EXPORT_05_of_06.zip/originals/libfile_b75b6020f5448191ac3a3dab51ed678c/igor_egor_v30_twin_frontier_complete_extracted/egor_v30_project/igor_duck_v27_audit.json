@@ -1,0 +1,860 @@
+{
+  "atomic_claims": [
+    {
+      "claim": "Lacey Act originally constrained interstate transportation of unlawfully killed birds",
+      "grade": "SOURCE_REPORTED",
+      "id": "W01",
+      "sources": [
+        "USFWS_LACEY"
+      ]
+    },
+    {
+      "claim": "Lacey Act alone ended commercial market hunting",
+      "grade": "NOT_ESTABLISHED",
+      "id": "W02",
+      "missing": "historical counterfactual and causal attribution",
+      "sources": [
+        "USFWS_LACEY"
+      ]
+    },
+    {
+      "claim": "MBTA protects covered migratory birds except as authorized through regulations",
+      "grade": "LEGAL_TEXT",
+      "id": "W03",
+      "sources": [
+        "USFWS_MBTA"
+      ]
+    },
+    {
+      "claim": "Federal Duck Stamps direct ~98% of stamp receipts to habitat conservation",
+      "grade": "SOURCE_REPORTED",
+      "id": "W04",
+      "sources": [
+        "USFWS_STAMP"
+      ]
+    },
+    {
+      "claim": "2023 Duck Stamp Modernization Act is still only a proposed reform",
+      "correction": "Public Law 118-25 enacted Dec 19, 2023.",
+      "grade": "REFUTED_BY_SOURCE",
+      "id": "W05",
+      "sources": [
+        "DUCK_2023"
+      ]
+    },
+    {
+      "claim": "Missouri v Holland held the treaty-implementing MBTA valid against the Tenth Amendment challenge",
+      "grade": "LEGAL_TEXT",
+      "id": "W06",
+      "sources": [
+        "HOLLAND"
+      ]
+    },
+    {
+      "claim": "2008 model estimated 244 annual reading hours",
+      "grade": "SOURCE_REPORTED",
+      "id": "S801",
+      "sources": [
+        "CRANOR"
+      ]
+    },
+    {
+      "claim": "NameDrop reported about 74% PP skip and 98% missed TOS clauses",
+      "grade": "SOURCE_REPORTED",
+      "id": "S802",
+      "sources": [
+        "NAMEDROP"
+      ]
+    },
+    {
+      "claim": "The two marginals prove intent to conceal or causation from skipped PP to missed TOS terms",
+      "grade": "NOT_ESTABLISHED",
+      "id": "S803",
+      "missing": "joint behavior and causal identification",
+      "sources": [
+        "NAMEDROP"
+      ]
+    },
+    {
+      "claim": "A complaint can examine objectively misleading material practices even without proving an author wanted them unread",
+      "grade": "LEGAL_STANDARD",
+      "id": "S804",
+      "note": "Case-specific application required; not a finding about a particular provider.",
+      "sources": [
+        "FTC_DECEPTION"
+      ]
+    },
+    {
+      "claim": "An unfairness analysis is identical to a deception analysis",
+      "correction": "Standards differ; unfairness addresses substantial injury and countervailing benefits/avoidability.",
+      "grade": "REFUTED_BY_SOURCE",
+      "id": "S805",
+      "sources": [
+        "FTC_UNFAIRNESS",
+        "FTC_DECEPTION"
+      ]
+    }
+  ],
+  "duck_test_example": {
+    "intent_inferred": false,
+    "label": "INSUFFICIENT",
+    "legal_violation_inferred": false,
+    "max_fraction": 1.0,
+    "min_fraction": 0.5,
+    "positive_evidence": 2,
+    "signals": {
+      "complexity_burden": "OBSERVED",
+      "documented_design_link": "UNKNOWN",
+      "low_readership": "OBSERVED",
+      "objective_data_flow_gap": "UNKNOWN"
+    },
+    "unknown_signals": 2
+  },
+  "exhausted": true,
+  "mechanics": {
+    "privacy_notice": {
+      "actionable_minimum_cuts": [
+        [
+          [
+            "reading_cost",
+            "notice_skipped"
+          ],
+          [
+            "default_setting",
+            "data_processed"
+          ]
+        ],
+        [
+          [
+            "accept_terms",
+            "data_processed"
+          ],
+          [
+            "default_setting",
+            "data_processed"
+          ]
+        ]
+      ],
+      "case": "privacy_notice",
+      "edge_status_counts": {
+        "DERIVED_MATH": 1,
+        "NOT_ESTABLISHED": 4,
+        "PROPOSED_MECHANISM": 4
+      },
+      "open_edges": [
+        {
+          "cannot_conclude": "Provider intent, consumer harm, or a statutory violation from this arrow alone.",
+          "discriminating_test": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+          "edge": [
+            "accept_terms",
+            "data_processed"
+          ],
+          "evidence_needed": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+          "null_alternative": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+          "paths_depending_on_edge": 1,
+          "question": "Does changing accept_terms change data_processed under otherwise comparable conditions?",
+          "status": "NOT_ESTABLISHED"
+        },
+        {
+          "cannot_conclude": "Provider intent, consumer harm, or a statutory violation from this arrow alone.",
+          "discriminating_test": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+          "edge": [
+            "default_setting",
+            "data_processed"
+          ],
+          "evidence_needed": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+          "null_alternative": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+          "paths_depending_on_edge": 1,
+          "question": "Does changing default_setting change data_processed under otherwise comparable conditions?",
+          "status": "NOT_ESTABLISHED"
+        },
+        {
+          "cannot_conclude": "Provider intent, consumer harm, or a statutory violation from this arrow alone.",
+          "discriminating_test": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+          "edge": [
+            "enroll",
+            "default_setting"
+          ],
+          "evidence_needed": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+          "null_alternative": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+          "paths_depending_on_edge": 1,
+          "question": "Does changing enroll change default_setting under otherwise comparable conditions?",
+          "status": "PROPOSED_MECHANISM"
+        },
+        {
+          "cannot_conclude": "Provider intent, consumer harm, or a statutory violation from this arrow alone.",
+          "discriminating_test": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+          "edge": [
+            "enroll",
+            "notice_shown"
+          ],
+          "evidence_needed": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+          "null_alternative": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+          "paths_depending_on_edge": 1,
+          "question": "Does changing enroll change notice_shown under otherwise comparable conditions?",
+          "status": "PROPOSED_MECHANISM"
+        },
+        {
+          "cannot_conclude": "Provider intent, consumer harm, or a statutory violation from this arrow alone.",
+          "discriminating_test": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+          "edge": [
+            "material_term_missed",
+            "accept_terms"
+          ],
+          "evidence_needed": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+          "null_alternative": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+          "paths_depending_on_edge": 1,
+          "question": "Does changing material_term_missed change accept_terms under otherwise comparable conditions?",
+          "status": "PROPOSED_MECHANISM"
+        },
+        {
+          "cannot_conclude": "Provider intent, consumer harm, or a statutory violation from this arrow alone.",
+          "discriminating_test": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+          "edge": [
+            "notice_skipped",
+            "material_term_missed"
+          ],
+          "evidence_needed": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+          "null_alternative": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+          "paths_depending_on_edge": 1,
+          "question": "Does changing notice_skipped change material_term_missed under otherwise comparable conditions?",
+          "status": "NOT_ESTABLISHED"
+        },
+        {
+          "cannot_conclude": "Provider intent, consumer harm, or a statutory violation from this arrow alone.",
+          "discriminating_test": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+          "edge": [
+            "reading_cost",
+            "notice_skipped"
+          ],
+          "evidence_needed": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+          "null_alternative": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+          "paths_depending_on_edge": 1,
+          "question": "Does changing reading_cost change notice_skipped under otherwise comparable conditions?",
+          "status": "PROPOSED_MECHANISM"
+        },
+        {
+          "cannot_conclude": "Provider intent, consumer harm, or a statutory violation from this arrow alone.",
+          "discriminating_test": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+          "edge": [
+            "data_processed",
+            "privacy_impact"
+          ],
+          "evidence_needed": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+          "null_alternative": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+          "paths_depending_on_edge": 0,
+          "question": "Does changing data_processed change privacy_impact under otherwise comparable conditions?",
+          "status": "NOT_ESTABLISHED"
+        }
+      ],
+      "risk_paths": [
+        [
+          "enroll",
+          "default_setting",
+          "data_processed"
+        ],
+        [
+          "enroll",
+          "notice_shown",
+          "reading_cost",
+          "notice_skipped",
+          "material_term_missed",
+          "accept_terms",
+          "data_processed"
+        ]
+      ]
+    },
+    "waterfowl": {
+      "actionable_minimum_cuts": [
+        [
+          [
+            "commercial_hunting",
+            "unlawful_take"
+          ]
+        ],
+        [
+          [
+            "unlawful_take",
+            "interstate_trade"
+          ]
+        ],
+        [
+          [
+            "interstate_trade",
+            "population_pressure"
+          ]
+        ]
+      ],
+      "case": "waterfowl",
+      "edge_status_counts": {
+        "PROPOSED_MECHANISM": 4,
+        "SOURCE_REPORTED": 1
+      },
+      "open_edges": [
+        {
+          "cannot_conclude": "Provider intent, consumer harm, or a statutory violation from this arrow alone.",
+          "discriminating_test": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+          "edge": [
+            "commercial_hunting",
+            "unlawful_take"
+          ],
+          "evidence_needed": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+          "null_alternative": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+          "paths_depending_on_edge": 1,
+          "question": "Does changing commercial_hunting change unlawful_take under otherwise comparable conditions?",
+          "status": "PROPOSED_MECHANISM"
+        },
+        {
+          "cannot_conclude": "Provider intent, consumer harm, or a statutory violation from this arrow alone.",
+          "discriminating_test": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+          "edge": [
+            "interstate_trade",
+            "population_pressure"
+          ],
+          "evidence_needed": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+          "null_alternative": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+          "paths_depending_on_edge": 1,
+          "question": "Does changing interstate_trade change population_pressure under otherwise comparable conditions?",
+          "status": "PROPOSED_MECHANISM"
+        },
+        {
+          "cannot_conclude": "Provider intent, consumer harm, or a statutory violation from this arrow alone.",
+          "discriminating_test": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+          "edge": [
+            "unlawful_take",
+            "interstate_trade"
+          ],
+          "evidence_needed": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+          "null_alternative": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+          "paths_depending_on_edge": 1,
+          "question": "Does changing unlawful_take change interstate_trade under otherwise comparable conditions?",
+          "status": "PROPOSED_MECHANISM"
+        },
+        {
+          "cannot_conclude": "Provider intent, consumer harm, or a statutory violation from this arrow alone.",
+          "discriminating_test": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+          "edge": [
+            "habitat_loss",
+            "population_pressure"
+          ],
+          "evidence_needed": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+          "null_alternative": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+          "paths_depending_on_edge": 0,
+          "question": "Does changing habitat_loss change population_pressure under otherwise comparable conditions?",
+          "status": "PROPOSED_MECHANISM"
+        }
+      ],
+      "risk_paths": [
+        [
+          "commercial_hunting",
+          "unlawful_take",
+          "interstate_trade",
+          "population_pressure"
+        ]
+      ]
+    }
+  },
+  "method": "DUCK=Decompose/Unbundle/Compare/Keep; heuristic, not legal doctrine",
+  "recursion": [
+    {
+      "answer": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:material_term_missed>accept_terms",
+      "edge": [
+        "material_term_missed",
+        "accept_terms"
+      ],
+      "event": 1,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "MEASURE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:material_term_missed>accept_terms",
+      "edge": [
+        "material_term_missed",
+        "accept_terms"
+      ],
+      "event": 2,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "FALSIFY",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:material_term_missed>accept_terms",
+      "edge": [
+        "material_term_missed",
+        "accept_terms"
+      ],
+      "event": 3,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "INTERVENE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:reading_cost>notice_skipped",
+      "edge": [
+        "reading_cost",
+        "notice_skipped"
+      ],
+      "event": 4,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "MEASURE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:reading_cost>notice_skipped",
+      "edge": [
+        "reading_cost",
+        "notice_skipped"
+      ],
+      "event": 5,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "FALSIFY",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:reading_cost>notice_skipped",
+      "edge": [
+        "reading_cost",
+        "notice_skipped"
+      ],
+      "event": 6,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "INTERVENE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:notice_skipped>material_term_missed",
+      "edge": [
+        "notice_skipped",
+        "material_term_missed"
+      ],
+      "event": 7,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "MEASURE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:notice_skipped>material_term_missed",
+      "edge": [
+        "notice_skipped",
+        "material_term_missed"
+      ],
+      "event": 8,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "FALSIFY",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:notice_skipped>material_term_missed",
+      "edge": [
+        "notice_skipped",
+        "material_term_missed"
+      ],
+      "event": 9,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "INTERVENE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+      "case": "waterfowl",
+      "claim_key": "waterfowl:unlawful_take>interstate_trade",
+      "edge": [
+        "unlawful_take",
+        "interstate_trade"
+      ],
+      "event": 10,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "MEASURE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+      "case": "waterfowl",
+      "claim_key": "waterfowl:unlawful_take>interstate_trade",
+      "edge": [
+        "unlawful_take",
+        "interstate_trade"
+      ],
+      "event": 11,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "FALSIFY",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+      "case": "waterfowl",
+      "claim_key": "waterfowl:unlawful_take>interstate_trade",
+      "edge": [
+        "unlawful_take",
+        "interstate_trade"
+      ],
+      "event": 12,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "INTERVENE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:default_setting>data_processed",
+      "edge": [
+        "default_setting",
+        "data_processed"
+      ],
+      "event": 13,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "MEASURE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:default_setting>data_processed",
+      "edge": [
+        "default_setting",
+        "data_processed"
+      ],
+      "event": 14,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "FALSIFY",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:default_setting>data_processed",
+      "edge": [
+        "default_setting",
+        "data_processed"
+      ],
+      "event": 15,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "INTERVENE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:accept_terms>data_processed",
+      "edge": [
+        "accept_terms",
+        "data_processed"
+      ],
+      "event": 16,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "MEASURE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:accept_terms>data_processed",
+      "edge": [
+        "accept_terms",
+        "data_processed"
+      ],
+      "event": 17,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "FALSIFY",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:accept_terms>data_processed",
+      "edge": [
+        "accept_terms",
+        "data_processed"
+      ],
+      "event": 18,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "INTERVENE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+      "case": "waterfowl",
+      "claim_key": "waterfowl:interstate_trade>population_pressure",
+      "edge": [
+        "interstate_trade",
+        "population_pressure"
+      ],
+      "event": 19,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "MEASURE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+      "case": "waterfowl",
+      "claim_key": "waterfowl:interstate_trade>population_pressure",
+      "edge": [
+        "interstate_trade",
+        "population_pressure"
+      ],
+      "event": 20,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "FALSIFY",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+      "case": "waterfowl",
+      "claim_key": "waterfowl:interstate_trade>population_pressure",
+      "edge": [
+        "interstate_trade",
+        "population_pressure"
+      ],
+      "event": 21,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "INTERVENE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:enroll>default_setting",
+      "edge": [
+        "enroll",
+        "default_setting"
+      ],
+      "event": 22,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "MEASURE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:enroll>default_setting",
+      "edge": [
+        "enroll",
+        "default_setting"
+      ],
+      "event": 23,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "FALSIFY",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:enroll>default_setting",
+      "edge": [
+        "enroll",
+        "default_setting"
+      ],
+      "event": 24,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "INTERVENE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+      "case": "waterfowl",
+      "claim_key": "waterfowl:commercial_hunting>unlawful_take",
+      "edge": [
+        "commercial_hunting",
+        "unlawful_take"
+      ],
+      "event": 25,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "MEASURE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+      "case": "waterfowl",
+      "claim_key": "waterfowl:commercial_hunting>unlawful_take",
+      "edge": [
+        "commercial_hunting",
+        "unlawful_take"
+      ],
+      "event": 26,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "FALSIFY",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+      "case": "waterfowl",
+      "claim_key": "waterfowl:commercial_hunting>unlawful_take",
+      "edge": [
+        "commercial_hunting",
+        "unlawful_take"
+      ],
+      "event": 27,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "INTERVENE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:enroll>notice_shown",
+      "edge": [
+        "enroll",
+        "notice_shown"
+      ],
+      "event": 28,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "MEASURE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:enroll>notice_shown",
+      "edge": [
+        "enroll",
+        "notice_shown"
+      ],
+      "event": 29,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "FALSIFY",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:enroll>notice_shown",
+      "edge": [
+        "enroll",
+        "notice_shown"
+      ],
+      "event": 30,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "INTERVENE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:data_processed>privacy_impact",
+      "edge": [
+        "data_processed",
+        "privacy_impact"
+      ],
+      "event": 31,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "MEASURE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:data_processed>privacy_impact",
+      "edge": [
+        "data_processed",
+        "privacy_impact"
+      ],
+      "event": 32,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "FALSIFY",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+      "case": "privacy_notice",
+      "claim_key": "privacy_notice:data_processed>privacy_impact",
+      "edge": [
+        "data_processed",
+        "privacy_impact"
+      ],
+      "event": 33,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "INTERVENE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Matched observations, timestamped traces, intervention/control group or a documented system transition; explicit scope and sample.",
+      "case": "waterfowl",
+      "claim_key": "waterfowl:habitat_loss>population_pressure",
+      "edge": [
+        "habitat_loss",
+        "population_pressure"
+      ],
+      "event": 34,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "MEASURE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Both values may be driven by an unmeasured common cause or different data-generating mechanisms.",
+      "case": "waterfowl",
+      "claim_key": "waterfowl:habitat_loss>population_pressure",
+      "edge": [
+        "habitat_loss",
+        "population_pressure"
+      ],
+      "event": 35,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "FALSIFY",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    },
+    {
+      "answer": "Measure the endpoints jointly; where feasible randomize or intervene on source, pre-register target, compare to controls.",
+      "case": "waterfowl",
+      "claim_key": "waterfowl:habitat_loss>population_pressure",
+      "edge": [
+        "habitat_loss",
+        "population_pressure"
+      ],
+      "event": 36,
+      "intent_required_to_examine_mechanism": false,
+      "stage": "INTERVENE",
+      "status": "TEST_PLAN_NOT_EXECUTED"
+    }
+  ],
+  "regulatory_separation": {
+    "consumer_protection": "FTC deception considers misleading material representations/omissions/practices; unfairness has separate standards. No platform violation asserted.",
+    "motive": "Always evaluate outcome and operational mechanism separately from speculation about specific decision makers.",
+    "waterfowl": "Lacey, MBTA and Duck Stamp address different conduct, crossings, conservation funding. These do not regulate platform consent."
+  },
+  "rounds": 36,
+  "s8_marginals": {
+    "covariance_max": 0.0148,
+    "covariance_min": -0.0052,
+    "identified_negative_association": false,
+    "identified_positive_association": false,
+    "joint_max": 0.74,
+    "joint_min": 0.72
+  },
+  "schema": "igor.duck.mechanics.v27",
+  "scope": "Illustrative graphs are hypotheses; reported aggregate percentages do not measure causal links or provider intent.",
+  "seed": 20261009,
+  "sha256": "d28269ded5fc1f29c035690bf058a1df2721e102b4528237645e43c8910dd789",
+  "source_registry": {
+    "CRANOR": "https://lorrie.cranor.org/pubs/readingPolicyCost-authorDraft.pdf",
+    "DUCK_2023": "https://www.govinfo.gov/content/pkg/PLAW-118publ25/html/PLAW-118publ25.htm",
+    "FTC_DARK": "https://www.ftc.gov/reports/bringing-dark-patterns-light",
+    "FTC_DECEPTION": "https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business",
+    "FTC_UNFAIRNESS": "https://www.ftc.gov/legal-library/browse/ftc-policy-statement-unfairness",
+    "HOLLAND": "https://www.law.cornell.edu/supremecourt/text/252/416",
+    "NAMEDROP": "https://www.tandfonline.com/doi/abs/10.1080/1369118x.2018.1486870",
+    "USFWS_LACEY": "https://www.fws.gov/story/2000-05/nation-marks-lacey-act-centennial",
+    "USFWS_MBTA": "https://www.fws.gov/law/migratory-bird-hunting-regulations",
+    "USFWS_STAMP": "https://www.fws.gov/program/federal-duck-stamp",
+    "USFWS_STAMP_ACT": "https://www.fws.gov/law/migratory-bird-hunting-and-conservation-stamp-act"
+  },
+  "status": "PASS"
+}

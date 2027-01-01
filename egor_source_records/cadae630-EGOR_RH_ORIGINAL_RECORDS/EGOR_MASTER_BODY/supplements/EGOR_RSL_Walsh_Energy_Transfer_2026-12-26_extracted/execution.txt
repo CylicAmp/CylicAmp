@@ -1,0 +1,1 @@
+n=16383 X=134209536 direct_scale_matches=131064 inverse_matches=16383 smooth_terms=922160 reference_mu=18907

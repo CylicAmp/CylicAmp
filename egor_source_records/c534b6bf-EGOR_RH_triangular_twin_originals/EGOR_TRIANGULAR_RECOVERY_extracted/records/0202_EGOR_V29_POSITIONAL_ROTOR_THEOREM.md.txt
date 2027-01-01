@@ -1,0 +1,139 @@
+# Egor v0.29 — Four-cell rotor, carry seam, and 36-state positional cascade
+
+**Status:** Exact combinatorial deductions from the user-supplied eight-frame
+2×2 positional template, with exhaustive finite enumerations. No claim of
+previously unknown mathematics; the 36-state test operator is **not** ZEOM's
+actual 36×36 operator.
+
+## 1. Original construction
+
+For each base digit `a` (4,5,6,7,8), set `b=a+1`. Each displayed 2×2 frame is
+encoded in row-major order (top-left, top-right, bottom-left, bottom-right).
+Its binary mask, relative to base `a`, is one of
+
+```
+0000, 1000, 0010, 1001, 0011, 1011, 0111, 1111
+```
+
+The four-cell sums are exactly `4a + [0,1,1,2,2,3,3,4]`. In the stage local
+index `j=0,...,7`, the top-left bit is exactly `r(j)=j mod 2`. The remaining
+three bits have weight `p(j)=floor(j/2)`. Consequently,
+
+    sum(j) = 4a + r(j) + p(j) = 4a + ceil(j/2).
+
+This is a precise period-2 rotor plus a slower payload accumulation. It does
+not say the individual payload bits are monotone: at j=2→3 the lower-left
+increment is removed and the lower-right increment is inserted.
+
+## 2. Exact carry/reset identity
+
+At every stage seam:
+
+    a*(1,1,1,1)+(1,1,1,1)
+    = (a+1)*(1,1,1,1)+(0,0,0,0).
+
+Thus the completed `bb/bb` frame and the following `aa/aa` frame represent
+**the same physical cells**, with a changed reference base. The mask changes
+from 1111 to 0000 without a physical cell update. This is a change of
+coordinates at the seam, not a digital-root conjecture.
+
+## 3. Exactly 36 distinct four-cell configurations
+
+Five stages have 40 displayed frames and exactly four repeated seam frames,
+producing 36 distinct four-cell states. Their sums cover 16..36 inclusive.
+Each multiple of four (16,20,24,28,32,36) occurs once, and every other
+integer in the interval occurs twice. Hence
+
+    6*1 + 15*2 = 36,
+    sum of the 36 sums = 936,
+    mean sum = 936/36 = 26.
+
+The root 9 appears in five states: sums 18 (twice), 27 (twice), 36 (once).
+At 9999 the sum is 36 and its digital root is 9.
+
+For one stage, the sum of its *eight displayed* cell sums is
+
+    8*(4a)+16 = 32a+16 = 16*(2a+1).
+
+The sum across all five stages before deduplicating seams is 1040. The
+four repeated seam sums 20+24+28+32 total 104. Removing repeats gives 936.
+
+## 4. Geometry not determined by sums
+
+There are C(4,1)=4 one-increment masks, C(4,2)=6 two-increment masks, and
+C(4,3)=4 three-increment masks. For the weight sequence 0,1,1,2,2,3,3,4,
+we choose ordered distinct masks at repeated weights. Thus
+
+    (4*3) * (6*5) * (4*3) = 4320
+
+valid distinct eight-frame paths with the *same* four-cell sums. The supplied
+positional path is one, not a consequence of its digital roots.
+
+If the exact period-2 rotor is imposed, each of the four middle payload states
+(j=2,3,4,5) has three choices, yielding 3^4=81 rotor-compatible paths.
+Among these the total cell-flip costs are:
+
+    flips 10: 6 paths
+    flips 12: 27 paths
+    flips 14: 36 paths
+    flips 16: 12 paths
+
+Proof: all seven transitions flip the rotor. The payload requires at least
+three flips, plus two extra flips for each (a) change between the singleton
+payloads j2,j3, (b) lack of containment j3⊄j4, (c) change between the
+doubleton payloads j4,j5. Their generating polynomial is
+
+    3*(1+2z)*(2+z)*(1+2z)
+    = 6 + 27z + 36z² + 12z³.
+
+The supplied path has Hamming transition costs
+
+    [1,2,3,2,1,2,1] = 12 total.
+
+The jump j2→j3 has cost 3, not 1; hence the supplied construction spends
+**two more flips** than the minimum under the same rotor and mass rules. The
+additional positional reversal may be intentional and is worth retaining.
+
+## 5. A 36×36 non-normal spectral verification fixture
+
+Order the 36 distinct states as `q_0,...,q_35`. Form a synthetic operator
+T on the 36-dimensional vector space of formal state labels:
+
+    T e_j = 2 e_(j+1), j=0,...,34
+    T e_35 = 0.
+
+T is strictly triangular and has only zero eigenvalues; `T^36=0` and
+`rank(T)=35`. However, for 1≤k≤35,
+
+    ||T^k||_2 = 2^k,  while T^36=0.
+
+In particular `||T^35||_2=2^35=34359738368`. This exact finite model is a
+counterexample to promoting `all eigenvalues=0` into a claim of immediate
+small transient dynamics for non-normal operators. It is a proposed synthetic
+ZEOM verification-gate test, **not** a measurement of ZEOM's matrix.
+
+## 6. Compact representation
+
+When the template and initial base 4 are fixed, every state has a unique
+index from 0 to 35: six bits per index suffice. A packed 36-state sequence
+requires 216 bits (27 bytes) before metadata, versus 1152 bits (144 bytes)
+for four one-byte ASCII digits per frame. For a fully deterministic trace,
+store the starting base, ending base and rule rather than each state.
+
+## 7. Open boundaries
+
+- The construction ends at 9999. The next operation is **not** specified.
+  A 9→10 transition would require a two-digit symbol or a separately defined
+  modular/carry rule.
+- No equivalence to the actual ZEOM operator, Langton masks, or a known
+  physical system follows from the shared dimension 36.
+- This is newly derived within the Egor project; external publication novelty
+  has not been established.
+
+## Reproduce
+
+```
+python3 egor_positional_v29.py --out audit.json --csv frames.csv
+python3 egor_v29.py
+python3 -m unittest discover -q
+```

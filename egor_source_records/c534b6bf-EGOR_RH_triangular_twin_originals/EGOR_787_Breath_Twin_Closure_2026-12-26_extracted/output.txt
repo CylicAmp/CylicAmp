@@ -1,0 +1,8 @@
+PASS: segmented sieve and independent deterministic 64-bit Miller-Rabin twins match; 36,249 primes, 1,746 twin pairs.
+Third pair: (1000000000787, 1000000000789) candidate centers: 166667
+Twin ratio: 2.218551461245235 Hardy-Littlewood local approximation: 1729.364449849259
+Pair translation exponents 1–18: [3, 12]
+Breath 100001 progression values: prime count 10140 root counts {4: 3364, 1: 3369, 7: 3407}
+Source matrix {'matrix': [[5, 5, 8], [5, 5, 2], [4, 4, 6]], 'rows': [18, 12, 14], 'cols': [14, 14, 16], 'diagonal': 16, 'antidiagonal': 17, 'total': 44, 'gram': [[114, 66, 88], [66, 54, 52], [88, 52, 68]], 'energy': 236, 'determinant': 0} derived breath grid {'matrix': [[10, 121, 232], [343, 454, 565], [676, 787, 898]], 'rows': [363, 1362, 2361], 'cols': [1029, 1362, 1695], 'diagonal': 1362, 'antidiagonal': 1362, 'total': 4086, 'gram': [[68565, 189444, 310323], [189444, 642990, 1096536], [310323, 1096536, 1882749]], 'energy': 2594304, 'determinant': 0}
+Block closure digits: {'78': {37: 6, 73: 8, 2701: 24, 24309: 24}, '87': {37: 6, 73: 8, 2701: 24, 24309: 24}, '788': {37: 111, 73: 24, 2701: 888, 24309: 7992}, '877': {37: 111, 73: 24, 2701: 888, 24309: 7992}}
+PASS: all eight literal sequence remainders, roots and factorizations.

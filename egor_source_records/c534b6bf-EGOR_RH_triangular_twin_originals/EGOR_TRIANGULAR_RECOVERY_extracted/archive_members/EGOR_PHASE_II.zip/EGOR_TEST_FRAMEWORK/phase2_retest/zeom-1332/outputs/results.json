@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "orbit_states": 1332,
+  "spectral_indices": 1332,
+  "exponent_reduced": 893,
+  "terminal_state": [
+    28,
+    35
+  ],
+  "mersenne_mod_2701": 1244,
+  "triangular_endpoints": 2664,
+  "max_integer": 3547116,
+  "blocks": [
+    {
+      "block": 0,
+      "exact_energy": 162866420956553713244588,
+      "spectral_energy": 1.6286642095655372e+23,
+      "relative_error": 0.0
+    },
+    {
+      "block": 1,
+      "exact_energy": 66623082255225717589814623,
+      "spectral_energy": 6.662308225522571e+25,
+      "relative_error": 1.2893331111720264e-16
+    }
+  ],
+  "scope": "Exact integer arithmetic and floating-point Fourier checks; no asymptotic RH bound"
+}

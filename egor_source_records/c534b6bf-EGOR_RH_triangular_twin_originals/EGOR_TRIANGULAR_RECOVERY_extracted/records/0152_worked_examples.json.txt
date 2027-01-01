@@ -1,0 +1,93 @@
+[
+  {
+    "case": {
+      "domain": "triangular_period",
+      "a": 37,
+      "b": 37
+    },
+    "id": "4e4067439c32016b924c970f3a9be833906a83233204f91a65529e35c5fe9fa7",
+    "label": 1,
+    "grade": "EXACT_MODULAR_DECISION",
+    "evidence": {
+      "slope_residue": 0,
+      "intercept_residue": 0,
+      "counterexample_n": [],
+      "independent_terms_checked": 76,
+      "scope": "period claim, not minimal-period claim"
+    }
+  },
+  {
+    "case": {
+      "domain": "cyclic_integrality",
+      "a": 2,
+      "b": 3
+    },
+    "id": "3ff6a959b40aadbdfb8a9597120a3eb999a5fb448ca5e4de00572f1d27f520c9",
+    "label": 0,
+    "grade": "EXACT_MODULAR_DECISION",
+    "evidence": {
+      "block_base_mod3": 2,
+      "coefficient_mod3": 1,
+      "counterexample_blocks": [
+        1,
+        0,
+        0
+      ],
+      "independent_terms_checked": 27,
+      "scope": "universal integrality follows from exact common-factor identity"
+    }
+  },
+  {
+    "case": {
+      "domain": "cyclic_integrality",
+      "a": 2,
+      "b": 2
+    },
+    "id": "5bfe1d0fec52fe211aed83749108daafea0c08b2ea3eea2222a561d089bbb9b2",
+    "label": 1,
+    "grade": "EXACT_MODULAR_DECISION",
+    "evidence": {
+      "block_base_mod3": 1,
+      "coefficient_mod3": 0,
+      "counterexample_blocks": null,
+      "independent_terms_checked": 27,
+      "scope": "universal integrality follows from exact common-factor identity"
+    }
+  },
+  {
+    "case": {
+      "domain": "twin_obstruction",
+      "a": 37,
+      "b": 6
+    },
+    "id": "3d6f812e6b9880bf22d03e9514fe7cceadc7a79b113d10dd60b40e5bce2425f2",
+    "label": 1,
+    "grade": "EXACT_MODULAR_DECISION",
+    "evidence": {
+      "endpoint_residues": [
+        35,
+        0
+      ],
+      "residue_progression_checked": 8,
+      "scope": "local divisibility obstruction with endpoint-equals-prime exception, not twin-prime infinitude"
+    }
+  },
+  {
+    "case": {
+      "domain": "twin_obstruction",
+      "a": 37,
+      "b": 31
+    },
+    "id": "19ab07b26153a729d19a1fa50108d673f8adc301d1cb0a5ea82c1e99cf0ce0af",
+    "label": 1,
+    "grade": "EXACT_MODULAR_DECISION",
+    "evidence": {
+      "endpoint_residues": [
+        0,
+        2
+      ],
+      "residue_progression_checked": 8,
+      "scope": "local divisibility obstruction with endpoint-equals-prime exception, not twin-prime infinitude"
+    }
+  }
+]

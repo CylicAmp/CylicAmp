@@ -1,0 +1,262 @@
+{
+  "established_group_theory_not_world_first": true,
+  "four_slot_orbits": [
+    {
+      "members": [
+        "1|121",
+        "121|1"
+      ],
+      "size": 2
+    },
+    {
+      "members": [
+        "111|2",
+        "2|111"
+      ],
+      "size": 2
+    },
+    {
+      "members": [
+        "1|112",
+        "1|211",
+        "112|1",
+        "211|1"
+      ],
+      "size": 4
+    },
+    {
+      "members": [
+        "11|12",
+        "11|21",
+        "12|11",
+        "21|11"
+      ],
+      "size": 4
+    }
+  ],
+  "four_slot_orbits_count": 4,
+  "four_slot_total_annotated_states": 12,
+  "general_formula": "floor(length*length / 4)",
+  "group_relations": [
+    "S^2=I",
+    "R^2=I",
+    "S R=R S"
+  ],
+  "incomplete_user_transform": "No one uniform operation on all right-hand supplied strings: S,R,S are needed",
+  "novelty": {
+    "external": "NOT_ESTABLISHED",
+    "internal": "NEW_TO_EGOR",
+    "mathematical_method": "BURNSIDE_LEMMA / KLEIN_FOUR_ACTION"
+  },
+  "row_checks": [
+    {
+      "digit_sum": 5,
+      "left_input": "2|111",
+      "left_operator": "S",
+      "output_left": "1112",
+      "output_right": "2111",
+      "right_input": "111|2",
+      "right_is_mirror": true,
+      "right_operator": "SWAP",
+      "right_relation_to_left": [
+        "S",
+        "R"
+      ],
+      "row": 1
+    },
+    {
+      "digit_sum": 5,
+      "left_input": "21|11",
+      "left_operator": "S",
+      "output_left": "1121",
+      "output_right": "1211",
+      "right_input": "11|21",
+      "right_is_mirror": true,
+      "right_operator": "REVERSE",
+      "right_relation_to_left": [
+        "S"
+      ],
+      "row": 2
+    },
+    {
+      "digit_sum": 5,
+      "left_input": "211|1",
+      "left_operator": "S",
+      "output_left": "1211",
+      "output_right": "1121",
+      "right_input": "1|112",
+      "right_is_mirror": true,
+      "right_operator": "SWAP",
+      "right_relation_to_left": [
+        "R"
+      ],
+      "row": 3
+    }
+  ],
+  "schema": "igor.dual_reflection.v24",
+  "size_two_formula": "floor(length / 2)",
+  "sizes": [
+    {
+      "exhaustively_verified": true,
+      "fixed_R": 0,
+      "fixed_S": 0,
+      "fixed_SR": 2,
+      "four_state_orbits": 0,
+      "length": 2,
+      "states": 2,
+      "total_orbits": 1,
+      "two_state_orbits": 1
+    },
+    {
+      "exhaustively_verified": true,
+      "fixed_R": 0,
+      "fixed_S": 0,
+      "fixed_SR": 2,
+      "four_state_orbits": 1,
+      "length": 3,
+      "states": 6,
+      "total_orbits": 2,
+      "two_state_orbits": 1
+    },
+    {
+      "exhaustively_verified": true,
+      "fixed_R": 0,
+      "fixed_S": 0,
+      "fixed_SR": 4,
+      "four_state_orbits": 2,
+      "length": 4,
+      "states": 12,
+      "total_orbits": 4,
+      "two_state_orbits": 2
+    },
+    {
+      "exhaustively_verified": true,
+      "fixed_R": 0,
+      "fixed_S": 0,
+      "fixed_SR": 4,
+      "four_state_orbits": 4,
+      "length": 5,
+      "states": 20,
+      "total_orbits": 6,
+      "two_state_orbits": 2
+    },
+    {
+      "exhaustively_verified": true,
+      "fixed_R": 0,
+      "fixed_S": 0,
+      "fixed_SR": 6,
+      "four_state_orbits": 6,
+      "length": 6,
+      "states": 30,
+      "total_orbits": 9,
+      "two_state_orbits": 3
+    },
+    {
+      "exhaustively_verified": true,
+      "fixed_R": 0,
+      "fixed_S": 0,
+      "fixed_SR": 6,
+      "four_state_orbits": 9,
+      "length": 7,
+      "states": 42,
+      "total_orbits": 12,
+      "two_state_orbits": 3
+    },
+    {
+      "exhaustively_verified": true,
+      "fixed_R": 0,
+      "fixed_S": 0,
+      "fixed_SR": 8,
+      "four_state_orbits": 12,
+      "length": 8,
+      "states": 56,
+      "total_orbits": 16,
+      "two_state_orbits": 4
+    },
+    {
+      "exhaustively_verified": true,
+      "fixed_R": 0,
+      "fixed_S": 0,
+      "fixed_SR": 8,
+      "four_state_orbits": 16,
+      "length": 9,
+      "states": 72,
+      "total_orbits": 20,
+      "two_state_orbits": 4
+    },
+    {
+      "exhaustively_verified": true,
+      "fixed_R": 0,
+      "fixed_S": 0,
+      "fixed_SR": 10,
+      "four_state_orbits": 20,
+      "length": 10,
+      "states": 90,
+      "total_orbits": 25,
+      "two_state_orbits": 5
+    },
+    {
+      "exhaustively_verified": true,
+      "fixed_R": 0,
+      "fixed_S": 0,
+      "fixed_SR": 10,
+      "four_state_orbits": 25,
+      "length": 11,
+      "states": 110,
+      "total_orbits": 30,
+      "two_state_orbits": 5
+    },
+    {
+      "exhaustively_verified": true,
+      "fixed_R": 0,
+      "fixed_S": 0,
+      "fixed_SR": 12,
+      "four_state_orbits": 30,
+      "length": 12,
+      "states": 132,
+      "total_orbits": 36,
+      "two_state_orbits": 6
+    },
+    {
+      "exhaustively_verified": true,
+      "fixed_R": 0,
+      "fixed_S": 0,
+      "fixed_SR": 12,
+      "four_state_orbits": 36,
+      "length": 13,
+      "states": 156,
+      "total_orbits": 42,
+      "two_state_orbits": 6
+    },
+    {
+      "exhaustively_verified": true,
+      "fixed_R": 0,
+      "fixed_S": 0,
+      "fixed_SR": 14,
+      "four_state_orbits": 42,
+      "length": 14,
+      "states": 182,
+      "total_orbits": 49,
+      "two_state_orbits": 7
+    },
+    {
+      "exhaustively_verified": true,
+      "fixed_R": 0,
+      "fixed_S": 0,
+      "fixed_SR": 14,
+      "four_state_orbits": 49,
+      "length": 15,
+      "states": 210,
+      "total_orbits": 56,
+      "two_state_orbits": 7
+    }
+  ],
+  "source": "user supplied three paired block expressions",
+  "source_sha256": "24aecc3002d70b7e6e7e66b7a3a292aee2a7ca5fe9af6ef806c461355c3c2106",
+  "status": "PASS",
+  "tested_max_length": 15,
+  "two_missing_from_three_source_orbits": [
+    "121|1",
+    "1|121"
+  ]
+}

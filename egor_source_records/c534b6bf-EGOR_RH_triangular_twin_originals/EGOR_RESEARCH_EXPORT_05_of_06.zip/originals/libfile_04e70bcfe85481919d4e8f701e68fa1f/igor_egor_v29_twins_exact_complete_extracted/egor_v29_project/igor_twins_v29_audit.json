@@ -1,0 +1,1209 @@
+{
+  "module": "egor-v29-twins",
+  "proof_scope": "exact algebra and exhaustive bounded computation",
+  "external_originality": "existing elementary modular arithmetic; original research priority not established",
+  "identities": {
+    "1001": "7*11*13 = 10**3+1",
+    "999999": "999*1001 = 10**6-1",
+    "run_length": "N_k=2*((10**k-1)//9)*(10**(2*k)+2*10**k+3)",
+    "digit_sum": "12*k",
+    "root_cycle": "3,6,9",
+    "divisibility": {
+      "11": "2|k",
+      "37": "3|k",
+      "9": "3|k",
+      "7": "6|k",
+      "13": "6|k",
+      "1001": "6|k",
+      "333333": "6|k",
+      "999": "9|k",
+      "999999": "18|k"
+    },
+    "prime_index": "12612600 = 1400*9*1001"
+  },
+  "decimal_half_blocks": {
+    "7": {
+      "numerators_checked": 6,
+      "all_complementary": true
+    },
+    "11": {
+      "numerators_checked": 10,
+      "all_complementary": true
+    },
+    "13": {
+      "numerators_checked": 12,
+      "all_complementary": true
+    },
+    "77": {
+      "numerators_checked": 76,
+      "all_complementary": true
+    },
+    "91": {
+      "numerators_checked": 90,
+      "all_complementary": true
+    },
+    "143": {
+      "numerators_checked": 142,
+      "all_complementary": true
+    },
+    "1001": {
+      "numerators_checked": 1000,
+      "all_complementary": true
+    }
+  },
+  "decimal_examples": {
+    "2/11": {
+      "digits": "181818",
+      "halves": [
+        181,
+        818
+      ],
+      "sum": 999
+    },
+    "4/13": {
+      "digits": "307692",
+      "halves": [
+        307,
+        692
+      ],
+      "sum": 999
+    },
+    "6/15": {
+      "digits": "400000",
+      "halves": [
+        400,
+        0
+      ],
+      "sum": 400
+    },
+    "2/7": {
+      "digits": "285714",
+      "halves": [
+        285,
+        714
+      ],
+      "sum": 999
+    },
+    "2/143": {
+      "digits": "013986",
+      "halves": [
+        13,
+        986
+      ],
+      "sum": 999
+    }
+  },
+  "number_of_complementary_fraction_tests": 1336,
+  "repeat_cases_tested": 120,
+  "modular_predicate_checks": 1200,
+  "rows": [
+    {
+      "k": 1,
+      "digit_sum": 12,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 2,
+      "digit_sum": 24,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 3,
+      "digit_sum": 36,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333
+      ]
+    },
+    {
+      "k": 4,
+      "digit_sum": 48,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 5,
+      "digit_sum": 60,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 6,
+      "digit_sum": 72,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        1001,
+        333333
+      ]
+    },
+    {
+      "k": 7,
+      "digit_sum": 84,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 8,
+      "digit_sum": 96,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 9,
+      "digit_sum": 108,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333,
+        999
+      ]
+    },
+    {
+      "k": 10,
+      "digit_sum": 120,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 11,
+      "digit_sum": 132,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 12,
+      "digit_sum": 144,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        1001,
+        333333
+      ]
+    },
+    {
+      "k": 13,
+      "digit_sum": 156,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 14,
+      "digit_sum": 168,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 15,
+      "digit_sum": 180,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333
+      ]
+    },
+    {
+      "k": 16,
+      "digit_sum": 192,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 17,
+      "digit_sum": 204,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 18,
+      "digit_sum": 216,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        999,
+        1001,
+        333333,
+        999999
+      ]
+    },
+    {
+      "k": 19,
+      "digit_sum": 228,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 20,
+      "digit_sum": 240,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 21,
+      "digit_sum": 252,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333
+      ]
+    },
+    {
+      "k": 22,
+      "digit_sum": 264,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 23,
+      "digit_sum": 276,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 24,
+      "digit_sum": 288,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        1001,
+        333333
+      ]
+    },
+    {
+      "k": 25,
+      "digit_sum": 300,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 26,
+      "digit_sum": 312,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 27,
+      "digit_sum": 324,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333,
+        999
+      ]
+    },
+    {
+      "k": 28,
+      "digit_sum": 336,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 29,
+      "digit_sum": 348,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 30,
+      "digit_sum": 360,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        1001,
+        333333
+      ]
+    },
+    {
+      "k": 31,
+      "digit_sum": 372,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 32,
+      "digit_sum": 384,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 33,
+      "digit_sum": 396,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333
+      ]
+    },
+    {
+      "k": 34,
+      "digit_sum": 408,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 35,
+      "digit_sum": 420,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 36,
+      "digit_sum": 432,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        999,
+        1001,
+        333333,
+        999999
+      ]
+    },
+    {
+      "k": 37,
+      "digit_sum": 444,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 38,
+      "digit_sum": 456,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 39,
+      "digit_sum": 468,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333
+      ]
+    },
+    {
+      "k": 40,
+      "digit_sum": 480,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 41,
+      "digit_sum": 492,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 42,
+      "digit_sum": 504,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        1001,
+        333333
+      ]
+    },
+    {
+      "k": 43,
+      "digit_sum": 516,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 44,
+      "digit_sum": 528,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 45,
+      "digit_sum": 540,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333,
+        999
+      ]
+    },
+    {
+      "k": 46,
+      "digit_sum": 552,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 47,
+      "digit_sum": 564,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 48,
+      "digit_sum": 576,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        1001,
+        333333
+      ]
+    },
+    {
+      "k": 49,
+      "digit_sum": 588,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 50,
+      "digit_sum": 600,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 51,
+      "digit_sum": 612,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333
+      ]
+    },
+    {
+      "k": 52,
+      "digit_sum": 624,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 53,
+      "digit_sum": 636,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 54,
+      "digit_sum": 648,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        999,
+        1001,
+        333333,
+        999999
+      ]
+    },
+    {
+      "k": 55,
+      "digit_sum": 660,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 56,
+      "digit_sum": 672,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 57,
+      "digit_sum": 684,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333
+      ]
+    },
+    {
+      "k": 58,
+      "digit_sum": 696,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 59,
+      "digit_sum": 708,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 60,
+      "digit_sum": 720,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        1001,
+        333333
+      ]
+    },
+    {
+      "k": 61,
+      "digit_sum": 732,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 62,
+      "digit_sum": 744,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 63,
+      "digit_sum": 756,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333,
+        999
+      ]
+    },
+    {
+      "k": 64,
+      "digit_sum": 768,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 65,
+      "digit_sum": 780,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 66,
+      "digit_sum": 792,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        1001,
+        333333
+      ]
+    },
+    {
+      "k": 67,
+      "digit_sum": 804,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 68,
+      "digit_sum": 816,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 69,
+      "digit_sum": 828,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333
+      ]
+    },
+    {
+      "k": 70,
+      "digit_sum": 840,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 71,
+      "digit_sum": 852,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 72,
+      "digit_sum": 864,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        999,
+        1001,
+        333333,
+        999999
+      ]
+    },
+    {
+      "k": 73,
+      "digit_sum": 876,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 74,
+      "digit_sum": 888,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 75,
+      "digit_sum": 900,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333
+      ]
+    },
+    {
+      "k": 76,
+      "digit_sum": 912,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 77,
+      "digit_sum": 924,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 78,
+      "digit_sum": 936,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        1001,
+        333333
+      ]
+    },
+    {
+      "k": 79,
+      "digit_sum": 948,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 80,
+      "digit_sum": 960,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 81,
+      "digit_sum": 972,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333,
+        999
+      ]
+    },
+    {
+      "k": 82,
+      "digit_sum": 984,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 83,
+      "digit_sum": 996,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 84,
+      "digit_sum": 1008,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        1001,
+        333333
+      ]
+    },
+    {
+      "k": 85,
+      "digit_sum": 1020,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 86,
+      "digit_sum": 1032,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 87,
+      "digit_sum": 1044,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333
+      ]
+    },
+    {
+      "k": 88,
+      "digit_sum": 1056,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 89,
+      "digit_sum": 1068,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 90,
+      "digit_sum": 1080,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        999,
+        1001,
+        333333,
+        999999
+      ]
+    },
+    {
+      "k": 91,
+      "digit_sum": 1092,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 92,
+      "digit_sum": 1104,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 93,
+      "digit_sum": 1116,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333
+      ]
+    },
+    {
+      "k": 94,
+      "digit_sum": 1128,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 95,
+      "digit_sum": 1140,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 96,
+      "digit_sum": 1152,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        1001,
+        333333
+      ]
+    },
+    {
+      "k": 97,
+      "digit_sum": 1164,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 98,
+      "digit_sum": 1176,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 99,
+      "digit_sum": 1188,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333,
+        999
+      ]
+    },
+    {
+      "k": 100,
+      "digit_sum": 1200,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 101,
+      "digit_sum": 1212,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 102,
+      "digit_sum": 1224,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        1001,
+        333333
+      ]
+    },
+    {
+      "k": 103,
+      "digit_sum": 1236,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 104,
+      "digit_sum": 1248,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 105,
+      "digit_sum": 1260,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333
+      ]
+    },
+    {
+      "k": 106,
+      "digit_sum": 1272,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 107,
+      "digit_sum": 1284,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 108,
+      "digit_sum": 1296,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        999,
+        1001,
+        333333,
+        999999
+      ]
+    },
+    {
+      "k": 109,
+      "digit_sum": 1308,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 110,
+      "digit_sum": 1320,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 111,
+      "digit_sum": 1332,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333
+      ]
+    },
+    {
+      "k": 112,
+      "digit_sum": 1344,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 113,
+      "digit_sum": 1356,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 114,
+      "digit_sum": 1368,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        1001,
+        333333
+      ]
+    },
+    {
+      "k": 115,
+      "digit_sum": 1380,
+      "digital_root": 3,
+      "zero_moduli": []
+    },
+    {
+      "k": 116,
+      "digit_sum": 1392,
+      "digital_root": 6,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 117,
+      "digit_sum": 1404,
+      "digital_root": 9,
+      "zero_moduli": [
+        9,
+        37,
+        333,
+        999
+      ]
+    },
+    {
+      "k": 118,
+      "digit_sum": 1416,
+      "digital_root": 3,
+      "zero_moduli": [
+        11
+      ]
+    },
+    {
+      "k": 119,
+      "digit_sum": 1428,
+      "digital_root": 6,
+      "zero_moduli": []
+    },
+    {
+      "k": 120,
+      "digit_sum": 1440,
+      "digital_root": 9,
+      "zero_moduli": [
+        7,
+        9,
+        11,
+        13,
+        37,
+        333,
+        1001,
+        333333
+      ]
+    }
+  ],
+  "selected": {
+    "k_2": {
+      "N": 224466,
+      "root": 6
+    },
+    "k_3": {
+      "N": 222444666,
+      "root": 9
+    },
+    "k_6": {
+      "N": 222222444444666666,
+      "N_over_333333": 666668000002,
+      "root": 9
+    },
+    "k_18": {
+      "N_mod_999999": 0,
+      "root": 9
+    },
+    "prime_index_n": 12612600,
+    "prime_at_n": 229424353,
+    "prime_sum_at_n": 1404474271876429,
+    "prime_sum_prefix_mod9": 0
+  },
+  "corrected_readings": {
+    "246+246": "492 exact; 49+2=51 congruent modulo9, not equal to492",
+    "224466_digit_sum": "24 -> digital root6 (not 13)",
+    "246_digit_sum": "12 -> digital root3 (not 20)",
+    "prime_gap": "246 is an upper bound, not an observed fixed prime gap or proof of twin primes"
+  }
+}

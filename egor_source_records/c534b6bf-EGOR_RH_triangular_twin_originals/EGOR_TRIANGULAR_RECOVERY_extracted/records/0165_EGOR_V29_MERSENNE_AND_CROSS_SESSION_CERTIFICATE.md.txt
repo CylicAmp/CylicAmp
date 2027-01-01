@@ -1,0 +1,60 @@
+# EGOR v29 — Mersenne factor and cross-session verification
+
+**Classification:** Mathematically established classical criterion; finite computation verifies 2,092 prime candidates but is not a proof on its own. The theorem proof below uses the classical cubic-residue characterization.
+
+## The theorem, with explicit assumptions
+
+Let `p > 3` be prime and suppose `q = 6*p + 1` is prime. Then:
+
+```
+q | (2**p - 1)
+    ⇔ ord_q(2) = p
+    ⇔ 2 is a sixth power modulo q
+    ⇔ [p ≡ 1 (mod 4)] and [2 is a cube modulo q]
+    ⇔ [p ≡ 1 (mod 4)] and [q = x*x + 27*y*y, integers x,y].
+```
+
+The step from cubic residue to the quadratic form is a *previously established result* of classical cubic reciprocity. One reference is Encyclopedia of Mathematics, "Cubic residue", https://encyclopediaofmath.org/wiki/Cubic_residue ; see also the mathematics lecture notes https://guests.mpim-bonn.mpg.de/spc/teaching/primes_17/primes.pdf and OEIS A014752 https://oeis.org/A014752.
+
+**Proof sketch:** Since p is prime and `q>2`, `2**p ≡ 1 (mod q)` implies the multiplicative order of 2 is p (it cannot be 1). In a cyclic group of size `6p`, the sixth powers are precisely the unique subgroup of order p, so this condition is equivalent to 2 being a sixth power. Because 2 and 3 are coprime, being a sixth power is equivalent to being both a square and a cube. By the supplementary quadratic reciprocity law, 2 is a square modulo prime q iff `q ≡ ±1 (mod 8)`. For q=6p+1 with p odd, this holds iff `p ≡ 1 (mod 4)` (and then q≡7 mod8). The cubic reciprocity criterion for prime q≡1 mod3 states `2 cube mod q ⇔ q=x²+27y²`. Combining yields the theorem.
+
+### The p=73 correction
+
+```
+q = 6*73+1 = 439 (prime)
+439 = 14**2 + 27*3**2 = 196+243
+pow(2, 73, 439) = 1
+```
+
+Also `p=37, q=223 =14²+27*1²` is a positive case omitted from the earlier table. The exact modular remainders in the supplied p=13,17,61 rows were wrong: `55`, `56`, `83` respectively.
+
+### New-to-Egor derived representation constraint
+
+If q is a factor in this family then q≡7 (mod8), with q=x²+27y². Modulo 8, y must be odd and x²≡4 (mod8), so necessarily **x≡2 (mod4), y odd**. This is a simple consequence of existing modular arithmetic; no novel-priority claim is made.
+
+### Exhaustive bounded verification
+
+The reference implementation checks **every prime p<100000 for which q=6p+1 is prime**, independently comparing modular exponentiation with the arithmetic form and parity. It found **2,092 candidates, 350 divisors, and zero mismatches**. See `igor_v29_audit.json` and `igor_v29_mersenne_witnesses.csv`. This is a finite verification, not a second independent proof of the cubic reciprocity criterion.
+
+## Cross-session corrections
+
+- Q6/V4: Burnside gives `(64+0+8+8)/4 = 20` orbits and the simple quotient graph has **48 edges** (recomputed).
+- Multiplication by the 13-element group `<341>` on itself has **one orbit**. Its free action on the 3328 nonzero residue classes modulo 3329 gives **256 cosets**, each of cardinality 13.
+- Reducing the residues after modular exponentiation from 3329 to 37 is not a group homomorphism. For example, `(341**13 % 3329) % 37 = 1`, but `8**13 % 37 = 8`. Order comparisons after reduction are observations, not subgroup structure.
+- The directed Cayley cycle's adjacency spectrum consists of roots of unity. For the **undirected** two-neighbor cycle the adjacency eigenvalues are `2*cos(2*pi*k/n)`.
+- Narayana sequence: `N[n+3]=N[n+2]+N[n]`, state `(a,b,c)->(b,c,a+c)`. Padovan: `(a,b,c)->(b,c,a+b)`; the previously reported Narayana period 1,368 modulo 37 actually belongs to Padovan. The Narayana period there is **342**.
+- Narayana universal residues is **refuted** at prime 47: a 46-state cycle visits only 23 of 47 residues. At prime 53 a 468-state cycle still misses residue 11. Universal multiplicative order sampling fails at 67 (orders 3 and 6 absent).
+- Divisor-square solutions for k=2..12 and 2≤n≤100000: **k=4, n=130** and **k=11, n=1860**; no other solutions in the bound.
+- The period-16 Tribonacci cubic-defect pattern modulo 24 is independently reproduced for 100 positions. Its eventual infinite periodicity requires the finite-state recurrence argument, not just 100 checks.
+- An eigenvalue argument for the Padovan complex roots does not by itself determine an exact physical spiral. The choice of a fixed turning angle is an *extra geometric construction*.
+
+## Evidence taxonomy
+
+- **PROVED, PRIOR ART**: Mersenne sixth-power criterion + cubic reciprocity characterization.
+- **PROVED FROM DEFINITIONS**: subgroup cosets, V4 orbit count, parity of x,y, direct finite-state eventual cycling.
+- **EXHAUSTIVELY VERIFIED WITHIN LIMIT**: 2,092 Mersenne candidate checks and divisor search up to 100,000.
+- **REFUTED**: universal Narayana residue coverage and universal multiplicative-order sampling.
+- **MODEL CHOICE**: Padovan spiral angle attached to its complex characteristic roots; not forced by recurrence alone.
+- **UNDEFINED**: a direct structural identification of T299=137 absent its particular prior-session definition; the ordinary triangular number T299 is 44,850.
+
+No claim of previously unknown mathematical literature originality is supported by this audit.

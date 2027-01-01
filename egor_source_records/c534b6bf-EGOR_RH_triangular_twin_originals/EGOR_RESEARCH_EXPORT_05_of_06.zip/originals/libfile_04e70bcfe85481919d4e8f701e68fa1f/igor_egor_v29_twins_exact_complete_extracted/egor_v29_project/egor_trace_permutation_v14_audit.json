@@ -1,0 +1,1112 @@
+{
+  "corrections_and_grades": {
+    "11_plus13_equals24": "PROVED_ARITHMETIC",
+    "123_to_222_difference_is_99": "PROVED_ARITHMETIC",
+    "123_to_222_preserves_digit_sum": "PROVED_ARITHMETIC",
+    "123_to_222_preserves_squared_deviation_energy": "REJECTED: energy 2 to 0",
+    "37_plus11_equals48": "PROVED_ARITHMETIC",
+    "algorithmic_washing_policy_claims": "OUTSIDE_MATHEMATICAL_AUDIT",
+    "digital_root_equalities_imply_mechanical_ant_link": "UNDEFINED_CAUSAL_MECHANISM",
+    "general_104_highway_permanence": "UNPROVED",
+    "langton_ant_spatial_shift_minus2_minus2": "REJECTED: measured [-2,+2] using y south+",
+    "six_permutations_mean_222": "PROVED_ARITHMETIC",
+    "steady_48_prefix_gain_plus10": "VERIFIED_FINITE_INDEPENDENT_SIMULATION",
+    "supplied_table_is_turn_consistent": "REJECTED_BY_FIRST_STEP8_MISMATCH",
+    "supplied_table_last_gain_plus10": "REJECTED: listed deltas sum to zero",
+    "three_cyclic_numbers_average_37_times_digit_sum": "PROVED_ARITHMETIC",
+    "three_of_six_are_all_permutations": "REJECTED: S3 has 6 for distinct digits"
+  },
+  "evidence": "EXACT_ALGEBRA_AND_FINITE_SIMULATION",
+  "permutations": {
+    "both_cycle_means": [
+      222,
+      222
+    ],
+    "checked_three_digit_tuples": 1000,
+    "clockwise_cycle": [
+      123,
+      231,
+      312
+    ],
+    "counter_cycle": [
+      321,
+      213,
+      132
+    ],
+    "cycle_sums": [
+      666,
+      666
+    ],
+    "digit_balance": {
+      "digital_root_after": 6,
+      "digital_root_before": 6,
+      "end": [
+        2,
+        2,
+        2
+      ],
+      "integer_after": 222,
+      "integer_before": 123,
+      "integer_change": 99,
+      "square_deviation_energy_after": 0,
+      "square_deviation_energy_before": 2,
+      "start": [
+        1,
+        2,
+        3
+      ],
+      "sum_after": 6,
+      "sum_before": 6
+    },
+    "four_set": {
+      "digit_sum_total": 22,
+      "root": 4,
+      "sum": 670,
+      "values": [
+        123,
+        213,
+        321,
+        13
+      ]
+    },
+    "full_S3_permutation_values": [
+      123,
+      132,
+      213,
+      231,
+      312,
+      321
+    ],
+    "full_six_sum": 1332,
+    "general_theorem": "abc+bca+cab=111(a+b+c); arithmetic mean = 37(a+b+c)",
+    "other_links": {
+      "111_factor_37": 3,
+      "11_squared": 121,
+      "121_mod24": 1,
+      "121_plus_23": 144,
+      "all_six_root": 9,
+      "all_six_sum": 1332,
+      "triplet_123_121_321_sum": 565,
+      "triplet_root": 7
+    }
+  },
+  "schema": "egor.trace.permutation.v14",
+  "source_sha256": "2a0152608ba9eea09d3b0b3b5196a367573d7ea430731b4b95bd7e0d632a5a9e",
+  "supplied_trace": {
+    "actual_sum_of_listed_flips": 0,
+    "asserted_final_gain": 10,
+    "assertion_consistent": false,
+    "black_to_white": 24,
+    "color_revisit_inconsistencies": [],
+    "first_visit_black_count": 2,
+    "kinematic_mismatches_by_initial_heading": [
+      {
+        "first": {
+          "expected": [
+            -1,
+            0
+          ],
+          "listed": [
+            1,
+            0
+          ],
+          "step": 2
+        },
+        "initial_heading": 0,
+        "mismatch_count": 45
+      },
+      {
+        "first": {
+          "expected": [
+            0,
+            1
+          ],
+          "listed": [
+            1,
+            0
+          ],
+          "step": 2
+        },
+        "initial_heading": 1,
+        "mismatch_count": 43
+      },
+      {
+        "first": {
+          "expected": [
+            2,
+            1
+          ],
+          "listed": [
+            0,
+            1
+          ],
+          "step": 8
+        },
+        "initial_heading": 2,
+        "mismatch_count": 34
+      },
+      {
+        "first": {
+          "expected": [
+            0,
+            -1
+          ],
+          "listed": [
+            1,
+            0
+          ],
+          "step": 2
+        },
+        "initial_heading": 3,
+        "mismatch_count": 44
+      }
+    ],
+    "note": "Supplied trace is self-consistent on repeated cell color toggles, but not on turn/move positions or final black gain.",
+    "rows": [
+      {
+        "color": "B",
+        "cumulative_delta_black": -1,
+        "delta_black": -1,
+        "step": 1,
+        "x_before": 0,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 0,
+        "delta_black": 1,
+        "step": 2,
+        "x_before": 1,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 1,
+        "delta_black": 1,
+        "step": 3,
+        "x_before": 1,
+        "y_before": -1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 2,
+        "delta_black": 1,
+        "step": 4,
+        "x_before": 0,
+        "y_before": -1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 3,
+        "delta_black": 1,
+        "step": 5,
+        "x_before": 0,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 2,
+        "delta_black": -1,
+        "step": 6,
+        "x_before": 1,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 3,
+        "delta_black": 1,
+        "step": 7,
+        "x_before": 1,
+        "y_before": 1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 4,
+        "delta_black": 1,
+        "step": 8,
+        "x_before": 0,
+        "y_before": 1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 3,
+        "delta_black": -1,
+        "step": 9,
+        "x_before": 0,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 4,
+        "delta_black": 1,
+        "step": 10,
+        "x_before": -1,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 5,
+        "delta_black": 1,
+        "step": 11,
+        "x_before": -1,
+        "y_before": 1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 4,
+        "delta_black": -1,
+        "step": 12,
+        "x_before": 0,
+        "y_before": 1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 5,
+        "delta_black": 1,
+        "step": 13,
+        "x_before": 0,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 6,
+        "delta_black": 1,
+        "step": 14,
+        "x_before": 1,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 5,
+        "delta_black": -1,
+        "step": 15,
+        "x_before": 1,
+        "y_before": -1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 4,
+        "delta_black": -1,
+        "step": 16,
+        "x_before": 0,
+        "y_before": -1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 3,
+        "delta_black": -1,
+        "step": 17,
+        "x_before": 0,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 2,
+        "delta_black": -1,
+        "step": 18,
+        "x_before": -1,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 1,
+        "delta_black": -1,
+        "step": 19,
+        "x_before": -1,
+        "y_before": -1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 2,
+        "delta_black": 1,
+        "step": 20,
+        "x_before": 0,
+        "y_before": -1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 3,
+        "delta_black": 1,
+        "step": 21,
+        "x_before": 0,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 2,
+        "delta_black": -1,
+        "step": 22,
+        "x_before": 1,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 1,
+        "delta_black": -1,
+        "step": 23,
+        "x_before": 1,
+        "y_before": 1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 2,
+        "delta_black": 1,
+        "step": 24,
+        "x_before": 0,
+        "y_before": 1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 1,
+        "delta_black": -1,
+        "step": 25,
+        "x_before": 0,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 2,
+        "delta_black": 1,
+        "step": 26,
+        "x_before": -1,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 1,
+        "delta_black": -1,
+        "step": 27,
+        "x_before": -1,
+        "y_before": 1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 0,
+        "delta_black": -1,
+        "step": 28,
+        "x_before": 0,
+        "y_before": 1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 1,
+        "delta_black": 1,
+        "step": 29,
+        "x_before": 0,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 0,
+        "delta_black": -1,
+        "step": 30,
+        "x_before": 0,
+        "y_before": -1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 1,
+        "delta_black": 1,
+        "step": 31,
+        "x_before": -1,
+        "y_before": -1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 0,
+        "delta_black": -1,
+        "step": 32,
+        "x_before": -1,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": -1,
+        "delta_black": -1,
+        "step": 33,
+        "x_before": 0,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 0,
+        "delta_black": 1,
+        "step": 34,
+        "x_before": 0,
+        "y_before": -1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": -1,
+        "delta_black": -1,
+        "step": 35,
+        "x_before": -1,
+        "y_before": -1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 0,
+        "delta_black": 1,
+        "step": 36,
+        "x_before": -1,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 1,
+        "delta_black": 1,
+        "step": 37,
+        "x_before": -2,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 2,
+        "delta_black": 1,
+        "step": 38,
+        "x_before": -2,
+        "y_before": -1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 3,
+        "delta_black": 1,
+        "step": 39,
+        "x_before": -1,
+        "y_before": -1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 2,
+        "delta_black": -1,
+        "step": 40,
+        "x_before": -1,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 3,
+        "delta_black": 1,
+        "step": 41,
+        "x_before": 0,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 2,
+        "delta_black": -1,
+        "step": 42,
+        "x_before": 0,
+        "y_before": -1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 1,
+        "delta_black": -1,
+        "step": 43,
+        "x_before": -1,
+        "y_before": -1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 2,
+        "delta_black": 1,
+        "step": 44,
+        "x_before": -1,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 1,
+        "delta_black": -1,
+        "step": 45,
+        "x_before": -2,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 0,
+        "delta_black": -1,
+        "step": 46,
+        "x_before": -2,
+        "y_before": -1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 1,
+        "delta_black": 1,
+        "step": 47,
+        "x_before": -1,
+        "y_before": -1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 0,
+        "delta_black": -1,
+        "step": 48,
+        "x_before": -1,
+        "y_before": 0
+      }
+    ],
+    "south_heading_first_failure": {
+      "expected": [
+        2,
+        1
+      ],
+      "listed": [
+        0,
+        1
+      ],
+      "step": 8
+    },
+    "unique_visited_cells": 11,
+    "white_to_black": 24
+  },
+  "verified_simulated_steady_prefix": {
+    "black_to_white": 19,
+    "last_position_relative": [
+      -4,
+      4
+    ],
+    "model": "canonical finite Langton ant; flip, turn, move; y south positive",
+    "net_gain": 10,
+    "rows": [
+      {
+        "color": "W",
+        "cumulative_delta_black": 1,
+        "delta_black": 1,
+        "heading_after": "W",
+        "step": 1,
+        "x_after": -1,
+        "x_before": 0,
+        "y_after": 0,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 0,
+        "delta_black": -1,
+        "heading_after": "S",
+        "step": 2,
+        "x_after": -1,
+        "x_before": -1,
+        "y_after": 1,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 1,
+        "delta_black": 1,
+        "heading_after": "W",
+        "step": 3,
+        "x_after": -2,
+        "x_before": -1,
+        "y_after": 1,
+        "y_before": 1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 0,
+        "delta_black": -1,
+        "heading_after": "S",
+        "step": 4,
+        "x_after": -2,
+        "x_before": -2,
+        "y_after": 2,
+        "y_before": 1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": -1,
+        "delta_black": -1,
+        "heading_after": "E",
+        "step": 5,
+        "x_after": -1,
+        "x_before": -2,
+        "y_after": 2,
+        "y_before": 2
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 0,
+        "delta_black": 1,
+        "heading_after": "S",
+        "step": 6,
+        "x_after": -1,
+        "x_before": -1,
+        "y_after": 3,
+        "y_before": 2
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 1,
+        "delta_black": 1,
+        "heading_after": "W",
+        "step": 7,
+        "x_after": -2,
+        "x_before": -1,
+        "y_after": 3,
+        "y_before": 3
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 2,
+        "delta_black": 1,
+        "heading_after": "N",
+        "step": 8,
+        "x_after": -2,
+        "x_before": -2,
+        "y_after": 2,
+        "y_before": 3
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 3,
+        "delta_black": 1,
+        "heading_after": "E",
+        "step": 9,
+        "x_after": -1,
+        "x_before": -2,
+        "y_after": 2,
+        "y_before": 2
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 2,
+        "delta_black": -1,
+        "heading_after": "N",
+        "step": 10,
+        "x_after": -1,
+        "x_before": -1,
+        "y_after": 1,
+        "y_before": 2
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 1,
+        "delta_black": -1,
+        "heading_after": "W",
+        "step": 11,
+        "x_after": -2,
+        "x_before": -1,
+        "y_after": 1,
+        "y_before": 1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 2,
+        "delta_black": 1,
+        "heading_after": "N",
+        "step": 12,
+        "x_after": -2,
+        "x_before": -2,
+        "y_after": 0,
+        "y_before": 1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 1,
+        "delta_black": -1,
+        "heading_after": "W",
+        "step": 13,
+        "x_after": -3,
+        "x_before": -2,
+        "y_after": 0,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 0,
+        "delta_black": -1,
+        "heading_after": "S",
+        "step": 14,
+        "x_after": -3,
+        "x_before": -3,
+        "y_after": 1,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 1,
+        "delta_black": 1,
+        "heading_after": "W",
+        "step": 15,
+        "x_after": -4,
+        "x_before": -3,
+        "y_after": 1,
+        "y_before": 1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 2,
+        "delta_black": 1,
+        "heading_after": "N",
+        "step": 16,
+        "x_after": -4,
+        "x_before": -4,
+        "y_after": 0,
+        "y_before": 1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 3,
+        "delta_black": 1,
+        "heading_after": "E",
+        "step": 17,
+        "x_after": -3,
+        "x_before": -4,
+        "y_after": 0,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 4,
+        "delta_black": 1,
+        "heading_after": "S",
+        "step": 18,
+        "x_after": -3,
+        "x_before": -3,
+        "y_after": 1,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 3,
+        "delta_black": -1,
+        "heading_after": "E",
+        "step": 19,
+        "x_after": -2,
+        "x_before": -3,
+        "y_after": 1,
+        "y_before": 1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 2,
+        "delta_black": -1,
+        "heading_after": "N",
+        "step": 20,
+        "x_after": -2,
+        "x_before": -2,
+        "y_after": 0,
+        "y_before": 1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 3,
+        "delta_black": 1,
+        "heading_after": "E",
+        "step": 21,
+        "x_after": -1,
+        "x_before": -2,
+        "y_after": 0,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 4,
+        "delta_black": 1,
+        "heading_after": "S",
+        "step": 22,
+        "x_after": -1,
+        "x_before": -1,
+        "y_after": 1,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 5,
+        "delta_black": 1,
+        "heading_after": "W",
+        "step": 23,
+        "x_after": -2,
+        "x_before": -1,
+        "y_after": 1,
+        "y_before": 1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 6,
+        "delta_black": 1,
+        "heading_after": "N",
+        "step": 24,
+        "x_after": -2,
+        "x_before": -2,
+        "y_after": 0,
+        "y_before": 1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 5,
+        "delta_black": -1,
+        "heading_after": "W",
+        "step": 25,
+        "x_after": -3,
+        "x_before": -2,
+        "y_after": 0,
+        "y_before": 0
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 4,
+        "delta_black": -1,
+        "heading_after": "S",
+        "step": 26,
+        "x_after": -3,
+        "x_before": -3,
+        "y_after": 1,
+        "y_before": 0
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 5,
+        "delta_black": 1,
+        "heading_after": "W",
+        "step": 27,
+        "x_after": -4,
+        "x_before": -3,
+        "y_after": 1,
+        "y_before": 1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 4,
+        "delta_black": -1,
+        "heading_after": "S",
+        "step": 28,
+        "x_after": -4,
+        "x_before": -4,
+        "y_after": 2,
+        "y_before": 1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 5,
+        "delta_black": 1,
+        "heading_after": "W",
+        "step": 29,
+        "x_after": -5,
+        "x_before": -4,
+        "y_after": 2,
+        "y_before": 2
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 6,
+        "delta_black": 1,
+        "heading_after": "N",
+        "step": 30,
+        "x_after": -5,
+        "x_before": -5,
+        "y_after": 1,
+        "y_before": 2
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 7,
+        "delta_black": 1,
+        "heading_after": "E",
+        "step": 31,
+        "x_after": -4,
+        "x_before": -5,
+        "y_after": 1,
+        "y_before": 1
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 8,
+        "delta_black": 1,
+        "heading_after": "S",
+        "step": 32,
+        "x_after": -4,
+        "x_before": -4,
+        "y_after": 2,
+        "y_before": 1
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 7,
+        "delta_black": -1,
+        "heading_after": "E",
+        "step": 33,
+        "x_after": -3,
+        "x_before": -4,
+        "y_after": 2,
+        "y_before": 2
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 8,
+        "delta_black": 1,
+        "heading_after": "S",
+        "step": 34,
+        "x_after": -3,
+        "x_before": -3,
+        "y_after": 3,
+        "y_before": 2
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 7,
+        "delta_black": -1,
+        "heading_after": "E",
+        "step": 35,
+        "x_after": -2,
+        "x_before": -3,
+        "y_after": 3,
+        "y_before": 3
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 6,
+        "delta_black": -1,
+        "heading_after": "N",
+        "step": 36,
+        "x_after": -2,
+        "x_before": -2,
+        "y_after": 2,
+        "y_before": 3
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 5,
+        "delta_black": -1,
+        "heading_after": "W",
+        "step": 37,
+        "x_after": -3,
+        "x_before": -2,
+        "y_after": 2,
+        "y_before": 2
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 4,
+        "delta_black": -1,
+        "heading_after": "S",
+        "step": 38,
+        "x_after": -3,
+        "x_before": -3,
+        "y_after": 3,
+        "y_before": 2
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 5,
+        "delta_black": 1,
+        "heading_after": "W",
+        "step": 39,
+        "x_after": -4,
+        "x_before": -3,
+        "y_after": 3,
+        "y_before": 3
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 6,
+        "delta_black": 1,
+        "heading_after": "N",
+        "step": 40,
+        "x_after": -4,
+        "x_before": -4,
+        "y_after": 2,
+        "y_before": 3
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 7,
+        "delta_black": 1,
+        "heading_after": "E",
+        "step": 41,
+        "x_after": -3,
+        "x_before": -4,
+        "y_after": 2,
+        "y_before": 2
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 8,
+        "delta_black": 1,
+        "heading_after": "S",
+        "step": 42,
+        "x_after": -3,
+        "x_before": -3,
+        "y_after": 3,
+        "y_before": 2
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 7,
+        "delta_black": -1,
+        "heading_after": "E",
+        "step": 43,
+        "x_after": -2,
+        "x_before": -3,
+        "y_after": 3,
+        "y_before": 3
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 8,
+        "delta_black": 1,
+        "heading_after": "S",
+        "step": 44,
+        "x_after": -2,
+        "x_before": -2,
+        "y_after": 4,
+        "y_before": 3
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 9,
+        "delta_black": 1,
+        "heading_after": "W",
+        "step": 45,
+        "x_after": -3,
+        "x_before": -2,
+        "y_after": 4,
+        "y_before": 4
+      },
+      {
+        "color": "B",
+        "cumulative_delta_black": 8,
+        "delta_black": -1,
+        "heading_after": "S",
+        "step": 46,
+        "x_after": -3,
+        "x_before": -3,
+        "y_after": 5,
+        "y_before": 4
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 9,
+        "delta_black": 1,
+        "heading_after": "W",
+        "step": 47,
+        "x_after": -4,
+        "x_before": -3,
+        "y_after": 5,
+        "y_before": 5
+      },
+      {
+        "color": "W",
+        "cumulative_delta_black": 10,
+        "delta_black": 1,
+        "heading_after": "N",
+        "step": 48,
+        "x_after": -4,
+        "x_before": -4,
+        "y_after": 4,
+        "y_before": 5
+      }
+    ],
+    "start_absolute_step": 10080,
+    "start_black_cells": 726,
+    "start_position": [
+      -16,
+      -8
+    ],
+    "steps": 48,
+    "white_to_black": 29
+  }
+}

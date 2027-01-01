@@ -1,0 +1,3270 @@
+{
+  "schema": "egor.fold_mixing.v0.7",
+  "sha256": "769e62012c6286591a42a6d99f832c2c0d608a9bea0bcab40769e1f5a3558438",
+  "payload": {
+    "schema": "egor.fold_mixing.v0.7",
+    "claim": "orbit orientations and head/tail folds retain digital root 9",
+    "examples": [
+      {
+        "left": [
+          1,
+          2,
+          2
+        ],
+        "right": [
+          1,
+          1,
+          2
+        ],
+        "left_fold": {
+          "source_digits": [
+            1,
+            2,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            4
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 14,
+          "decimal_two_slot_label": "14",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -12
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            1,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            2,
+            2
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 22,
+          "decimal_two_slot_label": "22",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -10
+        },
+        "combined_weighted_value": 36,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 234,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            1,
+            2,
+            2,
+            1,
+            1,
+            2
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          1,
+          2,
+          2
+        ],
+        "right": [
+          2,
+          1,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            1,
+            2,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            4
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 14,
+          "decimal_two_slot_label": "14",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -12
+        },
+        "right_fold": {
+          "source_digits": [
+            2,
+            1,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            2
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 22,
+          "decimal_two_slot_label": "22",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -21
+        },
+        "combined_weighted_value": 36,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 333,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            4,
+            2
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 2,
+              "to_slot": 3,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "cyclic_left": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        1
+      ]
+    ],
+    "cyclic_right": [
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "all_36_orbit_mixes": [
+      {
+        "left": [
+          1,
+          2,
+          2
+        ],
+        "right": [
+          1,
+          1,
+          2
+        ],
+        "left_fold": {
+          "source_digits": [
+            1,
+            2,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            2
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 32,
+          "decimal_two_slot_label": "32",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -10
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            1,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            2,
+            2
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 22,
+          "decimal_two_slot_label": "22",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -10
+        },
+        "combined_weighted_value": 54,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 234,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            1,
+            2,
+            2,
+            1,
+            1,
+            2
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          1,
+          2,
+          2
+        ],
+        "right": [
+          1,
+          1,
+          2
+        ],
+        "left_fold": {
+          "source_digits": [
+            1,
+            2,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            2
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 32,
+          "decimal_two_slot_label": "32",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -10
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            1,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            3
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 13,
+          "decimal_two_slot_label": "13",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -11
+        },
+        "combined_weighted_value": 45,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 234,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            1,
+            2,
+            2,
+            1,
+            1,
+            2
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          1,
+          2,
+          2
+        ],
+        "right": [
+          1,
+          1,
+          2
+        ],
+        "left_fold": {
+          "source_digits": [
+            1,
+            2,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            4
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 14,
+          "decimal_two_slot_label": "14",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -12
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            1,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            2,
+            2
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 22,
+          "decimal_two_slot_label": "22",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -10
+        },
+        "combined_weighted_value": 36,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 234,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            1,
+            2,
+            2,
+            1,
+            1,
+            2
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          1,
+          2,
+          2
+        ],
+        "right": [
+          1,
+          1,
+          2
+        ],
+        "left_fold": {
+          "source_digits": [
+            1,
+            2,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            4
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 14,
+          "decimal_two_slot_label": "14",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -12
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            1,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            3
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 13,
+          "decimal_two_slot_label": "13",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -11
+        },
+        "combined_weighted_value": 27,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 234,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            1,
+            2,
+            2,
+            1,
+            1,
+            2
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          1,
+          2,
+          2
+        ],
+        "right": [
+          2,
+          1,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            1,
+            2,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            2
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 32,
+          "decimal_two_slot_label": "32",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -10
+        },
+        "right_fold": {
+          "source_digits": [
+            2,
+            1,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            1
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 31,
+          "decimal_two_slot_label": "31",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -20
+        },
+        "combined_weighted_value": 63,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 333,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            4,
+            2
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 2,
+              "to_slot": 3,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          1,
+          2,
+          2
+        ],
+        "right": [
+          2,
+          1,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            1,
+            2,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            2
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 32,
+          "decimal_two_slot_label": "32",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -10
+        },
+        "right_fold": {
+          "source_digits": [
+            2,
+            1,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            2
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 22,
+          "decimal_two_slot_label": "22",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -21
+        },
+        "combined_weighted_value": 54,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 333,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            4,
+            2
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 2,
+              "to_slot": 3,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          1,
+          2,
+          2
+        ],
+        "right": [
+          2,
+          1,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            1,
+            2,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            4
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 14,
+          "decimal_two_slot_label": "14",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -12
+        },
+        "right_fold": {
+          "source_digits": [
+            2,
+            1,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            1
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 31,
+          "decimal_two_slot_label": "31",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -20
+        },
+        "combined_weighted_value": 45,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 333,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            4,
+            2
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 2,
+              "to_slot": 3,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          1,
+          2,
+          2
+        ],
+        "right": [
+          2,
+          1,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            1,
+            2,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            4
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 14,
+          "decimal_two_slot_label": "14",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -12
+        },
+        "right_fold": {
+          "source_digits": [
+            2,
+            1,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            2
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 22,
+          "decimal_two_slot_label": "22",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -21
+        },
+        "combined_weighted_value": 36,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 333,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            4,
+            2
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 2,
+              "to_slot": 3,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          1,
+          2,
+          2
+        ],
+        "right": [
+          1,
+          2,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            1,
+            2,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            2
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 32,
+          "decimal_two_slot_label": "32",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -10
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            2,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            1
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 31,
+          "decimal_two_slot_label": "31",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -10
+        },
+        "combined_weighted_value": 63,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 243,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            1,
+            2,
+            2,
+            1,
+            2,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          1,
+          2,
+          2
+        ],
+        "right": [
+          1,
+          2,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            1,
+            2,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            2
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 32,
+          "decimal_two_slot_label": "32",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -10
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            2,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            3
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 13,
+          "decimal_two_slot_label": "13",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -12
+        },
+        "combined_weighted_value": 45,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 243,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            1,
+            2,
+            2,
+            1,
+            2,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          1,
+          2,
+          2
+        ],
+        "right": [
+          1,
+          2,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            1,
+            2,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            4
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 14,
+          "decimal_two_slot_label": "14",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -12
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            2,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            1
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 31,
+          "decimal_two_slot_label": "31",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -10
+        },
+        "combined_weighted_value": 45,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 243,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            1,
+            2,
+            2,
+            1,
+            2,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          1,
+          2,
+          2
+        ],
+        "right": [
+          1,
+          2,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            1,
+            2,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            4
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 14,
+          "decimal_two_slot_label": "14",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -12
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            2,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            3
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 13,
+          "decimal_two_slot_label": "13",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -12
+        },
+        "combined_weighted_value": 27,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 243,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            1,
+            2,
+            2,
+            1,
+            2,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          2,
+          1,
+          2
+        ],
+        "right": [
+          1,
+          1,
+          2
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            1,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            2
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 32,
+          "decimal_two_slot_label": "32",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -20
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            1,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            2,
+            2
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 22,
+          "decimal_two_slot_label": "22",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -10
+        },
+        "combined_weighted_value": 54,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 324,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            1,
+            2,
+            1,
+            1,
+            2
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          2,
+          1,
+          2
+        ],
+        "right": [
+          1,
+          1,
+          2
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            1,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            2
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 32,
+          "decimal_two_slot_label": "32",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -20
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            1,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            3
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 13,
+          "decimal_two_slot_label": "13",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -11
+        },
+        "combined_weighted_value": 45,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 324,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            1,
+            2,
+            1,
+            1,
+            2
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          2,
+          1,
+          2
+        ],
+        "right": [
+          1,
+          1,
+          2
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            1,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            3
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 23,
+          "decimal_two_slot_label": "23",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -21
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            1,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            2,
+            2
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 22,
+          "decimal_two_slot_label": "22",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -10
+        },
+        "combined_weighted_value": 45,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 324,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            1,
+            2,
+            1,
+            1,
+            2
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          2,
+          1,
+          2
+        ],
+        "right": [
+          1,
+          1,
+          2
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            1,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            3
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 23,
+          "decimal_two_slot_label": "23",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -21
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            1,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            3
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 13,
+          "decimal_two_slot_label": "13",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -11
+        },
+        "combined_weighted_value": 36,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 324,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            1,
+            2,
+            1,
+            1,
+            2
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          2,
+          1,
+          2
+        ],
+        "right": [
+          2,
+          1,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            1,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            2
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 32,
+          "decimal_two_slot_label": "32",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -20
+        },
+        "right_fold": {
+          "source_digits": [
+            2,
+            1,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            1
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 31,
+          "decimal_two_slot_label": "31",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -20
+        },
+        "combined_weighted_value": 63,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 423,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            1,
+            2,
+            2,
+            1,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            4,
+            2
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 2,
+              "to_slot": 3,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          1,
+          2
+        ],
+        "right": [
+          2,
+          1,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            1,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            2
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 32,
+          "decimal_two_slot_label": "32",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -20
+        },
+        "right_fold": {
+          "source_digits": [
+            2,
+            1,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            2
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 22,
+          "decimal_two_slot_label": "22",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -21
+        },
+        "combined_weighted_value": 54,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 423,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            1,
+            2,
+            2,
+            1,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            4,
+            2
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 2,
+              "to_slot": 3,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          1,
+          2
+        ],
+        "right": [
+          2,
+          1,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            1,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            3
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 23,
+          "decimal_two_slot_label": "23",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -21
+        },
+        "right_fold": {
+          "source_digits": [
+            2,
+            1,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            1
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 31,
+          "decimal_two_slot_label": "31",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -20
+        },
+        "combined_weighted_value": 54,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 423,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            1,
+            2,
+            2,
+            1,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            4,
+            2
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 2,
+              "to_slot": 3,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          1,
+          2
+        ],
+        "right": [
+          2,
+          1,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            1,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            3
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 23,
+          "decimal_two_slot_label": "23",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -21
+        },
+        "right_fold": {
+          "source_digits": [
+            2,
+            1,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            2
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 22,
+          "decimal_two_slot_label": "22",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -21
+        },
+        "combined_weighted_value": 45,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 423,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            1,
+            2,
+            2,
+            1,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            4,
+            2
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 2,
+              "to_slot": 3,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          1,
+          2
+        ],
+        "right": [
+          1,
+          2,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            1,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            2
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 32,
+          "decimal_two_slot_label": "32",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -20
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            2,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            1
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 31,
+          "decimal_two_slot_label": "31",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -10
+        },
+        "combined_weighted_value": 63,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 333,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            1,
+            2,
+            1,
+            2,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          2,
+          1,
+          2
+        ],
+        "right": [
+          1,
+          2,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            1,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            2
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 32,
+          "decimal_two_slot_label": "32",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -20
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            2,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            3
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 13,
+          "decimal_two_slot_label": "13",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -12
+        },
+        "combined_weighted_value": 45,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 333,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            1,
+            2,
+            1,
+            2,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          2,
+          1,
+          2
+        ],
+        "right": [
+          1,
+          2,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            1,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            3
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 23,
+          "decimal_two_slot_label": "23",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -21
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            2,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            1
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 31,
+          "decimal_two_slot_label": "31",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -10
+        },
+        "combined_weighted_value": 54,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 333,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            1,
+            2,
+            1,
+            2,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          2,
+          1,
+          2
+        ],
+        "right": [
+          1,
+          2,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            1,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            3
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 23,
+          "decimal_two_slot_label": "23",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -21
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            2,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            3
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 13,
+          "decimal_two_slot_label": "13",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -12
+        },
+        "combined_weighted_value": 36,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 333,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            1,
+            2,
+            1,
+            2,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            3,
+            3,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 0,
+          "transfer_steps": []
+        }
+      },
+      {
+        "left": [
+          2,
+          2,
+          1
+        ],
+        "right": [
+          1,
+          1,
+          2
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            2,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            4,
+            1
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 41,
+          "decimal_two_slot_label": "41",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -20
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            1,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            2,
+            2
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 22,
+          "decimal_two_slot_label": "22",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -10
+        },
+        "combined_weighted_value": 63,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 333,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            2
+          ],
+          "three_adjacent_pair_sums": [
+            4,
+            2,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 1,
+              "to_slot": 2,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          2,
+          1
+        ],
+        "right": [
+          1,
+          1,
+          2
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            2,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            4,
+            1
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 41,
+          "decimal_two_slot_label": "41",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -20
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            1,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            3
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 13,
+          "decimal_two_slot_label": "13",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -11
+        },
+        "combined_weighted_value": 54,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 333,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            2
+          ],
+          "three_adjacent_pair_sums": [
+            4,
+            2,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 1,
+              "to_slot": 2,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          2,
+          1
+        ],
+        "right": [
+          1,
+          1,
+          2
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            2,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            3
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 23,
+          "decimal_two_slot_label": "23",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -22
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            1,
+            2
+          ],
+          "side": "head",
+          "folded_slots": [
+            2,
+            2
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 22,
+          "decimal_two_slot_label": "22",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -10
+        },
+        "combined_weighted_value": 45,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 333,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            2
+          ],
+          "three_adjacent_pair_sums": [
+            4,
+            2,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 1,
+              "to_slot": 2,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          2,
+          1
+        ],
+        "right": [
+          1,
+          1,
+          2
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            2,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            3
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 23,
+          "decimal_two_slot_label": "23",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -22
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            1,
+            2
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            3
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 13,
+          "decimal_two_slot_label": "13",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -11
+        },
+        "combined_weighted_value": 36,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 333,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            2
+          ],
+          "three_adjacent_pair_sums": [
+            4,
+            2,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 1,
+              "to_slot": 2,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          2,
+          1
+        ],
+        "right": [
+          2,
+          1,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            2,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            4,
+            1
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 41,
+          "decimal_two_slot_label": "41",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -20
+        },
+        "right_fold": {
+          "source_digits": [
+            2,
+            1,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            1
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 31,
+          "decimal_two_slot_label": "31",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -20
+        },
+        "combined_weighted_value": 72,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 432,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            2,
+            1,
+            2,
+            1,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            4,
+            3,
+            2
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 1,
+              "to_slot": 3,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          2,
+          1
+        ],
+        "right": [
+          2,
+          1,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            2,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            4,
+            1
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 41,
+          "decimal_two_slot_label": "41",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -20
+        },
+        "right_fold": {
+          "source_digits": [
+            2,
+            1,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            2
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 22,
+          "decimal_two_slot_label": "22",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -21
+        },
+        "combined_weighted_value": 63,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 432,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            2,
+            1,
+            2,
+            1,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            4,
+            3,
+            2
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 1,
+              "to_slot": 3,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          2,
+          1
+        ],
+        "right": [
+          2,
+          1,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            2,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            3
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 23,
+          "decimal_two_slot_label": "23",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -22
+        },
+        "right_fold": {
+          "source_digits": [
+            2,
+            1,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            1
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 31,
+          "decimal_two_slot_label": "31",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -20
+        },
+        "combined_weighted_value": 54,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 432,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            2,
+            1,
+            2,
+            1,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            4,
+            3,
+            2
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 1,
+              "to_slot": 3,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          2,
+          1
+        ],
+        "right": [
+          2,
+          1,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            2,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            3
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 23,
+          "decimal_two_slot_label": "23",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -22
+        },
+        "right_fold": {
+          "source_digits": [
+            2,
+            1,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            2
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 22,
+          "decimal_two_slot_label": "22",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -21
+        },
+        "combined_weighted_value": 45,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 432,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            2,
+            1,
+            2,
+            1,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            4,
+            3,
+            2
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 1,
+              "to_slot": 3,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          2,
+          1
+        ],
+        "right": [
+          1,
+          2,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            2,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            4,
+            1
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 41,
+          "decimal_two_slot_label": "41",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -20
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            2,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            1
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 31,
+          "decimal_two_slot_label": "31",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -10
+        },
+        "combined_weighted_value": 72,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 342,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            2,
+            1,
+            1,
+            2,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            4,
+            2,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 1,
+              "to_slot": 2,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          2,
+          1
+        ],
+        "right": [
+          1,
+          2,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            2,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            4,
+            1
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 41,
+          "decimal_two_slot_label": "41",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -20
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            2,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            3
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 13,
+          "decimal_two_slot_label": "13",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -12
+        },
+        "combined_weighted_value": 54,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 342,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            2,
+            1,
+            1,
+            2,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            4,
+            2,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 1,
+              "to_slot": 2,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          2,
+          1
+        ],
+        "right": [
+          1,
+          2,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            2,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            3
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 23,
+          "decimal_two_slot_label": "23",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -22
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            2,
+            1
+          ],
+          "side": "head",
+          "folded_slots": [
+            3,
+            1
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 31,
+          "decimal_two_slot_label": "31",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -10
+        },
+        "combined_weighted_value": 54,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 342,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            2,
+            1,
+            1,
+            2,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            4,
+            2,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 1,
+              "to_slot": 2,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "left": [
+          2,
+          2,
+          1
+        ],
+        "right": [
+          1,
+          2,
+          1
+        ],
+        "left_fold": {
+          "source_digits": [
+            2,
+            2,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            2,
+            3
+          ],
+          "arithmetic_slot_sum": 5,
+          "weighted_value": 23,
+          "decimal_two_slot_label": "23",
+          "valid_two_decimal_digits": true,
+          "digital_root": 5,
+          "mod9_shift_from_original": -22
+        },
+        "right_fold": {
+          "source_digits": [
+            1,
+            2,
+            1
+          ],
+          "side": "tail",
+          "folded_slots": [
+            1,
+            3
+          ],
+          "arithmetic_slot_sum": 4,
+          "weighted_value": 13,
+          "decimal_two_slot_label": "13",
+          "valid_two_decimal_digits": true,
+          "digital_root": 4,
+          "mod9_shift_from_original": -12
+        },
+        "combined_weighted_value": 36,
+        "combined_digit_sum": 9,
+        "digital_root": 9,
+        "original_six_slot_sum": 9,
+        "original_three_digit_numbers_sum": 342,
+        "mod9_verified": true,
+        "adjacent_pair_fold": {
+          "six_slots": [
+            2,
+            2,
+            1,
+            1,
+            2,
+            1
+          ],
+          "three_adjacent_pair_sums": [
+            4,
+            2,
+            3
+          ],
+          "total": 9,
+          "target": [
+            3,
+            3,
+            3
+          ],
+          "exact_three_slot_equal": true,
+          "unit_transfers": 1,
+          "transfer_steps": [
+            {
+              "from_slot": 1,
+              "to_slot": 2,
+              "amount": 1,
+              "after": [
+                3,
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "combined_value_distribution": {
+      "27": 2,
+      "36": 6,
+      "45": 10,
+      "54": 10,
+      "63": 6,
+      "72": 2
+    },
+    "exact_theorem": {
+      "head": "H(abc)=10(a+b)+c; abc-H(abc)=90a",
+      "tail": "T(abc)=10a+(b+c); abc-T(abc)=90a+9b",
+      "cross_sum": "DR(F(x)+G(y))=DR(x+y) for F,G in {H,T}",
+      "six_slot_sum": "S(122)+S(112)=S(122)+S(211)=9",
+      "prime_inference": "none"
+    },
+    "limitations": [
+      "A merged slot greater than 9 is not a decimal digit.",
+      "The 36 numerical outputs are not all 36; 36 counts orientation cases.",
+      "The six-to-three grouping is a separate operation from per-triple head/tail folding.",
+      "Digital-root agreement alone cannot establish equality of integers."
+    ],
+    "exhaustive_900_by_900": {
+      "input_states": 900,
+      "ordered_pairs": 810000,
+      "fold_orientation_combinations": 4,
+      "checks": 3240000,
+      "violations": 0,
+      "all_valid": true
+    }
+  }
+}

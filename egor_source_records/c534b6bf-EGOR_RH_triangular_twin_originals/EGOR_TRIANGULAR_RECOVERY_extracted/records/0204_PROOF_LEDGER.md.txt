@@ -1,0 +1,56 @@
+# EGOR verified mathematical seed registry
+
+These are mathematical identities or restricted theorems from the conversation, with the hypotheses made explicit. Finite execution evidence is stored separately. A source replay is not a proof assistant certificate. No learned prediction promotes a claim to PROVEN.
+
+## Arithmetic and geometry
+
+- **PROVEN:** `B(n)=101n+65` for the chosen extension of the directional seed, so `B(n) mod 9 = 2n+2 mod 9` and `B(n) mod 37 = 27n+28 mod 37`. The latter has period 37 since gcd(27,37)=1. The original 81 entries and eight inferred insertions are retained separately.
+- **PROVEN:** for positive integers `a,b,c`, reversal preserves `a+b+c` and `abc`; paired differences sum to `-2b` and paired quotients multiply to `1/b^2`. Sequential remainder is `(a mod b) mod c` and is not generally preserved. Inbetween direction labels are input-specific, not a reconstructed spatial geometry.
+- **PROVEN:** in the normalized continuous feature map `(a+b+c,a-c,abc,log(a/c),b)`, endpoint reversal acts by the orthogonal diagonal matrix `diag(1,-1,1,-1,1)`. Its pullback metric transforms by the endpoint-swap coordinate matrix: `G(c,b,a)=S^T G(a,b,c) S` with `S` the swap. Equality requires aligned coordinates; raw metrics need not agree. Modulo is discrete and not differentiated.
+- **PROVEN:** in a binary 3×3 grid, enclosure of the center under 4-neighbor adjacency requires all four cardinal neighbors to be the opposite color; corners are arbitrary. There are 16 configurations per center color. Under 8-neighbor adjacency all eight neighbors must differ: one configuration per center color. General connectivity is checked by flood fill. A restricted pattern generator has not been defined sufficiently to prove it can reach all configurations.
+- **PROVEN:** overlapping digit sums give `x+2y+z`, invariant under reversal. Decimal pair addition is a distinct operator and generally not reversal invariant.
+
+## GF(37), variance, and finite sheets
+
+- **PROVEN:** `H={1,10,26}` is the order-three subgroup of GF(37)*, yielding 12 cosets. Negation acts as index +6 on quotient coordinates `2^jH`, inversion as -j. No negation-fixed coset; two inversion-fixed cosets; four joint clusters by Burnside. Sums of cosets are 37 or 74; negation pairs them, giving six of each. For uniform integer representatives, total variance is `1295/12`, within-coset `629/9`, between-coset `1369/36`; between share `37/105`.
+- **PROVEN:** digital-root complement `dr(x)+dr(37-x)=10` for 1..36 by congruence modulo 9 and the range [2,18]. The walk `1,2,3,5,7,9,10` returns residue 1 after a total increment 9; output marker (2) and expansion observation E(2)=12 remain separate, not inferred from the walk.
+- **PROVEN:** `13` has order 36 modulo 37, as can be checked by modular powers for prime divisors of 36. For the three seeds 8,13,24, the orbit sums 148 and negated sums 185 include intersection sum 111; their distinct union sum is 222, not 333. The latter is a multiset sum.
+- **PROVEN:** a length-36 carrier with sheet increments `w_j` modulo m has `W=sum(w_j)`, cycle count `gcd(m,W)`, period `36m/gcd(m,W)`. One revolution translates the sheet by W. Prefix-sum change of sheet coordinates conjugates any profile to a single-cut profile with the same total. Characteristic polynomial `(lambda^L-1)^C`; orbit-averaging projector rank C and nullity 36m-C. Integer sheet lift with a nonzero total increment has no positive finite return on the lifted carrier.
+
+## EML and triangular recursion
+
+- **PROVEN:** on the positive domain for logarithms, `EML(x,y)=exp(x)-log(y)`, `exp(x)=EML(x,1)`, `log(z)=EML(1,EML(EML(1,z),1))`, `EML(log(u),exp(-v))=u+v`. Reversal difference is `H(x)-H(y)` for strictly increasing `H(t)=exp(t)+log(t)` on positive t. Sum/difference coordinates diagonalize reversal with eigenvalues +1,-1.
+- **PROVEN:** analytic continuation of the logarithm around zero with winding w changes EML by `-2*pi*i*w` for fixed first input. A finite carrier/sheet lift is a mathematical model, not a physical implementation of a branch cut.
+- **PROVEN:** ordered full binary tree shapes with n internal nodes number Catalan(n), with n+1 leaves. This is syntactic shape enumeration, not proof that every tree is defined over reals. The published universal EML calculus is not independently certified by these checks.
+- **PROVEN:** for additive interface labels b=a+c, d=a+f, e=c+f, the vertices are `(b+d-e)/2,(b+e-d)/2,(d+e-b)/2`. With opposite-midpoint matrix M=J-I (J all-ones, dimension 3), P=J/3, `M=2P-(I-P)`; complementary projectors give `M^r=2^r P+(-1)^r(I-P)` and eigenvalues 2,-1,-1. Exact entries diagonal `(2^r+2(-1)^r)/3`, off diagonal `(2^r-(-1)^r)/3`. In the chosen dyadic triangular refinement, `V_r=(2^r+1)(2^r+2)/2` and `V_r/4^r=1/2+3/2^(r+1)+1/4^r`. Binary powering without unnecessary final square uses `floor(log2 r)+popcount(r)` matrix multiplications (r>=1). This is an operation count, not a bit-complexity bound for growing integers or a reconstruction of all lattice positions.
+
+## Integer ABC: restricted closure, not general solution
+
+Take positive coprime A,B and C=A+B; R=rad(ABC). Prime factors of the three terms are disjoint. Quality q=log(C)/log(R); exact q>1 iff C>R.
+
+- **PROVEN:** if ABC is cube-free, R^2>=ABC>=C(C-1), hence integer R>=C. Any q>1 therefore requires some prime exponent >=3.
+- **PROVEN:** for balanced summands 1/2<=A/B<=2, AB>=2C^2/9. For H=product over p of p^max(v_p(ABC)-3,0), ABC<=R^3H. Thus C<=(9/2)^(1/3) R H^(1/3). Fourth-power-free gives H=1. For q>1+epsilon one necessarily has H>(2/9) C^(3epsilon/(1+epsilon)).
+- **PROVEN:** with D=ABC/R, q>1 iff D>AB. The general ABC bound is equivalent, after reparameterizing the constant, to D<=K_epsilon AB C^(epsilon/(1+epsilon)). This is a reduction, not a solved inequality.
+- **PROVEN:** central recurrence from (8,13,24) has components `15*2^n+(-1)^n*(-7,-2,9)`. Differences have absolute values 5,11,16. For n>=1, pairwise gcds are 1: the possible divisors 5 and 2 are excluded directly, and the potential common divisor 11 would require (-2)^n=6 mod 11, outside the subgroup generated by -2. For n>=2 the six forms have no excess-above-cube contribution from 2,3,5. Fixed selected primes can be analyzed by modular periods. No uniform bound on growing primes follows from these finite periodic calculations.
+- **PROVEN:** the polynomial form has pairwise coprime linear factors with distinct roots (over characteristic zero). This does not bound radicals of the integer evaluations.
+- **EXECUTED:** 729 digit seeds; 576 grid windows; 263,676 triangular evaluations; prior nine distinct exceptional triples; fresh restricted prime-power pools. Exact factors and labels are recorded in the receipts and seed bank.
+- **OPEN:** uniform excess-amplification bound over growing primes, integer ABC conjecture. A density-zero result for a dense parameter family does not prove finiteness on the sparse exponential sequence. The learner searches, not proves.
+
+## MWS–Shor and cyclotomic product reuse
+
+- **PROVEN:** for unit a modulo N, modular multiplication on the full N-residue carrier has trace of power k equal to gcd(a^k-1,N), since this counts solutions of `(a^k-1)x=0`. The unit-only or padded qubit carrier has a different trace. Complete prime-divisor probes are exact GCD postprocessing given an exact order, not quantum order-finding.
+- **PROVEN:** order of product of commuting unit elements divides lcm of their orders. An exact order can be reduced from a known multiple by prime-factor tests. On squarefree N, all complete probes fail iff all local orders equal the global order. The prime-power criterion uses local orders modulo each prime power; it must not be confused with the prime-level failure test.
+- **PROVEN:** on a common independent uniform unit sampling model for distinct odd primes, complete probes include the standard successful even-order probe. They cannot require more exact-order queries on a common candidate stream. Their exact failure count is sum over d dividing gcd(p-1,q-1) of phi(d)^2. Standard failure probability is `(4^min(alpha,beta)+2)/(3*2^(alpha+beta))` for alpha=v2(p-1), beta=v2(q-1). Expected query advantage is at most a factor of two; no hardware or bit-runtime advantage follows.
+- **PROVEN:** squarefree N with m prime factors all admitting order ell (ell prime), synchronized nonidentity roots a,b: local b=a^k for exactly one k=1..ell-1. Then gcd(a^k b^-1-1,N) partitions N into pairwise coprime factors. Splitting succeeds iff the local exponents differ across factors; conditional uniform success `1-(ell-1)^(1-m)`. The local-root enumeration uses known factors as test fixtures. Acquisition of such roots without factoring remains open.
+- **EXECUTED:** previous order-query benchmark and higher order 3,5,7 CRT tests. Do not interpret savings as quantum runtime speedup.
+
+## OCMF, security, and learning
+
+- **PROVEN:** mean weighted sine harmonic operator with harmonics 3,6,9 is zero on integer x,t; use a separately identified fractional residue-phase feature if desired. The bounded feedback, weighted samples and pair compatibility are numerical heuristics, not intelligence/consciousness measurements.
+- **PROVEN:** finite permission attenuation chains on n independent atoms, k nested sets, count `(k+1)^n`. Atomic commit-time epoch validation prevents old epoch token use under nonrepetition and unforgeability assumptions; wraparound violates nonrepetition. Deterministic noninterference can be tested against one reference value per public state instead of all pairs, by transitivity. A rectangular projection of a resource-operation relation may add permissions. These are synthetic-model properties, not guarantees about vendor products.
+- **EXECUTED:** local source mutation checks, exact synthetic transition replay, strict action-domain wrapper, learning benchmarks, seed bank recomputation and deduplication. Administrative authority separation, real concurrency, timing leakage and vendor conformance remain open.
+- **EXECUTED:** learning uses a 28-dimensional feature vector and ridge regression with independently computed exact labels, frozen and adaptive policies compared to smallest-first and random controls. Fractional harmonic phase is a selected feature, not a claimed physical effect. Adaptive model refits every 16 labels; feedback diagnostic does not confer permission or prove a claim. No learned code executes. The verified bank can be replanted as training; never reuse trained pairs as independent test cases.
+
+## Explicitly unresolved or out of scope
+
+Original T299 and other historical ticket definitions, 3-6-28 cascade and 236.25T boundary, original 93.70%/53.97% sampling denominators, the complete external CylicAmp repository and vendor patch validation, native Lean and R certification, full historical cipher decoding, full neural-network metric-similarity experiments, physical interpretations, physical quantum advantage, and unspecified legacy companion modules. Earlier historical numerical records are preserved only where actual source/receipts are available. Do not confuse the synthetic 36-dimensional spectral carriers with the original ZEOM operator.

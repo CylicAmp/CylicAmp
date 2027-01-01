@@ -1,0 +1,101 @@
+{
+  "sha256": "bbe6bd13270a32c4835931ac5801be65cd9587a0d2c80cf234be95a5024c26a3",
+  "payload": {
+    "schema": "egor.parallel.v0.11",
+    "project": "Egor / Egregore",
+    "utc": "2026-10-09T14:14:05.036889+00:00",
+    "status": "PASS",
+    "tasks": {
+      "scale_task": {
+        "task": "scale",
+        "status": "PASS",
+        "limit": 2500,
+        "reference_count": 271,
+        "wheel_benchmarks": [
+          {
+            "wheel": [],
+            "matches_reference": true,
+            "excluded": 0,
+            "twin_pairs": 271,
+            "seconds": 0.002773846000081903
+          },
+          {
+            "wheel": [
+              5
+            ],
+            "matches_reference": true,
+            "excluded": 999,
+            "twin_pairs": 271,
+            "seconds": 0.0030317340001602133
+          },
+          {
+            "wheel": [
+              5,
+              7
+            ],
+            "matches_reference": true,
+            "excluded": 1428,
+            "twin_pairs": 271,
+            "seconds": 0.002804681999805325
+          },
+          {
+            "wheel": [
+              5,
+              7,
+              11
+            ],
+            "matches_reference": true,
+            "excluded": 1622,
+            "twin_pairs": 271,
+            "seconds": 0.002519453000104477
+          },
+          {
+            "wheel": [
+              5,
+              7,
+              11,
+              13
+            ],
+            "matches_reference": true,
+            "excluded": 1757,
+            "twin_pairs": 271,
+            "seconds": 0.0024322720000782283
+          }
+        ],
+        "file": "scale_audit.json"
+      },
+      "discover_task": {
+        "task": "discover",
+        "status": "PASS",
+        "tested": 44,
+        "proved_modular_obstructions": 8,
+        "rejected": 36,
+        "file": "discovery_audit.json"
+      },
+      "learn_task": {
+        "task": "learn",
+        "status": "PASS",
+        "iterations": 3,
+        "approved": 3,
+        "candidate_decisions": [
+          "BENCHMARK_APPROVED",
+          "BENCHMARK_APPROVED",
+          "BENCHMARK_APPROVED"
+        ],
+        "file": "learning_audit.json"
+      }
+    },
+    "limits": {
+      "scale_limit": 2500,
+      "learning_iterations": 3,
+      "discovery_duration_s": 2.0,
+      "candidate_limit": 55
+    },
+    "safety": {
+      "arbitrary_shell_execution": false,
+      "runtime_code_patching": false,
+      "mathematical_pruning_requires_proof": true,
+      "results_claim_universal_prime_theorem": false
+    }
+  }
+}

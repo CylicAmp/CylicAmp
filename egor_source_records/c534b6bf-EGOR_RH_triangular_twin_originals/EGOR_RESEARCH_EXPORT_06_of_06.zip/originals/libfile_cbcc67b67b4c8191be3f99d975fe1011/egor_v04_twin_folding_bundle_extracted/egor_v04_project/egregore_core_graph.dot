@@ -1,0 +1,25 @@
+digraph Egregore {
+  rankdir=LR;
+  graph [label="Egregore v0.1: verified finite Collatz merges + separate decimal fold", labelloc=t, fontsize=15];
+  node [shape=box, style="rounded"];
+  N36 [label="36-digit input"];
+  N37 [label="37-digit input"];
+  n27 [label="27"];
+  n704 [label="704"];
+  n58 [label="58"];
+  n29 [label="29"];
+  n88 [label="88"];
+  n40 [label="40"];
+  n1 [label="1"];
+  N36 -> n58 [label="718 C steps"];
+  N37 -> n58 [label="804 C steps"];
+  n58 -> n29 [label="/2"];
+  n29 -> n88 [label="3n+1"];
+  n704 -> n88 [label="3 C steps"];
+  n27 -> n40 [label="103 C steps"];
+  n88 -> n40 [label="9 C steps"];
+  n40 -> n1 [label="8 C steps"];
+  n704 -> n74 [label="grouped fold F",color=blue,fontcolor=blue];
+  n74 -> n11 [label="F",color=blue,fontcolor=blue];
+  n11 -> n2 [label="F",color=blue,fontcolor=blue];
+}

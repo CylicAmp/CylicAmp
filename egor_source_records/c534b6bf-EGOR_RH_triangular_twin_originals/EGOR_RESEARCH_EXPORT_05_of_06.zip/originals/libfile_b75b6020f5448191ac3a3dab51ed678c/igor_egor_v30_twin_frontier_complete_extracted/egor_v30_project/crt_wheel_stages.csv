@@ -1,0 +1,5 @@
+auxiliary_primes,period_k,allowed_k_classes,eliminated_classes,fraction
+5,5,3,2,3/5
+"5,7",35,15,20,15/35
+"5,7,11",385,135,250,135/385
+"5,7,11,13",5005,1485,3520,1485/5005

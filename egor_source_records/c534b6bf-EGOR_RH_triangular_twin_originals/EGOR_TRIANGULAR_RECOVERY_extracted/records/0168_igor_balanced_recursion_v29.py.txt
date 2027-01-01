@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Egor v0.29: fairness-corrected, reproducible, checkpointed discovery cycles.
+
+Does not promise infinite runtime, world novelty, or automatically verify old certificates.
+Uses v0.20 isolated workers and v0.22 novelty reclassification without modifying
+those original files. Records exact parameters, bounded evidence and counterexamples.
+"""
+from __future__ import annotations
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import time
+
+import igor_productive_recursive_v20 as base
+import igor_recursive_novelty_v22 as novelty
+import igor_recursive_protocol_v19 as core
+
+PROTOCOL = 'igor.balanced-recursion.v29'
+
+
+def eligible_domains(state, pools):
+    available = [d for d in base.DOMAINS if state['cursors'][d] < len(pools[d])]
+    if not available:
+        return []
+    low = min(state['policy'][d]['attempts'] for d in available)
+    return [d for d in available if state['policy'][d]['attempts'] <= low + 1]
+
+
+def select_domain(state, pools):
+    """Bounded exploration imbalance; prevents profitable repeated refutations."""
+    eligible = eligible_domains(state, pools)
+    if not eligible:
+        return None
+    last = state.get('v29_last_domain')
+    if len(eligible) > 1 and state.get('v29_streak', 0) >= 2:
+        alternatives = [d for d in eligible if d != last]
+        if alternatives:
+            eligible = alternatives
+    # Established results earn no literature-originality bonus.
+    # Seed only breaks ties; never changes an already recorded checkpoint.
+    def rank(d):
+        p = state['policy'][d]
+        prior = novelty.EXPLORATION_PRIOR[d]
+        repeated_refutations = p['refuted']/max(1,p['attempts'])
+        return (0.15*prior - 0.25*repeated_refutations - 0.1*p['errors']/max(1,p['attempts']),
+                -p['attempts'],
+                base.seed_for(state['master_seed'],f'v29/{state["rounds_total"]}/{d}'))
+    return max(eligible, key=rank)
+
+
+def independent_counterexample_check(domain,params,event):
+    """Second arithmetic evaluator for the three intentionally false schemas."""
+    if domain != 'counterexample_hunt' or event['grade'] != 'REJECTED':
+        return 'NOT_APPLICABLE'
+    witness = event['counterexample']
+    if not isinstance(witness, dict):
+        return 'WITNESS_MISSING'
+    kind, m = params['kind'], params['modulus']
+    if kind == 'triangular_five_period':
+        n = witness['n']
+        left = (3*(n*(n+1)//2+1))%m
+        right = (3*((n+5)*(n+6)//2+1))%m
+        good = left!=right and (left,right)==(witness['left'],witness['right'])
+    elif kind == 'fibonacci_universal_six':
+        n = witness['n']
+        def fib(k):
+            a,b=0,1
+            for _ in range(k):a,b=b,(a+b)%m
+            return a
+        def correction(k):
+            a,b,c=fib(k-1),fib(k),fib(k+1)
+            return (c*c*c-a*a*a-b*b*b)%m
+        left,right=correction(n),correction(n+6)
+        good = left!=right and (left,right)==(witness['left'],witness['right'])
+    elif kind == 'cyclic_mean_always_integral':
+        c=m*m+m+1
+        good = c%3!=0 and witness['remainder_mod3']==c%3
+    else:
+        return 'UNSUPPORTED_KIND'
+    return 'INDEPENDENTLY_CONFIRMED' if good else 'WITNESS_INVALID'
+
+
+def initialization(state):
+    state.setdefault('v29_protocol', PROTOCOL)
+    if state['v29_protocol'] != PROTOCOL:
+        raise ValueError('v29 checkpoint protocol mismatch')
+    state.setdefault('v29_last_domain', None)
+    state.setdefault('v29_streak', 0)
+    state.setdefault('v29_recent_results', [])
+    state.setdefault('v29_generation', 0)
+    state.setdefault('v29_signature_counts', {})
+    state.setdefault('v29_independent_counterexamples', 0)
+
+
+def semantic_signature(domain,params):
+    # Distinguish truly different formulations from merely altered moduli.
+    if domain == 'counterexample_hunt':
+        return domain+':'+params['kind']
+    return domain
+
+
+def execute(rounds, state_path, output_dir, seed=20261014,
+            max_modulus=35, max_base=12, generations=1, timeout_s=8,
+            max_mib=768, reset=False):
+    if rounds < 1 or generations < 1 or generations > 1000:
+        raise ValueError('rounds and generations must be positive and generations <=1000')
+    if not 128 <= max_mib <= 4096:
+        raise ValueError('worker address-space cap must be 128..4096 MiB')
+    if not .25 <= timeout_s <= 180:
+        raise ValueError('worker timeout must be .25..180 seconds')
+    path=Path(state_path)
+    out=Path(output_dir);out.mkdir(parents=True,exist_ok=True)
+    if reset or not path.exists():
+        state=base.new_state(seed,max_modulus,max_base)
+        state['v22_novelty_events']=[]
+        state['v22_selection_protocol']='v22 historical classification; v29 balanced selection'
+    else:
+        state=base.verify_state(json.loads(path.read_text(encoding='utf8')))
+        if (state['master_seed'],state['max_modulus'],state['max_base']) != (seed,max_modulus,max_base):
+            raise ValueError('checkpoint/seed/parameter mismatch: reset explicitly')
+    initialization(state)
+    base.atomic_json(path,state)
+    pools=base.parameter_pools(seed,max_modulus,max_base)
+    reports=[]
+    for _ in range(generations):
+        gen_no=state['v29_generation']+1
+        prev_report=out/f'generation_{gen_no-1:03}.json'
+        if state['v29_generation'] and prev_report.exists():
+            completed_at=json.loads(prev_report.read_text(encoding='utf8'))['after_round']
+            if completed_at > state['rounds_total']:
+                raise ValueError('report records more rounds than checkpoint')
+            pending=state['rounds_total']-completed_at
+            if pending > rounds:
+                raise ValueError('interrupted generation exceeds requested round budget')
+            if pending:
+                events=[e for e in state['v29_recent_results'] if e['round'] > completed_at]
+                if len(events) != pending:
+                    raise ValueError('incomplete recent-window history: cannot reconstruct interrupted generation')
+            else:
+                events=[]
+            before=completed_at
+        else:
+            before=state['rounds_total']
+            events=[]
+        state['generation_runs']+=1
+        for _ in range(rounds-len(events)):
+            d=select_domain(state,pools)
+            if d is None:break
+            cursor=state['cursors'][d]
+            params=pools[d][cursor]
+            trial_seed=base.seed_for(seed,f'evaluate/{d}/{cursor}')
+            start=time.perf_counter()
+            evaluation=base.isolated_evaluate(d,params,trial_seed,timeout_s,max_mib)
+            elapsed=(time.perf_counter()-start)*1000
+            evt,result,internal_new=base.classify(evaluation,d,params,state,elapsed)
+            checked=independent_counterexample_check(d,params,evt)
+            if checked in ('WITNESS_INVALID','WITNESS_MISSING'):
+                raise AssertionError('independent counterexample verification failed; refusing checkpoint advance')
+            if checked == 'INDEPENDENTLY_CONFIRMED':
+                state['v29_independent_counterexamples']+=1
+            state['cursors'][d]+=1
+            base.apply_event(state,evt,result,internal_new,max_events=40,max_claims=64)
+            summary=novelty.event_reclassification(evt)
+            sig=semantic_signature(d,params)
+            n=state['v29_signature_counts'].get(sig,0)
+            state['v29_signature_counts'][sig]=n+1
+            summary.update({'parameters':params,'independent_witness_check':checked,
+                            'semantic_signature':sig,'same_mechanism_seen_before':n>0,
+                            'result_sha256':evt['result_sha256'],
+                            'worker_error':evt['error']})
+            state['v22_novelty_events'].append(summary)
+            del state['v22_novelty_events'][:-40]
+            state['v29_recent_results'].append(summary)
+            del state['v29_recent_results'][:-40]
+            state['v29_streak']=(state['v29_streak']+1 if d==state['v29_last_domain'] else 1)
+            state['v29_last_domain']=d
+            events.append(summary)
+            base.atomic_json(path,state)
+        state['v29_generation']=gen_no
+        base.atomic_json(path,state)
+        result={'schema':PROTOCOL,'generation':gen_no,'new_rounds':len(events),
+                'before_round':before,'after_round':state['rounds_total'],
+                'grades':dict(Counter(x['mathematical_grade'] for x in events)),
+                'domains':dict(Counter(x['source_domain'] for x in events)),
+                'independently_verified_counterexamples':sum(x['independent_witness_check']=='INDEPENDENTLY_CONFIRMED' for x in events),
+                'first_seen_semantic_families':sum(not x['same_mechanism_seen_before'] for x in events),
+                'external_world_first_claims':0,
+                'exhausted':not any(state['cursors'][d]<len(pools[d]) for d in base.DOMAINS),
+                'checkpoint_digest':state['content_sha256'],
+                'events':events,
+                'limitations':[
+                    'Preprogrammed candidate families; bounded exploration not general self-directed reasoning.',
+                    'Evaluator PROVED grade is a local certificate, not external peer review.',
+                    'Zero world-first discoveries established; novelty is internal unless prior art is checked.',
+                    'No guarantee of indefinite host uptime, storage or new experiments.',
+                    'Worker process memory/timeout caps; exact integer arithmetic for all modular tests.',
+                ]}
+        file=out/f'generation_{gen_no:03}.json'
+        file.write_text(json.dumps(result,sort_keys=True,indent=2)+'\n',encoding='utf8')
+        reports.append(result)
+        print('generation',gen_no,'rounds',len(events),'grades',result['grades'],
+              'families',result['domains'],'remaining',sum(len(pools[d])-state['cursors'][d] for d in base.DOMAINS),flush=True)
+        if not events:break
+    totals=dict(state['totals'])
+    summary={'schema':PROTOCOL,'master_seed':seed,'generation':state['v29_generation'],
+             'rounds_all_protocols':state['rounds_total'],'rounds_v29_this_call':sum(x['new_rounds'] for x in reports),
+             'checkpoint_file':path.name,'checkpoint_sha256':state['content_sha256'],
+             'counterexamples_rechecked_v29_cumulative':state['v29_independent_counterexamples'],
+             'policy_attempts':{d:p['attempts'] for d,p in state['policy'].items()},
+             'total_grades':totals,'world_first_claims':0,
+             'generation_files':[f'generation_{x["generation"]:03}.json' for x in reports]}
+    (out/'summary.json').write_text(json.dumps(summary,sort_keys=True,indent=2)+'\n',encoding='utf8')
+    return summary
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--rounds',type=int,default=20)
+    p.add_argument('--generations',type=int,default=3)
+    p.add_argument('--seed',type=int,default=20261014)
+    p.add_argument('--state',default='igor_v29_checkpoint.json')
+    p.add_argument('--outdir',default='igor_v29_generations')
+    p.add_argument('--max-modulus',type=int,default=35)
+    p.add_argument('--max-base',type=int,default=12)
+    p.add_argument('--worker-mib',type=int,default=768)
+    p.add_argument('--timeout-s',type=float,default=8)
+    p.add_argument('--reset',action='store_true')
+    a=p.parse_args()
+    print(json.dumps(execute(a.rounds,a.state,a.outdir,seed=a.seed,
+        max_modulus=a.max_modulus,max_base=a.max_base,generations=a.generations,
+        max_mib=a.worker_mib,timeout_s=a.timeout_s,reset=a.reset),indent=2))
+
+if __name__=='__main__':main()

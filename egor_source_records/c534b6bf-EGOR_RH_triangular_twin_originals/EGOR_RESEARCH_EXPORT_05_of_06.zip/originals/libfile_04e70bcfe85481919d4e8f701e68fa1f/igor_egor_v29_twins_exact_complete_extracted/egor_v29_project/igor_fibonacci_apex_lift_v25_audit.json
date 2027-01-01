@@ -1,0 +1,174 @@
+{
+  "candidate_operator": "L(a,b,c)=(b,c,b+c) if c=a+b",
+  "composition": [
+    "position rotation: (2,1,1)->(1,1,2)",
+    "candidate Fibonacci lift: (1,1,2)->(1,2,3)"
+  ],
+  "external_originality": "KNOWN_FIBONACCI_RECURRENCE",
+  "given_next_pyramid": [
+    1,
+    2,
+    3
+  ],
+  "given_seed_pyramid": [
+    2,
+    1,
+    1
+  ],
+  "integer_slots_not_digit_rotation_after_9": true,
+  "not_entailed_by_two_examples": true,
+  "rows": [
+    {
+      "base_sum_of_pivot_orientation": 3,
+      "gcd_adjacent": 1,
+      "level": 0,
+      "nondecimal_digit_slots": false,
+      "slots": [
+        1,
+        1,
+        2
+      ],
+      "total_mass": 4
+    },
+    {
+      "base_sum_of_pivot_orientation": 5,
+      "gcd_adjacent": 1,
+      "level": 1,
+      "nondecimal_digit_slots": false,
+      "slots": [
+        1,
+        2,
+        3
+      ],
+      "total_mass": 6
+    },
+    {
+      "base_sum_of_pivot_orientation": 8,
+      "gcd_adjacent": 1,
+      "level": 2,
+      "nondecimal_digit_slots": false,
+      "slots": [
+        2,
+        3,
+        5
+      ],
+      "total_mass": 10
+    },
+    {
+      "base_sum_of_pivot_orientation": 13,
+      "gcd_adjacent": 1,
+      "level": 3,
+      "nondecimal_digit_slots": false,
+      "slots": [
+        3,
+        5,
+        8
+      ],
+      "total_mass": 16
+    },
+    {
+      "base_sum_of_pivot_orientation": 21,
+      "gcd_adjacent": 1,
+      "level": 4,
+      "nondecimal_digit_slots": true,
+      "slots": [
+        5,
+        8,
+        13
+      ],
+      "total_mass": 26
+    },
+    {
+      "base_sum_of_pivot_orientation": 34,
+      "gcd_adjacent": 1,
+      "level": 5,
+      "nondecimal_digit_slots": true,
+      "slots": [
+        8,
+        13,
+        21
+      ],
+      "total_mass": 42
+    },
+    {
+      "base_sum_of_pivot_orientation": 55,
+      "gcd_adjacent": 1,
+      "level": 6,
+      "nondecimal_digit_slots": true,
+      "slots": [
+        13,
+        21,
+        34
+      ],
+      "total_mass": 68
+    },
+    {
+      "base_sum_of_pivot_orientation": 89,
+      "gcd_adjacent": 1,
+      "level": 7,
+      "nondecimal_digit_slots": true,
+      "slots": [
+        21,
+        34,
+        55
+      ],
+      "total_mass": 110
+    },
+    {
+      "base_sum_of_pivot_orientation": 144,
+      "gcd_adjacent": 1,
+      "level": 8,
+      "nondecimal_digit_slots": true,
+      "slots": [
+        34,
+        55,
+        89
+      ],
+      "total_mass": 178
+    },
+    {
+      "base_sum_of_pivot_orientation": 233,
+      "gcd_adjacent": 1,
+      "level": 9,
+      "nondecimal_digit_slots": true,
+      "slots": [
+        55,
+        89,
+        144
+      ],
+      "total_mass": 288
+    },
+    {
+      "base_sum_of_pivot_orientation": 377,
+      "gcd_adjacent": 1,
+      "level": 10,
+      "nondecimal_digit_slots": true,
+      "slots": [
+        89,
+        144,
+        233
+      ],
+      "total_mass": 466
+    },
+    {
+      "base_sum_of_pivot_orientation": 610,
+      "gcd_adjacent": 1,
+      "level": 11,
+      "nondecimal_digit_slots": true,
+      "slots": [
+        144,
+        233,
+        377
+      ],
+      "total_mass": 754
+    }
+  ],
+  "schema": "igor.fibonacci-apex-lift.v25",
+  "source_sha256": "1cb7177d990fa848f5b14ca0c5f173c4a38672e9dd4f80fc8abef9eb462ea489",
+  "status": "PASS",
+  "verified_properties": [
+    "positive additive constraint preserved",
+    "total mass=2*largest slot",
+    "gcd(a,b) invariant (unimodular update matrix det=-1)"
+  ]
+}

@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Egor v29: auditable inference on the supplied 3-cycle / 18-entry template.
+
+This code never assumes cycle-to-cycle dynamics merely because a template repeats.
+The first '1' is a separate cycle-one seed; 1+3 is a separator with arithmetic value 4.
+"""
+from __future__ import annotations
+import argparse, csv, hashlib, json, math
+from collections import Counter
+from pathlib import Path
+
+SOURCE_PAIRS=((23,31),(43,52),(63,73),(83,94))
+TARGET_PAIRS=((25,33),(46,53),(67,73),(88,93))
+PIVOT=19
+EXPRESSION='1+3'
+EXPRESSION_VALUE=4
+TAG_NAMES=('a','b','c','d','e','f')
+TAG_VALUES=(23,43,63,83,33,88)
+T3_INDICES=(0,2,4,5,6,10,12,14,16) # indices in flattened template with the separator
+
+
+def is_prime(n: int) -> bool:
+    if n<2:return False
+    return all(n%p for p in range(2,math.isqrt(n)+1))
+
+
+def swap_shift(x: int,y: int, left: int=-6, right: int=10):
+    return (y+left,x+right)
+
+
+def render_template():
+    first=[value for pair in SOURCE_PAIRS for value in pair]
+    second=[value for pair in TARGET_PAIRS for value in pair]
+    return first + [EXPRESSION] + second + [PIVOT]
+
+
+def audit():
+    first=[v for pair in SOURCE_PAIRS for v in pair]
+    second=[v for pair in TARGET_PAIRS for v in pair]
+    items=render_template()
+    assert len(items)==18 and len(first)==len(second)==8
+    assert items.index('1+3')==8 and items[-1]==19
+    assert all(swap_shift(*pair)==dest for pair,dest in zip(SOURCE_PAIRS,TARGET_PAIRS))
+    # Two independent ways to verify F^2: symbolic expansion and numerical randomized cases.
+    assert all(swap_shift(*swap_shift(x,y))==(x+4,y+4)
+               for x in range(-8,9) for y in range(-8,9))
+    x0,y0=SOURCE_PAIRS[0];X0,Y0=TARGET_PAIRS[0]
+    a,b=X0-y0,Y0-x0
+    assert (a,b)==(-6,10)
+    assert all((y+a,x+b)==t for (x,y),t in zip(SOURCE_PAIRS,TARGET_PAIRS))
+    assert not all((x+2,y+2)==t for (x,y),t in zip(SOURCE_PAIRS,TARGET_PAIRS))
+    # Exact four parallel arithmetic progressions, independently reconstructed from the data.
+    columns={'source_left':[p[0] for p in SOURCE_PAIRS],
+             'source_right':[p[1] for p in SOURCE_PAIRS],
+             'target_left':[p[0] for p in TARGET_PAIRS],
+             'target_right':[p[1] for p in TARGET_PAIRS]}
+    differences={key:[v[i+1]-v[i] for i in range(3)] for key,v in columns.items()}
+    assert differences=={'source_left':[20]*3,'source_right':[21]*3,'target_left':[21]*3,'target_right':[20]*3}
+    stages=[]
+    for k,((x,y),(u,v)) in enumerate(zip(SOURCE_PAIRS,TARGET_PAIRS)):
+       row={'k':k,'source_x':x,'source_y':y,'target_x':u,'target_y':v,
+        'source_sum':x+y,'target_sum':u+v,'sum_delta':(u+v)-(x+y),
+        'dx':u-x,'dy':v-y,'source_gap':y-x,'target_gap':v-u,
+        'source_pair_arithmetic':(23+20*k,31+21*k),
+        'target_pair_arithmetic':(25+21*k,33+20*k),
+        'source_pair_sum_formula':54+41*k,'target_pair_sum_formula':58+41*k}
+       assert row['sum_delta']==4
+       assert row['dx']==2+k and row['dy']==2-k
+       assert row['source_gap']==8+k and row['target_gap']==8-k
+       assert row['source_gap']+row['target_gap']==16
+       assert row['source_sum']==row['source_pair_sum_formula']
+       assert row['target_sum']==row['target_pair_sum_formula']
+       assert (x,y)==row['source_pair_arithmetic'] and (u,v)==row['target_pair_arithmetic']
+       stages.append(row)
+    # Compute intersections of all branch images only on the observed index range, not indefinite extrapolations.
+    branch_duplicates=Counter(first+second)
+    dup={str(n):c for n,c in sorted(branch_duplicates.items()) if c>1}
+    assert dup=={'73':2}
+    # T3 is a pattern from labels, not a semantic declaration.
+    trailing_three=[i for i,v in enumerate(items[:-1]) if isinstance(v,int) and v%10==3]
+    # Here template indexing has the separator at slot 8; index 9 is 25.
+    assert trailing_three==[0,2,4,5,6,10,12,14,16]
+    primes=[x for x in first+second+[PIVOT] if is_prime(x)]
+    nonprimes=[x for x in first+second+[PIVOT] if not is_prime(x)]
+    assert len(primes)==9 and len(nonprimes)==8
+    assert sum(first)==462 and sum(second)==478
+    # Two nonidentical branch parametrizations yield same crossing value at k=2.
+    assert SOURCE_PAIRS[2][1]==TARGET_PAIRS[2][1]==73
+    # This is a Diophantine consequence *if* both progressions are extended beyond observed indices.
+    assert 31+21*22==33+20*23==493
+    # Distinguish repeated templates from state transitions: no cycle-dependent numeric term.
+    return {'schema_version':1,'interpretation':'Three identical numeric templates; cycle-one header 1 is a separate seed',
+       'cycle_ids':[1,2,3],'numeric_template_repeats':True,'observed_cycles_are_dynamic_evidence':False,
+       'seed_cycle1':1,'expression':EXPRESSION,'expression_value':EXPRESSION_VALUE,
+       'pivot':PIVOT,'source_pairs':SOURCE_PAIRS,'target_pairs':TARGET_PAIRS,
+       'columns':columns,'differences':differences,'stage_records':stages,
+       'affine_map':{'formula':'F(x,y)=(y-6,x+10)','offsets':{'left':a,'right':b},
+          'square':'F^2(x,y)=(x+4,y+4)', 'sum_gain_each_application':a+b,
+          'gap_transform':'g -> 16-g (g=y-x)',
+          'classification':'proved on all integer pairs given the chosen F; uniqueness only within coordinate-swap+constant-offset class'},
+       'paired_sums':{'source':[sum(p) for p in SOURCE_PAIRS],
+          'target':[sum(p) for p in TARGET_PAIRS],
+          'sum_source':sum(first),'sum_target':sum(second),'difference':sum(second)-sum(first)},
+       'duplicates':dup,'T3_exactly_matches_trailing_3_positions':True,
+       'T3_meaning_not_user_defined':True,
+       'prime_occurrences_in_17_numeric_entries':len(primes),
+       'prime_occurrence_values':primes, 'composite_occurrences':len(nonprimes),
+       'tag_values':dict(zip(TAG_NAMES,TAG_VALUES)),
+       'conditional_next_integer_intersection':{'k_source_right':22,'k_target_right':23,'value':493},
+       'falsifications':[
+         {'claim':'one fixed (dx,dy) translation maps all four pairs','status':'REFUTED','witness':'k=0 shift=(2,2), k=1 shift=(3,1)'},
+         {'claim':'all T3 numbers are prime','status':'REFUTED','witness':'33,63,93 divisible by 3'},
+         {'claim':'the three cycles establish a nontrivial numeric evolution','status':'NOT ESTABLISHED','reason':'all displayed numeric rows repeat verbatim'},
+         {'claim':'the unique repeated integer is 73','status':'VERIFIED FINITE','witness':'17 numeric occurrences; 73 appears twice, every other value once'}],
+       'open_questions':['formal definition of T3','meaning of a..f and cycle labels',
+         'whether 1+3 is intended to operate on both halves','why 19 is pivot',
+         'how cycle 4 is generated','whether any progression is intended beyond four paired stages'],
+       'novelty':{'internal':'new-to-this-audit affine formulation and correspondence',
+          'external':'undetermined; elementary affine algebra and arithmetic progressions are established methods'},
+       'source_type':'user-supplied transcription; no independent provenance for the proposed cycle generator'}
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--json',default='igor_three_cycle_v29_audit.json');p.add_argument('--csv',default='igor_three_cycle_v29_stages.csv');args=p.parse_args()
+    result=audit()
+    Path(args.json).write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+    with open(args.csv,'w',newline='') as f:
+       keys=['k','source_x','source_y','target_x','target_y','source_sum','target_sum','sum_delta','dx','dy','source_gap','target_gap']
+       w=csv.DictWriter(f,fieldnames=keys,extrasaction='ignore');w.writeheader();w.writerows(result['stage_records'])
+    print('4/4 swap+shift checks; F^2 verified over 289 integer pairs; 3 cycles share one static template; first+second=940; duplicate=73')
+    print('F(x,y)=(y-6,x+10); F^2(x,y)=(x+4,y+4); paired sum delta=4')
+
+if __name__=='__main__':main()

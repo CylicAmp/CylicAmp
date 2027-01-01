@@ -1,0 +1,2014 @@
+{
+  "center_index_max": 499999,
+  "correlations": [
+    {
+      "separation_midpoints": 6,
+      "shift_k": 1,
+      "survival_ratio_exact": "394/14437",
+      "twin_pair_cooccurrences": 394,
+      "wheel_candidate_cooccurrences": 14437,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2457
+    },
+    {
+      "separation_midpoints": 12,
+      "shift_k": 2,
+      "survival_ratio_exact": "915/38499",
+      "twin_pair_cooccurrences": 915,
+      "wheel_candidate_cooccurrences": 38499,
+      "wheel_period": 85085,
+      "wheel_period_hits": 6552
+    },
+    {
+      "separation_midpoints": 18,
+      "shift_k": 3,
+      "survival_ratio_exact": "694/28877",
+      "twin_pair_cooccurrences": 694,
+      "wheel_candidate_cooccurrences": 28877,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4914
+    },
+    {
+      "separation_midpoints": 24,
+      "shift_k": 4,
+      "survival_ratio_exact": "471/18337",
+      "twin_pair_cooccurrences": 471,
+      "wheel_candidate_cooccurrences": 18337,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3120
+    },
+    {
+      "separation_midpoints": 30,
+      "shift_k": 5,
+      "survival_ratio_exact": "1370/57751",
+      "twin_pair_cooccurrences": 1370,
+      "wheel_candidate_cooccurrences": 57751,
+      "wheel_period": 85085,
+      "wheel_period_hits": 9828
+    },
+    {
+      "separation_midpoints": 36,
+      "shift_k": 6,
+      "survival_ratio_exact": "403/15546",
+      "twin_pair_cooccurrences": 403,
+      "wheel_candidate_cooccurrences": 15546,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2646
+    },
+    {
+      "separation_midpoints": 42,
+      "shift_k": 7,
+      "survival_ratio_exact": "1368/54998",
+      "twin_pair_cooccurrences": 1368,
+      "wheel_candidate_cooccurrences": 54998,
+      "wheel_period": 85085,
+      "wheel_period_hits": 9360
+    },
+    {
+      "separation_midpoints": 48,
+      "shift_k": 8,
+      "survival_ratio_exact": "743/28868",
+      "twin_pair_cooccurrences": 743,
+      "wheel_candidate_cooccurrences": 28868,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4914
+    },
+    {
+      "separation_midpoints": 54,
+      "shift_k": 9,
+      "survival_ratio_exact": "562/21392",
+      "twin_pair_cooccurrences": 562,
+      "wheel_candidate_cooccurrences": 21392,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3640
+    },
+    {
+      "separation_midpoints": 60,
+      "shift_k": 10,
+      "survival_ratio_exact": "1159/43316",
+      "twin_pair_cooccurrences": 1159,
+      "wheel_candidate_cooccurrences": 43316,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7371
+    },
+    {
+      "separation_midpoints": 66,
+      "shift_k": 11,
+      "survival_ratio_exact": "535/19991",
+      "twin_pair_cooccurrences": 535,
+      "wheel_candidate_cooccurrences": 19991,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3402
+    },
+    {
+      "separation_midpoints": 72,
+      "shift_k": 12,
+      "survival_ratio_exact": "1018/38498",
+      "twin_pair_cooccurrences": 1018,
+      "wheel_candidate_cooccurrences": 38498,
+      "wheel_period": 85085,
+      "wheel_period_hits": 6552
+    },
+    {
+      "separation_midpoints": 78,
+      "shift_k": 13,
+      "survival_ratio_exact": "988/35284",
+      "twin_pair_cooccurrences": 988,
+      "wheel_candidate_cooccurrences": 35284,
+      "wheel_period": 85085,
+      "wheel_period_hits": 6006
+    },
+    {
+      "separation_midpoints": 84,
+      "shift_k": 14,
+      "survival_ratio_exact": "637/24064",
+      "twin_pair_cooccurrences": 637,
+      "wheel_candidate_cooccurrences": 24064,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4095
+    },
+    {
+      "separation_midpoints": 90,
+      "shift_k": 15,
+      "survival_ratio_exact": "1329/49492",
+      "twin_pair_cooccurrences": 1329,
+      "wheel_candidate_cooccurrences": 49492,
+      "wheel_period": 85085,
+      "wheel_period_hits": 8424
+    },
+    {
+      "separation_midpoints": 96,
+      "shift_k": 16,
+      "survival_ratio_exact": "489/19249",
+      "twin_pair_cooccurrences": 489,
+      "wheel_candidate_cooccurrences": 19249,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3276
+    },
+    {
+      "separation_midpoints": 102,
+      "shift_k": 17,
+      "survival_ratio_exact": "911/37020",
+      "twin_pair_cooccurrences": 911,
+      "wheel_candidate_cooccurrences": 37020,
+      "wheel_period": 85085,
+      "wheel_period_hits": 6300
+    },
+    {
+      "separation_midpoints": 108,
+      "shift_k": 18,
+      "survival_ratio_exact": "867/32996",
+      "twin_pair_cooccurrences": 867,
+      "wheel_candidate_cooccurrences": 32996,
+      "wheel_period": 85085,
+      "wheel_period_hits": 5616
+    },
+    {
+      "separation_midpoints": 114,
+      "shift_k": 19,
+      "survival_ratio_exact": "517/19252",
+      "twin_pair_cooccurrences": 517,
+      "wheel_candidate_cooccurrences": 19252,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3276
+    },
+    {
+      "separation_midpoints": 120,
+      "shift_k": 20,
+      "survival_ratio_exact": "1103/43303",
+      "twin_pair_cooccurrences": 1103,
+      "wheel_candidate_cooccurrences": 43303,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7371
+    },
+    {
+      "separation_midpoints": 126,
+      "shift_k": 21,
+      "survival_ratio_exact": "612/24065",
+      "twin_pair_cooccurrences": 612,
+      "wheel_candidate_cooccurrences": 24065,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4095
+    },
+    {
+      "separation_midpoints": 132,
+      "shift_k": 22,
+      "survival_ratio_exact": "1050/41246",
+      "twin_pair_cooccurrences": 1050,
+      "wheel_candidate_cooccurrences": 41246,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7020
+    },
+    {
+      "separation_midpoints": 138,
+      "shift_k": 23,
+      "survival_ratio_exact": "1088/41461",
+      "twin_pair_cooccurrences": 1088,
+      "wheel_candidate_cooccurrences": 41461,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7056
+    },
+    {
+      "separation_midpoints": 144,
+      "shift_k": 24,
+      "survival_ratio_exact": "341/14439",
+      "twin_pair_cooccurrences": 341,
+      "wheel_candidate_cooccurrences": 14439,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2457
+    },
+    {
+      "separation_midpoints": 150,
+      "shift_k": 25,
+      "survival_ratio_exact": "1206/43317",
+      "twin_pair_cooccurrences": 1206,
+      "wheel_candidate_cooccurrences": 43317,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7371
+    },
+    {
+      "separation_midpoints": 156,
+      "shift_k": 26,
+      "survival_ratio_exact": "661/26890",
+      "twin_pair_cooccurrences": 661,
+      "wheel_candidate_cooccurrences": 26890,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4576
+    },
+    {
+      "separation_midpoints": 162,
+      "shift_k": 27,
+      "survival_ratio_exact": "763/28868",
+      "twin_pair_cooccurrences": 763,
+      "wheel_candidate_cooccurrences": 28868,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4914
+    },
+    {
+      "separation_midpoints": 168,
+      "shift_k": 28,
+      "survival_ratio_exact": "1304/51822",
+      "twin_pair_cooccurrences": 1304,
+      "wheel_candidate_cooccurrences": 51822,
+      "wheel_period": 85085,
+      "wheel_period_hits": 8820
+    },
+    {
+      "separation_midpoints": 174,
+      "shift_k": 29,
+      "survival_ratio_exact": "475/16501",
+      "twin_pair_cooccurrences": 475,
+      "wheel_candidate_cooccurrences": 16501,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2808
+    },
+    {
+      "separation_midpoints": 180,
+      "shift_k": 30,
+      "survival_ratio_exact": "1711/64171",
+      "twin_pair_cooccurrences": 1711,
+      "wheel_candidate_cooccurrences": 64171,
+      "wheel_period": 85085,
+      "wheel_period_hits": 10920
+    },
+    {
+      "separation_midpoints": 186,
+      "shift_k": 31,
+      "survival_ratio_exact": "405/14435",
+      "twin_pair_cooccurrences": 405,
+      "wheel_candidate_cooccurrences": 14435,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2457
+    },
+    {
+      "separation_midpoints": 192,
+      "shift_k": 32,
+      "survival_ratio_exact": "802/28871",
+      "twin_pair_cooccurrences": 802,
+      "wheel_candidate_cooccurrences": 28871,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4914
+    },
+    {
+      "separation_midpoints": 198,
+      "shift_k": 33,
+      "survival_ratio_exact": "1207/49495",
+      "twin_pair_cooccurrences": 1207,
+      "wheel_candidate_cooccurrences": 49495,
+      "wheel_period": 85085,
+      "wheel_period_hits": 8424
+    },
+    {
+      "separation_midpoints": 204,
+      "shift_k": 34,
+      "survival_ratio_exact": "440/16659",
+      "twin_pair_cooccurrences": 440,
+      "wheel_candidate_cooccurrences": 16659,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2835
+    },
+    {
+      "separation_midpoints": 210,
+      "shift_k": 35,
+      "survival_ratio_exact": "2059/80200",
+      "twin_pair_cooccurrences": 2059,
+      "wheel_candidate_cooccurrences": 80200,
+      "wheel_period": 85085,
+      "wheel_period_hits": 13650
+    },
+    {
+      "separation_midpoints": 216,
+      "shift_k": 36,
+      "survival_ratio_exact": "389/14437",
+      "twin_pair_cooccurrences": 389,
+      "wheel_candidate_cooccurrences": 14437,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2457
+    },
+    {
+      "separation_midpoints": 222,
+      "shift_k": 37,
+      "survival_ratio_exact": "1137/43997",
+      "twin_pair_cooccurrences": 1137,
+      "wheel_candidate_cooccurrences": 43997,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7488
+    },
+    {
+      "separation_midpoints": 228,
+      "shift_k": 38,
+      "survival_ratio_exact": "854/28865",
+      "twin_pair_cooccurrences": 854,
+      "wheel_candidate_cooccurrences": 28865,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4914
+    },
+    {
+      "separation_midpoints": 234,
+      "shift_k": 39,
+      "survival_ratio_exact": "472/17643",
+      "twin_pair_cooccurrences": 472,
+      "wheel_candidate_cooccurrences": 17643,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3003
+    },
+    {
+      "separation_midpoints": 240,
+      "shift_k": 40,
+      "survival_ratio_exact": "1782/71075",
+      "twin_pair_cooccurrences": 1782,
+      "wheel_candidate_cooccurrences": 71075,
+      "wheel_period": 85085,
+      "wheel_period_hits": 12096
+    },
+    {
+      "separation_midpoints": 246,
+      "shift_k": 41,
+      "survival_ratio_exact": "411/14436",
+      "twin_pair_cooccurrences": 411,
+      "wheel_candidate_cooccurrences": 14436,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2457
+    },
+    {
+      "separation_midpoints": 252,
+      "shift_k": 42,
+      "survival_ratio_exact": "1239/48122",
+      "twin_pair_cooccurrences": 1239,
+      "wheel_candidate_cooccurrences": 48122,
+      "wheel_period": 85085,
+      "wheel_period_hits": 8190
+    },
+    {
+      "separation_midpoints": 258,
+      "shift_k": 43,
+      "survival_ratio_exact": "862/32077",
+      "twin_pair_cooccurrences": 862,
+      "wheel_candidate_cooccurrences": 32077,
+      "wheel_period": 85085,
+      "wheel_period_hits": 5460
+    },
+    {
+      "separation_midpoints": 264,
+      "shift_k": 44,
+      "survival_ratio_exact": "698/24751",
+      "twin_pair_cooccurrences": 698,
+      "wheel_candidate_cooccurrences": 24751,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4212
+    },
+    {
+      "separation_midpoints": 270,
+      "shift_k": 45,
+      "survival_ratio_exact": "1203/46643",
+      "twin_pair_cooccurrences": 1203,
+      "wheel_candidate_cooccurrences": 46643,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7938
+    },
+    {
+      "separation_midpoints": 276,
+      "shift_k": 46,
+      "survival_ratio_exact": "391/14438",
+      "twin_pair_cooccurrences": 391,
+      "wheel_candidate_cooccurrences": 14438,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2457
+    },
+    {
+      "separation_midpoints": 282,
+      "shift_k": 47,
+      "survival_ratio_exact": "993/38501",
+      "twin_pair_cooccurrences": 993,
+      "wheel_candidate_cooccurrences": 38501,
+      "wheel_period": 85085,
+      "wheel_period_hits": 6552
+    },
+    {
+      "separation_midpoints": 288,
+      "shift_k": 48,
+      "survival_ratio_exact": "904/36662",
+      "twin_pair_cooccurrences": 904,
+      "wheel_candidate_cooccurrences": 36662,
+      "wheel_period": 85085,
+      "wheel_period_hits": 6240
+    },
+    {
+      "separation_midpoints": 294,
+      "shift_k": 49,
+      "survival_ratio_exact": "634/24063",
+      "twin_pair_cooccurrences": 634,
+      "wheel_candidate_cooccurrences": 24063,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4095
+    },
+    {
+      "separation_midpoints": 300,
+      "shift_k": 50,
+      "survival_ratio_exact": "1159/43301",
+      "twin_pair_cooccurrences": 1159,
+      "wheel_candidate_cooccurrences": 43301,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7371
+    },
+    {
+      "separation_midpoints": 306,
+      "shift_k": 51,
+      "survival_ratio_exact": "681/25386",
+      "twin_pair_cooccurrences": 681,
+      "wheel_candidate_cooccurrences": 25386,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4320
+    },
+    {
+      "separation_midpoints": 312,
+      "shift_k": 52,
+      "survival_ratio_exact": "878/35289",
+      "twin_pair_cooccurrences": 878,
+      "wheel_candidate_cooccurrences": 35289,
+      "wheel_period": 85085,
+      "wheel_period_hits": 6006
+    },
+    {
+      "separation_midpoints": 318,
+      "shift_k": 53,
+      "survival_ratio_exact": "737/28874",
+      "twin_pair_cooccurrences": 737,
+      "wheel_candidate_cooccurrences": 28874,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4914
+    },
+    {
+      "separation_midpoints": 324,
+      "shift_k": 54,
+      "survival_ratio_exact": "490/19251",
+      "twin_pair_cooccurrences": 490,
+      "wheel_candidate_cooccurrences": 19251,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3276
+    },
+    {
+      "separation_midpoints": 330,
+      "shift_k": 55,
+      "survival_ratio_exact": "1460/55682",
+      "twin_pair_cooccurrences": 1460,
+      "wheel_candidate_cooccurrences": 55682,
+      "wheel_period": 85085,
+      "wheel_period_hits": 9477
+    },
+    {
+      "separation_midpoints": 336,
+      "shift_k": 56,
+      "survival_ratio_exact": "658/26736",
+      "twin_pair_cooccurrences": 658,
+      "wheel_candidate_cooccurrences": 26736,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4550
+    },
+    {
+      "separation_midpoints": 342,
+      "shift_k": 57,
+      "survival_ratio_exact": "936/31089",
+      "twin_pair_cooccurrences": 936,
+      "wheel_candidate_cooccurrences": 31089,
+      "wheel_period": 85085,
+      "wheel_period_hits": 5292
+    },
+    {
+      "separation_midpoints": 348,
+      "shift_k": 58,
+      "survival_ratio_exact": "1030/38495",
+      "twin_pair_cooccurrences": 1030,
+      "wheel_candidate_cooccurrences": 38495,
+      "wheel_period": 85085,
+      "wheel_period_hits": 6552
+    },
+    {
+      "separation_midpoints": 354,
+      "shift_k": 59,
+      "survival_ratio_exact": "428/16499",
+      "twin_pair_cooccurrences": 428,
+      "wheel_candidate_cooccurrences": 16499,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2808
+    },
+    {
+      "separation_midpoints": 360,
+      "shift_k": 60,
+      "survival_ratio_exact": "1075/43317",
+      "twin_pair_cooccurrences": 1075,
+      "wheel_candidate_cooccurrences": 43317,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7371
+    },
+    {
+      "separation_midpoints": 366,
+      "shift_k": 61,
+      "survival_ratio_exact": "593/21390",
+      "twin_pair_cooccurrences": 593,
+      "wheel_candidate_cooccurrences": 21390,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3640
+    },
+    {
+      "separation_midpoints": 372,
+      "shift_k": 62,
+      "survival_ratio_exact": "970/35530",
+      "twin_pair_cooccurrences": 970,
+      "wheel_candidate_cooccurrences": 35530,
+      "wheel_period": 85085,
+      "wheel_period_hits": 6048
+    },
+    {
+      "separation_midpoints": 378,
+      "shift_k": 63,
+      "survival_ratio_exact": "1308/48115",
+      "twin_pair_cooccurrences": 1308,
+      "wheel_candidate_cooccurrences": 48115,
+      "wheel_period": 85085,
+      "wheel_period_hits": 8190
+    },
+    {
+      "separation_midpoints": 384,
+      "shift_k": 64,
+      "survival_ratio_exact": "384/14434",
+      "twin_pair_cooccurrences": 384,
+      "wheel_candidate_cooccurrences": 14434,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2457
+    },
+    {
+      "separation_midpoints": 390,
+      "shift_k": 65,
+      "survival_ratio_exact": "1807/70580",
+      "twin_pair_cooccurrences": 1807,
+      "wheel_candidate_cooccurrences": 70580,
+      "wheel_period": 85085,
+      "wheel_period_hits": 12012
+    },
+    {
+      "separation_midpoints": 396,
+      "shift_k": 66,
+      "survival_ratio_exact": "480/18562",
+      "twin_pair_cooccurrences": 480,
+      "wheel_candidate_cooccurrences": 18562,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3159
+    },
+    {
+      "separation_midpoints": 402,
+      "shift_k": 67,
+      "survival_ratio_exact": "723/28870",
+      "twin_pair_cooccurrences": 723,
+      "wheel_candidate_cooccurrences": 28870,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4914
+    },
+    {
+      "separation_midpoints": 408,
+      "shift_k": 68,
+      "survival_ratio_exact": "1227/44419",
+      "twin_pair_cooccurrences": 1227,
+      "wheel_candidate_cooccurrences": 44419,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7560
+    },
+    {
+      "separation_midpoints": 414,
+      "shift_k": 69,
+      "survival_ratio_exact": "429/16041",
+      "twin_pair_cooccurrences": 429,
+      "wheel_candidate_cooccurrences": 16041,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2730
+    },
+    {
+      "separation_midpoints": 420,
+      "shift_k": 70,
+      "survival_ratio_exact": "2187/82494",
+      "twin_pair_cooccurrences": 2187,
+      "wheel_candidate_cooccurrences": 82494,
+      "wheel_period": 85085,
+      "wheel_period_hits": 14040
+    },
+    {
+      "separation_midpoints": 426,
+      "shift_k": 71,
+      "survival_ratio_exact": "401/14435",
+      "twin_pair_cooccurrences": 401,
+      "wheel_candidate_cooccurrences": 14435,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2457
+    },
+    {
+      "separation_midpoints": 432,
+      "shift_k": 72,
+      "survival_ratio_exact": "1015/38493",
+      "twin_pair_cooccurrences": 1015,
+      "wheel_candidate_cooccurrences": 38493,
+      "wheel_period": 85085,
+      "wheel_period_hits": 6552
+    },
+    {
+      "separation_midpoints": 438,
+      "shift_k": 73,
+      "survival_ratio_exact": "870/33000",
+      "twin_pair_cooccurrences": 870,
+      "wheel_candidate_cooccurrences": 33000,
+      "wheel_period": 85085,
+      "wheel_period_hits": 5616
+    },
+    {
+      "separation_midpoints": 444,
+      "shift_k": 74,
+      "survival_ratio_exact": "462/17279",
+      "twin_pair_cooccurrences": 462,
+      "wheel_candidate_cooccurrences": 17279,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2940
+    },
+    {
+      "separation_midpoints": 450,
+      "shift_k": 75,
+      "survival_ratio_exact": "1424/57743",
+      "twin_pair_cooccurrences": 1424,
+      "wheel_candidate_cooccurrences": 57743,
+      "wheel_period": 85085,
+      "wheel_period_hits": 9828
+    },
+    {
+      "separation_midpoints": 456,
+      "shift_k": 76,
+      "survival_ratio_exact": "434/14435",
+      "twin_pair_cooccurrences": 434,
+      "wheel_candidate_cooccurrences": 14435,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2457
+    },
+    {
+      "separation_midpoints": 462,
+      "shift_k": 77,
+      "survival_ratio_exact": "1686/61868",
+      "twin_pair_cooccurrences": 1686,
+      "wheel_candidate_cooccurrences": 61868,
+      "wheel_period": 85085,
+      "wheel_period_hits": 10530
+    },
+    {
+      "separation_midpoints": 468,
+      "shift_k": 78,
+      "survival_ratio_exact": "881/35284",
+      "twin_pair_cooccurrences": 881,
+      "wheel_candidate_cooccurrences": 35284,
+      "wheel_period": 85085,
+      "wheel_period_hits": 6006
+    },
+    {
+      "separation_midpoints": 474,
+      "shift_k": 79,
+      "survival_ratio_exact": "536/20728",
+      "twin_pair_cooccurrences": 536,
+      "wheel_candidate_cooccurrences": 20728,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3528
+    },
+    {
+      "separation_midpoints": 480,
+      "shift_k": 80,
+      "survival_ratio_exact": "1151/43306",
+      "twin_pair_cooccurrences": 1151,
+      "wheel_candidate_cooccurrences": 43306,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7371
+    },
+    {
+      "separation_midpoints": 486,
+      "shift_k": 81,
+      "survival_ratio_exact": "414/16501",
+      "twin_pair_cooccurrences": 414,
+      "wheel_candidate_cooccurrences": 16501,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2808
+    },
+    {
+      "separation_midpoints": 492,
+      "shift_k": 82,
+      "survival_ratio_exact": "1181/42772",
+      "twin_pair_cooccurrences": 1181,
+      "wheel_candidate_cooccurrences": 42772,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7280
+    },
+    {
+      "separation_midpoints": 498,
+      "shift_k": 83,
+      "survival_ratio_exact": "744/28867",
+      "twin_pair_cooccurrences": 744,
+      "wheel_candidate_cooccurrences": 28867,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4914
+    },
+    {
+      "separation_midpoints": 504,
+      "shift_k": 84,
+      "survival_ratio_exact": "756/27496",
+      "twin_pair_cooccurrences": 756,
+      "wheel_candidate_cooccurrences": 27496,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4680
+    },
+    {
+      "separation_midpoints": 510,
+      "shift_k": 85,
+      "survival_ratio_exact": "1234/49965",
+      "twin_pair_cooccurrences": 1234,
+      "wheel_candidate_cooccurrences": 49965,
+      "wheel_period": 85085,
+      "wheel_period_hits": 8505
+    },
+    {
+      "separation_midpoints": 516,
+      "shift_k": 86,
+      "survival_ratio_exact": "520/19249",
+      "twin_pair_cooccurrences": 520,
+      "wheel_candidate_cooccurrences": 19249,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3276
+    },
+    {
+      "separation_midpoints": 522,
+      "shift_k": 87,
+      "survival_ratio_exact": "824/32084",
+      "twin_pair_cooccurrences": 824,
+      "wheel_candidate_cooccurrences": 32084,
+      "wheel_period": 85085,
+      "wheel_period_hits": 5460
+    },
+    {
+      "separation_midpoints": 528,
+      "shift_k": 88,
+      "survival_ratio_exact": "956/37122",
+      "twin_pair_cooccurrences": 956,
+      "wheel_candidate_cooccurrences": 37122,
+      "wheel_period": 85085,
+      "wheel_period_hits": 6318
+    },
+    {
+      "separation_midpoints": 534,
+      "shift_k": 89,
+      "survival_ratio_exact": "535/19248",
+      "twin_pair_cooccurrences": 535,
+      "wheel_candidate_cooccurrences": 19248,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3276
+    },
+    {
+      "separation_midpoints": 540,
+      "shift_k": 90,
+      "survival_ratio_exact": "1109/43302",
+      "twin_pair_cooccurrences": 1109,
+      "wheel_candidate_cooccurrences": 43302,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7371
+    },
+    {
+      "separation_midpoints": 546,
+      "shift_k": 91,
+      "survival_ratio_exact": "808/31668",
+      "twin_pair_cooccurrences": 808,
+      "wheel_candidate_cooccurrences": 31668,
+      "wheel_period": 85085,
+      "wheel_period_hits": 5390
+    },
+    {
+      "separation_midpoints": 552,
+      "shift_k": 92,
+      "survival_ratio_exact": "913/32994",
+      "twin_pair_cooccurrences": 913,
+      "wheel_candidate_cooccurrences": 32994,
+      "wheel_period": 85085,
+      "wheel_period_hits": 5616
+    },
+    {
+      "separation_midpoints": 558,
+      "shift_k": 93,
+      "survival_ratio_exact": "1015/38496",
+      "twin_pair_cooccurrences": 1015,
+      "wheel_candidate_cooccurrences": 38496,
+      "wheel_period": 85085,
+      "wheel_period_hits": 6552
+    },
+    {
+      "separation_midpoints": 564,
+      "shift_k": 94,
+      "survival_ratio_exact": "331/14438",
+      "twin_pair_cooccurrences": 331,
+      "wheel_candidate_cooccurrences": 14438,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2457
+    },
+    {
+      "separation_midpoints": 570,
+      "shift_k": 95,
+      "survival_ratio_exact": "1557/55000",
+      "twin_pair_cooccurrences": 1557,
+      "wheel_candidate_cooccurrences": 55000,
+      "wheel_period": 85085,
+      "wheel_period_hits": 9360
+    },
+    {
+      "separation_midpoints": 576,
+      "shift_k": 96,
+      "survival_ratio_exact": "522/20732",
+      "twin_pair_cooccurrences": 522,
+      "wheel_candidate_cooccurrences": 20732,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3528
+    },
+    {
+      "separation_midpoints": 582,
+      "shift_k": 97,
+      "survival_ratio_exact": "765/28866",
+      "twin_pair_cooccurrences": 765,
+      "wheel_candidate_cooccurrences": 28866,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4914
+    },
+    {
+      "separation_midpoints": 588,
+      "shift_k": 98,
+      "survival_ratio_exact": "1201/48117",
+      "twin_pair_cooccurrences": 1201,
+      "wheel_candidate_cooccurrences": 48117,
+      "wheel_period": 85085,
+      "wheel_period_hits": 8190
+    },
+    {
+      "separation_midpoints": 594,
+      "shift_k": 99,
+      "survival_ratio_exact": "498/18559",
+      "twin_pair_cooccurrences": 498,
+      "wheel_candidate_cooccurrences": 18559,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3159
+    },
+    {
+      "separation_midpoints": 600,
+      "shift_k": 100,
+      "survival_ratio_exact": "1706/64167",
+      "twin_pair_cooccurrences": 1706,
+      "wheel_candidate_cooccurrences": 64167,
+      "wheel_period": 85085,
+      "wheel_period_hits": 10920
+    },
+    {
+      "separation_midpoints": 606,
+      "shift_k": 101,
+      "survival_ratio_exact": "430/14438",
+      "twin_pair_cooccurrences": 430,
+      "wheel_candidate_cooccurrences": 14438,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2457
+    },
+    {
+      "separation_midpoints": 612,
+      "shift_k": 102,
+      "survival_ratio_exact": "847/33310",
+      "twin_pair_cooccurrences": 847,
+      "wheel_candidate_cooccurrences": 33310,
+      "wheel_period": 85085,
+      "wheel_period_hits": 5670
+    },
+    {
+      "separation_midpoints": 618,
+      "shift_k": 103,
+      "survival_ratio_exact": "1165/43993",
+      "twin_pair_cooccurrences": 1165,
+      "wheel_candidate_cooccurrences": 43993,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7488
+    },
+    {
+      "separation_midpoints": 624,
+      "shift_k": 104,
+      "survival_ratio_exact": "448/17640",
+      "twin_pair_cooccurrences": 448,
+      "wheel_candidate_cooccurrences": 17640,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3003
+    },
+    {
+      "separation_midpoints": 630,
+      "shift_k": 105,
+      "survival_ratio_exact": "1786/72176",
+      "twin_pair_cooccurrences": 1786,
+      "wheel_candidate_cooccurrences": 72176,
+      "wheel_period": 85085,
+      "wheel_period_hits": 12285
+    },
+    {
+      "separation_midpoints": 636,
+      "shift_k": 106,
+      "survival_ratio_exact": "461/16495",
+      "twin_pair_cooccurrences": 461,
+      "wheel_candidate_cooccurrences": 16495,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2808
+    },
+    {
+      "separation_midpoints": 642,
+      "shift_k": 107,
+      "survival_ratio_exact": "1000/38493",
+      "twin_pair_cooccurrences": 1000,
+      "wheel_candidate_cooccurrences": 38493,
+      "wheel_period": 85085,
+      "wheel_period_hits": 6552
+    },
+    {
+      "separation_midpoints": 648,
+      "shift_k": 108,
+      "survival_ratio_exact": "941/34545",
+      "twin_pair_cooccurrences": 941,
+      "wheel_candidate_cooccurrences": 34545,
+      "wheel_period": 85085,
+      "wheel_period_hits": 5880
+    },
+    {
+      "separation_midpoints": 654,
+      "shift_k": 109,
+      "survival_ratio_exact": "395/14436",
+      "twin_pair_cooccurrences": 395,
+      "wheel_candidate_cooccurrences": 14436,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2457
+    },
+    {
+      "separation_midpoints": 660,
+      "shift_k": 110,
+      "survival_ratio_exact": "1896/74239",
+      "twin_pair_cooccurrences": 1896,
+      "wheel_candidate_cooccurrences": 74239,
+      "wheel_period": 85085,
+      "wheel_period_hits": 12636
+    },
+    {
+      "separation_midpoints": 666,
+      "shift_k": 111,
+      "survival_ratio_exact": "393/14438",
+      "twin_pair_cooccurrences": 393,
+      "wheel_candidate_cooccurrences": 14438,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2457
+    },
+    {
+      "separation_midpoints": 672,
+      "shift_k": 112,
+      "survival_ratio_exact": "1275/48113",
+      "twin_pair_cooccurrences": 1275,
+      "wheel_candidate_cooccurrences": 48113,
+      "wheel_period": 85085,
+      "wheel_period_hits": 8190
+    },
+    {
+      "separation_midpoints": 678,
+      "shift_k": 113,
+      "survival_ratio_exact": "899/34547",
+      "twin_pair_cooccurrences": 899,
+      "wheel_candidate_cooccurrences": 34547,
+      "wheel_period": 85085,
+      "wheel_period_hits": 5880
+    },
+    {
+      "separation_midpoints": 684,
+      "shift_k": 114,
+      "survival_ratio_exact": "630/22002",
+      "twin_pair_cooccurrences": 630,
+      "wheel_candidate_cooccurrences": 22002,
+      "wheel_period": 85085,
+      "wheel_period_hits": 3744
+    },
+    {
+      "separation_midpoints": 690,
+      "shift_k": 115,
+      "survival_ratio_exact": "1243/43302",
+      "twin_pair_cooccurrences": 1243,
+      "wheel_candidate_cooccurrences": 43302,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7371
+    },
+    {
+      "separation_midpoints": 696,
+      "shift_k": 116,
+      "survival_ratio_exact": "394/14438",
+      "twin_pair_cooccurrences": 394,
+      "wheel_candidate_cooccurrences": 14438,
+      "wheel_period": 85085,
+      "wheel_period_hits": 2457
+    },
+    {
+      "separation_midpoints": 702,
+      "shift_k": 117,
+      "survival_ratio_exact": "1330/53771",
+      "twin_pair_cooccurrences": 1330,
+      "wheel_candidate_cooccurrences": 53771,
+      "wheel_period": 85085,
+      "wheel_period_hits": 9152
+    },
+    {
+      "separation_midpoints": 708,
+      "shift_k": 118,
+      "survival_ratio_exact": "740/28868",
+      "twin_pair_cooccurrences": 740,
+      "wheel_candidate_cooccurrences": 28868,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4914
+    },
+    {
+      "separation_midpoints": 714,
+      "shift_k": 119,
+      "survival_ratio_exact": "713/27760",
+      "twin_pair_cooccurrences": 713,
+      "wheel_candidate_cooccurrences": 27760,
+      "wheel_period": 85085,
+      "wheel_period_hits": 4725
+    },
+    {
+      "separation_midpoints": 720,
+      "shift_k": 120,
+      "survival_ratio_exact": "1203/43303",
+      "twin_pair_cooccurrences": 1203,
+      "wheel_candidate_cooccurrences": 43303,
+      "wheel_period": 85085,
+      "wheel_period_hits": 7371
+    }
+  ],
+  "exceptional_pair_3_5_excluded_from_6k_index": true,
+  "levels": [
+    {
+      "examples": [
+        {
+          "k": 1,
+          "midpoints": [
+            6
+          ],
+          "prime_pairs": [
+            [
+              5,
+              7
+            ]
+          ]
+        },
+        {
+          "k": 2,
+          "midpoints": [
+            12
+          ],
+          "prime_pairs": [
+            [
+              11,
+              13
+            ]
+          ]
+        },
+        {
+          "k": 3,
+          "midpoints": [
+            18
+          ],
+          "prime_pairs": [
+            [
+              17,
+              19
+            ]
+          ]
+        },
+        {
+          "k": 5,
+          "midpoints": [
+            30
+          ],
+          "prime_pairs": [
+            [
+              29,
+              31
+            ]
+          ]
+        },
+        {
+          "k": 7,
+          "midpoints": [
+            42
+          ],
+          "prime_pairs": [
+            [
+              41,
+              43
+            ]
+          ]
+        },
+        {
+          "k": 10,
+          "midpoints": [
+            60
+          ],
+          "prime_pairs": [
+            [
+              59,
+              61
+            ]
+          ]
+        },
+        {
+          "k": 12,
+          "midpoints": [
+            72
+          ],
+          "prime_pairs": [
+            [
+              71,
+              73
+            ]
+          ]
+        }
+      ],
+      "forced_divisor_primes_for_k_above_101": [],
+      "levels": 1,
+      "observed_chains": 20931,
+      "roots_tested": 499999
+    },
+    {
+      "examples": [
+        {
+          "k": 1,
+          "midpoints": [
+            6,
+            12
+          ],
+          "prime_pairs": [
+            [
+              5,
+              7
+            ],
+            [
+              11,
+              13
+            ]
+          ]
+        },
+        {
+          "k": 5,
+          "midpoints": [
+            30,
+            60
+          ],
+          "prime_pairs": [
+            [
+              29,
+              31
+            ],
+            [
+              59,
+              61
+            ]
+          ]
+        },
+        {
+          "k": 110,
+          "midpoints": [
+            660,
+            1320
+          ],
+          "prime_pairs": [
+            [
+              659,
+              661
+            ],
+            [
+              1319,
+              1321
+            ]
+          ]
+        },
+        {
+          "k": 135,
+          "midpoints": [
+            810,
+            1620
+          ],
+          "prime_pairs": [
+            [
+              809,
+              811
+            ],
+            [
+              1619,
+              1621
+            ]
+          ]
+        },
+        {
+          "k": 355,
+          "midpoints": [
+            2130,
+            4260
+          ],
+          "prime_pairs": [
+            [
+              2129,
+              2131
+            ],
+            [
+              4259,
+              4261
+            ]
+          ]
+        },
+        {
+          "k": 425,
+          "midpoints": [
+            2550,
+            5100
+          ],
+          "prime_pairs": [
+            [
+              2549,
+              2551
+            ],
+            [
+              5099,
+              5101
+            ]
+          ]
+        },
+        {
+          "k": 555,
+          "midpoints": [
+            3330,
+            6660
+          ],
+          "prime_pairs": [
+            [
+              3329,
+              3331
+            ],
+            [
+              6659,
+              6661
+            ]
+          ]
+        }
+      ],
+      "forced_divisor_primes_for_k_above_101": [
+        5
+      ],
+      "levels": 2,
+      "observed_chains": 185,
+      "roots_tested": 249999
+    },
+    {
+      "examples": [
+        {
+          "k": 35175,
+          "midpoints": [
+            211050,
+            422100,
+            844200
+          ],
+          "prime_pairs": [
+            [
+              211049,
+              211051
+            ],
+            [
+              422099,
+              422101
+            ],
+            [
+              844199,
+              844201
+            ]
+          ]
+        },
+        {
+          "k": 41440,
+          "midpoints": [
+            248640,
+            497280,
+            994560
+          ],
+          "prime_pairs": [
+            [
+              248639,
+              248641
+            ],
+            [
+              497279,
+              497281
+            ],
+            [
+              994559,
+              994561
+            ]
+          ]
+        },
+        {
+          "k": 42280,
+          "midpoints": [
+            253680,
+            507360,
+            1014720
+          ],
+          "prime_pairs": [
+            [
+              253679,
+              253681
+            ],
+            [
+              507359,
+              507361
+            ],
+            [
+              1014719,
+              1014721
+            ]
+          ]
+        },
+        {
+          "k": 68390,
+          "midpoints": [
+            410340,
+            820680,
+            1641360
+          ],
+          "prime_pairs": [
+            [
+              410339,
+              410341
+            ],
+            [
+              820679,
+              820681
+            ],
+            [
+              1641359,
+              1641361
+            ]
+          ]
+        },
+        {
+          "k": 84560,
+          "midpoints": [
+            507360,
+            1014720,
+            2029440
+          ],
+          "prime_pairs": [
+            [
+              507359,
+              507361
+            ],
+            [
+              1014719,
+              1014721
+            ],
+            [
+              2029439,
+              2029441
+            ]
+          ]
+        },
+        {
+          "k": 100940,
+          "midpoints": [
+            605640,
+            1211280,
+            2422560
+          ],
+          "prime_pairs": [
+            [
+              605639,
+              605641
+            ],
+            [
+              1211279,
+              1211281
+            ],
+            [
+              2422559,
+              2422561
+            ]
+          ]
+        }
+      ],
+      "forced_divisor_primes_for_k_above_101": [
+        5,
+        7
+      ],
+      "levels": 3,
+      "observed_chains": 6,
+      "roots_tested": 124999
+    },
+    {
+      "examples": [
+        {
+          "k": 42280,
+          "midpoints": [
+            253680,
+            507360,
+            1014720,
+            2029440
+          ],
+          "prime_pairs": [
+            [
+              253679,
+              253681
+            ],
+            [
+              507359,
+              507361
+            ],
+            [
+              1014719,
+              1014721
+            ],
+            [
+              2029439,
+              2029441
+            ]
+          ]
+        }
+      ],
+      "forced_divisor_primes_for_k_above_101": [
+        5,
+        7
+      ],
+      "levels": 4,
+      "observed_chains": 1,
+      "roots_tested": 62499
+    },
+    {
+      "examples": [],
+      "forced_divisor_primes_for_k_above_101": [
+        5,
+        7,
+        11
+      ],
+      "levels": 5,
+      "observed_chains": 0,
+      "roots_tested": 31249
+    },
+    {
+      "examples": [],
+      "forced_divisor_primes_for_k_above_101": [
+        5,
+        7,
+        11,
+        13
+      ],
+      "levels": 6,
+      "observed_chains": 0,
+      "roots_tested": 15624
+    }
+  ],
+  "limit_inclusive": 3000000,
+  "multiplier_exploration": [
+    {
+      "cases": [
+        {
+          "count": 185,
+          "example_indices": [
+            1,
+            5,
+            110,
+            135,
+            355
+          ],
+          "forced_divisors_for_k_above_101": [
+            5
+          ],
+          "levels": 2,
+          "root_ceiling": 249999
+        },
+        {
+          "count": 6,
+          "example_indices": [
+            35175,
+            41440,
+            42280,
+            68390,
+            84560
+          ],
+          "forced_divisors_for_k_above_101": [
+            5,
+            7
+          ],
+          "levels": 3,
+          "root_ceiling": 124999
+        },
+        {
+          "count": 1,
+          "example_indices": [
+            42280
+          ],
+          "forced_divisors_for_k_above_101": [
+            5,
+            7
+          ],
+          "levels": 4,
+          "root_ceiling": 62499
+        }
+      ],
+      "multiplier": 2
+    },
+    {
+      "cases": [
+        {
+          "count": 132,
+          "example_indices": [
+            1,
+            10,
+            45,
+            325,
+            500
+          ],
+          "forced_divisors_for_k_above_101": [
+            5
+          ],
+          "levels": 2,
+          "root_ceiling": 166666
+        },
+        {
+          "count": 3,
+          "example_indices": [
+            5495,
+            30030,
+            45500
+          ],
+          "forced_divisors_for_k_above_101": [
+            5,
+            7
+          ],
+          "levels": 3,
+          "root_ceiling": 55555
+        },
+        {
+          "count": 0,
+          "example_indices": [],
+          "forced_divisors_for_k_above_101": [
+            5,
+            7
+          ],
+          "levels": 4,
+          "root_ceiling": 18518
+        }
+      ],
+      "multiplier": 3
+    },
+    {
+      "cases": [
+        {
+          "count": 336,
+          "example_indices": [
+            3,
+            10,
+            18,
+            25,
+            87
+          ],
+          "forced_divisors_for_k_above_101": [],
+          "levels": 2,
+          "root_ceiling": 124999
+        },
+        {
+          "count": 2,
+          "example_indices": [
+            637,
+            10570
+          ],
+          "forced_divisors_for_k_above_101": [
+            7
+          ],
+          "levels": 3,
+          "root_ceiling": 31249
+        },
+        {
+          "count": 0,
+          "example_indices": [],
+          "forced_divisors_for_k_above_101": [
+            7
+          ],
+          "levels": 4,
+          "root_ceiling": 7812
+        }
+      ],
+      "multiplier": 4
+    },
+    {
+      "cases": [
+        {
+          "count": 263,
+          "example_indices": [
+            1,
+            2,
+            5,
+            77,
+            100
+          ],
+          "forced_divisors_for_k_above_101": [],
+          "levels": 2,
+          "root_ceiling": 99999
+        },
+        {
+          "count": 3,
+          "example_indices": [
+            1,
+            77,
+            357
+          ],
+          "forced_divisors_for_k_above_101": [
+            7
+          ],
+          "levels": 3,
+          "root_ceiling": 19999
+        },
+        {
+          "count": 0,
+          "example_indices": [],
+          "forced_divisors_for_k_above_101": [
+            7
+          ],
+          "levels": 4,
+          "root_ceiling": 3999
+        }
+      ],
+      "multiplier": 5
+    },
+    {
+      "cases": [
+        {
+          "count": 398,
+          "example_indices": [
+            2,
+            3,
+            5,
+            12,
+            23
+          ],
+          "forced_divisors_for_k_above_101": [],
+          "levels": 2,
+          "root_ceiling": 83333
+        },
+        {
+          "count": 12,
+          "example_indices": [
+            2,
+            12,
+            23,
+            45,
+            325
+          ],
+          "forced_divisors_for_k_above_101": [],
+          "levels": 3,
+          "root_ceiling": 13888
+        },
+        {
+          "count": 2,
+          "example_indices": [
+            2,
+            703
+          ],
+          "forced_divisors_for_k_above_101": [],
+          "levels": 4,
+          "root_ceiling": 2314
+        }
+      ],
+      "multiplier": 6
+    },
+    {
+      "cases": [
+        {
+          "count": 122,
+          "example_indices": [
+            1,
+            10,
+            25,
+            175,
+            220
+          ],
+          "forced_divisors_for_k_above_101": [
+            5
+          ],
+          "levels": 2,
+          "root_ceiling": 71428
+        },
+        {
+          "count": 5,
+          "example_indices": [
+            25,
+            1405,
+            2805,
+            5525,
+            7095
+          ],
+          "forced_divisors_for_k_above_101": [
+            5
+          ],
+          "levels": 3,
+          "root_ceiling": 10204
+        },
+        {
+          "count": 0,
+          "example_indices": [],
+          "forced_divisors_for_k_above_101": [
+            5
+          ],
+          "levels": 4,
+          "root_ceiling": 1457
+        }
+      ],
+      "multiplier": 7
+    },
+    {
+      "cases": [
+        {
+          "count": 113,
+          "example_indices": [
+            5,
+            70,
+            100,
+            110,
+            455
+          ],
+          "forced_divisors_for_k_above_101": [
+            5
+          ],
+          "levels": 2,
+          "root_ceiling": 62499
+        },
+        {
+          "count": 4,
+          "example_indices": [
+            70,
+            1925,
+            2690,
+            4770
+          ],
+          "forced_divisors_for_k_above_101": [
+            5
+          ],
+          "levels": 3,
+          "root_ceiling": 7812
+        },
+        {
+          "count": 0,
+          "example_indices": [],
+          "forced_divisors_for_k_above_101": [
+            5
+          ],
+          "levels": 4,
+          "root_ceiling": 976
+        }
+      ],
+      "multiplier": 8
+    },
+    {
+      "cases": [
+        {
+          "count": 183,
+          "example_indices": [
+            2,
+            5,
+            30,
+            77,
+            205
+          ],
+          "forced_divisors_for_k_above_101": [],
+          "levels": 2,
+          "root_ceiling": 55555
+        },
+        {
+          "count": 2,
+          "example_indices": [
+            322,
+            1862
+          ],
+          "forced_divisors_for_k_above_101": [
+            7
+          ],
+          "levels": 3,
+          "root_ceiling": 6172
+        },
+        {
+          "count": 0,
+          "example_indices": [],
+          "forced_divisors_for_k_above_101": [
+            7
+          ],
+          "levels": 4,
+          "root_ceiling": 685
+        }
+      ],
+      "multiplier": 9
+    },
+    {
+      "cases": [
+        {
+          "count": 197,
+          "example_indices": [
+            1,
+            3,
+            7,
+            10,
+            17
+          ],
+          "forced_divisors_for_k_above_101": [],
+          "levels": 2,
+          "root_ceiling": 49999
+        },
+        {
+          "count": 2,
+          "example_indices": [
+            1,
+            3948
+          ],
+          "forced_divisors_for_k_above_101": [
+            7
+          ],
+          "levels": 3,
+          "root_ceiling": 4999
+        },
+        {
+          "count": 0,
+          "example_indices": [],
+          "forced_divisors_for_k_above_101": [
+            7
+          ],
+          "levels": 4,
+          "root_ceiling": 499
+        }
+      ],
+      "multiplier": 10
+    },
+    {
+      "cases": [
+        {
+          "count": 186,
+          "example_indices": [
+            3,
+            7,
+            10,
+            32,
+            45
+          ],
+          "forced_divisors_for_k_above_101": [],
+          "levels": 2,
+          "root_ceiling": 45454
+        },
+        {
+          "count": 0,
+          "example_indices": [],
+          "forced_divisors_for_k_above_101": [
+            7
+          ],
+          "levels": 3,
+          "root_ceiling": 4132
+        },
+        {
+          "count": 0,
+          "example_indices": [],
+          "forced_divisors_for_k_above_101": [
+            7
+          ],
+          "levels": 4,
+          "root_ceiling": 375
+        }
+      ],
+      "multiplier": 11
+    },
+    {
+      "cases": [
+        {
+          "count": 74,
+          "example_indices": [
+            1,
+            135,
+            170,
+            975,
+            1265
+          ],
+          "forced_divisors_for_k_above_101": [
+            5
+          ],
+          "levels": 2,
+          "root_ceiling": 41666
+        },
+        {
+          "count": 0,
+          "example_indices": [],
+          "forced_divisors_for_k_above_101": [
+            5,
+            7
+          ],
+          "levels": 3,
+          "root_ceiling": 3472
+        },
+        {
+          "count": 0,
+          "example_indices": [],
+          "forced_divisors_for_k_above_101": [
+            5,
+            7
+          ],
+          "levels": 4,
+          "root_ceiling": 289
+        }
+      ],
+      "multiplier": 12
+    }
+  ],
+  "novelty": {
+    "external": "prior-art not established",
+    "internal": "new-to-Egor direction",
+    "no_infinite_twin_chain_claim": true
+  },
+  "precision": "unbounded Python integers; compact byte sieve; no floating-point primality",
+  "schema": "igor.twin.frontier.v30",
+  "theorem_checks": {
+    "crt_pair_correlation_spotchecked_shifts": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      10,
+      15,
+      30
+    ],
+    "independent_trial_primality_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      11,
+      35,
+      70,
+      249999,
+      499998,
+      499999
+    ],
+    "three_level_35_divides_k_k_ge_2": true,
+    "two_level_5_divides_k_k_ge_2": true
+  },
+  "twin_pairs_in_6k_lattice": 20931,
+  "wheel_period": 85085,
+  "wheel_primes": [
+    5,
+    7,
+    11,
+    13,
+    17
+  ]
+}

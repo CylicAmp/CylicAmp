@@ -1,0 +1,4195 @@
+{
+  "schema": "egor.unified.v0.4",
+  "created_utc": "2026-10-08T22:07:55.383655+00:00",
+  "sha256": "1a132824fe880c5ce1106c6a802a3ce2f5cf3ffb1d1733f8057376e80d53a13e",
+  "payload": {
+    "schema": "egor.unified.v0.4",
+    "name": "Egor (Egregore)",
+    "upstream_v03": {
+      "status": "PASS",
+      "new_edge_count": 593,
+      "preserved_v0_2_edge_count": 2374,
+      "pairs": 99,
+      "sha256": "4e344f1bf9627281c0c987d3c0edb31f989923ce17d817a525244922cca16d72"
+    },
+    "fold_audit_sha256": "86d5346c2c03899edc759fb88c7248be1bff59ad7a465c574992839b4addc71d",
+    "fold_records": 99,
+    "fold_statistics": {
+      "digit_fold_root_counts": {
+        "3": 35,
+        "6": 33,
+        "8": 1,
+        "9": 30
+      },
+      "ordinary_digit_pair_counts": {
+        "2,4": 33,
+        "5,7": 35,
+        "8,1": 30
+      },
+      "ordinary_product_root8_count": 98,
+      "additive_equals_digitfold_count": 99
+    },
+    "new_typed_edges": [
+      {
+        "source": "integer:3",
+        "target": "root:3",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:5",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:1",
+        "target": "integer:8",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:1",
+        "target": "integer:15",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:1",
+        "target": "root:8",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:1",
+        "target": "root:6",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:1",
+        "target": "integer:8",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:5",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:7",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:2",
+        "target": "integer:12",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:2",
+        "target": "integer:35",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:2",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:2",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:2",
+        "target": "integer:12",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:11",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:13",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:3",
+        "target": "integer:24",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:3",
+        "target": "integer:143",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:3",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:3",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:3",
+        "target": "integer:6",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:17",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:19",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:4",
+        "target": "integer:36",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:4",
+        "target": "integer:323",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:4",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:4",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:4",
+        "target": "integer:18",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:29",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:31",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:5",
+        "target": "integer:60",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:5",
+        "target": "integer:899",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:5",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:5",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:5",
+        "target": "integer:15",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:41",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:43",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:6",
+        "target": "integer:84",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:6",
+        "target": "integer:1763",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:6",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:6",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:6",
+        "target": "integer:12",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:59",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:61",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:7",
+        "target": "integer:120",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:7",
+        "target": "integer:3599",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:7",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:7",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:7",
+        "target": "integer:21",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:71",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:73",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:8",
+        "target": "integer:144",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:8",
+        "target": "integer:5183",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:8",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:8",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:8",
+        "target": "integer:18",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:101",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:103",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:9",
+        "target": "integer:204",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:9",
+        "target": "integer:10403",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:9",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:9",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:9",
+        "target": "integer:6",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:107",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:109",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:10",
+        "target": "integer:216",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:10",
+        "target": "integer:11663",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:10",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:10",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:10",
+        "target": "integer:18",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:137",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:139",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:11",
+        "target": "integer:276",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:11",
+        "target": "integer:19043",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:11",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:11",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:11",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:149",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:151",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:12",
+        "target": "integer:300",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:12",
+        "target": "integer:22499",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:12",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:12",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:12",
+        "target": "integer:21",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:179",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:181",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:13",
+        "target": "integer:360",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:13",
+        "target": "integer:32399",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:13",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:13",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:13",
+        "target": "integer:27",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:191",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:193",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:14",
+        "target": "integer:384",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:14",
+        "target": "integer:36863",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:14",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:14",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:14",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:197",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:199",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:15",
+        "target": "integer:396",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:15",
+        "target": "integer:39203",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:15",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:15",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:15",
+        "target": "integer:36",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:227",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:229",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:16",
+        "target": "integer:456",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:16",
+        "target": "integer:51983",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:16",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:16",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:16",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:239",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:241",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:17",
+        "target": "integer:480",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:17",
+        "target": "integer:57599",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:17",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:17",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:17",
+        "target": "integer:21",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:269",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:271",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:18",
+        "target": "integer:540",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:18",
+        "target": "integer:72899",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:18",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:18",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:18",
+        "target": "integer:27",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:281",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:283",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:19",
+        "target": "integer:564",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:19",
+        "target": "integer:79523",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:19",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:19",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:19",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:311",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:313",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:20",
+        "target": "integer:624",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:20",
+        "target": "integer:97343",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:20",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:20",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:20",
+        "target": "integer:12",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:347",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:349",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:21",
+        "target": "integer:696",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:21",
+        "target": "integer:121103",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:21",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:21",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:21",
+        "target": "integer:30",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:419",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:421",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:22",
+        "target": "integer:840",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:22",
+        "target": "integer:176399",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:22",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:22",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:22",
+        "target": "integer:21",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:431",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:433",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:23",
+        "target": "integer:864",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:23",
+        "target": "integer:186623",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:23",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:23",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:23",
+        "target": "integer:18",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:461",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:463",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:24",
+        "target": "integer:924",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:24",
+        "target": "integer:213443",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:24",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:24",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:24",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:521",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:523",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:25",
+        "target": "integer:1044",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:25",
+        "target": "integer:272483",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:25",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:25",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:25",
+        "target": "integer:18",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:569",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:571",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:26",
+        "target": "integer:1140",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:26",
+        "target": "integer:324899",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:26",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:26",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:26",
+        "target": "integer:33",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:599",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:601",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:27",
+        "target": "integer:1200",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:27",
+        "target": "integer:359999",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:27",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:27",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:27",
+        "target": "integer:30",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:617",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:619",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:28",
+        "target": "integer:1236",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:28",
+        "target": "integer:381923",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:28",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:28",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:28",
+        "target": "integer:30",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:641",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:643",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:29",
+        "target": "integer:1284",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:29",
+        "target": "integer:412163",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:29",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:29",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:29",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:659",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:661",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:30",
+        "target": "integer:1320",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:30",
+        "target": "integer:435599",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:30",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:30",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:30",
+        "target": "integer:33",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:809",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:811",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:31",
+        "target": "integer:1620",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:31",
+        "target": "integer:656099",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:31",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:31",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:31",
+        "target": "integer:27",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:821",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:823",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:32",
+        "target": "integer:1644",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:32",
+        "target": "integer:675683",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:32",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:32",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:32",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:827",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:829",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:33",
+        "target": "integer:1656",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:33",
+        "target": "integer:685583",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:33",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:33",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:33",
+        "target": "integer:36",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:857",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:859",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:34",
+        "target": "integer:1716",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:34",
+        "target": "integer:736163",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:34",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:34",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:34",
+        "target": "integer:42",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:881",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:883",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:35",
+        "target": "integer:1764",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:35",
+        "target": "integer:777923",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:35",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:35",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:35",
+        "target": "integer:36",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1019",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1021",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:36",
+        "target": "integer:2040",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:36",
+        "target": "integer:1040399",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:36",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:36",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:36",
+        "target": "integer:15",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1031",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1033",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:37",
+        "target": "integer:2064",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:37",
+        "target": "integer:1065023",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:37",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:37",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:37",
+        "target": "integer:12",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1049",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1051",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:38",
+        "target": "integer:2100",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:38",
+        "target": "integer:1102499",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:38",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:38",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:38",
+        "target": "integer:21",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1061",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1063",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:39",
+        "target": "integer:2124",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:39",
+        "target": "integer:1127843",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:39",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:39",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:39",
+        "target": "integer:18",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1091",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1093",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:40",
+        "target": "integer:2184",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:40",
+        "target": "integer:1192463",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:40",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:40",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:40",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1151",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1153",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:41",
+        "target": "integer:2304",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:41",
+        "target": "integer:1327103",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:41",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:41",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:41",
+        "target": "integer:18",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1229",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1231",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:42",
+        "target": "integer:2460",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:42",
+        "target": "integer:1512899",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:42",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:42",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:42",
+        "target": "integer:21",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1277",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1279",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:43",
+        "target": "integer:2556",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:43",
+        "target": "integer:1633283",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:43",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:43",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:43",
+        "target": "integer:36",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1289",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1291",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:44",
+        "target": "integer:2580",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:44",
+        "target": "integer:1664099",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:44",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:44",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:44",
+        "target": "integer:33",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1301",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1303",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:45",
+        "target": "integer:2604",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:45",
+        "target": "integer:1695203",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:45",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:45",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:45",
+        "target": "integer:12",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1319",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1321",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:46",
+        "target": "integer:2640",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:46",
+        "target": "integer:1742399",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:46",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:46",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:46",
+        "target": "integer:21",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1427",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1429",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:47",
+        "target": "integer:2856",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:47",
+        "target": "integer:2039183",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:47",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:47",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:47",
+        "target": "integer:30",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1451",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1453",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:48",
+        "target": "integer:2904",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:48",
+        "target": "integer:2108303",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:48",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:48",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:48",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1481",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1483",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:49",
+        "target": "integer:2964",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:49",
+        "target": "integer:2196323",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:49",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:49",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:49",
+        "target": "integer:30",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1487",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1489",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:50",
+        "target": "integer:2976",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:50",
+        "target": "integer:2214143",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:50",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:50",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:50",
+        "target": "integer:42",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1607",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1609",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:51",
+        "target": "integer:3216",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:51",
+        "target": "integer:2585663",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:51",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:51",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:51",
+        "target": "integer:30",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1619",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1621",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:52",
+        "target": "integer:3240",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:52",
+        "target": "integer:2624399",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:52",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:52",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:52",
+        "target": "integer:27",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1667",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1669",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:53",
+        "target": "integer:3336",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:53",
+        "target": "integer:2782223",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:53",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:53",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:53",
+        "target": "integer:42",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1697",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1699",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:54",
+        "target": "integer:3396",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:54",
+        "target": "integer:2883203",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:54",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:54",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:54",
+        "target": "integer:48",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1721",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1723",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:55",
+        "target": "integer:3444",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:55",
+        "target": "integer:2965283",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:55",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:55",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:55",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1787",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1789",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:56",
+        "target": "integer:3576",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:56",
+        "target": "integer:3196943",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:56",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:56",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:56",
+        "target": "integer:48",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1871",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1873",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:57",
+        "target": "integer:3744",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:57",
+        "target": "integer:3504383",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:57",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:57",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:57",
+        "target": "integer:36",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1877",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1879",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:58",
+        "target": "integer:3756",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:58",
+        "target": "integer:3526883",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:58",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:58",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:58",
+        "target": "integer:48",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1931",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1933",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:59",
+        "target": "integer:3864",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:59",
+        "target": "integer:3732623",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:59",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:59",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:59",
+        "target": "integer:30",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1949",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1951",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:60",
+        "target": "integer:3900",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:60",
+        "target": "integer:3802499",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:60",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:60",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:60",
+        "target": "integer:39",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1997",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:1999",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:61",
+        "target": "integer:3996",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:61",
+        "target": "integer:3992003",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:61",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:61",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:61",
+        "target": "integer:54",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2027",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2029",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:62",
+        "target": "integer:4056",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:62",
+        "target": "integer:4112783",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:62",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:62",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:62",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2081",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2083",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:63",
+        "target": "integer:4164",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:63",
+        "target": "integer:4334723",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:63",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:63",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:63",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2087",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2089",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:64",
+        "target": "integer:4176",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:64",
+        "target": "integer:4359743",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:64",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:64",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:64",
+        "target": "integer:36",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2111",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2113",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:65",
+        "target": "integer:4224",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:65",
+        "target": "integer:4460543",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:65",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:65",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:65",
+        "target": "integer:12",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2129",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2131",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:66",
+        "target": "integer:4260",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:66",
+        "target": "integer:4536899",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:66",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:66",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:66",
+        "target": "integer:21",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2141",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2143",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:67",
+        "target": "integer:4284",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:67",
+        "target": "integer:4588163",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:67",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:67",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:67",
+        "target": "integer:18",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2237",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2239",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:68",
+        "target": "integer:4476",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:68",
+        "target": "integer:5008643",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:68",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:68",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:68",
+        "target": "integer:30",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2267",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2269",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:69",
+        "target": "integer:4536",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:69",
+        "target": "integer:5143823",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:69",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:69",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:69",
+        "target": "integer:36",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2309",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2311",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:70",
+        "target": "integer:4620",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:70",
+        "target": "integer:5336099",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:70",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:70",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:70",
+        "target": "integer:21",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2339",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2341",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:71",
+        "target": "integer:4680",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:71",
+        "target": "integer:5475599",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:71",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:71",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:71",
+        "target": "integer:27",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2381",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2383",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:72",
+        "target": "integer:4764",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:72",
+        "target": "integer:5673923",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:72",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:72",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:72",
+        "target": "integer:30",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2549",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2551",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:73",
+        "target": "integer:5100",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:73",
+        "target": "integer:6502499",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:73",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:73",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:73",
+        "target": "integer:33",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2591",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2593",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:74",
+        "target": "integer:5184",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:74",
+        "target": "integer:6718463",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:74",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:74",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:74",
+        "target": "integer:36",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2657",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2659",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:75",
+        "target": "integer:5316",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:75",
+        "target": "integer:7064963",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:75",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:75",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:75",
+        "target": "integer:42",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2687",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2689",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:76",
+        "target": "integer:5376",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:76",
+        "target": "integer:7225343",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:76",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:76",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:76",
+        "target": "integer:48",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2711",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2713",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:77",
+        "target": "integer:5424",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:77",
+        "target": "integer:7354943",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:77",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:77",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:77",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2729",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2731",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:78",
+        "target": "integer:5460",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:78",
+        "target": "integer:7452899",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:78",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:78",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:78",
+        "target": "integer:33",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2789",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2791",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:79",
+        "target": "integer:5580",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:79",
+        "target": "integer:7784099",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:79",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:79",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:79",
+        "target": "integer:45",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2801",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2803",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:80",
+        "target": "integer:5604",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:80",
+        "target": "integer:7851203",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:80",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:80",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:80",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2969",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2971",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:81",
+        "target": "integer:5940",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:81",
+        "target": "integer:8820899",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:81",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:81",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:81",
+        "target": "integer:45",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:2999",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3001",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:82",
+        "target": "integer:6000",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:82",
+        "target": "integer:8999999",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:82",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:82",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:82",
+        "target": "integer:33",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3119",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3121",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:83",
+        "target": "integer:6240",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:83",
+        "target": "integer:9734399",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:83",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:83",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:83",
+        "target": "integer:21",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3167",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3169",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:84",
+        "target": "integer:6336",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:84",
+        "target": "integer:10036223",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:84",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:84",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:84",
+        "target": "integer:36",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3251",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3253",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:85",
+        "target": "integer:6504",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:85",
+        "target": "integer:10575503",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:85",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:85",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:85",
+        "target": "integer:24",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3257",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3259",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:86",
+        "target": "integer:6516",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:86",
+        "target": "integer:10614563",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:86",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:86",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:86",
+        "target": "integer:36",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3299",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3301",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:87",
+        "target": "integer:6600",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:87",
+        "target": "integer:10889999",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:87",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:87",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:87",
+        "target": "integer:30",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3329",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3331",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:88",
+        "target": "integer:6660",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:88",
+        "target": "integer:11088899",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:88",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:88",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:88",
+        "target": "integer:27",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3359",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3361",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:89",
+        "target": "integer:6720",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:89",
+        "target": "integer:11289599",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:89",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:89",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:89",
+        "target": "integer:33",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3371",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3373",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:90",
+        "target": "integer:6744",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:90",
+        "target": "integer:11370383",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:90",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:90",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:90",
+        "target": "integer:30",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3389",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3391",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:91",
+        "target": "integer:6780",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:91",
+        "target": "integer:11492099",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:91",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:91",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:91",
+        "target": "integer:39",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3461",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3463",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:92",
+        "target": "integer:6924",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:92",
+        "target": "integer:11985443",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:92",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:92",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:92",
+        "target": "integer:30",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3467",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3469",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:93",
+        "target": "integer:6936",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:93",
+        "target": "integer:12027023",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:93",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:93",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:93",
+        "target": "integer:42",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3527",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3529",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:94",
+        "target": "integer:7056",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:94",
+        "target": "integer:12446783",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:94",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:94",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:94",
+        "target": "integer:36",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3539",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3541",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:95",
+        "target": "integer:7080",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:95",
+        "target": "integer:12531599",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:95",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:95",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:95",
+        "target": "integer:33",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3557",
+        "target": "root:2",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3559",
+        "target": "root:4",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:96",
+        "target": "integer:7116",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:96",
+        "target": "integer:12659363",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:96",
+        "target": "root:6",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:96",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:96",
+        "target": "integer:42",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3581",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3583",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:97",
+        "target": "integer:7164",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:97",
+        "target": "integer:12830723",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:97",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:97",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:97",
+        "target": "integer:36",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3671",
+        "target": "root:8",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3673",
+        "target": "root:1",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:98",
+        "target": "integer:7344",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:98",
+        "target": "integer:13483583",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:98",
+        "target": "root:9",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:98",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:98",
+        "target": "integer:36",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3767",
+        "target": "root:5",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "integer:3769",
+        "target": "root:7",
+        "operation": "DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:99",
+        "target": "integer:7536",
+        "operation": "TWIN_PAIR_ADDITION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:99",
+        "target": "integer:14197823",
+        "operation": "TWIN_PAIR_MULTIPLICATION",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:99",
+        "target": "root:3",
+        "operation": "ENDPOINT_DIGIT_FOLD",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:99",
+        "target": "root:8",
+        "operation": "PRODUCT_DIGITAL_ROOT",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:99",
+        "target": "integer:48",
+        "operation": "UNREDUCED_DIGIT_SUM_FOLD",
+        "status": "EXACT"
+      }
+    ],
+    "new_edge_count": 693,
+    "qualification": "Digit-folding primary by project choice, not a unique inference; additive and multiplicative folds preserved separately. No twin-prime infinitude claim."
+  }
+}

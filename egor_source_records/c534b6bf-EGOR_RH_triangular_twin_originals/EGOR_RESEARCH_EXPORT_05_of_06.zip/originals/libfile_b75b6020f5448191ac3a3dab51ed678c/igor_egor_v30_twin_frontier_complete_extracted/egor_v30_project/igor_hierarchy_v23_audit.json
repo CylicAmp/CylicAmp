@@ -1,0 +1,122 @@
+{
+  "all_contiguous_level_states_4": 32,
+  "all_partition_state_count_formula": "L * 2^(L-1), for one unique 2 and L-1 ones",
+  "capture_examples": [
+    {
+      "capture": "1,111(2)@3",
+      "root": 5,
+      "source": "1112",
+      "sum": 5
+    },
+    {
+      "capture": "1,111(2)@2",
+      "root": 5,
+      "source": "1121",
+      "sum": 5
+    },
+    {
+      "capture": "1,111(2)@1",
+      "root": 5,
+      "source": "1211",
+      "sum": 5
+    },
+    {
+      "capture": "1,111(2)@0",
+      "root": 5,
+      "source": "2111",
+      "sum": 5
+    }
+  ],
+  "capture_unindexed_ambiguous": true,
+  "cut_branches": [
+    {
+      "after": "111|2",
+      "after_flat": "1112",
+      "before": "2|111",
+      "cut": 1
+    },
+    {
+      "after": "11|21",
+      "after_flat": "1121",
+      "before": "21|11",
+      "cut": 2
+    },
+    {
+      "after": "1|211",
+      "after_flat": "1211",
+      "before": "211|1",
+      "cut": 3
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "AX37",
+      "internal_novelty": "KNOWN_PROPERTY",
+      "math_grade": "PROVED",
+      "public_originality": "ESTABLISHED_PERMUTATION_INVARIANCE"
+    },
+    {
+      "claim": "AX38",
+      "internal_novelty": "NEW_TO_EGOR",
+      "math_grade": "USER_DEFINED_OPERATOR",
+      "public_originality": "UNDETERMINED"
+    },
+    {
+      "claim": "AX39",
+      "internal_novelty": "NEW_TO_EGOR",
+      "math_grade": "FORMALIZED_WITH_DISAMBIGUATION",
+      "public_originality": "UNDETERMINED"
+    },
+    {
+      "claim": "AX40",
+      "internal_novelty": "NEW_TO_EGOR",
+      "math_grade": "PROVED_CONDITIONAL_ON_DEFINED_SPLIT",
+      "public_originality": "STANDARD_CYCLIC_SHIFT_ALGEBRA"
+    },
+    {
+      "claim": "literal 1,111(2) numeric unit sum 5",
+      "counterexample": "1+1+1+1+2=6",
+      "math_grade": "REJECTED"
+    },
+    {
+      "claim": "unindexed capture exactly reconstructs source",
+      "counterexample": "2111 and 1112 map to same unindexed 1,111(2)",
+      "math_grade": "REJECTED"
+    },
+    {
+      "claim": "0/9/1 reset dynamics",
+      "math_grade": "UNDEFINED",
+      "missing": "explicit state transition and its interaction with level tree"
+    }
+  ],
+  "flat_permutation_invariant": true,
+  "four_slot_sum": 5,
+  "full_alphabet_cut_equivalence_checks": 257418,
+  "level_label_counts_toward_mass": false,
+  "level_swap_equivalent_to_variable_flat_rotation": true,
+  "max_exhaustive_length": 5,
+  "no_world_first_claims": true,
+  "orbit_2111": [
+    "1112",
+    "1121",
+    "1211",
+    "2111"
+  ],
+  "schema": "igor.hierarchy.v23",
+  "source_sha256": "689f3dcb8a5177a88484a247de0517b96bd1a1de3ab9483cf2c50749d8294d21",
+  "status": "PASS",
+  "three_slot_orbit": [
+    "211",
+    "121",
+    "112"
+  ],
+  "three_slot_sum": 4,
+  "two_level_swap_orbits": 6,
+  "user_defined_trigger": {
+    "digit_shape": "one 2 and three 1s",
+    "forced_by_arithmetic": false,
+    "sum_threshold": 5
+  },
+  "word_family_4_flat_states": 4,
+  "word_family_4_with_two_level_cut_tag": 12
+}

@@ -1,0 +1,3659 @@
+{
+  "schema": "egor.unified.v0.3",
+  "timestamp_utc": "2026-10-08T21:58:42.561519+00:00",
+  "sha256": "4e344f1bf9627281c0c987d3c0edb31f989923ce17d817a525244922cca16d72",
+  "payload": {
+    "schema": "egor.unified.v0.3",
+    "name": "Egor (Egregore)",
+    "upstream": {
+      "v0.2_sha256": "730c92150586ff0f1116ae156ce9d530d987c120a9dabe4f49c56debdeeca439",
+      "v0.2_verification": {
+        "status": "PASS",
+        "schema": "egor.unified.v0.2",
+        "foundation_edges": 1774,
+        "new_edges": 600,
+        "total_claims": 6,
+        "sha256": "730c92150586ff0f1116ae156ce9d530d987c120a9dabe4f49c56debdeeca439"
+      },
+      "midpoint_sha256": "1c7c4a8c0350f3c70d461c0e2b2df549c9e8239f7b5f87c146bd2a5931206d5f",
+      "midpoint_verification": {
+        "status": "PASS",
+        "pairs": 99,
+        "special_rows": 1,
+        "divisible_by_6_rows": 98,
+        "gap_6_events": 10,
+        "wheel_final": 1485,
+        "sha256": "1c7c4a8c0350f3c70d461c0e2b2df549c9e8239f7b5f87c146bd2a5931206d5f"
+      }
+    },
+    "new_typed_edges": [
+      {
+        "source": "pair:1",
+        "target": "center:4",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:4",
+        "target": "integer:3",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:4",
+        "target": "integer:5",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:4",
+        "target": "groups3:1",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:4",
+        "target": "remainder3:1",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:2",
+        "target": "center:6",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:6",
+        "target": "integer:5",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:6",
+        "target": "integer:7",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:6",
+        "target": "groups3:2",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:6",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:6",
+        "target": "groups6:1",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:3",
+        "target": "center:12",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:12",
+        "target": "integer:11",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:12",
+        "target": "integer:13",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:12",
+        "target": "groups3:4",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:12",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:12",
+        "target": "groups6:2",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:4",
+        "target": "center:18",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:18",
+        "target": "integer:17",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:18",
+        "target": "integer:19",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:18",
+        "target": "groups3:6",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:18",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:18",
+        "target": "groups6:3",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:5",
+        "target": "center:30",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:30",
+        "target": "integer:29",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:30",
+        "target": "integer:31",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:30",
+        "target": "groups3:10",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:30",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:30",
+        "target": "groups6:5",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:6",
+        "target": "center:42",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:42",
+        "target": "integer:41",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:42",
+        "target": "integer:43",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:42",
+        "target": "groups3:14",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:42",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:42",
+        "target": "groups6:7",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:7",
+        "target": "center:60",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:60",
+        "target": "integer:59",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:60",
+        "target": "integer:61",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:60",
+        "target": "groups3:20",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:60",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:60",
+        "target": "groups6:10",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:8",
+        "target": "center:72",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:72",
+        "target": "integer:71",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:72",
+        "target": "integer:73",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:72",
+        "target": "groups3:24",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:72",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:72",
+        "target": "groups6:12",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:9",
+        "target": "center:102",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:102",
+        "target": "integer:101",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:102",
+        "target": "integer:103",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:102",
+        "target": "groups3:34",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:102",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:102",
+        "target": "groups6:17",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:10",
+        "target": "center:108",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:108",
+        "target": "integer:107",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:108",
+        "target": "integer:109",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:108",
+        "target": "groups3:36",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:108",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:108",
+        "target": "groups6:18",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:11",
+        "target": "center:138",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:138",
+        "target": "integer:137",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:138",
+        "target": "integer:139",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:138",
+        "target": "groups3:46",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:138",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:138",
+        "target": "groups6:23",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:12",
+        "target": "center:150",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:150",
+        "target": "integer:149",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:150",
+        "target": "integer:151",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:150",
+        "target": "groups3:50",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:150",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:150",
+        "target": "groups6:25",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:13",
+        "target": "center:180",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:180",
+        "target": "integer:179",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:180",
+        "target": "integer:181",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:180",
+        "target": "groups3:60",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:180",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:180",
+        "target": "groups6:30",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:14",
+        "target": "center:192",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:192",
+        "target": "integer:191",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:192",
+        "target": "integer:193",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:192",
+        "target": "groups3:64",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:192",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:192",
+        "target": "groups6:32",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:15",
+        "target": "center:198",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:198",
+        "target": "integer:197",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:198",
+        "target": "integer:199",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:198",
+        "target": "groups3:66",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:198",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:198",
+        "target": "groups6:33",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:16",
+        "target": "center:228",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:228",
+        "target": "integer:227",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:228",
+        "target": "integer:229",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:228",
+        "target": "groups3:76",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:228",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:228",
+        "target": "groups6:38",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:17",
+        "target": "center:240",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:240",
+        "target": "integer:239",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:240",
+        "target": "integer:241",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:240",
+        "target": "groups3:80",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:240",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:240",
+        "target": "groups6:40",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:18",
+        "target": "center:270",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:270",
+        "target": "integer:269",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:270",
+        "target": "integer:271",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:270",
+        "target": "groups3:90",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:270",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:270",
+        "target": "groups6:45",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:19",
+        "target": "center:282",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:282",
+        "target": "integer:281",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:282",
+        "target": "integer:283",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:282",
+        "target": "groups3:94",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:282",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:282",
+        "target": "groups6:47",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:20",
+        "target": "center:312",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:312",
+        "target": "integer:311",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:312",
+        "target": "integer:313",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:312",
+        "target": "groups3:104",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:312",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:312",
+        "target": "groups6:52",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:21",
+        "target": "center:348",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:348",
+        "target": "integer:347",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:348",
+        "target": "integer:349",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:348",
+        "target": "groups3:116",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:348",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:348",
+        "target": "groups6:58",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:22",
+        "target": "center:420",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:420",
+        "target": "integer:419",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:420",
+        "target": "integer:421",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:420",
+        "target": "groups3:140",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:420",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:420",
+        "target": "groups6:70",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:23",
+        "target": "center:432",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:432",
+        "target": "integer:431",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:432",
+        "target": "integer:433",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:432",
+        "target": "groups3:144",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:432",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:432",
+        "target": "groups6:72",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:24",
+        "target": "center:462",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:462",
+        "target": "integer:461",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:462",
+        "target": "integer:463",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:462",
+        "target": "groups3:154",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:462",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:462",
+        "target": "groups6:77",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:25",
+        "target": "center:522",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:522",
+        "target": "integer:521",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:522",
+        "target": "integer:523",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:522",
+        "target": "groups3:174",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:522",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:522",
+        "target": "groups6:87",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:26",
+        "target": "center:570",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:570",
+        "target": "integer:569",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:570",
+        "target": "integer:571",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:570",
+        "target": "groups3:190",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:570",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:570",
+        "target": "groups6:95",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:27",
+        "target": "center:600",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:600",
+        "target": "integer:599",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:600",
+        "target": "integer:601",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:600",
+        "target": "groups3:200",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:600",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:600",
+        "target": "groups6:100",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:28",
+        "target": "center:618",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:618",
+        "target": "integer:617",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:618",
+        "target": "integer:619",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:618",
+        "target": "groups3:206",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:618",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:618",
+        "target": "groups6:103",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:29",
+        "target": "center:642",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:642",
+        "target": "integer:641",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:642",
+        "target": "integer:643",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:642",
+        "target": "groups3:214",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:642",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:642",
+        "target": "groups6:107",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:30",
+        "target": "center:660",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:660",
+        "target": "integer:659",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:660",
+        "target": "integer:661",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:660",
+        "target": "groups3:220",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:660",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:660",
+        "target": "groups6:110",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:31",
+        "target": "center:810",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:810",
+        "target": "integer:809",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:810",
+        "target": "integer:811",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:810",
+        "target": "groups3:270",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:810",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:810",
+        "target": "groups6:135",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:32",
+        "target": "center:822",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:822",
+        "target": "integer:821",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:822",
+        "target": "integer:823",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:822",
+        "target": "groups3:274",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:822",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:822",
+        "target": "groups6:137",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:33",
+        "target": "center:828",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:828",
+        "target": "integer:827",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:828",
+        "target": "integer:829",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:828",
+        "target": "groups3:276",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:828",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:828",
+        "target": "groups6:138",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:34",
+        "target": "center:858",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:858",
+        "target": "integer:857",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:858",
+        "target": "integer:859",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:858",
+        "target": "groups3:286",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:858",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:858",
+        "target": "groups6:143",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:35",
+        "target": "center:882",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:882",
+        "target": "integer:881",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:882",
+        "target": "integer:883",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:882",
+        "target": "groups3:294",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:882",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:882",
+        "target": "groups6:147",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:36",
+        "target": "center:1020",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1020",
+        "target": "integer:1019",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1020",
+        "target": "integer:1021",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1020",
+        "target": "groups3:340",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1020",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1020",
+        "target": "groups6:170",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:37",
+        "target": "center:1032",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1032",
+        "target": "integer:1031",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1032",
+        "target": "integer:1033",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1032",
+        "target": "groups3:344",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1032",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1032",
+        "target": "groups6:172",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:38",
+        "target": "center:1050",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1050",
+        "target": "integer:1049",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1050",
+        "target": "integer:1051",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1050",
+        "target": "groups3:350",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1050",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1050",
+        "target": "groups6:175",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:39",
+        "target": "center:1062",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1062",
+        "target": "integer:1061",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1062",
+        "target": "integer:1063",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1062",
+        "target": "groups3:354",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1062",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1062",
+        "target": "groups6:177",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:40",
+        "target": "center:1092",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1092",
+        "target": "integer:1091",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1092",
+        "target": "integer:1093",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1092",
+        "target": "groups3:364",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1092",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1092",
+        "target": "groups6:182",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:41",
+        "target": "center:1152",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1152",
+        "target": "integer:1151",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1152",
+        "target": "integer:1153",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1152",
+        "target": "groups3:384",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1152",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1152",
+        "target": "groups6:192",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:42",
+        "target": "center:1230",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1230",
+        "target": "integer:1229",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1230",
+        "target": "integer:1231",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1230",
+        "target": "groups3:410",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1230",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1230",
+        "target": "groups6:205",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:43",
+        "target": "center:1278",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1278",
+        "target": "integer:1277",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1278",
+        "target": "integer:1279",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1278",
+        "target": "groups3:426",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1278",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1278",
+        "target": "groups6:213",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:44",
+        "target": "center:1290",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1290",
+        "target": "integer:1289",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1290",
+        "target": "integer:1291",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1290",
+        "target": "groups3:430",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1290",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1290",
+        "target": "groups6:215",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:45",
+        "target": "center:1302",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1302",
+        "target": "integer:1301",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1302",
+        "target": "integer:1303",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1302",
+        "target": "groups3:434",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1302",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1302",
+        "target": "groups6:217",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:46",
+        "target": "center:1320",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1320",
+        "target": "integer:1319",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1320",
+        "target": "integer:1321",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1320",
+        "target": "groups3:440",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1320",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1320",
+        "target": "groups6:220",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:47",
+        "target": "center:1428",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1428",
+        "target": "integer:1427",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1428",
+        "target": "integer:1429",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1428",
+        "target": "groups3:476",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1428",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1428",
+        "target": "groups6:238",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:48",
+        "target": "center:1452",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1452",
+        "target": "integer:1451",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1452",
+        "target": "integer:1453",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1452",
+        "target": "groups3:484",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1452",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1452",
+        "target": "groups6:242",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:49",
+        "target": "center:1482",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1482",
+        "target": "integer:1481",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1482",
+        "target": "integer:1483",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1482",
+        "target": "groups3:494",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1482",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1482",
+        "target": "groups6:247",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:50",
+        "target": "center:1488",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1488",
+        "target": "integer:1487",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1488",
+        "target": "integer:1489",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1488",
+        "target": "groups3:496",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1488",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1488",
+        "target": "groups6:248",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:51",
+        "target": "center:1608",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1608",
+        "target": "integer:1607",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1608",
+        "target": "integer:1609",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1608",
+        "target": "groups3:536",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1608",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1608",
+        "target": "groups6:268",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:52",
+        "target": "center:1620",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1620",
+        "target": "integer:1619",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1620",
+        "target": "integer:1621",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1620",
+        "target": "groups3:540",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1620",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1620",
+        "target": "groups6:270",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:53",
+        "target": "center:1668",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1668",
+        "target": "integer:1667",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1668",
+        "target": "integer:1669",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1668",
+        "target": "groups3:556",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1668",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1668",
+        "target": "groups6:278",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:54",
+        "target": "center:1698",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1698",
+        "target": "integer:1697",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1698",
+        "target": "integer:1699",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1698",
+        "target": "groups3:566",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1698",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1698",
+        "target": "groups6:283",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:55",
+        "target": "center:1722",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1722",
+        "target": "integer:1721",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1722",
+        "target": "integer:1723",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1722",
+        "target": "groups3:574",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1722",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1722",
+        "target": "groups6:287",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:56",
+        "target": "center:1788",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1788",
+        "target": "integer:1787",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1788",
+        "target": "integer:1789",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1788",
+        "target": "groups3:596",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1788",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1788",
+        "target": "groups6:298",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:57",
+        "target": "center:1872",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1872",
+        "target": "integer:1871",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1872",
+        "target": "integer:1873",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1872",
+        "target": "groups3:624",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1872",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1872",
+        "target": "groups6:312",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:58",
+        "target": "center:1878",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1878",
+        "target": "integer:1877",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1878",
+        "target": "integer:1879",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1878",
+        "target": "groups3:626",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1878",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1878",
+        "target": "groups6:313",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:59",
+        "target": "center:1932",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1932",
+        "target": "integer:1931",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1932",
+        "target": "integer:1933",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1932",
+        "target": "groups3:644",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1932",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1932",
+        "target": "groups6:322",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:60",
+        "target": "center:1950",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1950",
+        "target": "integer:1949",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1950",
+        "target": "integer:1951",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1950",
+        "target": "groups3:650",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1950",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1950",
+        "target": "groups6:325",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:61",
+        "target": "center:1998",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1998",
+        "target": "integer:1997",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1998",
+        "target": "integer:1999",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1998",
+        "target": "groups3:666",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1998",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:1998",
+        "target": "groups6:333",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:62",
+        "target": "center:2028",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2028",
+        "target": "integer:2027",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2028",
+        "target": "integer:2029",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2028",
+        "target": "groups3:676",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2028",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2028",
+        "target": "groups6:338",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:63",
+        "target": "center:2082",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2082",
+        "target": "integer:2081",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2082",
+        "target": "integer:2083",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2082",
+        "target": "groups3:694",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2082",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2082",
+        "target": "groups6:347",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:64",
+        "target": "center:2088",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2088",
+        "target": "integer:2087",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2088",
+        "target": "integer:2089",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2088",
+        "target": "groups3:696",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2088",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2088",
+        "target": "groups6:348",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:65",
+        "target": "center:2112",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2112",
+        "target": "integer:2111",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2112",
+        "target": "integer:2113",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2112",
+        "target": "groups3:704",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2112",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2112",
+        "target": "groups6:352",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:66",
+        "target": "center:2130",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2130",
+        "target": "integer:2129",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2130",
+        "target": "integer:2131",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2130",
+        "target": "groups3:710",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2130",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2130",
+        "target": "groups6:355",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:67",
+        "target": "center:2142",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2142",
+        "target": "integer:2141",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2142",
+        "target": "integer:2143",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2142",
+        "target": "groups3:714",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2142",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2142",
+        "target": "groups6:357",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:68",
+        "target": "center:2238",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2238",
+        "target": "integer:2237",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2238",
+        "target": "integer:2239",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2238",
+        "target": "groups3:746",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2238",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2238",
+        "target": "groups6:373",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:69",
+        "target": "center:2268",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2268",
+        "target": "integer:2267",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2268",
+        "target": "integer:2269",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2268",
+        "target": "groups3:756",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2268",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2268",
+        "target": "groups6:378",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:70",
+        "target": "center:2310",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2310",
+        "target": "integer:2309",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2310",
+        "target": "integer:2311",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2310",
+        "target": "groups3:770",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2310",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2310",
+        "target": "groups6:385",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:71",
+        "target": "center:2340",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2340",
+        "target": "integer:2339",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2340",
+        "target": "integer:2341",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2340",
+        "target": "groups3:780",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2340",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2340",
+        "target": "groups6:390",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:72",
+        "target": "center:2382",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2382",
+        "target": "integer:2381",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2382",
+        "target": "integer:2383",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2382",
+        "target": "groups3:794",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2382",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2382",
+        "target": "groups6:397",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:73",
+        "target": "center:2550",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2550",
+        "target": "integer:2549",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2550",
+        "target": "integer:2551",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2550",
+        "target": "groups3:850",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2550",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2550",
+        "target": "groups6:425",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:74",
+        "target": "center:2592",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2592",
+        "target": "integer:2591",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2592",
+        "target": "integer:2593",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2592",
+        "target": "groups3:864",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2592",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2592",
+        "target": "groups6:432",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:75",
+        "target": "center:2658",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2658",
+        "target": "integer:2657",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2658",
+        "target": "integer:2659",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2658",
+        "target": "groups3:886",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2658",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2658",
+        "target": "groups6:443",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:76",
+        "target": "center:2688",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2688",
+        "target": "integer:2687",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2688",
+        "target": "integer:2689",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2688",
+        "target": "groups3:896",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2688",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2688",
+        "target": "groups6:448",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:77",
+        "target": "center:2712",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2712",
+        "target": "integer:2711",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2712",
+        "target": "integer:2713",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2712",
+        "target": "groups3:904",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2712",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2712",
+        "target": "groups6:452",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:78",
+        "target": "center:2730",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2730",
+        "target": "integer:2729",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2730",
+        "target": "integer:2731",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2730",
+        "target": "groups3:910",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2730",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2730",
+        "target": "groups6:455",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:79",
+        "target": "center:2790",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2790",
+        "target": "integer:2789",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2790",
+        "target": "integer:2791",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2790",
+        "target": "groups3:930",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2790",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2790",
+        "target": "groups6:465",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:80",
+        "target": "center:2802",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2802",
+        "target": "integer:2801",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2802",
+        "target": "integer:2803",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2802",
+        "target": "groups3:934",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2802",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2802",
+        "target": "groups6:467",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:81",
+        "target": "center:2970",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2970",
+        "target": "integer:2969",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2970",
+        "target": "integer:2971",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2970",
+        "target": "groups3:990",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2970",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:2970",
+        "target": "groups6:495",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:82",
+        "target": "center:3000",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3000",
+        "target": "integer:2999",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3000",
+        "target": "integer:3001",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3000",
+        "target": "groups3:1000",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3000",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3000",
+        "target": "groups6:500",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:83",
+        "target": "center:3120",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3120",
+        "target": "integer:3119",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3120",
+        "target": "integer:3121",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3120",
+        "target": "groups3:1040",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3120",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3120",
+        "target": "groups6:520",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:84",
+        "target": "center:3168",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3168",
+        "target": "integer:3167",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3168",
+        "target": "integer:3169",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3168",
+        "target": "groups3:1056",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3168",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3168",
+        "target": "groups6:528",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:85",
+        "target": "center:3252",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3252",
+        "target": "integer:3251",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3252",
+        "target": "integer:3253",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3252",
+        "target": "groups3:1084",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3252",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3252",
+        "target": "groups6:542",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:86",
+        "target": "center:3258",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3258",
+        "target": "integer:3257",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3258",
+        "target": "integer:3259",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3258",
+        "target": "groups3:1086",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3258",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3258",
+        "target": "groups6:543",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:87",
+        "target": "center:3300",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3300",
+        "target": "integer:3299",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3300",
+        "target": "integer:3301",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3300",
+        "target": "groups3:1100",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3300",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3300",
+        "target": "groups6:550",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:88",
+        "target": "center:3330",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3330",
+        "target": "integer:3329",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3330",
+        "target": "integer:3331",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3330",
+        "target": "groups3:1110",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3330",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3330",
+        "target": "groups6:555",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:89",
+        "target": "center:3360",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3360",
+        "target": "integer:3359",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3360",
+        "target": "integer:3361",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3360",
+        "target": "groups3:1120",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3360",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3360",
+        "target": "groups6:560",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:90",
+        "target": "center:3372",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3372",
+        "target": "integer:3371",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3372",
+        "target": "integer:3373",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3372",
+        "target": "groups3:1124",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3372",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3372",
+        "target": "groups6:562",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:91",
+        "target": "center:3390",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3390",
+        "target": "integer:3389",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3390",
+        "target": "integer:3391",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3390",
+        "target": "groups3:1130",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3390",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3390",
+        "target": "groups6:565",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:92",
+        "target": "center:3462",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3462",
+        "target": "integer:3461",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3462",
+        "target": "integer:3463",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3462",
+        "target": "groups3:1154",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3462",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3462",
+        "target": "groups6:577",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:93",
+        "target": "center:3468",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3468",
+        "target": "integer:3467",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3468",
+        "target": "integer:3469",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3468",
+        "target": "groups3:1156",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3468",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3468",
+        "target": "groups6:578",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:94",
+        "target": "center:3528",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3528",
+        "target": "integer:3527",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3528",
+        "target": "integer:3529",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3528",
+        "target": "groups3:1176",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3528",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3528",
+        "target": "groups6:588",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:95",
+        "target": "center:3540",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3540",
+        "target": "integer:3539",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3540",
+        "target": "integer:3541",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3540",
+        "target": "groups3:1180",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3540",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3540",
+        "target": "groups6:590",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:96",
+        "target": "center:3558",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3558",
+        "target": "integer:3557",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3558",
+        "target": "integer:3559",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3558",
+        "target": "groups3:1186",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3558",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3558",
+        "target": "groups6:593",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:97",
+        "target": "center:3582",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3582",
+        "target": "integer:3581",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3582",
+        "target": "integer:3583",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3582",
+        "target": "groups3:1194",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3582",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3582",
+        "target": "groups6:597",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:98",
+        "target": "center:3672",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3672",
+        "target": "integer:3671",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3672",
+        "target": "integer:3673",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3672",
+        "target": "groups3:1224",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3672",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3672",
+        "target": "groups6:612",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "pair:99",
+        "target": "center:3768",
+        "operation": "pair_midpoint",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3768",
+        "target": "integer:3767",
+        "operation": "minus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3768",
+        "target": "integer:3769",
+        "operation": "plus_one",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3768",
+        "target": "groups3:1256",
+        "operation": "group_3_quotient",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3768",
+        "target": "remainder3:0",
+        "operation": "group_3_remainder",
+        "status": "EXACT"
+      },
+      {
+        "source": "center:3768",
+        "target": "groups6:628",
+        "operation": "group_6_quotient",
+        "status": "EXACT"
+      }
+    ],
+    "new_edge_count": 593,
+    "midpoint_statistics": {
+      "rows": 99,
+      "special_midpoint_4": 1,
+      "ordinary_centers_divisible_by_6": 98,
+      "ordinary_groups_of_3_even": 98,
+      "ordinary_product_root_8": 98,
+      "k_mod_5": {
+        "0": 32,
+        "1": 1,
+        "2": 35,
+        "3": 30,
+        "4": 0
+      },
+      "k_mod_3": {
+        "0": 30,
+        "1": 35,
+        "2": 33
+      },
+      "ordinary_center_divisible_by_12": 49,
+      "adjacent_twin_midpoint_gaps_of_6": 10,
+      "all_pairs_prime_by_trial_division": true,
+      "matched_computed_first_N_twin_pairs": true
+    },
+    "wheel_counts": [
+      {
+        "primes": [
+          5
+        ],
+        "period": 5,
+        "allowed": 3
+      },
+      {
+        "primes": [
+          5,
+          7
+        ],
+        "period": 35,
+        "allowed": 15
+      },
+      {
+        "primes": [
+          5,
+          7,
+          11
+        ],
+        "period": 385,
+        "allowed": 135
+      },
+      {
+        "primes": [
+          5,
+          7,
+          11,
+          13
+        ],
+        "period": 5005,
+        "allowed": 1485
+      }
+    ],
+    "proof_dispositions": {
+      "all_but_3_5_midpoints_divisible_by_6": "EXACT_THEOREM",
+      "first_99_match": "FINITE_VERIFIED",
+      "composite_candidates_exist": "EXACT_COUNTEREXAMPLE_23_25",
+      "each_filter_primes_excludes_2_of_q_k_residues": "EXACT_THEOREM",
+      "adjacent_midpoint_quadruplet_restriction": "EXACT_THEOREM",
+      "infinitely_many_twin_primes": "OPEN",
+      "water_equilibrium_causes_prime_locations": "NOT_ESTABLISHED"
+    }
+  }
+}

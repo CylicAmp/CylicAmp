@@ -1,0 +1,1556 @@
+{
+  "claim_registry": {
+    "fibonacci_cubic:11": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 11 has minimal period 10",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 436
+    },
+    "fibonacci_cubic:13": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 13 has minimal period 28",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 438
+    },
+    "fibonacci_cubic:30": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 30 has minimal period 20",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 441
+    },
+    "fibonacci_cubic:38": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 38 has minimal period 18",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 444
+    },
+    "fibonacci_cubic:39": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 39 has minimal period 28",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 381
+    },
+    "fibonacci_cubic:41": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 41 has minimal period 40",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 429
+    },
+    "fibonacci_cubic:43": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 43 has minimal period 88",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 433
+    },
+    "fibonacci_cubic:44": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 44 has minimal period 30",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 415
+    },
+    "fibonacci_cubic:45": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 45 has minimal period 40",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 395
+    },
+    "fibonacci_cubic:47": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 47 has minimal period 32",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 393
+    },
+    "fibonacci_cubic:49": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 49 has minimal period 112",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 442
+    },
+    "fibonacci_cubic:5": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 5 has minimal period 20",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 434
+    },
+    "fibonacci_cubic:50": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 50 has minimal period 100",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 431
+    },
+    "fibonacci_cubic:51": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 51 has minimal period 36",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 427
+    },
+    "fibonacci_cubic:52": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 52 has minimal period 84",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 445
+    },
+    "fibonacci_cubic:53": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 53 has minimal period 108",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 411
+    },
+    "fibonacci_cubic:55": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 55 has minimal period 20",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 439
+    },
+    "fibonacci_cubic:56": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 56 has minimal period 48",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 440
+    },
+    "fibonacci_cubic:59": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 59 has minimal period 58",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 384
+    },
+    "fibonacci_cubic:6": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 6 has minimal period 1",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 377
+    },
+    "fibonacci_cubic:60": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 60 has minimal period 60",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 435
+    },
+    "fibonacci_cubic:61": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 61 has minimal period 60",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 399
+    },
+    "fibonacci_cubic:62": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 62 has minimal period 30",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 443
+    },
+    "fibonacci_cubic:63": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 63 has minimal period 16",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 420
+    },
+    "fibonacci_cubic:64": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 64 has minimal period 48",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 379
+    },
+    "fibonacci_cubic:68": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 68 has minimal period 36",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 437
+    },
+    "fibonacci_cubic:70": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 70 has minimal period 80",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 404
+    },
+    "fibonacci_cubic:71": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 71 has minimal period 70",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 424
+    },
+    "fibonacci_cubic:76": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 76 has minimal period 18",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 390
+    },
+    "fibonacci_cubic:79": {
+      "grade": "PROVED",
+      "hypothesis": "3F_(n-1)F_nF_(n+1) mod 79 has minimal period 78",
+      "proof_type": "exhausted_finite_state_orbit",
+      "round": 386
+    },
+    "triangular_modular:10": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 10 has minimal positive period 20",
+      "proof_type": "polynomial_difference",
+      "round": 385
+    },
+    "triangular_modular:12": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 12 has minimal positive period 8",
+      "proof_type": "polynomial_difference",
+      "round": 412
+    },
+    "triangular_modular:13": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 13 has minimal positive period 13",
+      "proof_type": "polynomial_difference",
+      "round": 396
+    },
+    "triangular_modular:14": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 14 has minimal positive period 28",
+      "proof_type": "polynomial_difference",
+      "round": 371
+    },
+    "triangular_modular:15": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 15 has minimal positive period 5",
+      "proof_type": "polynomial_difference",
+      "round": 374
+    },
+    "triangular_modular:16": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 16 has minimal positive period 32",
+      "proof_type": "polynomial_difference",
+      "round": 417
+    },
+    "triangular_modular:2": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 2 has minimal positive period 4",
+      "proof_type": "polynomial_difference",
+      "round": 391
+    },
+    "triangular_modular:20": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 20 has minimal positive period 40",
+      "proof_type": "polynomial_difference",
+      "round": 383
+    },
+    "triangular_modular:21": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 21 has minimal positive period 7",
+      "proof_type": "polynomial_difference",
+      "round": 382
+    },
+    "triangular_modular:26": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 26 has minimal positive period 52",
+      "proof_type": "polynomial_difference",
+      "round": 392
+    },
+    "triangular_modular:31": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 31 has minimal positive period 31",
+      "proof_type": "polynomial_difference",
+      "round": 394
+    },
+    "triangular_modular:33": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 33 has minimal positive period 11",
+      "proof_type": "polynomial_difference",
+      "round": 426
+    },
+    "triangular_modular:37": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 37 has minimal positive period 37",
+      "proof_type": "polynomial_difference",
+      "round": 389
+    },
+    "triangular_modular:39": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 39 has minimal positive period 13",
+      "proof_type": "polynomial_difference",
+      "round": 409
+    },
+    "triangular_modular:4": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 4 has minimal positive period 8",
+      "proof_type": "polynomial_difference",
+      "round": 403
+    },
+    "triangular_modular:40": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 40 has minimal positive period 80",
+      "proof_type": "polynomial_difference",
+      "round": 380
+    },
+    "triangular_modular:41": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 41 has minimal positive period 41",
+      "proof_type": "polynomial_difference",
+      "round": 421
+    },
+    "triangular_modular:44": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 44 has minimal positive period 88",
+      "proof_type": "polynomial_difference",
+      "round": 428
+    },
+    "triangular_modular:49": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 49 has minimal positive period 49",
+      "proof_type": "polynomial_difference",
+      "round": 405
+    },
+    "triangular_modular:53": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 53 has minimal positive period 53",
+      "proof_type": "polynomial_difference",
+      "round": 410
+    },
+    "triangular_modular:55": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 55 has minimal positive period 55",
+      "proof_type": "polynomial_difference",
+      "round": 432
+    },
+    "triangular_modular:56": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 56 has minimal positive period 112",
+      "proof_type": "polynomial_difference",
+      "round": 414
+    },
+    "triangular_modular:62": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 62 has minimal positive period 124",
+      "proof_type": "polynomial_difference",
+      "round": 423
+    },
+    "triangular_modular:66": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 66 has minimal positive period 44",
+      "proof_type": "polynomial_difference",
+      "round": 387
+    },
+    "triangular_modular:67": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 67 has minimal positive period 67",
+      "proof_type": "polynomial_difference",
+      "round": 373
+    },
+    "triangular_modular:69": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 69 has minimal positive period 23",
+      "proof_type": "polynomial_difference",
+      "round": 378
+    },
+    "triangular_modular:7": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 7 has minimal positive period 7",
+      "proof_type": "polynomial_difference",
+      "round": 398
+    },
+    "triangular_modular:70": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 70 has minimal positive period 140",
+      "proof_type": "polynomial_difference",
+      "round": 400
+    },
+    "triangular_modular:71": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 71 has minimal positive period 71",
+      "proof_type": "polynomial_difference",
+      "round": 401
+    },
+    "triangular_modular:74": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 74 has minimal positive period 148",
+      "proof_type": "polynomial_difference",
+      "round": 430
+    },
+    "triangular_modular:75": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 75 has minimal positive period 25",
+      "proof_type": "polynomial_difference",
+      "round": 416
+    },
+    "triangular_modular:76": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 76 has minimal positive period 152",
+      "proof_type": "polynomial_difference",
+      "round": 419
+    },
+    "triangular_modular:8": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 8 has minimal positive period 16",
+      "proof_type": "polynomial_difference",
+      "round": 376
+    },
+    "triangular_modular:80": {
+      "grade": "PROVED",
+      "hypothesis": "3*(T_n+1) mod 80 has minimal positive period 160",
+      "proof_type": "polynomial_difference",
+      "round": 425
+    }
+  },
+  "content_sha256": "39ffef2f93d854c7c755479be7bada6ebb0320535eb06b801dd645b3ef13f6b5",
+  "created_utc": "2026-10-10T09:00:43.099540+00:00",
+  "cursors": {
+    "ant_parity_mask": 5,
+    "balancing_complements": 12,
+    "counterexample_hunt": 234,
+    "cyclic_blocks": 36,
+    "fibonacci_cubic": 79,
+    "triangular_modular": 79
+  },
+  "generation_runs": 3,
+  "history_chain_sha256": "150edd659f092dfefdf3c0f2d030ee61592d63bd546b4e2dd7f0b55ae9972537",
+  "limitations": [
+    "Finite parameter pools; explicit stop on exhaustion. No promise of infinite novelty.",
+    "Fixed-size in-memory/persistent summaries; evicted events cannot be reconstructed.",
+    "A v19 proof certificate is not independent peer review or literature novelty.",
+    "Finite ant tests do not prove infinite Langton highway permanence.",
+    "No model weight training and no automatic source rewriting.",
+    "Host termination or loss of power can stop the process; resume from last checkpoint."
+  ],
+  "master_seed": 20261010,
+  "max_base": 14,
+  "max_modulus": 80,
+  "policy": {
+    "ant_parity_mask": {
+      "attempts": 5,
+      "errors": 0,
+      "finite_verified": 5,
+      "new_to_ledger": 0,
+      "proof_claims": 0,
+      "refuted": 0
+    },
+    "balancing_complements": {
+      "attempts": 12,
+      "errors": 0,
+      "finite_verified": 12,
+      "new_to_ledger": 11,
+      "proof_claims": 0,
+      "refuted": 0
+    },
+    "counterexample_hunt": {
+      "attempts": 234,
+      "errors": 0,
+      "finite_verified": 0,
+      "new_to_ledger": 35,
+      "proof_claims": 35,
+      "refuted": 199
+    },
+    "cyclic_blocks": {
+      "attempts": 36,
+      "errors": 0,
+      "finite_verified": 0,
+      "new_to_ledger": 34,
+      "proof_claims": 36,
+      "refuted": 0
+    },
+    "fibonacci_cubic": {
+      "attempts": 79,
+      "errors": 0,
+      "finite_verified": 0,
+      "new_to_ledger": 78,
+      "proof_claims": 79,
+      "refuted": 0
+    },
+    "triangular_modular": {
+      "attempts": 79,
+      "errors": 0,
+      "finite_verified": 0,
+      "new_to_ledger": 78,
+      "proof_claims": 79,
+      "refuted": 0
+    }
+  },
+  "recent_events": [
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 61.35,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:17",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 17
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "7f214d241f0a4914f5c7cc6661663b8236a78f8540b3020820ad64005b8721aa",
+      "round": 406
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 61.77,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:24",
+      "novelty": "PREVIOUSLY_KNOWN",
+      "parameters": {
+        "modulus": 24
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "350a80a650481c8c2e2238d62e9e173714bdc6876e9ca1f034b88783e3b1e83f",
+      "round": 407
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 67.59,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:23",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 23
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "ff11b260f719188c403a4ea04e63f3acbe27f4a232f2b5a5b2d034c2ec414e67",
+      "round": 408
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 55.02,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:39",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 39
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "8f4b7bdfb6a077ffcf895c12106e77e2a13954fb7ea314a06b39bee5a48628fb",
+      "round": 409
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 61.15,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:53",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 53
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "6e77198e52d7809b14de368595d4985e8bb417593a30ad10d00d04f60a0a47f7",
+      "round": 410
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 59.13,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:53",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 53
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "6d5f5a635f0d261b093016301caaea4b8974ccfdbc8930f362f369102c881477",
+      "round": 411
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 56.5,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:12",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 12
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "a9ec5f481960ae0f580f5bfb6eb402641495198567b055f3d80e28f493be836e",
+      "round": 412
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 55.9,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:14",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 14
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "f291e5273c8f09a9442d4a89321b41c0f0858600f9c6710f4f01b05bf9e4f28d",
+      "round": 413
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 61.82,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:56",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 56
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "f03ffce61a7eeaabf2efb9b97dec32e3562ffdd4e5efdbce891396015a6fd8f8",
+      "round": 414
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 60.03,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:44",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 44
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "8ee0d74cd540dde0aad3dc980ba1ed224005b64a9194b9d8b3737f4ebd6f0133",
+      "round": 415
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 57.05,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:75",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 75
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "636ab2d9a11155c766f27fa4d22c83daca14519e36f60effffb577786754f8b6",
+      "round": 416
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 59.4,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:16",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 16
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "e227ff1c7510279fbcf9c502be7baa6ac364d9dae42cc305455f9dd21fc44c83",
+      "round": 417
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 68.75,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:25",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 25
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "cd2ef8cc2ecf9af70642700720a916a90d741622a2354bf744ef8ee3dcaa9be8",
+      "round": 418
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 65.1,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:76",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 76
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "9bf398f5d9430e5a37345d1234e0cf28dfc63670d8721a79f32e501e5806f735",
+      "round": 419
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 61.34,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:63",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 63
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "48247efcdc394a825beb66009a12d405de696a452970b49a97f42b0438eecb6d",
+      "round": 420
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 64.83,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:41",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 41
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "8302edc90903996f43e01f462242d0fd94f1d590f6d5869b804913db698922fe",
+      "round": 421
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 61.23,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:18",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 18
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "7ee27c5b3519f7994c73584a56cf82314483fcdd4a09cbe8444883340d9ed143",
+      "round": 422
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 56.66,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:62",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 62
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "521f82bd2cf69f8d55ca9c5be6ef0af5bf1061c38813a3fdb7840fdded160540",
+      "round": 423
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 60.8,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:71",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 71
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "475665dfa09d1e399fe690a56fe7ecaf0817c59868f2700d5c1cce60f9c0e893",
+      "round": 424
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 66.17,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:80",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 80
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "a96af42933426c2966b45b9481b8581f87416c2c90ebe417cce72e2e11ee4465",
+      "round": 425
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 55.64,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:33",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 33
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "5a778c5ed8f8b4456c6fe41617481c72747ef68440e9871add8c087371ea6bba",
+      "round": 426
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 61.64,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:51",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 51
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "18175016f724b1463b6998d4e6899d1c59ca078a7c3f15408ca4980d63da5c07",
+      "round": 427
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 61.4,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:44",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 44
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "3544fe9204d34900fbf5d8bbbe0e9efa577e32dfe5b8b114d7002886197b4f3e",
+      "round": 428
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 61.46,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:41",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 41
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "68ee37da693aacf0226c260f54253fdce2ab2863e68f81e69e2b9d3260ebdbca",
+      "round": 429
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 57.92,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:74",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 74
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "c062b3accbd523c233d28cebc72fb9d402005c182658cfe9eb446d758bfe9374",
+      "round": 430
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 61.54,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:50",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 50
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "2de1448afb265fb81837f8912d5deb3e5fbddfbd5c120614f1ceb04401316c91",
+      "round": 431
+    },
+    {
+      "counterexample": null,
+      "domain": "triangular_modular",
+      "elapsed_ms": 66.31,
+      "error": null,
+      "grade": "PROVED",
+      "key": "triangular_modular:55",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 55
+      },
+      "proof_type": "polynomial_difference",
+      "result_sha256": "4dde97b106bb59e20d25ab472ed71fa7f33495529ff681fe675d3984184b4485",
+      "round": 432
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 70.43,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:43",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 43
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "32d606e2bbc19104d6c989a48540037df2d9c3020e635ceed49f6a4e39b473f7",
+      "round": 433
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 72.84,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:5",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 5
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "e21ff3fd0a3011e884ee3fcbbe45b92f3b45b77019c676a9b5593c2c022c35b7",
+      "round": 434
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 73.75,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:60",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 60
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "1c70d39a4f77f8711740f92ed007dbaa7ee7b1211df69ed96ec5d9bf96bb9ff3",
+      "round": 435
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 56.58,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:11",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 11
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "81c1883b48840528230db7effba5ca4c4a618d878baea25ed3a7100dd94aff06",
+      "round": 436
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 67.2,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:68",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 68
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "0ade537c41cdc20d5a44b85cc8ffb887f8af93c1fcbffaad8207a0cd087af6dc",
+      "round": 437
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 70.2,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:13",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 13
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "2d46b35362961bd967be24d17faceb793ecfb84d1d32f2c76434dfead0a30dd1",
+      "round": 438
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 64.92,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:55",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 55
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "d7be1340267a48fd663f01cf34991fcc4523b587bdb879e1a16b17b217269e19",
+      "round": 439
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 55.05,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:56",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 56
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "ac0ae064fff326d331d6b34184dfa330f25430818cbdc7ab7147c3916725901f",
+      "round": 440
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 58.43,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:30",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 30
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "6959f92bc76e3e700df1cd0d49af97d37b66e2be6b4aae76944f7d85fe2b8196",
+      "round": 441
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 55.42,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:49",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 49
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "9146d24d35b6e5292b4160eb879874fe4ea2495c775199651e485c99972a1a39",
+      "round": 442
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 58.14,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:62",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 62
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "881b57480c20068881b64d600f3603164181d264ee8b6a1e683119ba2c617f3a",
+      "round": 443
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 55.76,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:38",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 38
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "3bf7c63eedbbb92c286333af069b1a98432676a6083bf6a1919ebd658615bfed",
+      "round": 444
+    },
+    {
+      "counterexample": null,
+      "domain": "fibonacci_cubic",
+      "elapsed_ms": 56.77,
+      "error": null,
+      "grade": "PROVED",
+      "key": "fibonacci_cubic:52",
+      "novelty": "NEW_TO_INTERNAL_LEDGER",
+      "parameters": {
+        "modulus": 52
+      },
+      "proof_type": "exhausted_finite_state_orbit",
+      "result_sha256": "003731fead4a909a16936d4456f4e87a5e271bb9db7a19cc3eefefa1197fb7c1",
+      "round": 445
+    }
+  ],
+  "rounds_total": 445,
+  "schema": "igor.productive-recursion.v20",
+  "totals": {
+    "errors": 0,
+    "finite_verified": 17,
+    "new_to_ledger": 236,
+    "previously_known": 10,
+    "proof_claims": 229,
+    "refuted": 199
+  },
+  "v22_novelty_events": [
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:17",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 406,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:24",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 407,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": false
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:23",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 408,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:39",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 409,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:53",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 410,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:53",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 411,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:12",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 412,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:14",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 413,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:56",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 414,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:44",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 415,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:75",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 416,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:16",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 417,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:25",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 418,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:76",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 419,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:63",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 420,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:41",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 421,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:18",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 422,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:62",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 423,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:71",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 424,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:80",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 425,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:33",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 426,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:51",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 427,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:44",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 428,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:41",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 429,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:74",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 430,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:50",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 431,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "triangular_modular:55",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 432,
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:43",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 433,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:5",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 434,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:60",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 435,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:11",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 436,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:68",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 437,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:13",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 438,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:55",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 439,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:56",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 440,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:30",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 441,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:49",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 442,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:62",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 443,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:38",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 444,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "key": "fibonacci_cubic:52",
+      "mathematical_grade": "PROVED",
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "round": 445,
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true
+    }
+  ],
+  "v22_selection_protocol": "novelty_priority_plus_exploration; not probability of originality"
+}

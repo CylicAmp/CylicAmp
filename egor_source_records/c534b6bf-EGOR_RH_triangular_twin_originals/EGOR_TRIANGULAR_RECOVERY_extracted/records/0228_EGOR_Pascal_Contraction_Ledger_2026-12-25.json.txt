@@ -1,0 +1,688 @@
+{
+  "schema_version": "1.0.0",
+  "ledger_id": "EGOR-WEL-20261225-PASCAL-DELTA",
+  "date": "2026-12-25",
+  "mode": "additive_delta",
+  "base_ledger_id": "EGOR-WEL-20261223",
+  "base_ledger_source": {
+    "date": "2026-12-23",
+    "attribution": "Existing Egor Weekly Evidence Ledger",
+    "source": "ledger(1).json",
+    "path": "/ledger(1).json",
+    "url": "https://chatgpt.com/library?file_id=libfile_2d75ddbf2e8081918cb4d7b791803e15&account_id=personal",
+    "sha256": null
+  },
+  "prior_files_modified": false,
+  "merge_policy": "Append new unique claim IDs; preserve baseline status, revisions and evidence. Existing claim references are not duplicated as new records.",
+  "source_coverage": "Recovered Layer 4 lines 1–40 and baseline ledger header plus indexed claim records; visual video frames; no audio inspection. No full archive rescan.",
+  "summary": {
+    "PROVEN": 6,
+    "EXECUTED": 1,
+    "REPORTED": 0,
+    "OPEN": 0,
+    "FAILED": 0,
+    "INPUT_SPECIFIC": 1
+  },
+  "existing_claims_unchanged": [
+    {
+      "claim_id": "EGOR-OP-001",
+      "status": "PROVEN"
+    },
+    {
+      "claim_id": "EGOR-COLLATZ-001",
+      "status": "PROVEN"
+    },
+    {
+      "claim_id": "EGOR-COLLATZ-002",
+      "status": "OPEN",
+      "next_verification_step": "Control OO-containing survivor words using the exact Layer 4 bounds and affine terms."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "EGOR-COLLATZ-003",
+      "revision": 1,
+      "change": "new",
+      "previous_revision": null,
+      "previous_status": null,
+      "claim": "Exact restricted OE affine conjugation and maximal run length for positive n>1.",
+      "original_notation": "T^2(n)-1=(3/4)(n-1); floor(v2(n-1)/2)",
+      "status": "PROVEN",
+      "input_specific": false,
+      "input_scope": null,
+      "provenance": [
+        {
+          "date": "2026-12-17",
+          "attribution": "Existing EGOR Layer 4 research certificate",
+          "source": "EGOR_Collatz_Layer4_Expanded_Certificate.md",
+          "path": "/EGOR_Collatz_Layer4_Expanded_Certificate.md",
+          "url": "https://chatgpt.com/library?file_id=libfile_be88f32a4f0c8191ba8a2f548a28af6e&account_id=personal",
+          "sha256": null,
+          "lines": [
+            1,
+            40
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "attribution": "Existing Egor Weekly Evidence Ledger",
+          "source": "ledger(1).json",
+          "path": "/ledger(1).json",
+          "url": "https://chatgpt.com/library?file_id=libfile_2d75ddbf2e8081918cb4d7b791803e15&account_id=personal",
+          "sha256": null
+        },
+        {
+          "date": "2026-12-25",
+          "attribution": "Assistant-derived extension from user-provided 3/4 operator and recovered EGOR framework",
+          "source": "current conversation and accompanying proof report",
+          "path": null,
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "depends_on": [
+        "EGOR-COLLATZ-001",
+        "EGOR-OP-001"
+      ],
+      "proof": "For j copies of OE, T^(2j)(n)=1+3^j(n-1)/4^j, integral iff 4^j divides n-1; sufficiency by induction. n=1 repeats forever.",
+      "verification": {
+        "checks": {
+          "OE_exhaustion": 99999,
+          "OE_error_contraction": 33328
+        },
+        "scope": "See execution.domains; finite checks supplement proof."
+      },
+      "missing_evidence": [],
+      "next_verification_step": null,
+      "discrepancies": []
+    },
+    {
+      "claim_id": "EGOR-PASCAL-001",
+      "revision": 1,
+      "change": "new",
+      "previous_revision": null,
+      "previous_status": null,
+      "claim": "Odd Pascal entries in first 2^k rows number 3^k, square-normalized fraction (3/4)^k.",
+      "original_notation": "D_k=3^k/4^k",
+      "status": "PROVEN",
+      "input_specific": false,
+      "input_scope": null,
+      "provenance": [
+        {
+          "date": "2026-12-23",
+          "attribution": "Existing Egor Weekly Evidence Ledger",
+          "source": "ledger(1).json",
+          "path": "/ledger(1).json",
+          "url": "https://chatgpt.com/library?file_id=libfile_2d75ddbf2e8081918cb4d7b791803e15&account_id=personal",
+          "sha256": null
+        },
+        {
+          "date": "2026-12-25",
+          "attribution": "User-supplied video; original animation author not established",
+          "source": "1000040501.mp4",
+          "path": null,
+          "url": "https://chatgpt.com/library?file_id=libfile_f0bf974e49488191b7380ed2e213b9a0&account_id=personal",
+          "sha256": "417637e047e4efbc185e1fb8636b846f667b965c6727e98a48cb59e15bd485b3",
+          "sampled_frame_window_seconds": [
+            2.27,
+            15.91
+          ],
+          "audio_inspected": false
+        },
+        {
+          "date": "2026-12-25",
+          "attribution": "Assistant-derived extension from user-provided 3/4 operator and recovered EGOR framework",
+          "source": "current conversation and accompanying proof report",
+          "path": null,
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "depends_on": [
+        "EGOR-OP-001"
+      ],
+      "proof": "In characteristic 2, (1+X)^r=product over set bits i of r of (1+X^(2^i)). Coefficient c is odd iff c is a bit subset of r. Independent bit pairs (r_i,c_i) in {(0,0),(1,0),(1,1)} give 3^k.",
+      "verification": {
+        "checks": {
+          "pascal_cells": 524800,
+          "exact_binomial_cells": 8256,
+          "pascal_levels": 11
+        },
+        "scope": "See execution.domains; finite checks supplement proof."
+      },
+      "missing_evidence": [],
+      "next_verification_step": null,
+      "discrepancies": []
+    },
+    {
+      "claim_id": "EGOR-PASCAL-002",
+      "revision": 1,
+      "change": "new",
+      "previous_revision": null,
+      "previous_status": null,
+      "claim": "A bijection pairs restricted aligned 2k Collatz parity words and residue classes with odd Pascal cells.",
+      "original_notation": "L_k={EE,EO,OE}^k; u=sum s_(2i)2^i; v=sum s_(2i+1)2^i; (r,c)=(u+v,u)",
+      "status": "PROVEN",
+      "input_specific": false,
+      "input_scope": null,
+      "provenance": [
+        {
+          "date": "2026-12-17",
+          "attribution": "Existing EGOR Layer 4 research certificate",
+          "source": "EGOR_Collatz_Layer4_Expanded_Certificate.md",
+          "path": "/EGOR_Collatz_Layer4_Expanded_Certificate.md",
+          "url": "https://chatgpt.com/library?file_id=libfile_be88f32a4f0c8191ba8a2f548a28af6e&account_id=personal",
+          "sha256": null,
+          "lines": [
+            1,
+            40
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "attribution": "User-supplied video; original animation author not established",
+          "source": "1000040501.mp4",
+          "path": null,
+          "url": "https://chatgpt.com/library?file_id=libfile_f0bf974e49488191b7380ed2e213b9a0&account_id=personal",
+          "sha256": "417637e047e4efbc185e1fb8636b846f667b965c6727e98a48cb59e15bd485b3",
+          "sampled_frame_window_seconds": [
+            2.27,
+            15.91
+          ],
+          "audio_inspected": false
+        },
+        {
+          "date": "2026-12-25",
+          "attribution": "Assistant-derived extension from user-provided 3/4 operator and recovered EGOR framework",
+          "source": "current conversation and accompanying proof report",
+          "path": null,
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "depends_on": [
+        "EGOR-COLLATZ-001",
+        "EGOR-PASCAL-001"
+      ],
+      "proof": "L_k iff u&v=0. Then r=u+v has no carries and c=u is a bit subset of r. Inverse u=c,v=r-c has no borrow. Existing Layer 4 gives bijection of all parity words to residues mod 4^k.",
+      "verification": {
+        "checks": {
+          "parity_word_injective": 87380,
+          "no_carry_pascal_support": 9840,
+          "bridge_injective": 9840,
+          "bridge_surjective": 8,
+          "bridge_counts": 8
+        },
+        "scope": "See execution.domains; finite checks supplement proof."
+      },
+      "missing_evidence": [],
+      "next_verification_step": null,
+      "discrepancies": []
+    },
+    {
+      "claim_id": "EGOR-PASCAL-003",
+      "revision": 1,
+      "change": "new",
+      "previous_revision": null,
+      "previous_status": null,
+      "claim": "Tensor projection rank and normalized trace coincide with the Sierpinski area contraction.",
+      "original_notation": "Q=diag(1,1,1,0); rank(Q^tensor k)=tr(Q^tensor k)=3^k; normalized trace=(3/4)^k",
+      "status": "PROVEN",
+      "input_specific": false,
+      "input_scope": null,
+      "provenance": [
+        {
+          "date": "2026-12-23",
+          "attribution": "Existing Egor Weekly Evidence Ledger",
+          "source": "ledger(1).json",
+          "path": "/ledger(1).json",
+          "url": "https://chatgpt.com/library?file_id=libfile_2d75ddbf2e8081918cb4d7b791803e15&account_id=personal",
+          "sha256": null
+        },
+        {
+          "date": "2026-12-25",
+          "attribution": "User-supplied video; original animation author not established",
+          "source": "1000040501.mp4",
+          "path": null,
+          "url": "https://chatgpt.com/library?file_id=libfile_f0bf974e49488191b7380ed2e213b9a0&account_id=personal",
+          "sha256": "417637e047e4efbc185e1fb8636b846f667b965c6727e98a48cb59e15bd485b3",
+          "sampled_frame_window_seconds": [
+            2.27,
+            15.91
+          ],
+          "audio_inspected": false
+        },
+        {
+          "date": "2026-12-25",
+          "attribution": "Assistant-derived extension from user-provided 3/4 operator and recovered EGOR framework",
+          "source": "current conversation and accompanying proof report",
+          "path": null,
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "depends_on": [
+        "EGOR-OP-001",
+        "EGOR-PASCAL-002"
+      ],
+      "proof": "Q has three unit eigenvalues and one zero. Tensor products retain precisely 3^k unit eigenvalues of 4^k. Sierpinski subdivision retains three subtriangles of one-quarter area each.",
+      "verification": null,
+      "missing_evidence": [],
+      "next_verification_step": null,
+      "discrepancies": []
+    },
+    {
+      "claim_id": "EGOR-COLLATZ-004",
+      "revision": 1,
+      "change": "new",
+      "previous_revision": null,
+      "previous_status": null,
+      "claim": "Conditional bound over allowed aligned pairs and strict descent for initial n>=3.",
+      "original_notation": "T^(2k)(n)<=2+(3/4)^k(n-2), if word in L_k",
+      "status": "PROVEN",
+      "input_specific": false,
+      "input_scope": null,
+      "provenance": [
+        {
+          "date": "2026-12-17",
+          "attribution": "Existing EGOR Layer 4 research certificate",
+          "source": "EGOR_Collatz_Layer4_Expanded_Certificate.md",
+          "path": "/EGOR_Collatz_Layer4_Expanded_Certificate.md",
+          "url": "https://chatgpt.com/library?file_id=libfile_be88f32a4f0c8191ba8a2f548a28af6e&account_id=personal",
+          "sha256": null,
+          "lines": [
+            1,
+            40
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "attribution": "Assistant-derived extension from user-provided 3/4 operator and recovered EGOR framework",
+          "source": "current conversation and accompanying proof report",
+          "path": null,
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "depends_on": [
+        "EGOR-COLLATZ-003",
+        "EGOR-PASCAL-002"
+      ],
+      "proof": "The EE,EO,OE affine branches are bounded above by (3n+2)/4 for positive n. Subtract 2 and iterate. For n>=3 first block strictly descends; if bound below 3, positive integer endpoint is 1 or 2.",
+      "verification": {
+        "checks": {
+          "two_step_affine": 100000,
+          "shifted_uniform_bound": 75000,
+          "allowed_block_descent": 74998,
+          "bridge_contraction_bound": 9840
+        },
+        "scope": "See execution.domains; finite checks supplement proof."
+      },
+      "missing_evidence": [],
+      "next_verification_step": null,
+      "discrepancies": []
+    },
+    {
+      "claim_id": "EGOR-PI-001",
+      "revision": 1,
+      "change": "new",
+      "previous_revision": null,
+      "previous_status": null,
+      "claim": "Alternating inverse Pascal coefficients yield pi, with exact adjacent-partial-sum bounds.",
+      "original_notation": "pi=3+(2/3) sum_{n>=1} (-1)^(n+1)/C(2n+2,3)",
+      "status": "PROVEN",
+      "input_specific": false,
+      "input_scope": null,
+      "provenance": [
+        {
+          "date": "2026-12-25",
+          "attribution": "User-supplied video; original animation author not established",
+          "source": "1000040501.mp4",
+          "path": null,
+          "url": "https://chatgpt.com/library?file_id=libfile_f0bf974e49488191b7380ed2e213b9a0&account_id=personal",
+          "sha256": "417637e047e4efbc185e1fb8636b846f667b965c6727e98a48cb59e15bd485b3",
+          "sampled_frame_window_seconds": [
+            2.27,
+            15.91
+          ],
+          "audio_inspected": false
+        },
+        {
+          "date": "2026-12-25",
+          "attribution": "Assistant-derived extension from user-provided 3/4 operator and recovered EGOR framework",
+          "source": "current conversation and accompanying proof report",
+          "path": null,
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "depends_on": [],
+      "proof": "Term magnitude equals 2 integral_0^1 x^(2n-1)(1-x)^2 dx. Absolute summability permits interchange; geometric sum yields 2 integral x(1-x)^2/(1+x^2)=pi-3. Alternating remainder bounded by next term, not a fixed 3/4 factor.",
+      "verification": {
+        "checks": {
+          "pi_term_identity": 2355,
+          "pi_interval_contains_independent_enclosure": 2355,
+          "machin_interval": 1
+        },
+        "scope": "See execution.domains; finite checks supplement proof."
+      },
+      "missing_evidence": [],
+      "next_verification_step": null,
+      "discrepancies": []
+    },
+    {
+      "claim_id": "EGOR-PASCAL-004",
+      "revision": 1,
+      "change": "new",
+      "previous_revision": null,
+      "previous_status": null,
+      "claim": "Reproduced the complete finite audit in the accompanying standard-library Python script.",
+      "original_notation": null,
+      "status": "EXECUTED",
+      "input_specific": true,
+      "input_scope": {
+        "pascal_rows": 1024,
+        "exact_binomial_rows": 128,
+        "positive_two_step_starts": [
+          1,
+          100000
+        ],
+        "bridge_k": [
+          1,
+          8
+        ],
+        "pi_terms": 2355,
+        "machin_terms_per_arctan": 60
+      },
+      "provenance": [
+        {
+          "date": "2026-12-25",
+          "attribution": "Assistant-derived extension from user-provided 3/4 operator and recovered EGOR framework",
+          "source": "current conversation and accompanying proof report",
+          "path": null,
+          "url": null,
+          "sha256": null
+        }
+      ],
+      "depends_on": [
+        "EGOR-COLLATZ-003",
+        "EGOR-PASCAL-001",
+        "EGOR-PASCAL-002",
+        "EGOR-PASCAL-003",
+        "EGOR-COLLATZ-004",
+        "EGOR-PI-001"
+      ],
+      "proof": null,
+      "verification": {
+        "total_checks": 1038023,
+        "unexpected_failures": 0,
+        "execution_ref": "execution"
+      },
+      "missing_evidence": [],
+      "discrepancies": [],
+      "next_verification_step": "Increase residue depths as needed; retain exact counts and use Layer 4 prefix pruning for OO-containing words."
+    }
+  ],
+  "execution": {
+    "status": "EXECUTED",
+    "input_specific": true,
+    "domains": {
+      "pascal_rows": 1024,
+      "exact_binomial_rows": 128,
+      "positive_two_step_starts": [
+        1,
+        100000
+      ],
+      "bridge_k": [
+        1,
+        8
+      ],
+      "pi_terms": 2355,
+      "machin_terms_per_arctan": 60
+    },
+    "checks": {
+      "pascal_cells": 524800,
+      "exact_binomial_cells": 8256,
+      "pascal_levels": 11,
+      "two_step_affine": 100000,
+      "shifted_uniform_bound": 75000,
+      "OE_exhaustion": 99999,
+      "allowed_block_descent": 74998,
+      "OE_error_contraction": 33328,
+      "parity_word_injective": 87380,
+      "no_carry_pascal_support": 9840,
+      "bridge_injective": 9840,
+      "bridge_contraction_bound": 9840,
+      "bridge_surjective": 8,
+      "bridge_counts": 8,
+      "machin_interval": 1,
+      "pi_term_identity": 2355,
+      "pi_interval_contains_independent_enclosure": 2355,
+      "negative_controls": 4
+    },
+    "total_checks": 1038023,
+    "unexpected_failures": 0,
+    "pascal_census": [
+      {
+        "k": 0,
+        "rows": 1,
+        "odd": 1,
+        "square_cells": 1,
+        "density": "1",
+        "triangle_cells": 1
+      },
+      {
+        "k": 1,
+        "rows": 2,
+        "odd": 3,
+        "square_cells": 4,
+        "density": "3/4",
+        "triangle_cells": 3
+      },
+      {
+        "k": 2,
+        "rows": 4,
+        "odd": 9,
+        "square_cells": 16,
+        "density": "9/16",
+        "triangle_cells": 10
+      },
+      {
+        "k": 3,
+        "rows": 8,
+        "odd": 27,
+        "square_cells": 64,
+        "density": "27/64",
+        "triangle_cells": 36
+      },
+      {
+        "k": 4,
+        "rows": 16,
+        "odd": 81,
+        "square_cells": 256,
+        "density": "81/256",
+        "triangle_cells": 136
+      },
+      {
+        "k": 5,
+        "rows": 32,
+        "odd": 243,
+        "square_cells": 1024,
+        "density": "243/1024",
+        "triangle_cells": 528
+      },
+      {
+        "k": 6,
+        "rows": 64,
+        "odd": 729,
+        "square_cells": 4096,
+        "density": "729/4096",
+        "triangle_cells": 2080
+      },
+      {
+        "k": 7,
+        "rows": 128,
+        "odd": 2187,
+        "square_cells": 16384,
+        "density": "2187/16384",
+        "triangle_cells": 8256
+      },
+      {
+        "k": 8,
+        "rows": 256,
+        "odd": 6561,
+        "square_cells": 65536,
+        "density": "6561/65536",
+        "triangle_cells": 32896
+      },
+      {
+        "k": 9,
+        "rows": 512,
+        "odd": 19683,
+        "square_cells": 262144,
+        "density": "19683/262144",
+        "triangle_cells": 131328
+      },
+      {
+        "k": 10,
+        "rows": 1024,
+        "odd": 59049,
+        "square_cells": 1048576,
+        "density": "59049/1048576",
+        "triangle_cells": 524800
+      }
+    ],
+    "bridge_census": [
+      {
+        "k": 1,
+        "residues": 4,
+        "allowed": 3,
+        "density": "3/4"
+      },
+      {
+        "k": 2,
+        "residues": 16,
+        "allowed": 9,
+        "density": "9/16"
+      },
+      {
+        "k": 3,
+        "residues": 64,
+        "allowed": 27,
+        "density": "27/64"
+      },
+      {
+        "k": 4,
+        "residues": 256,
+        "allowed": 81,
+        "density": "81/256"
+      },
+      {
+        "k": 5,
+        "residues": 1024,
+        "allowed": 243,
+        "density": "243/1024"
+      },
+      {
+        "k": 6,
+        "residues": 4096,
+        "allowed": 729,
+        "density": "729/4096"
+      },
+      {
+        "k": 7,
+        "residues": 16384,
+        "allowed": 2187,
+        "density": "2187/16384"
+      },
+      {
+        "k": 8,
+        "residues": 65536,
+        "allowed": 6561,
+        "density": "6561/65536"
+      }
+    ],
+    "pi_rows": [
+      {
+        "N": 1,
+        "partial_sum": "3.16666666666666666666666666666666666666667",
+        "lower": "3.13333333333333333333333333333333333333333",
+        "upper": "3.16666666666666666666666666666666666666667",
+        "width": "0.0333333333333333333333333333333333333333333"
+      },
+      {
+        "N": 2,
+        "partial_sum": "3.13333333333333333333333333333333333333333",
+        "lower": "3.13333333333333333333333333333333333333333",
+        "upper": "3.14523809523809523809523809523809523809524",
+        "width": "0.0119047619047619047619047619047619047619048"
+      },
+      {
+        "N": 3,
+        "partial_sum": "3.14523809523809523809523809523809523809524",
+        "lower": "3.13968253968253968253968253968253968253968",
+        "upper": "3.14523809523809523809523809523809523809524",
+        "width": "0.00555555555555555555555555555555555555555556"
+      },
+      {
+        "N": 4,
+        "partial_sum": "3.13968253968253968253968253968253968253968",
+        "lower": "3.13968253968253968253968253968253968253968",
+        "upper": "3.14271284271284271284271284271284271284271",
+        "width": "0.00303030303030303030303030303030303030303030"
+      },
+      {
+        "N": 5,
+        "partial_sum": "3.14271284271284271284271284271284271284271",
+        "lower": "3.14088134088134088134088134088134088134088",
+        "upper": "3.14271284271284271284271284271284271284271",
+        "width": "0.00183150183150183150183150183150183150183150"
+      },
+      {
+        "N": 7,
+        "partial_sum": "3.14207181707181707181707181707181707181707",
+        "lower": "3.14125482360776478423537247066658831364714",
+        "upper": "3.14207181707181707181707181707181707181707",
+        "width": "0.000816993464052287581699346405228758169934641"
+      },
+      {
+        "N": 48,
+        "partial_sum": "3.14159052972974476010460742287679814308462",
+        "lower": "3.14159052972974476010460742287679814308462",
+        "upper": "3.14159465259101047851318297430949243292177",
+        "width": "0.00000412286126571840857555143269428983714698000"
+      },
+      {
+        "N": 2355,
+        "partial_sum": "3.14159265360890998810331130818185114591011",
+        "lower": "3.14159265357070081037983823763608996310654",
+        "upper": "3.14159265360890998810331130818185114591011",
+        "width": "3.82091777234730705457611828035746004435451E-11"
+      }
+    ],
+    "independent_pi_enclosure": {
+      "lower": "3.1415926535897932384626433832795028841971693993751058209749445923078164062862090",
+      "upper": "3.1415926535897932384626433832795028841971693993751058209749445923078164062862090",
+      "note": "Exact rational comparisons performed; displayed decimal endpoints are rounded."
+    },
+    "limitations": [
+      "Finite tests supplement proofs; they do not establish global Collatz convergence.",
+      "The restricted language excludes OO only in aligned two-step blocks."
+    ],
+    "script_sha256": "51bebd8ca3d4170b482df6aa11a6eab6d676d6d99f5c1958e4aea3933f241621"
+  },
+  "discrepancies": [
+    {
+      "scope": "denominator",
+      "note": "The exact density (3/4)^k uses square capacity 4^k, not triangular cell count."
+    },
+    {
+      "scope": "pi",
+      "note": "The pi series has a distinct convergence law; its consecutive-term ratio tends to 1."
+    },
+    {
+      "scope": "Collatz",
+      "note": "The bridge restricts aligned blocks and does not prove global Collatz convergence."
+    }
+  ]
+}

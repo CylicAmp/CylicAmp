@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""EGOR bidirectional leading/trailing digital-root folds.
+
+Run: python egor_cascade.py [19 27 37]
+Writes exact CSV and JSON records to the current directory.
+Step 1 is the original sequence; each subsequent step merges one pair.
+No external packages.
+"""
+from pathlib import Path
+from collections import Counter
+import argparse
+import csv
+import json
+
+
+def dr(n):
+    return 0 if n == 0 else 1 + (n - 1) % 9
+
+
+def digit_sum(s):
+    return sum(map(int, s))
+
+
+def concat(n):
+    return "".join(map(str, range(1, n + 1)))
+
+
+def fold(s, direction):
+    if direction not in ("L", "R"):
+        raise ValueError(direction)
+    initial_sum = digit_sum(s)
+    rows = [{"step": 1, "state": s, "length": len(s),
+             "a": None, "b": None, "pair_sum": None,
+             "folded": None, "digit_sum": initial_sum,
+             "change": None, "root": dr(initial_sum)}]
+    while len(s) > 1:
+        pair = s[:2] if direction == "L" else s[-2:]
+        a, b = map(int, pair)
+        v = dr(a+b)
+        new = str(v)+s[2:] if direction == "L" else s[:-2]+str(v)
+        old_sum, new_sum = digit_sum(s), digit_sum(new)
+        assert len(new) == len(s)-1
+        assert new_sum-old_sum == v-a-b
+        assert new_sum-old_sum in (0,-9)
+        assert dr(new_sum) == dr(initial_sum)
+        rows.append({"step": len(rows)+1, "state": new,
+                     "length": len(new), "a": a, "b": b,
+                     "pair_sum": a+b, "folded": v, "digit_sum": new_sum,
+                     "change": new_sum-old_sum, "root": dr(new_sum)})
+        s = new
+    assert int(s) == dr(initial_sum)
+    assert sum(r["change"] == -9 for r in rows) == (initial_sum-int(s))//9
+    return rows
+
+
+def calculate(n):
+    source = concat(n)
+    left, right = fold(source,"L"), fold(source,"R")
+    boundaries = []
+    for m in range(1,n):
+        prefix = concat(m)
+        suffix = source[len(prefix):]
+        # The triangular congruence predicts all numeric block boundaries.
+        assert digit_sum(prefix)%9 == (m*(m+1)//2)%9
+        assert digit_sum(suffix)%9 == (n*(n+1)//2-m*(m+1)//2)%9
+        if digit_sum(prefix)%9 == 0:
+            k = len(prefix)
+            assert left[k-1]["state"] == "9"+suffix
+            after = left[k]["state"]
+            assert after == suffix
+            boundaries.append({"direction":"L","cut_after":m,
+                "zero_block_step":k,"handoff_step":k+1,
+                "before":left[k-1]["state"],"after":after,
+                "expected":suffix,"exact_handoff":True})
+        if digit_sum(suffix)%9 == 0:
+            k = len(suffix)
+            assert right[k-1]["state"] == prefix+"9"
+            after = right[k]["state"]
+            exact = prefix[-1] != "0"
+            assert (after == prefix) == exact
+            assert after == prefix[:-1]+("9" if not exact else prefix[-1])
+            boundaries.append({"direction":"R","cut_after":m,
+                "zero_block_step":k,"handoff_step":k+1,
+                "before":right[k-1]["state"],"after":after,
+                "expected":prefix,"exact_handoff":exact})
+    return {"n":n,"source":source,"length":len(source),
+            "initial_sum":digit_sum(source),"root":dr(digit_sum(source)),
+            "left":left,"right":right,"boundaries":boundaries}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("n", nargs="*", type=int, default=[19,27,37])
+    args = parser.parse_args()
+    assert all(n>=1 for n in args.n)
+    results = [calculate(n) for n in args.n]
+    out = Path.cwd()
+    (out/"cascade_results.json").write_text(json.dumps(results,indent=2)+"\n")
+    with (out/"cascade_states.csv").open("w",newline="") as f:
+        cols = ["n","direction",*results[0]["left"][0]]
+        w = csv.DictWriter(f,fieldnames=cols)
+        w.writeheader()
+        for c in results:
+            for direction,key in [("L","left"),("R","right")]:
+                for row in c[key]:
+                    w.writerow({"n":c["n"],"direction":direction,**row})
+    with (out/"cascade_boundaries.csv").open("w",newline="") as f:
+        cols = ["n","direction","cut_after","zero_block_step","handoff_step",
+                "before","after","expected","exact_handoff"]
+        w = csv.DictWriter(f,fieldnames=cols)
+        w.writeheader()
+        for c in results:
+            for row in c["boundaries"]:
+                w.writerow({"n":c["n"],**row})
+    for c in results:
+        print(c["n"],c["length"],c["initial_sum"],c["root"])
+        for key in ("left","right"):
+            print(key,[row["step"] for row in c[key] if row["change"]==-9])
+        print("boundary exact/total",sum(b["exact_handoff"] for b in c["boundaries"]),
+              len(c["boundaries"]))
+    print("PASS:",sum(len(c["left"])+len(c["right"]) for c in results),"states;",
+          sum(2*(c["length"]-1) for c in results),"merges")
+
+
+if __name__ == "__main__":
+    main()

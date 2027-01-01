@@ -1,0 +1,4 @@
+left,right,addition,sum_digital_root,signed_difference,product,product_digital_root,percent_product_two_decimal_places,percent_cents_digital_root
+121,112,233,8,9,13552,7,135.52,7
+112,211,323,8,-99,23632,7,236.32,7
+211,121,332,8,90,25531,7,255.31,7

@@ -1,0 +1,437 @@
+{
+  "after_round": 83,
+  "before_round": 63,
+  "checkpoint_digest": "959a150582a9a95168bce601f5995b8c94e67edb14d56820f05d0ba4290537c3",
+  "domains": {
+    "balancing_complements": 4,
+    "cyclic_blocks": 6,
+    "fibonacci_cubic": 5,
+    "triangular_modular": 5
+  },
+  "events": [
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "cyclic_blocks:12:2",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "base": 12,
+        "width": 2
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "place-value algebra and cyclic permutation",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "4fabe3a4de0a30e1593c297aa727aa671007563edacb9660727ccfb89c2abbc4",
+      "round": 64,
+      "same_mechanism_seen_before": false,
+      "semantic_signature": "cyclic_blocks",
+      "source_domain": "cyclic_blocks",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "triangular_modular:8",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "modulus": 8
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "67b5e52f694af936bafa99bbac04cc028674f8cb8b0277f79bfae0b3d1bfece8",
+      "round": 65,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "triangular_modular",
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "cyclic_blocks:10:1",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "base": 10,
+        "width": 1
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "place-value algebra and cyclic permutation",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "bf6b75d17626d784173a23642b3b1ace122a2aa693292418327dc1794d2e053e",
+      "round": 66,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "cyclic_blocks",
+      "source_domain": "cyclic_blocks",
+      "was_marked_new_to_ledger": false,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "fibonacci_cubic:35",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "modulus": 35
+      },
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "0023d8b0b709f3afbce7643fba9b59bdcbf983cd963417c8711b76268d9d7e27",
+      "round": 67,
+      "same_mechanism_seen_before": false,
+      "semantic_signature": "fibonacci_cubic",
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "balancing_complements:3",
+      "mathematical_grade": "FINITE_VERIFIED",
+      "parameters": {
+        "base": 3
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "conservation and greedy balancing",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "246314368e77caac2be86cb1a9ba45b20a4748ff6c6588731679e26fa7582808",
+      "round": 68,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "balancing_complements",
+      "source_domain": "balancing_complements",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "triangular_modular:6",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "modulus": 6
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "324d7fb32ca1415118f69efa4e5c33c9226a86d0e34c1404fa381a4710e03458",
+      "round": 69,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "triangular_modular",
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "cyclic_blocks:12:1",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "base": 12,
+        "width": 1
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "place-value algebra and cyclic permutation",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "b39b7b51f2ad485d2e1c82cb8d1da422d9dc11df820e86ed5b3c4324d14f2a8f",
+      "round": 70,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "cyclic_blocks",
+      "source_domain": "cyclic_blocks",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "fibonacci_cubic:24",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "modulus": 24
+      },
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "61983c22d70299ce5bbf1093a3660cea059e43c82429c21eb138717a5b9bc9e5",
+      "round": 71,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "fibonacci_cubic",
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": false,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "balancing_complements:11",
+      "mathematical_grade": "FINITE_VERIFIED",
+      "parameters": {
+        "base": 11
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "conservation and greedy balancing",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "2dcf4feeb66bd31be374953c307e43aa996189749ec81756a2de93baa0e37429",
+      "round": 72,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "balancing_complements",
+      "source_domain": "balancing_complements",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "cyclic_blocks:11:3",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "base": 11,
+        "width": 3
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "place-value algebra and cyclic permutation",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "0eaad5c02c711b3ac96ce4699f2d0afeed7f79cdd8233eb7a0f1de6757fa38db",
+      "round": 73,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "cyclic_blocks",
+      "source_domain": "cyclic_blocks",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "triangular_modular:18",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "modulus": 18
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "6acfe2c00faf30ffebe56e37d4d0663eff6cfc9bb534fecaa9ed83ac5f58b79d",
+      "round": 74,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "triangular_modular",
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "fibonacci_cubic:13",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "modulus": 13
+      },
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "2d46b35362961bd967be24d17faceb793ecfb84d1d32f2c76434dfead0a30dd1",
+      "round": 75,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "fibonacci_cubic",
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "balancing_complements:12",
+      "mathematical_grade": "FINITE_VERIFIED",
+      "parameters": {
+        "base": 12
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "conservation and greedy balancing",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "a7d1d5c1c2680cb8a5992095019f445308f381379029166c22c9adf67a7f2321",
+      "round": 76,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "balancing_complements",
+      "source_domain": "balancing_complements",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "cyclic_blocks:7:3",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "base": 7,
+        "width": 3
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "place-value algebra and cyclic permutation",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "7691cba183e83435ccd2e7abfc21cc843a592981ad2d70aeaf4967abd8b75c8d",
+      "round": 77,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "cyclic_blocks",
+      "source_domain": "cyclic_blocks",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "triangular_modular:7",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "modulus": 7
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "869d0eeb118136615fc19f376448f60292e101f0bf5e32fe557fba43b28b79ff",
+      "round": 78,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "triangular_modular",
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "fibonacci_cubic:10",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "modulus": 10
+      },
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "88c5315694cfee034ef9b851ed227447fc75de3b41e2c563cb4ff231dd0c595f",
+      "round": 79,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "fibonacci_cubic",
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "balancing_complements:6",
+      "mathematical_grade": "FINITE_VERIFIED",
+      "parameters": {
+        "base": 6
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "conservation and greedy balancing",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "54ef07b1e8761fcc7d976c709a5e54b6db2caea2e87a62976806adbb9d445e8c",
+      "round": 80,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "balancing_complements",
+      "source_domain": "balancing_complements",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "cyclic_blocks:4:3",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "base": 4,
+        "width": 3
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "place-value algebra and cyclic permutation",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "4bdfc0dc8ee4a253f09f7055e108c37e8a8eac9bc68768184cfc173c8f99ead6",
+      "round": 81,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "cyclic_blocks",
+      "source_domain": "cyclic_blocks",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "triangular_modular:19",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "modulus": 19
+      },
+      "prior_art_category": "ESTABLISHED_GENERAL_METHOD",
+      "public_originality": "UNDETERMINED",
+      "reason": "integer-valued polynomial modular periodicity",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "e0cb3a310f5f8bf8bff30eefb051bce1335f7cb29b6b9a6943e0131343585f40",
+      "round": 82,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "triangular_modular",
+      "source_domain": "triangular_modular",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    },
+    {
+      "first_discovery_claim_allowed": false,
+      "independent_witness_check": "NOT_APPLICABLE",
+      "key": "fibonacci_cubic:8",
+      "mathematical_grade": "PROVED",
+      "parameters": {
+        "modulus": 8
+      },
+      "prior_art_category": "ESTABLISHED_ALGEBRA",
+      "public_originality": "UNDETERMINED",
+      "reason": "binomial theorem/Fibonacci recurrence",
+      "research_value": "REPRODUCTION_OR_PARAMETER_CASE",
+      "result_sha256": "35e81522e319e138065fc6bf33ffae85714e49503143fe1acbf2265045cb9080",
+      "round": 83,
+      "same_mechanism_seen_before": true,
+      "semantic_signature": "fibonacci_cubic",
+      "source_domain": "fibonacci_cubic",
+      "was_marked_new_to_ledger": true,
+      "worker_error": null
+    }
+  ],
+  "exhausted": false,
+  "external_world_first_claims": 0,
+  "first_seen_semantic_families": 2,
+  "generation": 2,
+  "grades": {
+    "FINITE_VERIFIED": 4,
+    "PROVED": 16
+  },
+  "independently_verified_counterexamples": 0,
+  "limitations": [
+    "Preprogrammed candidate families; bounded exploration not general self-directed reasoning.",
+    "Evaluator PROVED grade is a local certificate, not external peer review.",
+    "Zero world-first discoveries established; novelty is internal unless prior art is checked.",
+    "No guarantee of indefinite host uptime, storage or new experiments.",
+    "Worker process memory/timeout caps; exact integer arithmetic for all modular tests."
+  ],
+  "new_rounds": 20,
+  "schema": "igor.balanced-recursion.v29"
+}

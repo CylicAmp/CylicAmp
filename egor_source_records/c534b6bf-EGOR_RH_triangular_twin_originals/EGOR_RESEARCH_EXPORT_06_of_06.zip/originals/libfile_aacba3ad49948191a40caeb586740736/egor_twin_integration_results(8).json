@@ -1,0 +1,795 @@
+{
+  "engine": "Egregorian",
+  "method": "recompute from primes, retain ordered entries, exact modular assertions",
+  "runs": {
+    "25": {
+      "pair_count": 25,
+      "row_count": 17,
+      "pairs": [
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          29,
+          31
+        ],
+        [
+          41,
+          43
+        ],
+        [
+          59,
+          61
+        ],
+        [
+          71,
+          73
+        ],
+        [
+          101,
+          103
+        ],
+        [
+          107,
+          109
+        ],
+        [
+          137,
+          139
+        ],
+        [
+          149,
+          151
+        ],
+        [
+          179,
+          181
+        ],
+        [
+          191,
+          193
+        ],
+        [
+          197,
+          199
+        ],
+        [
+          227,
+          229
+        ],
+        [
+          239,
+          241
+        ],
+        [
+          269,
+          271
+        ],
+        [
+          281,
+          283
+        ],
+        [
+          311,
+          313
+        ],
+        [
+          347,
+          349
+        ],
+        [
+          419,
+          421
+        ],
+        [
+          431,
+          433
+        ],
+        [
+          461,
+          463
+        ],
+        [
+          521,
+          523
+        ]
+      ],
+      "rows": [
+        [
+          3,
+          5,
+          5
+        ],
+        [
+          7,
+          11,
+          13
+        ],
+        [
+          17,
+          19,
+          29
+        ],
+        [
+          31,
+          41,
+          43
+        ],
+        [
+          59,
+          61,
+          71
+        ],
+        [
+          73,
+          101,
+          103
+        ],
+        [
+          107,
+          109,
+          137
+        ],
+        [
+          139,
+          149,
+          151
+        ],
+        [
+          179,
+          181,
+          191
+        ],
+        [
+          193,
+          197,
+          199
+        ],
+        [
+          227,
+          229,
+          239
+        ],
+        [
+          241,
+          269,
+          271
+        ],
+        [
+          281,
+          283,
+          311
+        ],
+        [
+          313,
+          347,
+          349
+        ],
+        [
+          419,
+          421,
+          431
+        ],
+        [
+          433,
+          461,
+          463
+        ],
+        [
+          521,
+          523
+        ]
+      ],
+      "row_roots": [
+        4,
+        4,
+        2,
+        7,
+        2,
+        7,
+        2,
+        7,
+        2,
+        4,
+        2,
+        7,
+        2,
+        1,
+        2,
+        7,
+        9
+      ],
+      "running_sums": [
+        4,
+        8,
+        10,
+        17,
+        19,
+        26,
+        28,
+        35,
+        37,
+        41,
+        43,
+        50,
+        52,
+        53,
+        55,
+        62,
+        71
+      ],
+      "cumulative_roots": [
+        4,
+        8,
+        1,
+        8,
+        1,
+        8,
+        1,
+        8,
+        1,
+        5,
+        7,
+        5,
+        7,
+        8,
+        1,
+        8,
+        8
+      ],
+      "midpoints": [
+        4,
+        6,
+        12,
+        18,
+        30,
+        42,
+        60,
+        72,
+        102,
+        108,
+        138,
+        150,
+        180,
+        192,
+        198,
+        228,
+        240,
+        270,
+        282,
+        312,
+        348,
+        420,
+        432,
+        462,
+        522
+      ],
+      "midpoint_roots": [
+        4,
+        6,
+        3,
+        9,
+        3,
+        6,
+        6,
+        9,
+        3,
+        9,
+        3,
+        6,
+        9,
+        3,
+        9,
+        3,
+        6,
+        9,
+        3,
+        6,
+        6,
+        6,
+        9,
+        3,
+        9
+      ],
+      "midpoint_root_counts": {
+        "3": 8,
+        "4": 1,
+        "6": 8,
+        "9": 8
+      },
+      "combined_root_counts": {
+        "1": 6,
+        "2": 7,
+        "4": 4,
+        "5": 2,
+        "7": 7,
+        "8": 7,
+        "9": 1
+      },
+      "adjacent_8_4_in_rows": [],
+      "adjacent_8_4_in_cumulative": [],
+      "contiguous_7_8_7_in_rows": [],
+      "contiguous_7_8_7_in_cumulative": [],
+      "final_two_cumulative": [
+        8,
+        8
+      ],
+      "row_root_total": 71,
+      "endpoint_sum": 9656,
+      "midpoint_sum": 4828
+    },
+    "26": {
+      "pair_count": 26,
+      "row_count": 18,
+      "pairs": null,
+      "rows": null,
+      "row_roots": null,
+      "running_sums": null,
+      "cumulative_roots": null,
+      "midpoints": null,
+      "midpoint_roots": null,
+      "midpoint_root_counts": {
+        "3": 9,
+        "4": 1,
+        "6": 8,
+        "9": 8
+      },
+      "combined_root_counts": {
+        "1": 7,
+        "2": 8,
+        "4": 5,
+        "5": 3,
+        "7": 7,
+        "8": 6
+      },
+      "adjacent_8_4_in_rows": [],
+      "adjacent_8_4_in_cumulative": [],
+      "contiguous_7_8_7_in_rows": [],
+      "contiguous_7_8_7_in_cumulative": [],
+      "final_two_cumulative": [
+        1,
+        5
+      ],
+      "row_root_total": 68,
+      "endpoint_sum": 10796,
+      "midpoint_sum": 5398
+    },
+    "27": {
+      "pair_count": 27,
+      "row_count": 18,
+      "pairs": null,
+      "rows": null,
+      "row_roots": null,
+      "running_sums": null,
+      "cumulative_roots": null,
+      "midpoints": null,
+      "midpoint_roots": null,
+      "midpoint_root_counts": {
+        "3": 9,
+        "4": 1,
+        "6": 9,
+        "9": 8
+      },
+      "combined_root_counts": {
+        "1": 7,
+        "2": 8,
+        "4": 4,
+        "5": 2,
+        "7": 8,
+        "8": 7
+      },
+      "adjacent_8_4_in_rows": [],
+      "adjacent_8_4_in_cumulative": [],
+      "contiguous_7_8_7_in_rows": [],
+      "contiguous_7_8_7_in_cumulative": [],
+      "final_two_cumulative": [
+        1,
+        8
+      ],
+      "row_root_total": 71,
+      "endpoint_sum": 11996,
+      "midpoint_sum": 5998
+    },
+    "28": {
+      "pair_count": 28,
+      "row_count": 19,
+      "pairs": null,
+      "rows": null,
+      "row_roots": null,
+      "running_sums": null,
+      "cumulative_roots": null,
+      "midpoints": null,
+      "midpoint_roots": null,
+      "midpoint_root_counts": {
+        "3": 9,
+        "4": 1,
+        "6": 10,
+        "9": 8
+      },
+      "combined_root_counts": {
+        "1": 7,
+        "2": 9,
+        "3": 1,
+        "4": 4,
+        "5": 2,
+        "7": 8,
+        "8": 7
+      },
+      "adjacent_8_4_in_rows": [],
+      "adjacent_8_4_in_cumulative": [],
+      "contiguous_7_8_7_in_rows": [],
+      "contiguous_7_8_7_in_cumulative": [],
+      "final_two_cumulative": [
+        8,
+        2
+      ],
+      "row_root_total": 74,
+      "endpoint_sum": 13232,
+      "midpoint_sum": 6616
+    },
+    "30": {
+      "pair_count": 30,
+      "row_count": 20,
+      "pairs": null,
+      "rows": null,
+      "row_roots": null,
+      "running_sums": null,
+      "cumulative_roots": null,
+      "midpoints": null,
+      "midpoint_roots": null,
+      "midpoint_root_counts": {
+        "3": 11,
+        "4": 1,
+        "6": 10,
+        "9": 8
+      },
+      "combined_root_counts": {
+        "1": 8,
+        "2": 8,
+        "4": 5,
+        "5": 4,
+        "7": 8,
+        "8": 7
+      },
+      "adjacent_8_4_in_rows": [],
+      "adjacent_8_4_in_cumulative": [
+        18
+      ],
+      "contiguous_7_8_7_in_rows": [],
+      "contiguous_7_8_7_in_cumulative": [],
+      "final_two_cumulative": [
+        4,
+        5
+      ],
+      "row_root_total": 77,
+      "endpoint_sum": 15836,
+      "midpoint_sum": 7918
+    },
+    "40": {
+      "pair_count": 40,
+      "row_count": 27,
+      "pairs": null,
+      "rows": null,
+      "row_roots": null,
+      "running_sums": null,
+      "cumulative_roots": null,
+      "midpoints": null,
+      "midpoint_roots": null,
+      "midpoint_root_counts": {
+        "3": 15,
+        "4": 1,
+        "6": 12,
+        "9": 12
+      },
+      "combined_root_counts": {
+        "1": 8,
+        "2": 11,
+        "4": 7,
+        "5": 6,
+        "6": 1,
+        "7": 12,
+        "8": 9
+      },
+      "adjacent_8_4_in_rows": [],
+      "adjacent_8_4_in_cumulative": [
+        18
+      ],
+      "contiguous_7_8_7_in_rows": [
+        24
+      ],
+      "contiguous_7_8_7_in_cumulative": [],
+      "final_two_cumulative": [
+        2,
+        8
+      ],
+      "row_root_total": 116,
+      "endpoint_sum": 34748,
+      "midpoint_sum": 17374
+    },
+    "50": {
+      "pair_count": 50,
+      "row_count": 34,
+      "pairs": null,
+      "rows": null,
+      "row_roots": null,
+      "running_sums": null,
+      "cumulative_roots": null,
+      "midpoints": null,
+      "midpoint_roots": null,
+      "midpoint_root_counts": {
+        "3": 18,
+        "4": 1,
+        "6": 17,
+        "9": 14
+      },
+      "combined_root_counts": {
+        "1": 10,
+        "2": 14,
+        "4": 11,
+        "5": 10,
+        "7": 14,
+        "8": 9
+      },
+      "adjacent_8_4_in_rows": [
+        31
+      ],
+      "adjacent_8_4_in_cumulative": [
+        18
+      ],
+      "contiguous_7_8_7_in_rows": [
+        24
+      ],
+      "contiguous_7_8_7_in_cumulative": [],
+      "final_two_cumulative": [
+        1,
+        5
+      ],
+      "row_root_total": 149,
+      "endpoint_sum": 61592,
+      "midpoint_sum": 30796
+    },
+    "75": {
+      "pair_count": 75,
+      "row_count": 50,
+      "pairs": null,
+      "rows": null,
+      "row_roots": null,
+      "running_sums": null,
+      "cumulative_roots": null,
+      "midpoints": null,
+      "midpoint_roots": null,
+      "midpoint_root_counts": {
+        "3": 24,
+        "4": 1,
+        "6": 28,
+        "9": 22
+      },
+      "combined_root_counts": {
+        "1": 16,
+        "2": 21,
+        "4": 14,
+        "5": 12,
+        "7": 21,
+        "8": 16
+      },
+      "adjacent_8_4_in_rows": [
+        31
+      ],
+      "adjacent_8_4_in_cumulative": [
+        18,
+        44,
+        48
+      ],
+      "contiguous_7_8_7_in_rows": [
+        24
+      ],
+      "contiguous_7_8_7_in_cumulative": [],
+      "final_two_cumulative": [
+        4,
+        2
+      ],
+      "row_root_total": 218,
+      "endpoint_sum": 164900,
+      "midpoint_sum": 82450
+    },
+    "100": {
+      "pair_count": 100,
+      "row_count": 67,
+      "pairs": null,
+      "rows": null,
+      "row_roots": null,
+      "running_sums": null,
+      "cumulative_roots": null,
+      "midpoints": null,
+      "midpoint_roots": null,
+      "midpoint_root_counts": {
+        "3": 33,
+        "4": 1,
+        "6": 36,
+        "9": 30
+      },
+      "combined_root_counts": {
+        "1": 22,
+        "2": 26,
+        "3": 1,
+        "4": 19,
+        "5": 19,
+        "7": 26,
+        "8": 21
+      },
+      "adjacent_8_4_in_rows": [
+        31,
+        61,
+        65
+      ],
+      "adjacent_8_4_in_cumulative": [
+        18,
+        44,
+        48
+      ],
+      "contiguous_7_8_7_in_rows": [
+        24
+      ],
+      "contiguous_7_8_7_in_cumulative": [],
+      "final_two_cumulative": [
+        5,
+        8
+      ],
+      "row_root_total": 287,
+      "endpoint_sum": 328184,
+      "midpoint_sum": 164092
+    },
+    "1000": {
+      "pair_count": 1000,
+      "row_count": 667,
+      "pairs": null,
+      "rows": null,
+      "row_roots": null,
+      "running_sums": null,
+      "cumulative_roots": null,
+      "midpoints": null,
+      "midpoint_roots": null,
+      "midpoint_root_counts": {
+        "3": 327,
+        "4": 1,
+        "6": 344,
+        "9": 328
+      },
+      "combined_root_counts": {
+        "1": 205,
+        "2": 229,
+        "4": 221,
+        "5": 220,
+        "7": 241,
+        "8": 217,
+        "9": 1
+      },
+      "adjacent_8_4_in_rows": [
+        31,
+        61,
+        65,
+        89,
+        145,
+        159,
+        175,
+        183,
+        195,
+        197,
+        241,
+        267,
+        299,
+        325,
+        331,
+        347,
+        361,
+        369,
+        395,
+        409,
+        413,
+        431,
+        439,
+        463,
+        481,
+        495,
+        503,
+        511,
+        571,
+        587,
+        591,
+        595,
+        599,
+        605,
+        607,
+        611,
+        619,
+        623,
+        631
+      ],
+      "adjacent_8_4_in_cumulative": [
+        18,
+        44,
+        48,
+        82,
+        106,
+        112,
+        124,
+        136,
+        152,
+        192,
+        210,
+        250,
+        252,
+        288,
+        296,
+        306,
+        326,
+        332,
+        348,
+        358,
+        362,
+        366,
+        406,
+        428,
+        432,
+        446,
+        500,
+        540,
+        554,
+        600,
+        628,
+        652,
+        654
+      ],
+      "contiguous_7_8_7_in_rows": [
+        24,
+        74,
+        168,
+        170,
+        228,
+        246,
+        282,
+        322,
+        448,
+        456,
+        542,
+        638,
+        640
+      ],
+      "contiguous_7_8_7_in_cumulative": [
+        99,
+        181,
+        223,
+        225,
+        377,
+        385,
+        411,
+        437,
+        575,
+        577,
+        579,
+        589,
+        593
+      ],
+      "final_two_cumulative": [
+        5,
+        5
+      ],
+      "row_root_total": 3029,
+      "endpoint_sum": 69004076,
+      "midpoint_sum": 34502038
+    }
+  }
+}

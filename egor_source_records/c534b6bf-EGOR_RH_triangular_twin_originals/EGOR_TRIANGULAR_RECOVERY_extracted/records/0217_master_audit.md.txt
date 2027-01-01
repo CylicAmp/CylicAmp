@@ -1,0 +1,136 @@
+# Unified framework and discrepancy ledger
+
+**28 November 2026.** The prime intervals give digit masses 182 and 42. The five worked targets are reproducible, including both trajectories from the split `12 | 10 | 11 | 20 | 21`. Two prime indices and the uniqueness claim for Lemma 15 require corrections. The tables below give the input, operation and evidence for each. The November 17 lemma numbers and the consecutive two-digit block regressions retain their own records.
+
+## Native operators and their domains
+
+The five transitional principles specify how to record a state: name its input rule, output rule and invariant, retain digit sums, group reversals, record folds and parity branches, and distinguish arithmetic from interpretation. These are framework definitions. For positive integers let τ be the sum of the decimal digits once, D₉ the terminal root, and f(n) = D₉(n) mod 3. Use D₉(0) = 0 separately. The family labels are ℱ₀ = {3,6,9}, ℱ₁ = {1,4,7}, ℱ₂ = {2,5,8}.
+
+| Operation | Exact rule or example | Scope |
+|---|---|---|
+| Atomic split | 14 → (1,4) → 5. 797 → 23 → 5. | DEFINITION. Record the first sum even when it is prime. |
+| Carry-free columns | `2357 ⊕ 2481` gives raw columns (4,7,13,8), digits `4748`, τ = 23. With (0,1,3,6) the columns become (4,8,16,14), digits `4875`, τ = 24, D₉ = 6. The digit displacements are (0,+1,+3,−3). | EXECUTED. τ(4875) = 24 and τ(4+8+7+5) = τ(24) = 6. |
+| Triangular insertion | Each internal digit reduction preserves the column residue mod 9. The change of the digit total is congruent to the sum of offsets. For four columns the sum is 10 ≡ 1 mod 9. | FORCED MODULAR IDENTITY. The integer change is +1 in the example. On `1000,1000` it is +10 (2000 → 2136). |
+| Reversal pairs | Reordering digits preserves τ. For Y = rev(X), f(X+Y) = 2f(X) mod 3. Input families 0,1,2 therefore give sum families 0,2,1. Every positive difference has root 9. Equal wings give difference 0. | PROVEN from 10 ≡ 1 mod 9. For example 182+281 = 463 → 13 → 4 ∈ ℱ₁. Multiplication by 7 preserves each family and fixes the three roots of ℱ₀. |
+| Axis and median | The fixed-width word X followed by its reversal is an even-length palindrome. Mirrored terms cancel in its alternating digit sum, so 11 divides it. Reversal of a word of length 2k+1 fixes position k (zero-based). | PROVEN. Keep leading zeroes through the string operations. A middle digit can take any digit value. |
+| Parity | For the accelerated map, even n goes to n/2, odd n goes to (3n+1)/2. Record parity before the step. | DEFINITION with finite seed traces below. Parity selects the branch. |
+| Comma oscillator and hand | ψ(n) = 1+((n−1) mod 3) gives 1,2,3 five times on n=1,…,15. Each triple sums to 6, total 30 → 3. Four rows of three give 12 positions. 432 = 36·12 = 2⁴·3³. | The period is PROVEN from ψ. The hand register is a defined model. A derivation making 432 necessary from twelve positions alone remains OPEN. |
+| 27-row grid and `7372` | The nine stored triads are 936,714,825,369,147,258,693,471,582. Their concatenated digit sequence has least period 27 under repetition. The band boundary steps mod 9 repeat +1,+4,+7. For `7372`, its ordinary digit sum is 19 → 10 → 1. Overlapping pairs give (7+3)+(3+7)+(7+2) = 29 → 11 → 2. | EXECUTED. The pair calculation gives an explicit reading compatible with the handoff. Reconstructing the seven selected diagonals requires their coordinates, directions and selection rule. |
+
+**Digital roots and multiplicative order.** Take the population covariance with uniform representatives a=1,…,36 and N=37. Exact enumeration gives Cov(D₉(a), ord₃₇(a)) = −37/18. Even N=3 gives +1/4 on {1,2}. The universal zero-covariance claim is **FAILED**. There is an exact independence theorem for a specified sample: use the 324 integers in 1,…,333 with 37 ∤ a. CRT gives each of the nine root classes once for each nonzero residue mod 37. Under the uniform distribution the two coordinates are independent, so D₉ and any function of the second coordinate, including order, have covariance zero.
+
+## Targets 1 through 5
+
+| Target | Reproducible operation | Result |
+|---|---|---|
+| 1. Prime indices 13 through 31 | p₁₃=41, p₃₁=127. The 17 interior primes are 43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113. Their digit sums are 7,11,8,14,7,13,8,10,16,11,17,16,2,4,8,10,5. | Interior 167. Since 2·167=334, it represents 2⁻¹ mod 333. Endpoint digit sums 5+10 give total 182=2·7·13 → 11 → 2. There are 19 primes including endpoints. |
+| 2. Integer interval 13 through 31 | p₆=13 and p₁₁=31 supply the index endpoints of Target 1. The interval has 19 integers, six primes (13,17,19,23,29,31), integer prime sum 132=4·33, and span 18, the number of nonzero squares mod 37. | The four interior primes sum to 88. Their **digit sums** total 34=2·17. The endpoints add 4+4 to that digit total, giving 42=6·7 → 6. |
+| 3. Stack 42,75,48,24 | Digit sums (6,12,12,6), roots (6,3,3,6). Outer sum/difference 66,18. Inner sum/difference 123,27. Cross differences 33,24. | 75⊕48 has raw columns (11,13) → (2,4) → 6. The columns of 12⊕12 also give (2,4). π(137)=33=625 mod 37. The 27-row period follows from the grid schedule. |
+| 4. Reversal of 182 | 182 and 281 have τ=11, D₉=2. The ordinary sum is 463. Carry-free columns (3,16,3) → 373, a prime, with τ=13 and root 4. The raw digit total is 22 → 4. The positive difference 99 → 18 → 9. | With offsets (0,1,3) the columns are (3,17,6) → 386 → 17 → 8. Δτ=+4. The digraphs 18,82,28,81 give column totals (19,19) → (10,10) → (1,1) → 2. |
+| 5. t981 and reversal | N=1210112021, R=1202110121. Two-digit blocks sum to 74=2·37. τ(N)=τ(R)=11, both roots 2. N=73·557·29761, R=179·6715699. Each displayed factor is prime by trial division. | N mod 37=11 from factors (36,2,13). R mod 37=27, and 11·27≡1. Each residue generates the order-six subgroup. The fixed-width fold is `12101120211202110121` = 11·163·6469·1043297422613. |
+
+**Digraph return criterion.** For a three-digit input abc the columns of ab,bc,cb,ba each sum to a+2b+c. The final root equals the input root exactly when 2(a+2b+c) ≡ a+b+c mod 9, or a+3b+c ≡ 0 mod 9. The input 182 gives 1+24+2=27. The suite checks all 900 three-digit inputs.
+
+Both trajectories below stop at their first 1 and include the starting term in the peak. The standard odd step is 3n+1. The accelerated odd step includes one division by 2. Their step-count difference equals the number of odd steps.
+
+| Seed | Accelerated steps | Accelerated peak | Standard steps | Standard peak | Odd steps |
+|---|---:|---:|---:|---:|---:|
+| 1210112021 | 116 | 1,815,168,032 | 170 | 3,630,336,064 | 54 |
+| 1202110121 | 162 | 38,992,346,540 | 245 | 77,984,693,080 | 83 |
+
+## Equilibrium, prime nodes and the carrier matrix
+
+**123 and 143.** The one-unit inward transfer on a permutation of (m−1,m,m+1) adds 1 at the minimum and subtracts 1 at the maximum. For 123 the vector (+1,0,−1) gives 222 in one step. The positional rotations 123,231,312 also average to 222. The digits of 143 sum to 8, which rules out an equal integer triple under a sum-preserving move. Its positional rotations 143,431,314 close and average to 296. The inward transfer has no specified step on this input. A divergence claim needs a different, defined iteration. [Egor equilibrium operator](https://chatgpt.com/library?file_id=libfile_deb3b3c292e8819190b53c2e64b202dc&account_id=personal)
+
+**4812 and 401.** The four fixed-width rotations are 4812=12·401, 8124=12·677, 1248=96·13 and 2481=3·827. Their sum is 16665=3·5·11·101 and their mean is 4166.25. Take the prime quotient 4812/12=401. The three strings `401`, `014`, `140` sum numerically to 555 and average to 185=5·37. The zero in `014` determines the third rotation.
+
+| Construction | Exact result | Evidence |
+|---|---|---|
+| Cascade | 797→23→5, 524→11→2, 273→12→3. 797−524=273 and 585+212=797. All three of 585,212,797 are palindromes. | EXECUTED / INPUT-SPECIFIC |
+| Prime sets | p₃₈=163 through p₇₂=359 gives 35 primes summing to 9015. Strictly between 37 and 73 are 41,43,47,53,59,61,67,71. Their sum is 442=26·17. The node 3773137 is prime and has τ=31=p₁₁, root 4. | EXECUTED by exact enumeration and trial division |
+| Index couplings | 43+179=222 with p₄₃+p₁₇₉=191+1063=1254. 157+367=524 with p₁₅₇+p₃₆₇=919+2477=3396. | EXECUTED. The node values are sums of the indices. |
+| V=(6,10,12,12,99) | The paths give 139=p₃₄, 31=p₁₁, 13. All have root 4. Prime-index difference 34−11=23=p₉. Product 855360 ≡ 31 mod 37. φ(31)=30 and φ(139)=138, both root 3. | Shared root FORCED by mod 9. Primality and prime ranks INPUT-SPECIFIC. |
+| Reverse shells | 12 ↔ 21 has common gate 3 and difference 9. 94801 ↔ 10849 fixes middle digit 8, gate 22 → 4, difference 83952 → 27 → 9. Factors are 7·29·467 and 19·571. | Fixed center PROVEN for odd widths. Preserve the separate raw decimal row `924.` / `0.5 ↔ 5.0` / `.0429`. The decimal-padding operation is OPEN. |
+| 7-operator | 7·2=14, 7·3=21, 7·5=35→8 and 7·7=49→13→4. The recorded wings 12 and 21 reverse each other. | Ordinary multiplication gives (14,21). A distinct rule producing (12,21) from 7 and (2,3) is OPEN. |
+| 18-line matrix and T₁₀₁ | All 18 expression values, digit sums, roots and prime factors in the existing carrier table pass. For each two-digit x, 101x=100x+x repeats its two digits, doubles τ and has factors 101 and x. | PROVEN for 10≤x≤99, all 90 inputs EXECUTED. On all positive integers the root residue doubles, swapping ℱ₁ and ℱ₂ and preserving ℱ₀. The integer map has the inverse y↦y/101 on its image. |
+
+## Lemma catalog and source versions
+
+The current handoff assigns different subjects to numbers 1–9 than the 17 November table. Both sets of labels refer to their own source versions. The earlier Lemma 3 is the comma oscillator, Lemma 5 the 7+10 bridge and Lemma 9 the W₈ projection. The newer 10 and 10-B also have distinct meanings. [17 November traceability table and Corollary 9.1](https://chatgpt.com/library?file_id=libfile_0f38b8bfd0b08191befdd22f89b16d2e&account_id=personal)
+
+| Current label | Verified content | Status and scope |
+|---|---|---|
+| 1. Dual modular field | CRT gives ℤ/333 ≅ ℤ/9 × 𝔽₃₇ as rings. The three ℱ labels classify roots mod 3. In ℤ/333, the nonzero classes 9 and 37 multiply to zero. | Ring isomorphism PROVEN. Family labels DEFINED. Historical draft OPEN. |
+| 2. Carry-free superposition | Add digits by position and reduce each column internally. Preserve its unreduced sum. | Operator DEFINED. Displayed inputs EXECUTED. Historical wording OPEN. |
+| 3. Sheldon prime | p₂₁=73, its digit product is 21, and rev(73)=37=p₁₂, where 12=rev(21). Pomerance and Spicer prove that 73 uniquely satisfies both the digit-product and index-reversal conditions. 12·21=252 is separate arithmetic. | PROVEN, published theorem [Pomerance and Spicer, 2019](https://doi.org/10.1080/00029890.2019.1626672). |
+| 4. Interstitial shift | The four specified offsets force Δτ ≡ 1 mod 9. Δτ=+1 on `2357/2481` and +10 on `1000/1000`. | Congruence PROVEN. Universal integer +1 FAILED. |
+| 5. Phalanx count | The 4×3 register has 12 positions. | Count PROVEN. An original identification of the positions with engine states or a derivation of the 432 horizon is OPEN. |
+| 6–8. Difference, gate and median | 9 divides X−rev(X), τ(X)=τ(rev(X)), and position k stays fixed in a length 2k+1 word. | PROVEN by place value and reversal of indices. Attribution to original numbered drafts remains OPEN. |
+| 9. Powers of 7 | Mod 37, powers 1 through 9 are 7,12,10,33,9,26,34,16,1. Since 7³=10 mod 37, its order is 9. H₃=⟨7³⟩={1,10,26}. | PROVEN. Multiplication by a unit permutes residues. Multiplication by 10 cycles each nonzero coset of H₃. |
+| Cor. 9.1. Cuts of 3333 | Whole digit sum 12. Two blocks give 33+33=66. Concatenating the sums of the two pairs also gives 66. Ordered cuts `3 / 333` and `333 / 3` give 39 and 93. These outputs all have root 3. | PROVEN for the specified operations. A transition from one projection to the next under W₈ is OPEN. |
+| 10 and 10-B | Φ₈(10)=10⁴+1=10001=73·137. Separately, 10³≡1 mod 9 preserves the residue on a three-place shift. Every decimal shift already does so since 10≡1 mod 9. | Two PROVEN identities. The independent counter ψ has period 3. |
+| 11. Prime chain | 19191919=19·101·10001=19·73·101·137. | PROVEN factorization. |
+| 12. Complementary 8 | The five-digit wings give residues (7,8) mod 37, difference 1 and sum 15. The matrix seeds 808,2548 have decimal roots (7,1), giving root 8 on addition. Their residues mod 37 are (31,32), sum 26 mod 37. | Arithmetic EXECUTED. A common operator across these two readings is OPEN. |
+| 13. Quadratic map | 9x²=x iff x=0 or x=9⁻¹=33 mod 37. 9x²=144 iff x²=16, so x=±4, namely 4 and 33. Their product is −16≡21=π(73). | PROVEN over 𝔽₃₇ and EXECUTED on all residues. |
+| 14. Director circle | For the centered horizontal ellipse with semiaxes 4,3 the director circle has radius²=4²+3²=25, root 7. The focal distance is √7, so its directrices are x=±16/√7. The separate integer 37·11=407 has gate 11 and root 2. | Geometry and arithmetic PROVEN. Assigning 407 a geometric role requires a further rule. |
+| 15. Gate 13 | Write a₃=13−3o₁. Nonnegativity gives o₁=0,1,2,3,4, with respective a₃=13,10,7,4,1. The selected triple (4,5,4) has sum 13. | Unique nonnegative solution FAILED as stated. A separately imposed remainder constraint 0≤a₃<3 would select (4,1). The historical constraint and extraction of the triple remain OPEN. |
+
+## CRT, Gaussian projection and the eight stations
+
+**CRT modulo 333.** In coordinate order (mod 9, mod 37), the two projectors are e₉=37↦(1,0) and e₃₇=297↦(0,1). Their sum is 334≡1, product 10989≡0, and their squares reduce to 37 and 297. Thus Ψ(s,r)=(37s+297r) mod 333 recovers every state. Crystal 140 gives (5,29) and 185+8613=8798≡140. The old value 296 projects to (8,0). Modulo 999, in coordinate order (mod 27, mod 37), the projectors are 703 and 297.
+
+**Ring and group constraints.** A unital ring map fixes 1 and every integer multiple of 1, so the only unital endomorphism of ℤ/333 is the identity. Additive automorphisms are multiplication by units. Their group is C₆ × C₃₆, of size 216 and exponent 36. An element of order 27 is impossible. In 𝔽₃₇ the distinct multiplier orders are ord(2)=36, ord(4)=18, ord(33)=9. Multiplication by 33 gives four length-nine cycles on the nonzero elements. The 12-term list starting at 7 under doubling continues 17→34.
+
+**Gaussian image.** For the specified projection Ψ±(a+bi)=(a²+b² mod 9, a±6b mod 37), the square residues mod 9 are {0,1,4,7}. Their sums give exactly {0,1,2,4,5,7,8}. For any allowed norm choose suitable a,b mod 9, then impose a≡r and b≡0 mod 37 by CRT. This realizes every second coordinate for either sign. The image size is 7·37=259. A set-theoretic right inverse exists on the image. The 74 states with first coordinate 3 or 6 have no preimage. The suite enumerates every pair of residues a,b mod 333 for both signs.
+
+**Station word.** The handoff reports F_E¹⁸=id, F_E⁹≠id and W=F_C⁹∘F_E¹⁸=id. If F_E¹⁸=id, then W=F_C⁹. Verification therefore requires the actual updates for C and E, including the coordinate action, or their transition tables. These station assignments are **REPORTED / OPEN**. The complete A-through-H return and a single orbit visiting 333 distinct states are separate claims, both **OPEN**.
+
+**Totients.** Möbius inversion of n=Σ_{d∣n} φ(d) gives φ(n)=Σ_{d∣n} μ(d)(n/d) for every positive integer. Exact example inputs for the listed values are 42→12, 37→36, 41→40, 73→72, 333→216 and 10001→9792. Also φ(182)=72. These values depend on the input, as φ(7)=6 shows. The equality φ(42)=τ(75)=τ(48)=12 is an input-specific match.
+
+## Letter sums, tree and physical interpretations
+
+| Source or experiment | Exact result | Evidence boundary |
+|---|---|---|
+| Prayer and Exodus 3:14 | Under A=1,…,Z=26, ignoring spaces, `I AM`=9+1+13=23=p₉→5. `AM I THAT I AM`=14+9+49+9+14=95→14→5. `WHO`=23+8+15=46 and `CIVIC`=3+9+22+9+3=46→10→1. | EXECUTED for the supplied spellings. The Exodus association is the author’s symbolic reading. The handoff identifies the conversation *M Tree With Numbers And Exodus 3:14*. |
+| Seven vertices | The named set is {140,222,273,524,797,808,3773137}. The archived weighted tree has edges 01,02,03,14,25,36 on vertices 0–6, each of weight 6. Its characteristic polynomial is λ(λ²−36)²(λ²−144), from counts 1,6,9,4 of matchings of sizes 0,1,2,3. | EXECUTED / PROVEN for the indexed graph. Its assignment to the seven named integers is OPEN. The older coefficient 3240 is inapplicable to this adjacency matrix. |
+| t983 and Langton’s ant | For matrix rows 182,186,246 the even and odd permutation sums are 152 and 104. Permanent 256, determinant 48, difference 208=2·104. On a white grid starting north, white turns right and black left. At steps 11000,11104,11208, black-cell counts are 834,846,858. The two 104-step turn/heading traces agree and displacement is (−2,−2) each time. | EXECUTED / INPUT-SPECIFIC. Different black-cell counts rule out full-grid translation equality for these snapshots. A map connecting this matrix to the ant period remains OPEN. |
+| Hardware | Given 1.02 THz versus 5 GHz, the speed ratio is 204. Given 0.87 versus 20 fJ, the energy change is −95.65%. Given 10¹⁵ versus 10¹² cycles, the ratio is 1000. | Ratios EXECUTED on stated inputs. Physical measurements and threshold claims remain REPORTED. |
+| Other open records | U(h:m₁m₂)=h+m₁ is a defined Treasury encoding. The Galperin text reaches 314. The DLQ-to-coset proposal needs its stage map. | Treasury interpretation is a framework assumption. The Galperin spectral-tree polynomial, a universal reverse-shell generator, and global Collatz convergence remain OPEN. |
+
+## Discrepancy ledger for the master handoff
+
+| Claim at risk | Correction or counterexample | Regression or evidence |
+|---|---|---|
+| Prime-value sums 1252 and 3422 | 1061=p₁₇₈ and 2503=p₃₆₈. At the requested ranks the sums are **1254** and **3396**. The index sums still give **222** and **524**. | `test_equilibrium_rotations_and_prime_nodes` |
+| 34 as sum of the four interior primes | Their digit mass is **34**. Their integer sum is **88**. | `test_targets_one_and_two` |
+| Universal carrier family, integer +1 shift, or unconditional zero covariance | The reversal-sum family is 2f(X) mod 3. The offset total determines Δτ modulo 9. Covariance depends on the sampling law. | `test_reversal_and_families`, `test_columns_register_and_diagonal`, `test_order_covariance_depends_on_sample` |
+| τ(182)=2 or τ(24)=24 | τ(182)=11, D₉(182)=2. τ(4875)=24, τ(24)=6. | `test_stack_and_182`, `test_columns_register_and_diagonal` |
+| 185 as a rotation or 143 as divergent under rotation | 185 is the **mean** of 401,014,140. Position rotation closes on 143. | `test_equilibrium_rotations_and_prime_nodes` |
+| 7·2=12, or the two mod-37 wing residues sum to 8 | Ordinary multiplication gives 14. The residues 7 and 8 sum to 15. The seed **digital roots** 7 and 1 sum to 8. | `test_vector_wings_and_field`, `test_carrier_matrix_and_repeat` |
+| Lemma 15 unique as stated | The equation has **five** nonnegative solutions. A source constraint is needed to select one historically. | `test_lemmas_and_numbering` |
+| Projector 296, or ord₃₇(33)=18 | 37 represents (1,0) mod (9,37). The order of 33 is 9. The order of 4 is 18. | `test_crt_and_gaussian_image`, `test_vector_wings_and_field` |
+| 99 raymarch iterations or an opaque output from the quoted source | Preincrement permits at most **98** outer iterations. The inner loop runs 7 times per outer body. The original alpha is zero. | `test_hardware_arithmetic_and_shader_loop_bounds` and actual RGBA readback |
+| Digital-root entry 7 for 23³ | 23³=12167 → 17 → **8**. For the branch-gap examples, 28 and 112 both leave remainder 4 modulo 6. | `test_totients_and_text_encoding` |
+| Closure, symmetry or provenance inferred from matching numbers | Keep the partial Gaussian image, the station word, the indexed tree, the named vertex labels and the two lemma-number systems distinct. | 259-state image and indexed tree tested. Station updates, named edge assignments and some historical drafts OPEN. |
+
+## Shader and software audit
+
+The quoted fragment initializes g, e, s and the output, and normalizes the nonzero axis (0,33,11). Its outer loop enters for i=1,…,98 before any early exit. Alpha stays 0 because only RGB is subsequently changed. The shaders in the reproduction bundle include the supplied executable statements and a variant for an opaque image with a 99-iteration cap. That variant initializes alpha to 1 and uses ordinary zero-based integer loops. It preserves the existing carry of e between outer iterations. The CRT figures appear as design constants and comments. The fragment does not evaluate Ψ(s,r) per pixel.
+
+| Render at time 0, 64×48, RGBA8 | Pixels with nonzero RGB | Alpha sample | Status |
+|---|---:|---|---|
+| Supplied loop and output | 2800 / 3072 | 0 on every pixel | Compiled, linked, rendered and read back |
+| Opaque 99-iteration variant | 2803 / 3072 | 255 on every pixel | Compiled, linked, rendered and read back |
+
+Renderer: Mesa llvmpipe, desktop OpenGL 4.5 compatibility profile, GLSL 130 wrapper supplying iResolution, iTime and main. This is a single software-rendered frame per variant. Production device performance remains unmeasured here.
+
+| Software record | What can be established | Status |
+|---|---|---|
+| Canary revocation | The supplied current predicate selects active rows. The proposed predicate also matches the submitted token. Deployment and transaction behavior require the actual application source. | Snippet inspected. Application status REPORTED. |
+| Dual modular field checker | A membership check for 151 establishes membership in the named set. Field axioms require operations and a domain. The whole CRT-333 ring has zero divisors. | Mathematical distinction PROVEN. Function implementation REPORTED. |
+| Turmite / CylicAmp | The claimed `0xABCDABCD` mismatch needs the original assertion and transition. The archived CylicAmp audit checks an excerpt. The alleged gaps 28 and 112 would refute universal divisibility by 6 if they occur in the claimed stream. | Remainders EXECUTED. Original assertion, engine and occurrence REPORTED. |
+| Orbit duplication and checkers | The count of 146 files and proposed `math/core/gf37_orbits.py` consolidation are source claims. `MATH-01`–`MATH-09`, `validate_evidence.py`, `t981/out.json`, `t363` and the original `t983` runner have no new execution receipt in this audit. | REPORTED / OPEN. t981 trajectories and t983 matrix values were independently recomputed from their inputs. |
+
+## Regression tests
+
+Run `python3 verify_egor_handoff.py` and `python3 verify_affine.py`. See README.md and the three saved execution outputs for the exact scopes.

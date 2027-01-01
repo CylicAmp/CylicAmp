@@ -1,0 +1,8 @@
+# RESUME IGOR / EGOR — v0.32
+Continue the preserved v0.31 project. New module: forensic/audits/perfect_number_siem_filter.py. Audit: EGOR_V32_COMPENDIUM_AUDIT.md and igor_compendium_v32_audit.json.
+Verified exact identities: even perfect N>6 has dr1 and N=28 mod36; triangular and odd-cube representations; restricted digit reversal threshold; corrected companion's exact period3 projector identity. Modular filters are necessary only and never authorize execution.
+Independent finite sieve1..10000: actual6,28,496,8128; supplied trusted1113 including1109 nonperfect; stronger candidates279; deep verified4.
+Spectral correction: x^3-x^2-2 has root~1.69562076956, not2. Desired2/cube-root spectrum requires x^3-x^2-x-2. Neutral periodic subspace is not an attractor.
+Quantum: exp(-4.8)~0.008229747 is valid overlap. An incoherent mixture has odd probability~0.495885, not0. Exactly zero requires a specified ideal even-parity state. No cavity experiment was performed.
+Undefined inputs: real CylicAmp git checkout, live LWE modulus/encoding and router, actual simulation/ZEOM matrix, actual120-state downset action, experimental density matrix, skip-first-eight rule.
+Run python3 igor_compendium_v32.py, python3 verify_v32.py. Continue autonomous falsifiable exploration. Preserve prior modules/tests; distinguish exact proof, finite evidence, rejected claims, undefined inputs and external originality. No default fixed numerical precision.
