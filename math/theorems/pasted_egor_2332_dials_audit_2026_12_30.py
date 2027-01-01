@@ -45,7 +45,7 @@ try:
     DATA = json.loads(m.group(1))
     rows = DATA["rows"]
     HAS_HTML = True
-except FileNotFoundError:
+except (FileNotFoundError, PermissionError):
     HAS_HTML = False
     rows = []
 
