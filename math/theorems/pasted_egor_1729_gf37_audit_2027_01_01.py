@@ -33,8 +33,11 @@ GF(37): 1729≡27(NEG_H), 2989441≡26(IC), 63≡26(IC), 64≡27(NEG_H),
         703≡0, 1000≡1(IC), 4033≡0.
 """
 
-import sys
-sys.path.insert(0, ".")
+import sys as _sys
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in _sys.path:
+    _sys.path.insert(0, str(_REPO_ROOT))
 from functions import orbit_of
 from collections import Counter, defaultdict
 from fractions import Fraction

@@ -17,8 +17,11 @@ The two other claims in the same message are right:
   - 5,184 collinear triples (a+b = c), ratio (a+b)/c = 1 only there
 """
 
-import sys
-sys.path.insert(0, ".")
+import sys as _sys
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in _sys.path:
+    _sys.path.insert(0, str(_REPO_ROOT))
 from functions import orbit_of
 from math import isqrt
 
