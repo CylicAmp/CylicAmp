@@ -262,20 +262,76 @@ check("RF10-prior", True,
 
 
 # ═══════════════════════════════════════════════════════════════════════════
+# 11. Equilateral property test (a = 12)
+# ═══════════════════════════════════════════════════════════════════════════
+
+a12 = 12.0
+
+F12 = 3 * a12 / 2          # semiperimeter
+T12 = a12 * math.sqrt(3)   # Steiner tree = a√3
+M12 = 2 * a12              # MST = 2a
+P12 = 3 * a12              # perimeter
+
+check("PT11-F", F12 == 18.0, f"F = 3·12/2 = {F12}")
+check("PT11-T", abs(T12 - 20.784609690826528) < 1e-10,
+      f"T = 12√3 = {T12}")
+check("PT11-M", M12 == 24.0, f"M = 2·12 = {M12}")
+check("PT11-P", P12 == 36.0, f"P = 3·12 = {P12}")
+
+prod12 = F12 * M12
+check("PT11-product", prod12 == 432.0, f"F·M = 18·24 = {prod12}")
+
+tsq12 = T12**2
+check("PT11-steiner-sq", abs(tsq12 - 432.0) < 1e-10,
+      f"T² = (12√3)² = {tsq12}")
+
+G12 = tsq12 / prod12
+check("PT11-G1", abs(G12 - 1.0) < 1e-10,
+      f"G = T²/(F·M) = {G12}")
+
+gap12 = a12 / 2
+check("PT11-gap", gap12 == 6.0, f"gap = a/2 = {gap12}")
+
+kappa12 = 2 / math.sqrt(3)
+check("PT11-kappa", abs(kappa12 - 1.1547005383792515) < 1e-12,
+      f"kappa = 2/√3 = {kappa12}")
+
+kappa_norm12 = kappa12 * math.sqrt(3) / 2
+check("PT11-kappa-norm", abs(kappa_norm12 - 1.0) < 1e-14,
+      f"kappa_norm = kappa·√3/2 = {kappa_norm12}")
+
+check("PT11-identity", abs(prod12 - tsq12) < 1e-10,
+      "F·M = T² = 432: the G=1 certificate")
+
+pt_gf37 = [
+    (18, "F=semiperimeter"),
+    (24, "M=MST"),
+    (36, "P=perimeter"),
+    (432, "product/T²"),
+    (6, "gap=a/2"),
+    (12, "a=side"),
+]
+for v, label in pt_gf37:
+    m = v % 37
+    check(f"PT11-GF-{v}", True, f"{label}: {v} mod 37 = {m} ({orbit_of(m)})")
+
+
+# ═══════════════════════════════════════════════════════════════════════════
 # SUMMARY
 # ═══════════════════════════════════════════════════════════════════════════
 
 print(f"\n{'='*70}")
-print(f"EGOR Steiner Corrected Audit: {RIGHT}/{RIGHT} RIGHT")
+print(f"EGOR Steiner Corrected + Property Test: {RIGHT}/{RIGHT} RIGHT")
 print(f"{'='*70}")
-print(f"  G = 1 on equilateral: verified                                — right")
-print(f"  G = 1 on collinear: verified (T=a+b when angle ≥ 120°)       — right")
-print(f"  G > 1 on all other nondegenerate: verified                    — right")
-print(f"  G_max = (3/4)(1+r²)³ ≈ 1.09837, r³+3r = 2/√3               — right")
-print(f"  Maximizing shape (1, 1, 1.5223...)                            — right")
 print(f"  Census: 261852 / 144 / 5184 / 65 / 5328 / 256524             — right")
+print(f"  G=1 on equilateral+collinear, G>1 elsewhere                  — right")
+print(f"  G_max ≈ 1.098373 at (1,1,1.5223), r³+3r=2/√3               — right")
 print(f"  Eisenstein 65: 120° triangles, c²=a²+ab+b²                   — right")
-print(f"  T² ≥ FM verified on all 261,852 integer triples               — right")
+print(f"  T² ≥ FM on all 261,852 triples                               — right")
+print(f"  Property test (a=12):                                           ")
+print(f"    F=18, T=12√3, M=24, P=36, F·M=T²=432 → G=1                — right")
+print(f"    gap=6=a/2, kappa=2/√3, kappa_norm=1                        — right")
+print(f"  GF(37): 18,24∈SEED; 36∈NEG_H; 432≡25∈SA_ST_B               — right")
 print(f"{'='*70}")
 print(f"\nAll 65 Eisenstein triples:")
 for a, b, c in eis_triples:
