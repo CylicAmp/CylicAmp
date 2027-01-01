@@ -1,10 +1,19 @@
 # CLASS: COMPUTATION
+# STATUS: EXECUTED — INDEPENDENTLY REPRODUCED
 """
 Audit: EGOR GF(37) Goldbach Orbit Census (2027-01-01)
 
 Source: EGOR_GF37_Goldbach_Orbit_Census_2027-01-01.zip
 Owner's tool (EGOR) independently computed the GF(37) orbit pair census
 for the 6k Goldbach decomposition p=6a-1, q=6(k-a)+1.
+
+Additive registration (owner's formalization):
+  For every integer pair (k, a), define p = 6a - 1, q = 6(k-a) + 1.
+  Then p + q = 6k, and consequently p + q ≡ 6k (mod 37).
+  On the seam (k ≡ 0 mod 37), this forces q ≡ -p (mod 37).
+  The complement identity is independent of the primality condition.
+
+Uniqueness: argmax_{2 <= k <= 100000} a_first(k) = {83892}, unique.
 
 EGOR claims:
   1. 5,067,617 total decompositions for k=2..10000
