@@ -3,7 +3,7 @@
 Until this test existed, the Tests workflow collected only tests/test_*.py: an audit file in math/theorems or math/lemmas was checked
 on the machine that wrote it and nowhere else, and a green push said nothing about it (found 2026-10-19 when a pasted review credited
 a CI pass for an audit file that CI never executed). Each file is run as a script in its own process; a non-zero exit fails the test.
-Files are found by name: a date 2026_10_13 .. 2026_10_31 or 2026_11/2026_12 before the extension, in math/theorems and math/lemmas,
+Files are found by name: a date 2026_10_13 or later before the extension, in math/theorems and math/lemmas,
 plus the check_*.py scripts next to the dashboards.
 """
 import os
@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # checking anything (shown 2026-12-14, pasted_egor_release_design_audit_2026_12_14.py). An explicit raise, not an assert, so it survives -O.
 if sys.flags.optimize:
     raise RuntimeError("tests are running under python -O: every assert in the audit files would be skipped")
-DATED = re.compile(r"_2026_(10_(1[3-9]|2\d|3[01])|1[12]_\d\d)")
+DATED = re.compile(r"_(2026_(10_(1[3-9]|2\d|3[01])|1[12]_\d\d)|20(2[7-9]|[3-9]\d)_\d\d_\d\d)")
 
 
 def audit_files():

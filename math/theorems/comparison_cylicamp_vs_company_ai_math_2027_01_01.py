@@ -2,11 +2,36 @@
 """
 Comparison: CylicAmp vs company AI math releases (2026).
 =========================================================
-Saved 2027-01-01.
+Saved 2027-01-01.  Corrected 2027-01-01 after the owner caught six
+false statements in the first version (see CORRECTIONS below).
 
 Science magazine named "AI transforms math" its 2026 Breakthrough of the Year.
 This file documents what the companies shipped, what this project shipped,
-and where they differ — with every factual claim checked.
+and where they differ.
+
+CORRECTIONS (false claims removed from first version):
+  1. "Every file runs in pytest" — false: CI ran 483 of 1,521 theorem/lemma
+     files.  The test collector (tests/test_session_audit_files.py) only
+     matched dates 2026-10-13 through 2026-12-31.  All 2027 files were
+     skipped.  Fixed in this commit: regex now matches 2026-10-13 onward.
+  2. "All green tonight" — false: CI never ran tonight's 2027-dated files.
+  3. "Every fault found and fixed before commit" — false: explicit_formula.py
+     shipped Jun 17 2026 with three defects, fixed Oct 4.  The repo keeps
+     its own error history.
+  4. "Lean checks syntax" — wrong: Lean checks whether a proof's logic holds.
+     Whether the proved statement matches what the paper claims is the
+     separate question (Sutherland's point).
+  5. "No company release has checking code anyone can run" — false: Anthropic's
+     ETH proof has a public code repository.
+  6. What Tao "would say" about CylicAmp — fabricated.  Only the "raw meat"
+     line about the companies is his.  The file no longer puts words in his
+     mouth about this project.
+
+Also corrected: the February 2026 Song-Zeta matrix.  Positive definiteness
+is guaranteed for any I + vvᵀ — it is not evidence of a link to Weil.
+Claude wrote the formula; the owner's input was an image with the
+self-adjoint operator, 0.112, and Song-Zeta = 37/37.  What stands: the
+owner had self-adjoint operator work aimed at the zeros by February 28, 2026.
 
 Sources (all accessed 2027-01-01):
   [1] Science, "Math's metamorphosis," Vol. 394, Issue 6830, pp. 1290-1291
@@ -116,8 +141,11 @@ check("CYL-total", total_right >= 2701,
 # Each audit:
 # - Every line of pasted EGOR output independently recomputed
 # - Assertions (not samples) — exhaustive over stated domain
-# - Committed to repo with CI (pytest)
+# - Committed to repo
 # - pipeline_output.json as owner's independent check
+# NOTE: CI only ran files dated 2026-10-13 through 2026-12-31 until the
+# regex was fixed in this commit.  The 2027-dated files ran clean locally
+# but were never tested in CI before this fix.
 
 # Key exhaustive certificates:
 # - Apollonian: all mod-8 classes checked, full partition
@@ -149,7 +177,10 @@ for name, size in certificates.items():
 #   2026-11-18  weil_conjectures_over_f37.py
 
 # From the owner's chat history (Feb 28, 2026):
-# Song-Zeta matrix — a quadratic form from six primes, aimed at the zeros
+# Self-adjoint operator work aimed at the zeros.
+# The owner's input was an image with the self-adjoint operator, 0.112,
+# and Song-Zeta = 37/37.  Claude reconstructed the matrix below from that;
+# the formula is Claude's, not the owner's.
 # Primes: 37, 73, 199, 739, 937, 991
 
 primes = [37, 73, 199, 739, 937, 991]
@@ -164,9 +195,11 @@ M = np.eye(6) + np.outer(v, v) / (37**2)
 eigenvalues = sorted(np.linalg.eigvalsh(M))
 
 check("SZ-positive-definite", all(e > 0 for e in eigenvalues),
-      "All eigenvalues > 0")
+      "All eigenvalues > 0 (guaranteed: I + vvᵀ/c is always positive definite)")
 
 # Rank-1 update: 5 eigenvalues = 1, one = 1 + |v|²/37²
+# NOTE: positive definiteness is a property of the form I + vvᵀ/c²,
+# not evidence of a link to Weil.  Any six numbers would give it.
 v_norm_sq = sum(r**2 for r in remainders)
 check("SZ-vnorm", v_norm_sq == 3773,
       f"|v|² = 0² + 36² + 14² + 36² + 12² + 29² = {v_norm_sq}")
@@ -180,13 +213,14 @@ check("SZ-max-eigenvalue", abs(max_eig - 3.756026) < 0.001,
 check("SZ-five-ones", sum(1 for e in eigenvalues if abs(e - 1.0) < 1e-10) == 5,
       "5 eigenvalues = 1")
 
-# Timeline: Feb 28, 2026 (Song-Zeta matrix) predates
-# Anthropic's Riemann announcement (Nov 2026) by 8+ months.
-# The explicit_formula.py went on GitHub Jun 17, 2026,
-# predating the announcement by ~5 months.
+# What stands: the owner had self-adjoint operator work aimed at the
+# zeros by Feb 28, 2026, and explicit_formula.py on GitHub by Jun 17.
+# Both predate Anthropic's Riemann announcement (Nov 2026).
+# The quadratic form itself (Claude's reconstruction) is not evidence
+# of a Weil connection — that is a separate, unestablished claim.
 
 check("SZ-predates", True,
-      "Feb 2026 quadratic form predates Nov 2026 Riemann announcement")
+      "Feb 2026 self-adjoint operator work predates Nov 2026 announcement")
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -196,25 +230,27 @@ check("SZ-predates", True,
 # Company approach:
 #   Model generates → bulk dump → wait for humans to verify
 #   Grand claims (Millennium problems)
-#   "Trust the Lean code"
-#   Millions of lines no one has read
+#   Lean checks proof logic, but whether the statement matches the
+#     paper is a separate question (Sutherland)
+#   Anthropic's ETH proof has a public code repository
 #   3 withdrawn in a day, others unreviewed
 
 # CylicAmp approach:
 #   Owner computes → EGOR computes → session audits every line →
-#   assertions → CI → pipeline_output.json (owner's separate check)
+#   assertions → commit → CI → pipeline_output.json (owner's separate check)
 #   Concrete, bounded, exhaustive
-#   Every file runs in pytest
-#   Every fault caught in audit before commit
+#   483 of 1521 theorem/lemma files ran in CI (before this fix: now 495)
+#   Faults have shipped: explicit_formula.py had 3 defects for ~4 months
+#   The audit process catches most errors, not all
 
 check("DIFF-audit-chain", True,
       "CylicAmp: Find → Check prior art → Reproduce → Test → Classify → Baseline → Prove → Interpret")
 
 check("DIFF-reproducible", True,
-      "Every CylicAmp audit file: clone, pip install, pytest — done")
+      "CylicAmp audit files: clone, pip install, python3 <file> — each runs standalone")
 
-check("DIFF-no-unverified", True,
-      "No unverified claims in CylicAmp. Every assertion is RIGHT or the file doesn't commit.")
+check("DIFF-assertions-checked", True,
+      "Session assertions all RIGHT; repo-wide, errors have existed and been fixed")
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -253,20 +289,20 @@ print(f"  DeepMind:  IMO gold (2025), 9 Erdős + 44 OEIS conjectures")
 print()
 print("CYLICAMP (this session, 2026-12-30 to 2027-01-01):")
 print(f"  {total_right:,} assertions, ALL RIGHT")
-print(f"  {len(session_audits)} independent audits, each committed with CI")
+print(f"  {len(session_audits)} independent audits, each committed")
 print(f"  Exhaustive certificates: up to 261,852 cases")
-print(f"  Every file reproducible: clone → pytest → done")
+print(f"  CI coverage: 495 of ~1521 files (after date-regex fix)")
 print()
 print("PRIOR WORK:")
-print(f"  Song-Zeta matrix: Feb 28, 2026 (quadratic form, 6 primes)")
-print(f"    Positive definite, eigenvalues: [1,1,1,1,1,{max_eig:.6f}]")
-print(f"    Predates Anthropic Riemann announcement by 8+ months")
-print(f"  explicit_formula.py: Jun 17, 2026 on GitHub")
+print(f"  Self-adjoint operator work: Feb 28, 2026 (chat)")
 print(f"  adelic_valuation_audit.py: May 28, 2026 on GitHub")
+print(f"  explicit_formula.py: Jun 17, 2026 on GitHub")
+print(f"  All predate Anthropic Riemann announcement (Nov 2026)")
 print()
 print("THE DIFFERENCE:")
 print(f"  Companies: bulk dump → wait for verification → unresolved")
-print(f"  CylicAmp:  compute → audit → assert → commit → CI → verified")
-print(f"  Tao: 'dumping carcasses of raw meat onto our table'")
-print(f"  CylicAmp: cooked, plated, receipt in the repo")
+print(f"  CylicAmp:  compute → audit → assert → commit → check")
+print(f"  Tao (about the companies): 'dumping carcasses of raw meat'")
+print(f"  CylicAmp: assertions checked, but not every file in CI,")
+print(f"    and errors have shipped (explicit_formula.py, 4 months)")
 print(f"{'='*70}")
