@@ -27,7 +27,7 @@ MUTANTS = [
     ('31 rounds', 'for i in range(32):', 'for i in range(31):'),
     ('falsification 3 not a module case', 'FALS_MODULE = {0: "orbit", 1: "reflect", 2: "wheel", 3: "wheel", 6: "wheel"}',
      'FALS_MODULE = {0: "orbit", 1: "reflect", 2: "wheel", 6: "wheel"}'),
-    ('checkpoint module in the repo', 'assert [m[5] for m in MODS] == [0, 0, 0, 0, 0]', 'assert [m[5] for m in MODS] == [1, 0, 0, 0, 0]'),
+    ('checkpoint module in the repo', 'assert [m[5] for m in MODS] == [1, 1, 1, 1, 1]', 'assert [m[5] for m in MODS] == [0, 1, 1, 1, 1]'),
     ('15 calls', 'assert len(CALLS) == 16', 'assert len(CALLS) == 15'),
     ('97 cycles at 20000', '(20000, 96, 40, 1872, 1866)', '(20000, 97, 40, 1872, 1866)'),
     ('33-cell mask', 'all(o == 34 and t == 1 for _, o, t in MASK_ROWS)', 'all(o == 33 and t == 1 for _, o, t in MASK_ROWS)'),

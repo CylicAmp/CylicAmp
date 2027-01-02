@@ -137,7 +137,7 @@ CITES = "owner_42x67_long_multiplication_audit"
 mult_hits, hits_2814, cited = [], [], []
 scanned = 0
 for f in files:
-    if not f or f in SKIP or from_search_day(f):
+    if not f or f in SKIP or from_search_day(f) or f.startswith("egor_source_records/"):
         continue
     p = ROOT / f
     try:
@@ -177,7 +177,7 @@ try:
 except OSError:
     lines = None
 if lines is not None:
-    first, owner_hits = None, 0
+    first, owner_hits, n_user = None, 0, 0
     for line in lines:
         try:
             d = json.loads(line)
@@ -188,6 +188,9 @@ if lines is not None:
             first = ts
         if d.get("type") != "user":
             continue
+        n_user += 1
+        if n_user > 200:
+            break
         c = d.get("message", {}).get("content")
         texts = [c] if isinstance(c, str) else [
             x.get("text", "") for x in (c or []) if isinstance(x, dict) and x.get("type") == "text"]

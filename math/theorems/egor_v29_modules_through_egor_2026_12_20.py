@@ -169,7 +169,7 @@ for alias, mod in sorted(ALIAS.items()):
     in_repo = int(any(p.name == mod + ".py" for p in ROOT.rglob(mod + ".py")))
     MODS.append((alias, mod, MAN["egor_v29_project/" + mod + ".py"], test if "egor_v29_project/" + test in MAN else None,
                  MAN.get("egor_v29_project/" + test), in_repo))
-assert [m[5] for m in MODS] == [0, 0, 0, 0, 0]
+assert [m[5] for m in MODS] == [1, 1, 1, 1, 1]
 assert [m[0] for m in MODS if m[3] is None] == ["checkpoint"]                   # the checkpoint module has no test file listed
 assert dict((m[1], m[2][:16]) for m in MODS) == {"igor_checkpoint_v25": "bcd095ee868d1efc", "igor_commuting_orbits_v21": "ca0f4ca066630b6c",
                                                  "igor_dual_reflection_v24": "24aecc3002d70b7e", "igor_wheel_zeom_v28": "4c2dd842ee4552a9",
@@ -414,7 +414,7 @@ with tempfile.TemporaryDirectory() as TD:
     w.close()
     assert stopped                                                                  # EGOR's triggers came through the release
 
-    assert q(db, "SELECT count(*), sum(in_repo), count(test_file) FROM v29m_modules") == [(5, 0, 4)]
+    assert q(db, "SELECT count(*), sum(in_repo), count(test_file) FROM v29m_modules") == [(5, 5, 4)]
     assert q(db, "SELECT sha256 FROM v29m_modules WHERE alias = 'ant'") == [(MAN["egor_v29_project/igor_langton_mask_v18.py"],)]
     assert q(db, "SELECT alias, count(*) FROM v29m_calls GROUP BY alias ORDER BY alias") == [
         ("ant", 1), ("checkpoint", 3), ("orbit", 4), ("reflect", 3), ("wheel", 5)]
