@@ -1,0 +1,22 @@
+{
+  "framework": "EGOR-ZEOM",
+  "rules": [0, 1, 2, 3],
+  "panel_id": null,
+  "source_sha256": null,
+  "parameters": {},
+  "arithmetic": {
+    "backend": null,
+    "precision": null,
+    "rounding": null
+  },
+  "invariants": [],
+  "residuals": [],
+  "thresholds": [],
+  "gates": {
+    "R0": null,
+    "R1": null,
+    "R2": null,
+    "R3": null
+  },
+  "permit": false
+}
