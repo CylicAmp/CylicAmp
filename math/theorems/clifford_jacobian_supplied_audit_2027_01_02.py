@@ -31,8 +31,10 @@ Faults in the note:
       such set gives eig(G) = 2,2,4,4 (fiber plane averages 4 and 0 to 2,2;
       the horizontal plane keeps 4,4). The file's own line "no fragile long
       radius" is forced the same way.
-  F3  "your original stereographic embedding": no P1/P2/P3 definition was
-      found in the repo; C6 is checked against the standard formula only.
+  F3  Not a fault: P1..P3 and R_J were not found in the repo's git history on
+      any branch (searched 2027-01-02). That says where they are not recorded,
+      not that they do not exist: they may be in the other tool's session or in
+      work that never reached git. Definitions wanted, to check against.
 """
 import math
 import sys
@@ -105,5 +107,5 @@ Gf = sum(hopf_jacobian(p).T @ hopf_jacobian(p) for p in (v, -v, vi, -vi)) / 4
 assert np.allclose(np.linalg.eigvalsh(Gf), [2, 2, 4, 4])
 
 if __name__ == "__main__":
-    print("C1-C6 RIGHT; May 2026 date RIGHT (35ac1bae, 2026-05-12); F2 all forced (random points reproduce), F3 P undefined in repo")
+    print("C1-C6 RIGHT; May 2026 date RIGHT (35ac1bae, 2026-05-12); F2 all forced (random points reproduce), P and R_J definitions not in git; requested")
     print("All assertions passed.")
