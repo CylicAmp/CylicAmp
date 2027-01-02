@@ -1,4 +1,4 @@
-"""Audit of a supplied note on the Hopf Jacobian in clifford_fibration_audit.py
+"""Audit of a supplied note (date claim corrected 2027-01-02) on the Hopf Jacobian in clifford_fibration_audit.py
 (pasted 2027-01-02; author not stated).
 
 Supplied claims, each re-run below against the repo's own hopf_map / hopf_jacobian
@@ -17,10 +17,12 @@ and the repo's 600-cell (hexacosichoron_600cell.generate_vertices):
       this file or elsewhere in the repo, so the standard P is assumed.
 
 Faults in the note:
-  F1  "Your May 2026 Clifford fibration audit": the file was added
-      2026-10-06 (commit a08d0fd3). The linked commit a1247857 is a
-      2027-01-02 commit on claude/add-torus-animation-6Ey5Z that does not
-      touch this file.
+  F1  WITHDRAWN. This audit first said the file dated to 2026-10-06, not May.
+      Wrong: the note was right. The file was first committed 2026-05-12,
+      commit 35ac1bae "Add Clifford Fibration Audit -- 600-cell 120 long radii
+      verified", on another branch; 2026-10-06 is only when it reached main's
+      line. The first check searched main's history alone. A commit date is
+      also only when a file entered git, not when the work was done.
   F2  C1-C5 are forced, not properties of the 600-cell:
       J is linear in v, so any antipodally closed set has mean J = 0;
       ||J||_F^2 = 12|v|^2 on every point of S^3; G = 3 I holds for any
@@ -103,5 +105,5 @@ Gf = sum(hopf_jacobian(p).T @ hopf_jacobian(p) for p in (v, -v, vi, -vi)) / 4
 assert np.allclose(np.linalg.eigvalsh(Gf), [2, 2, 4, 4])
 
 if __name__ == "__main__":
-    print("C1-C6 RIGHT; F1 date wrong, F2 all forced (random points reproduce), F3 P undefined in repo")
+    print("C1-C6 RIGHT; May 2026 date RIGHT (35ac1bae, 2026-05-12); F2 all forced (random points reproduce), F3 P undefined in repo")
     print("All assertions passed.")
